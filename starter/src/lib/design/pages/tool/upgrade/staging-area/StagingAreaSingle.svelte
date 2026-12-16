@@ -6,6 +6,7 @@
 	import UnknownCardBlock from '$lib/design/components/card/UnknownCardBlock.svelte';
 	import { CardForm, SectionSeparator } from '@5argon/arkham-life-ui';
 	import type { CardWithQuantity } from '$lib/tool/script/export/proto-string-restore';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import CardBlockLeftRight from './CardBlockLeftRight.svelte';
 
@@ -49,12 +50,12 @@
 
 	{#if editMode}
 		<CardForm
-			label="Add Card"
+			label={m.tool_upgrade_add_card()}
 			cards={allCards}
 			onSelect={(card: Card) => {
 				onAddCard(card.code);
 			}}
-			placeholder="Type card name..."
+			placeholder={m.tool_upgrade_card_name_placeholder()}
 			filter={cardUtility.deckbuildingPlayerCardsFilter}
 		/>
 	{/if}

@@ -112,7 +112,7 @@
 			{#if backImage}
 				<img
 					src={backImage}
-					alt={`${card.name} (back)`}
+					alt={m.tool_tag_browser_card_back_alt({ name: card.name })}
 					class="w-full rounded-lg shadow-md"
 					loading="lazy"
 				/>

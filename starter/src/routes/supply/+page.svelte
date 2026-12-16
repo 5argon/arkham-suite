@@ -8,12 +8,16 @@
 	} from '@5argon/arkham-life-ui';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { Campaign } from '@5argon/arkham-kohaku';
+	import { m as stringMessages, u as stringUtils } from '@5argon/arkham-string';
+
+	const campaign = stringUtils.campaignName(Campaign.TheForgottenAge);
 </script>
 
 <OpenGraph
-	description="Printable cards for the supply mechanic in The Forgotten Age campaign."
+	description={m.supply_description({ campaign })}
 	image="image/resource/supply.webp"
-	title="The Forgotten Age : Supply Cards"
+	title={m.supply_title()}
 	url="/supply"
 />
 
@@ -22,32 +26,28 @@
 </MarginFull>
 
 <MarginText>
-	<img alt="Asset" src="/image/custom/supply/supply-card-preview.jpg" />
+	<img
+		alt={stringMessages.playerCardTypeAsset()}
+		src="/image/custom/supply/supply-card-preview.jpg"
+	/>
 
 	<TextParagraph>
-		You can print and use these cards when "shop scene" in The Forgotten Age campaign occurs.
-		Instead of one player having to read out each item's description and their cost, you can just
-		laid out these cards and let players pick what they want to get. Plus they can keep the cards
-		with them to show off what they have while playing.
+		{m.supply_shop_scene({ campaign })}
 	</TextParagraph>
 
 	<TextParagraph>
-		They are made using official card's Asset frame with AI generated image. The bleed is enough for
-		both mini-card cut and standard card cut when their vertical edge touches the oval frame like a
-		normal Asset card.
+		{m.supply_card_frame()}
 	</TextParagraph>
 
 	<TextParagraph>
-		As for the card's back, I think it is better functionally to have the same content on both back
-		and front. But if you want an opaque back, I also have made a special card back from collage of
-		recolored official graphics.
+		{m.supply_card_back()}
 	</TextParagraph>
 
 	<LinkList
 		items={[
 			{
 				href: 'https://drive.google.com/drive/folders/1KSZYGBeN61XNlA-wV8rww6Kb_Qa_G3gP?usp=share_link',
-				label: 'Google Drive Link'
+				label: m.common_google_drive_link()
 			}
 		]}
 	/>

@@ -56,5 +56,9 @@
 	"common_home_description": "arkham-starter.com hosts various game data and toolings for Arkham Horror: The Card Game.",
 	"common_clear": "Clear",
 	"common_search_placeholder": "Search by card's name",
-	"common_tsk_document_title": "The Scarlet Keys : Printable Documents"
+	"common_tsk_document_title": "The Scarlet Keys : Printable Documents",
+	"common_google_drive_link": "Google Drive Link",
+	"common_other": "Other",
+	"common_placeholder": "Placeholder",
+	"common_card_not_found": "Card not found: {code}"
 }

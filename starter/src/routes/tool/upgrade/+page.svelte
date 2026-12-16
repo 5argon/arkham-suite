@@ -14,9 +14,9 @@
 </script>
 
 <OpenGraph
-	description="Plan out how you progress your deck throughout the campaign with automatic XP calculations in each step."
+	description={m.tool_upgrade_og_description()}
 	image="image/resource/upgrade.webp"
-	title="Upgrade Planner"
+	title={m.tool_upgrade_title()}
 	url="/tool/upgrade"
 />
 

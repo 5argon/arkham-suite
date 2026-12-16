@@ -40,11 +40,9 @@
 
 <MarginText>
 	<HelpParagraph>
-		Cards are tagged by the game effects in their text box. Search or pick a tag to see every card
-		with it, and jump between a tag and the compound tags (broader groupings) that contain it.
-		Tags are a flat list — the <code>Group/Name</code> prefix (e.g. <code>Enemy/Elite Noneliteonly</code>)
-		just clusters related tags for browsing; it is not a hierarchy, and tags have no parent/child
-		relationships.
+		{m.tool_tag_browser_intro_before_code()} <code>Group/Name</code>
+		{m.tool_tag_browser_intro_between_code()} <code>Enemy/Elite Noneliteonly</code
+		>{m.tool_tag_browser_intro_after_code()}
 	</HelpParagraph>
 </MarginText>
 <MarginFull>
@@ -85,7 +83,9 @@
 		</div>
 	{/each}
 	{#if groupedTags.length === 0}
-		<p class="text-primary-500 dark:text-primary-400 italic">No tags match "{searchQuery}".</p>
+		<p class="text-primary-500 dark:text-primary-400 italic">
+			{m.tool_tag_browser_no_tags_match({ query: searchQuery })}
+		</p>
 	{/if}
 
 	<div class="mt-8">
@@ -103,7 +103,7 @@
 		</div>
 		{#if shownCompounds.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 italic">
-				No compound tags match "{searchQuery}".
+				{m.tool_tag_browser_no_compound_tags_match({ query: searchQuery })}
 			</p>
 		{/if}
 	</div>

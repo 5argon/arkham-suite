@@ -17,6 +17,7 @@ named by what they find instead. Hovering shows the investigator and the query i
 		parseArkhamDbText
 	} from '@5argon/arkham-life-ui';
 
+	import * as m from '$lib/paraglide/messages.js';
 	import type { BuildQlSearch, BuildQlTopic } from '$lib/server/card-users';
 
 
@@ -83,7 +84,10 @@ named by what they find instead. Hovering shows the investigator and the query i
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a
 		aria-label={search.card && !asButton
-			? `${labelText(topic.label)}: ${search.card.name}`
+			? m.review_buildql_search_for_investigator({
+					label: labelText(topic.label),
+					investigator: search.card.name
+				})
 			: labelText(topic.label)}
 		class={asButton
 			? 'border-primary-300 bg-primary-100/60 text-primary-900 hover:bg-primary-200/60 dark:border-primary-700 dark:bg-primary-900/40 dark:text-primary-100 dark:hover:bg-primary-800/60 flex items-center gap-2 rounded-md border px-3 py-2'

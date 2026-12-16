@@ -15,9 +15,9 @@
 </script>
 
 <OpenGraph
-	description="Minimal-style dividers that are only 3mm wider than the cards. It has many unique quirks such as fitting in the new campaign box, supporting both orientations in one design, sleevable, and available in multiple languages."
+	description={m.resource_the_3mm_divider_description()}
 	image="image/resource/divider.webp"
-	title="The 3mm Divider"
+	title={m.divider_title()}
 	url="/divider"
 />
 

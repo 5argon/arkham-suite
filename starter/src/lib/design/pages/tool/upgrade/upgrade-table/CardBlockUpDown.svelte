@@ -2,6 +2,7 @@
 	import type { Card, CustomizationText } from '@5argon/arkham-kohaku';
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import CardBlock from '$lib/design/components/card/CardBlock.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		editMode?: boolean;
@@ -46,10 +47,10 @@
 	let customLabel = $derived.by(() => {
 		if (isCustomActive && customizationCount > 0) {
 			const boxes = '☑'.repeat(checkedBoxes);
-			const title = customizationText?.title ?? `${checkedBoxes}XP Option`;
+			const title = customizationText?.title ?? m.tool_upgrade_xp_option({ xp: checkedBoxes });
 			return `${boxes} ${title}`;
 		}
-		return 'Customize';
+		return m.tool_upgrade_customize();
 	});
 </script>
 
@@ -65,7 +66,12 @@
 		small={editMode}
 	/>
 	{#if showDeleteButtons}
-		<Button label="Delete" icon={FaIconType.Delete} onClick={onClickDelete} hideLabel={true} />
+		<Button
+			label={m.tool_upgrade_delete()}
+			icon={FaIconType.Delete}
+			onClick={onClickDelete}
+			hideLabel={true}
+		/>
 	{/if}
 	{#if customizable && right}
 		{#if isCustomActive}

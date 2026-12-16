@@ -16,9 +16,9 @@
 </script>
 
 <OpenGraph
-	description="Printable game materials related to The Scarlet Keys campaign mechanics."
+	description={m.tsk_document_description()}
 	image="image/resource/tskdoc.webp"
-	title="The Scarlet Keys : Printable Documents"
+	title={m.common_tsk_document_title()}
 	url="/tsk-document"
 />
 
@@ -29,76 +29,65 @@
 <MarginText>
 	{#if !showSpoilerFirst}
 		<TextParagraph>
-			This page provide printable game blings related to The Scarlet Keys campaign mechanics, which
-			that mechanics is revealed after the 1st scenario. Recommended to click Proceed below only
-			after you have completed the 1st scenario.
+			{m.tsk_document_spoiler_intro()}
 		</TextParagraph>
 
 		<Button
-			label="Proceed"
+			label={m.tsk_document_proceed()}
 			onClick={() => {
 				showSpoilerFirst = true;
 			}}
 		/>
 	{:else}
 		<TextParagraph>
-			In The Scarlet Keys Campaign book there are documents which the instruction says the player
-			can freely <b>peek</b> at any time while playing the campaign.
+			{m.tsk_document_peek_before_peek()} <b>{m.tsk_document_peek()}</b>
+			{m.tsk_document_peek_after_peek()}
 		</TextParagraph>
 
 		<TextParagraph>
-			However, these documents are scattered throughtout the campaign book. The instruction tells
-			you to not read any of the story text right next to them until you choose to travel to that
-			location.
+			{m.tsk_document_scattered()}
 		</TextParagraph>
 
 		<TextParagraph>
-			There is also risk of accidentally peeking at other spoilery content while trying to browse
-			these documents, like setup instructions or resolutions of unplayed scenarios, thanks to
-			non-linear quirk of this campaign.
+			{m.tsk_document_accidental_peek_risk()}
 		</TextParagraph>
 
 		<TextParagraph>
-			This page provides <b>just the documents</b> so you can print and have them separate from the campaign
-			book. They are reference documents, it maybe more natural to pass it around the table to read rather
-			than having the lead narrating them all out loud like typical campaign text.
+			{m.tsk_document_just_the_documents_before()} <b>{m.tsk_document_just_the_documents()}</b>
+			{m.tsk_document_just_the_documents_after()}
 		</TextParagraph>
 
 		<TextParagraph>
-			You can also view them here online if you don't want a physical copy, in which case each
-			player can use their own mobile phone screen.
+			{m.tsk_document_view_on_phone()}
 		</TextParagraph>
 
-		<SectionSeparator title="Printable A4 Files" />
+		<SectionSeparator title={m.tsk_document_printable_a4_files()} />
 
 		<TextParagraph>
-			They are enlarged so the width of each document is about 75% of A4 paper. Resize on your own
-			if you want them more compact.
+			{m.tsk_document_enlarged()}
 		</TextParagraph>
 
 		<LinkList
 			items={[
 				{
 					href: '/image/custom/tsk-document/tsk-dossier-bw.pdf',
-					label: 'Black and White',
+					label: m.tsk_document_black_and_white(),
 					target: '_self'
 				},
 				{
 					href: '/image/custom/tsk-document/tsk-dossier-color.pdf',
-					label: 'Color',
+					label: m.tsk_document_color(),
 					target: '_self'
 				}
 			]}
 		/>
 
-		<SectionSeparator title="View Online" />
+		<SectionSeparator title={m.tsk_document_view_online()} />
 
 		{#if !showSpoiler}
-			<TextParagraph
-				>This button is not a spoiler if you have completed the 1st scenario.</TextParagraph
-			>
+			<TextParagraph>{m.tsk_document_not_a_spoiler()}</TextParagraph>
 			<Button
-				label="Show all documents"
+				label={m.tsk_document_show_all_documents()}
 				onClick={() => {
 					showSpoiler = true;
 				}}

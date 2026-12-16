@@ -2,6 +2,7 @@
 	import type { Deck, Card, TabooLists, CardResolver } from '@5argon/arkham-kohaku';
 	import { Button, ImportDecksModal, FaIconType } from '@5argon/arkham-life-ui';
 	import type { CardWithQuantity } from '$lib/tool/script/export/proto-string-restore';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import CardBlockPlaceholder from './CardBlockPlaceholder.svelte';
 	import StagingAreaSingle from './StagingAreaSingle.svelte';
@@ -79,17 +80,21 @@
 <div class="my-2 flex flex-col gap-2">
 	<Button
 		icon={editMode ? FaIconType.Back : FaIconType.Edit}
-		label={editMode ? 'End Edit' : 'Edit Cards'}
+		label={editMode ? m.tool_upgrade_end_edit() : m.tool_upgrade_edit_cards()}
 		onClick={onToggleEditMode}
 	/>
 	{#if editMode}
 		<Button
-			label="Import Deck"
+			label={m.tool_upgrade_import_deck()}
 			icon={FaIconType.Import}
 			onClick={() => (showImportModal = true)}
 			highlighted
 		/>
-		<Button label="Clear Cards" icon={FaIconType.Delete} onClick={handleClearCards} />
+		<Button
+			label={m.tool_upgrade_clear_cards()}
+			icon={FaIconType.Delete}
+			onClick={handleClearCards}
+		/>
 	{/if}
 </div>
 
@@ -97,7 +102,7 @@
 	isOpen={showImportModal}
 	limit={1}
 	onClose={() => (showImportModal = false)}
-	confirmButtonText="Replace All Staging Cards"
+	confirmButtonText={m.tool_upgrade_replace_staging()}
 	onConfirm={handleImportDecks}
 	{cardResolver}
 	{taboos}
@@ -106,7 +111,7 @@
 <div class="staging-areas">
 	<StagingAreaSingle
 		{editMode}
-		label="Staging #1"
+		label={m.tool_upgrade_staging_n({ n: 1 })}
 		{cardResolver}
 		{allCards}
 		stagingCards={stagingCards1}
@@ -131,7 +136,7 @@
 	/>
 	<StagingAreaSingle
 		{editMode}
-		label="Staging #2"
+		label={m.tool_upgrade_staging_n({ n: 2 })}
 		{cardResolver}
 		{allCards}
 		stagingCards={stagingCards2}

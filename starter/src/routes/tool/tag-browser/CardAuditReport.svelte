@@ -6,6 +6,7 @@ wrong with this card's tags and copy a Markdown report (card + its current tags 
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
 	import MarkdownReportPanel from './MarkdownReportPanel.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		card,
@@ -14,25 +15,33 @@ wrong with this card's tags and copy a Markdown report (card + its current tags 
 	}: { card: Card; tagLines: string[]; compoundLines?: string[] } = $props();
 
 	function buildMarkdown(reason: string): string {
-		const lines = [`### Card audit: ${card.name} (\`${card.code}\`)`, '', '**Current tags:**'];
-		if (tagLines.length === 0) lines.push('- (none)');
+		const lines = [
+			`### ${m.tool_tag_browser_report_card_audit({ name: card.name })} (\`${card.code}\`)`,
+			'',
+			`**${m.tool_tag_browser_report_current_tags()}**`
+		];
+		if (tagLines.length === 0) lines.push(`- ${m.tool_tag_browser_report_none()}`);
 		for (const t of tagLines) lines.push(`- ${t}`);
-		lines.push('', '**Compound Tags:**');
-		if (compoundLines.length === 0) lines.push('- (none)');
+		lines.push('', `**${m.tool_tag_browser_report_compound_tags()}**`);
+		if (compoundLines.length === 0) lines.push(`- ${m.tool_tag_browser_report_none()}`);
 		for (const c of compoundLines) lines.push(`- ${c}`);
-		lines.push('', "**What's wrong:**", reason || '(none given)');
+		lines.push(
+			'',
+			`**${m.tool_tag_browser_report_whats_wrong()}**`,
+			reason || m.tool_tag_browser_report_none_given()
+		);
 		return lines.join('\n');
 	}
 </script>
 
 <MarkdownReportPanel
-	title="Report a tagging error"
+	title={m.tool_tag_browser_report_tagging_error()}
 	inner
-	placeholder="e.g. this should be a self-heal, not an ally heal; missing the 'search' tag; the boost amount is wrong…"
+	placeholder={m.tool_tag_browser_card_report_placeholder()}
 	{buildMarkdown}
 >
 	{#snippet intro()}
-		Describe what's wrong with <strong>{card.name}</strong>'s tags, then copy a Markdown report to
-		paste back.
+		{m.tool_tag_browser_card_report_intro_before_name()}
+		<strong>{card.name}</strong>{m.tool_tag_browser_card_report_intro_after_name()}
 	{/snippet}
 </MarkdownReportPanel>

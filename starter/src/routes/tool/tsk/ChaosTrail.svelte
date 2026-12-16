@@ -2,6 +2,7 @@
 	import { ChaosTokenIcon } from '@5argon/arkham-icon';
 	import { ChaosToken } from '@5argon/arkham-kohaku';
 	import { chaosTokenTrail, fileTitle, optionText, type ChaosTokenEvent, type PlanTrajectory } from '@5argon/arkham-tsk-solver';
+	import * as m from '$lib/paraglide/messages.js';
 
 	// The ordered list of chaos-bag shifts the plan makes (Trust/Deception acts + chosen-token adds), each
 	// with the bag contents it leaves behind. This is the CHAOS BAG only — unrelated to the Foundation
@@ -21,7 +22,7 @@
 				<span>{actLabel(e)}</span>
 				{#if e.overflowXp > 0}
 					<span class="text-secondary-600 dark:text-secondary-400"
-						>bag already full — +{e.overflowXp} XP instead of {e.kind === 'trust' ? 'a Tablet' : 'an Elder Thing'}</span
+						>{e.kind === 'trust' ? m.tool_tsk_bag_full_tablet({ xp: e.overflowXp }) : m.tool_tsk_bag_full_elder_thing({ xp: e.overflowXp })}</span
 					>
 				{:else}
 					<span class="flex items-center gap-1">
@@ -38,5 +39,5 @@
 		{/each}
 	</ol>
 {:else}
-	<p class="text-xs italic text-primary-400">No Trust or Deception acts in this plan yet — the bag stays at its starting 1 Tablet / 1 Elder Thing.</p>
+	<p class="text-xs italic text-primary-400">{m.tool_tsk_chaos_trail_empty()}</p>
 {/if}

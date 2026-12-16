@@ -1,4 +1,10 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"eote_title": "Edge of the Earth : Prologue Scene"
+	"eote_title": "Edge of the Earth : Prologue Scene",
+	"eote_description": "View expedition member cards online during the {campaign} prologue.",
+	"eote_intro_prologue": "In the Prologue of {campaign}, the campaign guide asks you to introduce expedition members by showing their card as you read to your group. However the length of that prologue might be time prohibitive for your meetup, you might want to do the prologue separately / online (using online PDF of the guide, or ArkhamCards app) instead so you could arrive and start the 1st scenario immediately.",
+	"eote_intro_online": "But that way, none other than collection owner could see the expedition members as they are introduced. This page is a solution to that problem so everyone can see them online as they read.",
+	"eote_scene": "Scene {number}",
+	"eote_expedition_team_overview": "Expedition Team Overview",
+	"eote_crew": "Crew"
 }

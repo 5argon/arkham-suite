@@ -13,6 +13,7 @@
 	import { CardResolver, type Deck, deck as deckUtils } from '@5argon/arkham-kohaku';
 	import { getAllCards, loadAllTabooLists } from '$lib/card-data';
 	import { compressDeckProtobuf } from '$lib/utility/deck-compress';
+	import * as m from '$lib/paraglide/messages.js';
 	import { browser } from '$app/env';
 
 	interface Props {
@@ -63,14 +64,14 @@
 </script>
 
 <svelte:head>
-	<title>Deck Viewer | arkham-starter.com</title>
+	<title>{m.deck_viewer_page_title()}</title>
 </svelte:head>
 
 <MarginFull>
 	{#if !isExportView}
 		<PageLead
-			description="View decks from arkhamdb.com or arkham.build with this site's UI. A shortcut to this tool is by viewing decks on those sites, then replace the site's name with 'arkham-starter.com' in the URL."
-			title="Deck Viewer"
+			description={m.deck_viewer_description()}
+			title={m.resource_deck_viewer_title()}
 		/>
 	{/if}
 
@@ -79,7 +80,7 @@
 			<div class="flex flex-col items-center gap-4 py-8">
 				<Button
 					icon={FaIconType.Import}
-					label="Import Deck"
+					label={m.deck_import_deck()}
 					onClick={() => (showImportModal = true)}
 				/>
 			</div>
@@ -87,7 +88,7 @@
 	{:else}
 		{#if !isExportView}
 			<div class="flex justify-center mb-4 gap-2">
-				<Button label="View Different Deck" onClick={() => (showImportModal = true)} />
+				<Button label={m.deck_view_different_deck()} onClick={() => (showImportModal = true)} />
 			</div>
 		{/if}
 
@@ -97,7 +98,7 @@
 
 <ImportDecksModal
 	{cardResolver}
-	confirmButtonText="Import Deck"
+	confirmButtonText={m.deck_import_deck()}
 	isOpen={showImportModal}
 	limit={1}
 	onClose={() => (showImportModal = false)}

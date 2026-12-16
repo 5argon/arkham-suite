@@ -15,6 +15,7 @@
 		Button
 	} from '@5argon/arkham-life-ui';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 	import { ultimatumBoonImagePath } from '$lib/ultimatum-boon';
 	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
@@ -170,7 +171,10 @@
 
 {#snippet campaignLink()}
 	{#if selectedCampaignLink}
-		<Button label="Campaign Reference" onClick={campaignHref(selectedCampaignLink)} />
+		<Button
+			label={m.ultimatums_and_boons_campaign_reference()}
+			onClick={campaignHref(selectedCampaignLink)}
+		/>
 	{/if}
 {/snippet}
 
@@ -179,47 +183,46 @@
 		class="flex h-96 w-64 flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-gray-400 p-4 text-center text-gray-500"
 	>
 		<span class="font-semibold">{selectedName()}</span>
-		<span class="text-sm">Card image not available yet</span>
+		<span class="text-sm">{m.ultimatums_and_boons_card_image_not_available()}</span>
 	</div>
 {/snippet}
 
 <OpenGraph
-	description="Browse official Ultimatum, Boon, and Refraction cards to alter gameplay difficulty."
+	description={m.resource_ultimatums_and_boons_description()}
 	image="image/resource/ultimatum.webp"
-	title="Ultimatums and Boons"
+	title={m.resource_ultimatums_and_boons_title()}
 	url="/ultimatums-and-boons"
 />
 
 <MarginFull>
 	<PageLead
-		title="Ultimatums and Boons"
-		description="Browse official Ultimatums, Boons, and Refractions to alter gameplay difficulty."
+		title={m.resource_ultimatums_and_boons_title()}
+		description={m.ultimatums_and_boons_description()}
 		image="/image/resource/ultimatum.webp"
 	/>
 </MarginFull>
 
 <MarginText>
 	<TextParagraph>
-		Each Ultimatum is a restriction, limitation, or additional rule that makes the game harder for
-		that group of investigators. Conversely, Boons reduce certain limitations and restrictions to
-		make the game easier for a group of investigators. For more details, read "Ultimatums and Boons"
-		section in the <a
+		{m.ultimatums_and_boons_intro_before_faq_link()}
+		<a
 			href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc_faq_v25_february_2026-web-1.pdf"
-			target="_blank">FAQ version 2.5</a
+			target="_blank">{m.ultimatums_and_boons_intro_faq_link()}</a
 		>
-		(Chapter 1) and
+		{m.ultimatums_and_boons_intro_between_links()}
 		<a
 			href="https://www.fantasyflightgames.com/product/arkham-horror-the-card-game/"
 			target="_blank">The Arkham Grimoire</a
-		> (Chapter 2).
+		>
+		{m.ultimatums_and_boons_intro_after_links()}
 	</TextParagraph>
 
 	<TextParagraph>
-		These visual representation aren't official and only made for easier browsing. If you are
-		interested in these graphic assets, you can find them in this <a
+		{m.ultimatums_and_boons_graphics_before_link()}
+		<a
 			href="https://drive.google.com/drive/folders/12M8eFWklxruSpeojdZiCCbJfJ2oBmMYm?usp=share_link"
-			target="_blank">Google Drive folder</a
-		>.
+			target="_blank">{m.ultimatums_and_boons_graphics_link()}</a
+		>{m.ultimatums_and_boons_graphics_after_link()}
 	</TextParagraph>
 
 	<div class="mb-4">
@@ -227,7 +230,7 @@
 			direction="horizontal"
 			activeTabIndex={chapters.indexOf(activeChapter)}
 			onTabChange={handleChapterChange}
-			tabs={chapters.map((chapter) => ({ label: `Chapter ${chapter}` }))}
+			tabs={chapters.map((chapter) => ({ label: m.ultimatums_and_boons_chapter({ chapter }) }))}
 		/>
 		<Tabs
 			direction="horizontal"
@@ -295,7 +298,7 @@
 						/>
 					{:else}
 						<div class="flex items-center justify-center h-96 text-gray-500">
-							Select an item to view its card
+							{m.ultimatums_and_boons_select_item()}
 						</div>
 					{/if}
 					{@render campaignLink()}

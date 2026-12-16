@@ -22,6 +22,7 @@
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { u as stringUtils } from '@5argon/arkham-string';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
 	import {
 		card as cardUtils,
@@ -212,7 +213,7 @@
 					);
 				},
 				hideLabel: true,
-				label: 'Cycle Meta'
+				label: m.tool_limited_cycle_meta()
 			}
 		];
 	});
@@ -267,22 +268,17 @@
 </script>
 
 <OpenGraph
-	description="Take a look at an overview of all the usable cards when playing with limited card pool."
+	description={m.tool_limited_og_description()}
 	image="image/resource/limited.webp"
-	title="Limited Pool Explorer"
+	title={m.tool_limited_title()}
 	url="/tool/limited"
 />
 
-<PageLead
-	description="Take a look at an overview of all the usable cards when subset player card expansions are applied on a single investigator."
-	title="Limited Pool Explorer"
-/>
+<PageLead description={m.tool_limited_description()} title={m.tool_limited_title()} />
 
 <MarginText>
 	<HelpParagraph>
-		Limited deckbuilding is where you work with only small amount of player cards in a unit of
-		product purchases. Other than being a challenge, it is useful to find interesting combinations
-		of cards that may not normally see play together.
+		{m.tool_limited_help()}
 	</HelpParagraph>
 </MarginText>
 
@@ -294,7 +290,7 @@
 			allowDuplicates={false}
 			cards={allInvestigatorCards}
 			filter={cardUtils.deckbuildingInvestigatorCardsFilter}
-			label="Search Investigator"
+			label={m.tool_limited_search_investigator()}
 			onEntriesChange={handleInvestigatorSelectionChange}
 			selectedEntries={selectedInvestigatorEntries}
 		>
@@ -305,31 +301,38 @@
 			{/snippet}
 		</CardFormMultiple>
 
-		<SectionSeparator title="Player Card Expansions" />
+		<SectionSeparator title={m.tool_limited_player_card_expansions()} />
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<div>
-				<SectionSeparator inner title="Fixed" />
-				<Checkbox bind:checked={excludeModeFixed} label="All Expansions, Except..." />
+				<SectionSeparator inner title={m.tool_limited_fixed()} />
+				<Checkbox bind:checked={excludeModeFixed} label={m.tool_limited_all_expansions_except()} />
 				<InvestigatorExpansionFormMultiple
-					label={excludeModeFixed ? 'Search Exclusions' : 'Search Expansions'}
+					label={excludeModeFixed
+						? m.tool_limited_search_exclusions()
+						: m.tool_limited_search_expansions()}
 					onSelectionChange={(products) => (selectedProducts = products)}
 					placeholder={excludeModeFixed
-						? 'Type to search for expansions to exclude...'
-						: 'Type to search for expansions...'}
+						? m.tool_limited_exclude_placeholder()
+						: m.tool_limited_include_placeholder()}
 					products={allEligibleProducts}
 					{selectedProducts}
 				/>
 			</div>
 
 			<div>
-				<SectionSeparator inner title="Randomized" />
-				<Checkbox bind:checked={excludeModeRandomized} label="All Expansions, Except..." />
+				<SectionSeparator inner title={m.tool_limited_randomized()} />
+				<Checkbox
+					bind:checked={excludeModeRandomized}
+					label={m.tool_limited_all_expansions_except()}
+				/>
 				<InvestigatorExpansionFormMultiple
-					label={excludeModeRandomized ? 'Exclusion Pool' : 'Randomization Pool'}
+					label={excludeModeRandomized
+						? m.tool_limited_exclusion_pool()
+						: m.tool_limited_randomization_pool()}
 					onSelectionChange={(products) => (randomPoolProducts = products)}
 					placeholder={excludeModeRandomized
-						? 'Select products to exclude from randomization...'
-						: 'Select products to randomize from...'}
+						? m.tool_limited_random_exclude_placeholder()
+						: m.tool_limited_random_pool_placeholder()}
 					products={allEligibleProducts}
 					selectedProducts={randomPoolProducts}
 				/>
@@ -337,7 +340,7 @@
 				<div class="mt-4 space-y-2">
 					<FormRow>
 						<label class="text-primary-900 dark:text-primary-100 text-sm font-medium">
-							Pick Amount:
+							{m.tool_limited_pick_amount()}
 							<input
 								bind:value={randomAmount}
 								class="border-primary-300 dark:border-primary-700 bg-primary-50 dark:bg-primary-950 text-primary-900 dark:text-primary-100 ml-2 w-20 rounded border px-2 py-1"
@@ -350,12 +353,10 @@
 
 					<div class="space-y-1">
 						{#if selectedProductsRandomized.length === 0}
-							<HelpParagraph
-								>Use the Randomize button below to pick randomized expansions.
-							</HelpParagraph>
+							<HelpParagraph>{m.tool_limited_randomize_hint()}</HelpParagraph>
 						{:else}
 							<p class="text-primary-700 dark:text-primary-300 text-sm font-medium">
-								Randomized Expansions:
+								{m.tool_limited_randomized_expansions()}
 							</p>
 							{#each selectedProductsRandomized as product (product)}
 								<div
@@ -379,14 +380,14 @@
 			<RadioButtons
 				bind:selectedValue={unusableCardsDisplay}
 				choices={[
-					{ value: 'greyed', label: 'Greyed Out' },
-					{ value: 'remove', label: 'Remove' }
+					{ value: 'greyed', label: m.tool_limited_greyed_out() },
+					{ value: 'remove', label: m.tool_limited_remove() }
 				]}
-				label="Unusable Cards Display"
+				label={m.tool_limited_unusable_cards_display()}
 			/>
 			{#if (!excludeModeRandomized && randomPoolProducts.length > 0) || excludeModeRandomized}
 				<Button
-					label="Randomize"
+					label={m.tool_limited_randomize()}
 					icon={FaIconType.Reset}
 					onClick={randomizeProducts}
 					disabled={randomAmount <= 0}

@@ -22,6 +22,7 @@
 		upgradeExportToProtoString
 	} from '$lib/tool/script/export/export-tools-center';
 	import type { CardWithQuantity } from '$lib/tool/script/export/proto-string-restore';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		exportRows: UpgradeExportRow[];
@@ -57,9 +58,9 @@
 		const currentExportStyle = upgradeExportOptions.upgradeExportStyle;
 		switch (currentExportStyle) {
 			case UpgradeExportOptions_UpgradeExportStyle.MarkdownArkhamDb:
-				return "For pasting in arkhamdb.com's Description area. It uses some HTML in addition to Markdown to share the same style sheet coloring as the site, therefore these would only be effective when viewing directly on the site itself.";
+				return m.tool_upgrade_export_arkhamdb_help();
 			case UpgradeExportOptions_UpgradeExportStyle.MarkdownArkhamCards:
-				return "For pasting in arkhamdb.com's Description area that is intended to be synched into ArkhamCards app (decks you cloned to add to your campaign), which simplifies the export a bit. If you just use arkhamdb.com format, deck description viewer in ArkhamCards cannot understand site's style sheet along with many HTML objects, and two column table is difficult to view on vertical phone screen when using the app.";
+				return m.tool_upgrade_export_arkhamcards_help();
 			default:
 				return '';
 		}
@@ -97,11 +98,11 @@
 </script>
 
 <div class="space-y-4">
-	<SectionSeparator title="Text" />
+	<SectionSeparator title={m.tool_upgrade_text()} />
 	<div class="mb-4">
 		<Dropdown
 			bind:value={selectedExportStyle}
-			label="Export Format"
+			label={m.tool_upgrade_export_format()}
 			onchange={handleExportStyleChange}
 			options={exportFormatOptions}
 		/>
@@ -117,7 +118,7 @@
 		<div>
 			<Checkbox
 				checked={splitDividerChecked}
-				label="Split Divider"
+				label={m.tool_upgrade_split_divider()}
 				onChange={() => {
 					upgradeExportOptions.splitDivider = !splitDividerChecked;
 					onChangeUpgradeExportOptions({ ...upgradeExportOptions });
@@ -126,7 +127,7 @@
 		</div>
 		<Checkbox
 			checked={showLinkChecked}
-			label="Show Link"
+			label={m.tool_upgrade_show_link()}
 			onChange={() => {
 				upgradeExportOptions.showLink = !showLinkChecked;
 				onChangeUpgradeExportOptions({ ...upgradeExportOptions });
@@ -135,14 +136,17 @@
 		{#if upgradeExportOptions.showLink}
 			<TextInput
 				bind:value={upgradeExportOptions.showLinkText}
-				label="Link Text"
+				label={m.tool_upgrade_link_text()}
 				onblur={() => onChangeUpgradeExportOptions({ ...upgradeExportOptions })}
 			/>
 		{/if}
 	{/if}
 
 	<div class="space-y-2">
-		<Button label="Copy To Clipboard" onClick={() => copyToClipboard(exportText)} />
+		<Button
+			label={m.tool_upgrade_copy_to_clipboard()}
+			onClick={() => copyToClipboard(exportText)}
+		/>
 		<textarea
 			class="w-full rounded-lg border border-primary-300 dark:border-primary-700 bg-white dark:bg-primary-900 text-primary-900 dark:text-primary-100 p-3"
 			readonly
@@ -150,15 +154,12 @@
 		>
 	</div>
 
-	<SectionSeparator title="Link" />
+	<SectionSeparator title={m.tool_upgrade_link()} />
 	<TextParagraph>
-		Keep it to come back to this page later and continue editing, or to share your upgrade idea to
-		others where exported text does not work. Also there is already a link added in arkhamdb.com
-		export format. (If "Show Link" is not used, the link is hidden in the Markdown comment that only
-		you can see.)
+		{m.tool_upgrade_link_help()}
 	</TextParagraph>
 	<div class="space-y-2">
-		<Button label="Copy To Clipboard" onClick={() => copyToClipboard(link)} />
+		<Button label={m.tool_upgrade_copy_to_clipboard()} onClick={() => copyToClipboard(link)} />
 		<textarea
 			class="w-full rounded-lg border border-primary-300 dark:border-primary-700 bg-white dark:bg-primary-900 text-primary-900 dark:text-primary-100 p-3"
 			readonly
@@ -166,13 +167,12 @@
 		>
 	</div>
 
-	<SectionSeparator title="Data Code" />
+	<SectionSeparator title={m.tool_upgrade_data_code()} />
 	<TextParagraph>
-		It represent an entire data that you worked on on this page. It is part of the link that made it
-		able to restore your session. Currently it has no use but it will in my finished site.
+		{m.tool_upgrade_data_code_help()}
 	</TextParagraph>
 	<div class="space-y-2">
-		<Button label="Copy To Clipboard" onClick={() => copyToClipboard(dataCode)} />
+		<Button label={m.tool_upgrade_copy_to_clipboard()} onClick={() => copyToClipboard(dataCode)} />
 		<textarea
 			class="w-full rounded-lg border border-primary-300 dark:border-primary-700 bg-white dark:bg-primary-900 text-primary-900 dark:text-primary-100 p-3"
 			readonly

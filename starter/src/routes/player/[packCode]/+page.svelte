@@ -202,7 +202,7 @@
 					);
 				},
 				hideLabel: true,
-				label: 'Cycle Meta'
+				label: m.player_cycle_meta()
 			}
 		];
 	});
@@ -232,7 +232,7 @@
 <OpenGraph
 	description={product === undefined
 		? m.player_reward_description()
-		: `Explore player cards from ${title}.`}
+		: m.player_explore_description({ name: title })}
 	{image}
 	{title}
 	url={`/player/${route}`}
@@ -256,7 +256,7 @@
 		<Button
 			highlighted={fittingRoomMode}
 			icon={FaIconType.Investigator}
-			label="Fitting Room"
+			label={m.player_fitting_room()}
 			onClick={handleFittingRoomToggle}
 		/>
 	</div>
@@ -264,12 +264,10 @@
 	{#if fittingRoomMode}
 		<BorderedContainer>
 			<HelpParagraph>
-				Select investigators to see which cards from this expansion they can include in their deck.
-				This might help you make a more informed purchase decision based on existing investigators
-				in your collection.
+				{m.player_fitting_room_help()}
 			</HelpParagraph>
 			{#if investigatorsInThisBox.length > 0}
-				<FormLabelWithHelp label="From This Expansion">
+				<FormLabelWithHelp label={m.player_from_this_expansion()}>
 					<CardSquareGrid
 						groups={investigatorGroups}
 						onClick={(item) => handleInvestigatorClick(item.code)}
@@ -277,7 +275,7 @@
 				</FormLabelWithHelp>
 			{/if}
 			<CardFormMultiple
-				label="Search All Investigators"
+				label={m.player_search_all_investigators()}
 				cards={allInvestigatorCards}
 				selectedEntries={selectedInvestigatorEntries}
 				onEntriesChange={handleInvestigatorSelectionChange}
@@ -294,11 +292,11 @@
 			<div class="flex flex-row gap-2">
 				<FormRow>
 					<RadioButtons
-						label="Unusable Cards Display"
+						label={m.player_unusable_cards_display()}
 						bind:selectedValue={unusableCardsDisplay}
 						choices={[
-							{ value: 'greyed', label: 'Greyed Out' },
-							{ value: 'remove', label: 'Remove' }
+							{ value: 'greyed', label: m.player_greyed_out() },
+							{ value: 'remove', label: m.player_remove() }
 						]}
 					/>
 				</FormRow>

@@ -2,6 +2,7 @@
 	import type { Card } from '@5argon/arkham-kohaku';
 	import CardBlock from '$lib/design/components/card/CardBlock.svelte';
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		card: Card | null;
@@ -26,7 +27,12 @@
 
 {#if !collapse && editMode}
 	<td class="button-cell">
-		<Button hideLabel label="Delete" onClick={onClickDelete} icon={FaIconType.Delete} />
+		<Button
+			hideLabel
+			label={m.tool_upgrade_delete()}
+			onClick={onClickDelete}
+			icon={FaIconType.Delete}
+		/>
 	</td>
 {/if}
 
@@ -43,10 +49,20 @@
 
 {#if !editMode}
 	<td class="button-cell">
-		<Button hideLabel label="Left" onClick={onClickLeft} icon={FaIconType.ArrowLeftBordered} />
+		<Button
+			hideLabel
+			label={m.tool_upgrade_left()}
+			onClick={onClickLeft}
+			icon={FaIconType.ArrowLeftBordered}
+		/>
 	</td>
 	<td class="button-cell">
-		<Button hideLabel label="Right" onClick={onClickRight} icon={FaIconType.ArrowRightBordered} />
+		<Button
+			hideLabel
+			label={m.tool_upgrade_right()}
+			onClick={onClickRight}
+			icon={FaIconType.ArrowRightBordered}
+		/>
 	</td>
 {/if}
 

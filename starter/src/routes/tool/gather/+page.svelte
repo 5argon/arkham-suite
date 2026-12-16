@@ -102,7 +102,7 @@
 							id: `deck${deckIndex}-linked-${linkedCard.code}`,
 							owner: investigator,
 							quantityColor: CardClass.Seeker,
-							labels: [{ text: 'Linked', color: CardClass.Seeker }]
+							labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
 						});
 					}
 				});
@@ -129,7 +129,7 @@
 						id: `deck${deckIndex}-side-${card.code}`,
 						owner: investigator,
 						quantityColor: CardClass.Survivor,
-						labels: [{ text: 'Side', color: CardClass.Survivor }]
+						labels: [{ text: m.tool_label_side(), color: CardClass.Survivor }]
 					});
 
 					// Add linked cards from side deck
@@ -143,7 +143,7 @@
 								id: `deck${deckIndex}-linked-side-${linkedCard.code}`,
 								owner: investigator,
 								quantityColor: CardClass.Seeker,
-								labels: [{ text: 'Linked', color: CardClass.Seeker }]
+								labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
 							});
 						}
 					});
@@ -160,7 +160,7 @@
 						id: `deck${deckIndex}-extra-${card.code}`,
 						owner: investigator,
 						quantityColor: CardClass.Mystic,
-						labels: [{ text: 'Extra', color: CardClass.Mystic }]
+						labels: [{ text: m.tool_label_extra(), color: CardClass.Mystic }]
 					});
 
 					// Add linked cards from extra deck
@@ -174,7 +174,7 @@
 								id: `deck${deckIndex}-linked-extra-${linkedCard.code}`,
 								owner: investigator,
 								quantityColor: CardClass.Seeker,
-								labels: [{ text: 'Linked', color: CardClass.Seeker }]
+								labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
 							});
 						}
 					});
@@ -282,17 +282,14 @@
 </script>
 
 <OpenGraph
-	description="Collect all required cards of multiple decks into one freely sortable list."
+	description={m.tool_gather_og_description()}
 	image="image/resource/gather.webp"
-	title="Deck Gather"
+	title={m.tool_gather_title()}
 	url="/tool/gather"
 />
 
 <MarginFull>
-	<PageLead
-		description="Collect all required cards of multiple decks into one freely sortable list. You can go through your collection just once to gather cards for everyone. It has a deck overlap analyzer that also checks the Side Deck."
-		title={m.tool_gather_title()}
-	/>
+	<PageLead description={m.tool_gather_description()} title={m.tool_gather_title()} />
 
 	{#if handedOver !== null}
 		<div
@@ -310,7 +307,7 @@
 		<BorderedContainer>
 			<div class="flex flex-col items-center gap-4 p-8">
 				<Button
-					label="Import Decks"
+					label={m.tool_import_decks()}
 					icon={FaIconType.Import}
 					onClick={() => (showImportModal = true)}
 				/>
@@ -323,13 +320,17 @@
 					<!-- Actions -->
 					<ButtonGroup align="start">
 						<Button
-							label="Add More Decks"
+							label={m.tool_gather_add_more_decks()}
 							icon={FaIconType.Plus}
 							onClick={() => (showImportModal = true)}
 						/>
-						<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecks} />
 						<Button
-							label="Copy Sharing URL"
+							label={m.tool_clear_all()}
+							icon={FaIconType.Delete}
+							onClick={handleClearDecks}
+						/>
+						<Button
+							label={m.tool_copy_sharing_url()}
 							onClick={() => navigator.clipboard.writeText(sharingUrl)}
 						/>
 					</ButtonGroup>
@@ -354,7 +355,7 @@
 
 			<!-- Exclude Side Decks Checkbox -->
 			<div class="flex justify-center">
-				<Checkbox label="Exclude Side Decks" bind:checked={excludeSideDecks} />
+				<Checkbox label={m.tool_exclude_side_decks()} bind:checked={excludeSideDecks} />
 			</div>
 
 			<!-- Display Mode Tabs -->
@@ -370,7 +371,7 @@
 			<!-- Card Display -->
 			{#if displayedCards.length === 0}
 				<TextParagraph>
-					{displayMode === 'overlaps' ? 'No overlapping cards found!' : 'No cards to display'}
+					{displayMode === 'overlaps' ? m.tool_gather_no_overlapping() : m.tool_gather_no_cards()}
 				</TextParagraph>
 			{:else}
 				{#key displayMode}
@@ -391,7 +392,7 @@
 
 <ImportDecksModal
 	{cardResolver}
-	confirmButtonText="Import Decks"
+	confirmButtonText={m.tool_import_decks()}
 	initialDeckIds={existingDeckIds}
 	isOpen={showImportModal}
 	onClose={() => (showImportModal = false)}
@@ -403,7 +404,7 @@
 	isOpen={deckModalDeck != null}
 	maxWidth="full"
 	onClose={() => (deckModalDeck = null)}
-	title="Deck Details"
+	title={m.tool_deck_details()}
 >
 	<DeckDisplay
 		{cardResolver}

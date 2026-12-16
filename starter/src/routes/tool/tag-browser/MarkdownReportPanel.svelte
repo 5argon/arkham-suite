@@ -6,6 +6,7 @@ button that copies the caller-built Markdown report to the clipboard.
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Button, SectionSeparator } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		title,
@@ -63,6 +64,9 @@ button that copies the caller-built Markdown report to the clipboard.
 	</label>
 
 	<div class="mt-3">
-		<Button label={copied ? 'Copied!' : 'Copy report as Markdown'} onClick={copy} />
+		<Button
+			label={copied ? m.tool_assembler_copied() : m.tool_tag_browser_copy_report()}
+			onClick={copy}
+		/>
 	</div>
 </div>

@@ -1,4 +1,8 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"supply_title": "The Forgotten Age : Supply Cards"
+	"supply_title": "The Forgotten Age : Supply Cards",
+	"supply_description": "Printable cards for the supply mechanic in {campaign} campaign.",
+	"supply_shop_scene": "You can print and use these cards when \"shop scene\" in {campaign} campaign occurs. Instead of one player having to read out each item's description and their cost, you can just laid out these cards and let players pick what they want to get. Plus they can keep the cards with them to show off what they have while playing.",
+	"supply_card_frame": "They are made using official card's Asset frame with AI generated image. The bleed is enough for both mini-card cut and standard card cut when their vertical edge touches the oval frame like a normal Asset card.",
+	"supply_card_back": "As for the card's back, I think it is better functionally to have the same content on both back and front. But if you want an opaque back, I also have made a special card back from collage of recolored official graphics."
 }

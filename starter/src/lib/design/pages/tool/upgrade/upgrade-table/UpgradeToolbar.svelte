@@ -2,6 +2,7 @@
 	import type { GlobalSettings } from '$lib/proto/generated/global_settings';
 	import type { ToolbarEvents } from '$lib/tool/upgrade/upgrade-table/table-events';
 	import { Button, ButtonGroup, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import type { CardResolver } from '@5argon/arkham-kohaku';
 
@@ -18,17 +19,25 @@
 
 <div class="p-4">
 	<ButtonGroup>
-		<Button icon={FaIconType.Add} label="Card Row" onClick={toolbarEvents.onAddCardRow} />
-		<Button icon={FaIconType.Add} label="Divider Row" onClick={toolbarEvents.onAddDividerRow} />
-		<Button icon={FaIconType.Delete} label="Clear" onClick={toolbarEvents.onClear} />
+		<Button
+			icon={FaIconType.Add}
+			label={m.tool_upgrade_card_row()}
+			onClick={toolbarEvents.onAddCardRow}
+		/>
+		<Button
+			icon={FaIconType.Add}
+			label={m.tool_upgrade_divider_row()}
+			onClick={toolbarEvents.onAddDividerRow}
+		/>
+		<Button icon={FaIconType.Delete} label={m.common_clear()} onClick={toolbarEvents.onClear} />
 		<Button
 			icon={FaIconType.Export}
-			label="Export"
+			label={m.tool_upgrade_export()}
 			onClick={() => toolbarEvents.onExportMarkdown(cardResolver)}
 		/>
 		<Checkbox
 			bind:checked={tabooChecked}
-			label="Latest Taboo"
+			label={m.tool_upgrade_latest_taboo()}
 			onChange={() => toolbarEvents.onTabooToggle(tabooChecked)}
 		/>
 	</ButtonGroup>

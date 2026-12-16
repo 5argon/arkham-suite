@@ -27,6 +27,10 @@
 			"./messages/starter_decks/{languageTag}.json",
 			"./messages/team/{languageTag}.json",
 			"./messages/supply/{languageTag}.json",
+			"./messages/tsk/{languageTag}.json",
+			"./messages/ultimatums_and_boons/{languageTag}.json",
+			"./messages/utility_mini/{languageTag}.json",
+			"./messages/precon/{languageTag}.json",
 			"./messages/tool/{languageTag}.json"
 		]
 	},

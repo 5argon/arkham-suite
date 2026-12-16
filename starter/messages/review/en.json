@@ -62,5 +62,7 @@
 	"review_reviewer_title": "Reviewer Profile: {name}",
 	"review_reviewer_description": "Reviews by {name}.",
 	"review_reviewer_decks": "Decks by {name}",
-	"review_member_reviews": "Reviews by {name}"
+	"review_member_reviews": "Reviews by {name}",
+	"review_buildql_search_for_investigator": "{label}: {investigator}",
+	"review_card_back_alt": "{name} (back)"
 }

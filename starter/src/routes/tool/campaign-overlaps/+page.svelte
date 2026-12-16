@@ -129,9 +129,9 @@
 				];
 				// Only add deck part label for side and extra
 				if (copy.deckPart === 'side') {
-					labels.push({ text: 'Side', color: CardClass.Survivor });
+					labels.push({ text: m.tool_label_side(), color: CardClass.Survivor });
 				} else if (copy.deckPart === 'extra') {
-					labels.push({ text: 'Extra', color: CardClass.Mystic });
+					labels.push({ text: m.tool_label_extra(), color: CardClass.Mystic });
 				}
 
 				itemMap.set(key, {
@@ -242,15 +242,15 @@
 </script>
 
 <OpenGraph
-	description="Identify common cards used between two campaigns. This might help moving cards around while running concurrent campaigns."
+	description={m.tool_campaign_overlaps_description()}
 	image="image/resource/campaign-overlaps.webp"
-	title="Campaign Overlaps"
+	title={m.tool_campaign_overlaps_title()}
 	url="/tool/campaign-overlaps"
 />
 
 <MarginFull>
 	<PageLead
-		description="Identify common cards used between two campaigns. This might help moving cards around while running concurrent campaigns."
+		description={m.tool_campaign_overlaps_description()}
 		title={m.tool_campaign_overlaps_title()}
 	/>
 
@@ -260,15 +260,21 @@
 			<!-- Campaign A -->
 			<BorderedContainer>
 				<div class="flex flex-col gap-2">
-					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">Campaign A</h3>
+					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">
+						{m.tool_campaign_overlaps_campaign_a()}
+					</h3>
 					<ButtonGroup align="start">
 						<Button
 							icon={FaIconType.Import}
-							label="Import Decks"
+							label={m.tool_import_decks()}
 							onClick={() => (showImportModalA = true)}
 						/>
 						{#if campaignADecks.length > 0}
-							<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecksA} />
+							<Button
+								label={m.tool_clear_all()}
+								icon={FaIconType.Delete}
+								onClick={handleClearDecksA}
+							/>
 						{/if}
 					</ButtonGroup>
 					{#if campaignADecks.length > 0}
@@ -289,15 +295,21 @@
 			<!-- Campaign B -->
 			<BorderedContainer>
 				<div class="flex flex-col gap-2">
-					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">Campaign B</h3>
+					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">
+						{m.tool_campaign_overlaps_campaign_b()}
+					</h3>
 					<ButtonGroup align="start">
 						<Button
 							icon={FaIconType.Import}
-							label="Import Decks"
+							label={m.tool_import_decks()}
 							onClick={() => (showImportModalB = true)}
 						/>
 						{#if campaignBDecks.length > 0}
-							<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecksB} />
+							<Button
+								label={m.tool_clear_all()}
+								icon={FaIconType.Delete}
+								onClick={handleClearDecksB}
+							/>
 						{/if}
 					</ButtonGroup>
 					{#if campaignBDecks.length > 0}
@@ -320,9 +332,13 @@
 		{#if campaignADecks.length > 0 || campaignBDecks.length > 0}
 			<BorderedContainer>
 				<ButtonGroup align="start">
-					<Button label="Swap Campaigns" icon={FaIconType.Export} onClick={handleSwapCampaigns} />
 					<Button
-						label="Copy Sharing URL"
+						label={m.tool_campaign_overlaps_swap()}
+						icon={FaIconType.Export}
+						onClick={handleSwapCampaigns}
+					/>
+					<Button
+						label={m.tool_copy_sharing_url()}
 						onClick={() => navigator.clipboard.writeText(sharingUrl)}
 					/>
 				</ButtonGroup>
@@ -333,12 +349,12 @@
 		{#if campaignADecks.length > 0 && campaignBDecks.length > 0}
 			<!-- Exclude Side Decks Checkbox -->
 			<div class="flex justify-center">
-				<Checkbox label="Exclude Side Decks" bind:checked={excludeSideDecks} />
+				<Checkbox label={m.tool_exclude_side_decks()} bind:checked={excludeSideDecks} />
 			</div>
 
 			{#if overlaps.length === 0}
 				<BorderedContainer>
-					<TextParagraph>No overlapping cards found between campaigns!</TextParagraph>
+					<TextParagraph>{m.tool_campaign_overlaps_none_found()}</TextParagraph>
 				</BorderedContainer>
 			{:else}
 				<Tabs
@@ -346,9 +362,9 @@
 					{activeTabIndex}
 					onTabChange={(index) => (activeTabIndex = index)}
 					tabs={[
-						{ label: `Possible Overlaps` },
-						{ label: `Non-Overlapping` },
-						{ label: `Overlap Resolutions (${resolutionCount} Cards)` }
+						{ label: m.tool_campaign_overlaps_tab_possible() },
+						{ label: m.tool_campaign_overlaps_tab_non_overlapping() },
+						{ label: m.tool_campaign_overlaps_tab_resolutions({ count: resolutionCount }) }
 					]}
 				/>
 
@@ -373,7 +389,7 @@
 
 <ImportDecksModal
 	{cardResolver}
-	confirmButtonText="Import to Campaign A"
+	confirmButtonText={m.tool_campaign_overlaps_import_to_a()}
 	initialDeckIds={existingDeckIdsA}
 	isOpen={showImportModalA}
 	onClose={() => (showImportModalA = false)}
@@ -383,7 +399,7 @@
 
 <ImportDecksModal
 	{cardResolver}
-	confirmButtonText="Import to Campaign B"
+	confirmButtonText={m.tool_campaign_overlaps_import_to_b()}
 	initialDeckIds={existingDeckIdsB}
 	isOpen={showImportModalB}
 	onClose={() => (showImportModalB = false)}
@@ -392,7 +408,12 @@
 />
 
 {#if deckModalDeck}
-	<Modal maxWidth="full" title="Deck Details" isOpen={true} onClose={() => (deckModalDeck = null)}>
+	<Modal
+		maxWidth="full"
+		title={m.tool_deck_details()}
+		isOpen={true}
+		onClose={() => (deckModalDeck = null)}
+	>
 		<DeckDisplay deck={deckModalDeck} {cardResolver} mode="decklist" />
 	</Modal>
 {/if}

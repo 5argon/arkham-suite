@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Button, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		onDelete: () => void;
@@ -32,7 +33,12 @@
 	</span>
 </td>
 <td class="action-cell col-delete">
-	<Button hideLabel icon={FaIconType.Delete} label="Delete row" onClick={onDelete} />
+	<Button
+		hideLabel
+		icon={FaIconType.Delete}
+		label={m.tool_upgrade_delete_row()}
+		onClick={onDelete}
+	/>
 </td>
 
 <!-- <RowActionUpDown onClickUp={onMoveRowUp} onClickDown={onMoveRowDown} /> -->
