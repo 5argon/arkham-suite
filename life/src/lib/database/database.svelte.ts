@@ -31,6 +31,7 @@ import type {
 	DeckRecord,
 	DeckVersion,
 	Difficulty,
+	EpicRecord,
 	FreeDeckRecord,
 	LocalPlayer,
 	LocalPlayGroup,
@@ -244,9 +245,7 @@ export class DatabaseStore {
 
 	/** Take several records' photos off in one save, then forget them. */
 	async removePhotos(recordIds: readonly string[]): Promise<void> {
-		const previous = this.#mutate((d) =>
-			recordIds.map((id) => ops.setRecordPhoto(d, id, null))
-		);
+		const previous = this.#mutate((d) => recordIds.map((id) => ops.setRecordPhoto(d, id, null)));
 		await this.persistNow();
 		for (const id of previous ?? []) await this.#deletePhoto(id);
 	}
@@ -301,13 +300,15 @@ export class DatabaseStore {
 		await databaseFile.clear();
 	}
 
-	/** Append shared records as new copies, replacing the free decks they supersede. */
+	/** Append shared records as new copies with their Epic Campaigns, replacing the free decks they
+	 *  supersede. */
 	importSharedRecords(
 		records: readonly CampaignRecord[],
-		replaceFreeDeckIds: readonly string[] = []
+		replaceFreeDeckIds: readonly string[] = [],
+		epics: readonly EpicRecord[] = []
 	): { campaigns: number; standalones: number } | undefined {
 		return this.#mutate((d) => {
-			const counts = insertSharedRecords(d, records);
+			const counts = insertSharedRecords(d, records, epics);
 			ops.removeFreeDecks(d, replaceFreeDeckIds);
 			return counts;
 		});
@@ -479,6 +480,29 @@ export class DatabaseStore {
 		return this.#mutate((d) => ops.createStandalone(d, input));
 	}
 	/** Remove a campaign or standalone together with its photo and autosave history. */
+	/** Start an Epic Campaign with its first campaign. */
+	createEpic(input: { campaignCode: string; title: string }): CampaignRecord | undefined {
+		return this.#mutate((d) => ops.createEpic(d, input));
+	}
+	/** The next campaign of an Epic Campaign, after its last. */
+	addEpicCampaign(epicId: string, campaignCode: string): CampaignRecord | undefined {
+		return this.#mutate((d) => ops.addEpicCampaign(d, epicId, campaignCode));
+	}
+	renameEpic(epicId: string, title: string): void {
+		this.#mutate((d) => ops.renameEpic(d, epicId, title));
+	}
+	setEpicUltimatumsBoons(epicId: string, picked: { ultimatums: string[]; boons: string[] }): void {
+		this.#mutate((d) => ops.setEpicUltimatumsBoons(d, epicId, picked));
+	}
+	setDeckEpicFresh(recordId: string, deckId: string, fresh: boolean): void {
+		this.#mutate((d) => ops.setDeckEpicFresh(d, recordId, deckId, fresh));
+	}
+	/** Delete an Epic Campaign with every campaign of it. */
+	removeEpic(epicId: string): void {
+		const epic = this.doc?.epics?.find((e) => e.id === epicId);
+		if (!epic) return;
+		for (const id of [...epic.campaignIds]) this.removeRecord(id);
+	}
 	removeRecord(id: string): void {
 		const photo = this.doc ? ops.findRecord(this.doc, id)?.photo : undefined;
 		this.#mutate((d) => ops.removeRecord(d, id));
@@ -490,6 +514,11 @@ export class DatabaseStore {
 	updateRecordGeneral(id: string, fields: RecordGeneralFields): void {
 		this.#mutate((d) => ops.updateRecordGeneral(d, id, fields));
 	}
+	/** The Ultimatums and Boons a record was played with. */
+	setRecordUltimatumsBoons(id: string, picked: { ultimatums: string[]; boons: string[] }): void {
+		this.#mutate((d) => ops.setRecordUltimatumsBoons(d, id, picked));
+	}
+
 	changeCampaignCode(id: string, campaignCode: string): void {
 		this.#mutate((d) => ops.changeCampaignCode(d, id, campaignCode));
 	}
@@ -577,6 +606,10 @@ export class DatabaseStore {
 		this.#mutate((d) => ops.setDeckTrauma(d, recordId, deckId, trauma));
 	}
 
+	setDeckExperienceEarned(recordId: string, deckId: string, experience: number | null): void {
+		this.#mutate((d) => ops.setDeckExperienceEarned(d, recordId, deckId, experience));
+	}
+
 	addFreeDecks(
 		ownerCode: string | null,
 		decks: {
@@ -632,9 +665,10 @@ export class DatabaseStore {
 	}
 
 	/** What follows from the rest of a record, kept in step after every load and edit: a standalone's
-	 *  only difficulty. */
+	 *  only difficulty, and Epic Campaigns naming only campaigns still there. */
 	#settle(doc: DatabaseDocument): void {
 		ops.settleStandaloneDifficulties(doc);
+		ops.settleEpics(doc);
 	}
 
 	#schedulePersist(): void {

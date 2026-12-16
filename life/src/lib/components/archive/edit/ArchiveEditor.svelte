@@ -58,6 +58,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type Difficulty
 	} from '$lib/database/document';
 	import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
+	import { activeUltimatums, orthodoxyRule } from '$lib/campaign/records/ultimatums-boons';
+	import { recordUltimatumsBoons } from '$lib/campaign/epic/epic';
 	import { playWon } from '$lib/campaign/outcomes/clear-status';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import { endingEntries, endingOfEntries } from '$lib/campaign/outcomes/ending-only';
@@ -65,6 +67,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 	import EndingTab from './EndingTab.svelte';
 	import ExtraTab from './ExtraTab.svelte';
 	import GeneralTab from './GeneralTab.svelte';
+	import EpicLogLines from './EpicLogLines.svelte';
+	import { epicOf } from '$lib/database/document';
 	import LogsTab from './LogsTab.svelte';
 	import CampaignLogButton from '$lib/components/campaign/log-sheet/CampaignLogButton.svelte';
 	import PlayersAndDecksTab from './PlayersAndDecksTab.svelte';
@@ -111,7 +115,16 @@ page re-keys this component when the record is replaced (campaign change, restor
 			investigatorCampaigns: investigatorCampaignsOf(
 				campaignLog,
 				record.decks.map((d) => d.investigator.investigatorCode)
-			)
+			),
+			ultimatums: databaseStore.doc
+				? activeUltimatums(
+						{
+							ultimatums: recordUltimatumsBoons(databaseStore.doc, record).ultimatums,
+							decks: record.decks
+						},
+						orthodoxyRule(databaseStore.doc.profileSettings)
+					)
+				: undefined
 		});
 		// The achievements of a won campaign read the ending as the profile does.
 		const won = playWon(campaignLog, state, {
@@ -296,6 +309,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 			{/if}
 			{#if standalone}
 				<p class="text-primary-500 mt-3 mb-1 text-sm">{m.archive_standalone_logs_hint()}</p>
+			{:else if databaseStore.doc && epicOf(databaseStore.doc, record.id)}
+				<EpicLogLines {record} />
 			{/if}
 			<LogsTab
 				log={campaignLog}

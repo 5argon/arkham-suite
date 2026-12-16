@@ -53,7 +53,7 @@
 				{@const description = r.description}
 				<span
 					role="note"
-					class="cursor-help decoration-dotted underline-offset-2 hover:underline"
+					class="cursor-help"
 					onmouseenter={(e) => tip.showText(description, e)}
 					onmouseleave={tip.hide}>{r.label}</span
 				>

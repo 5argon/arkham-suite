@@ -114,6 +114,8 @@ import CardRankColumnsView from '../cards/CardRankColumnsView.svelte';
 import { SPOTLIGHT_WIDGETS } from '../cards/spotlight-widgets';
 import CalendarTimeline from '../home/CalendarTimeline.svelte';
 import CampaignClearGrid from '../home/CampaignClearGrid.svelte';
+import UltimatumsBoonsView from '../home/UltimatumsBoonsView.svelte';
+import RefractionsView from '../campaigns/campaign/RefractionsView.svelte';
 import CampaignOverview from '../home/CampaignOverview.svelte';
 import CampaignsPlayedView from '../home/CampaignsPlayedView.svelte';
 import StandaloneUsageView from '../home/StandaloneUsageView.svelte';
@@ -186,6 +188,7 @@ import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svel
 import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
 import InvestigatorDeathInsanityView from '../investigators/InvestigatorDeathInsanityView.svelte';
+import InvestigatorEpicCampaignView from '../investigators/InvestigatorEpicCampaignView.svelte';
 import InvestigatorTraumaView from '../investigators/InvestigatorTraumaView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
@@ -447,6 +450,16 @@ const investigatorFilter = (c: RenderContext): InvestigatorFilter | null =>
 
 /** The decks the Trauma and Death and Insanity widgets count: the page's class's or stat's, or its investigator's,
  *  with where their counts find them. */
+/** The page campaign's Refractions; a profile compiled before them has none. */
+const refractionsOf = (c: RenderContext) =>
+	c.family ? (c.payload.refractionUsage?.[c.family] ?? []) : [];
+
+/** The page investigator's Epic Campaign Mode runs; a profile compiled before them has none. */
+const epicRunsOf = (c: RenderContext) => {
+	const investigator = c.investigator ? canonInvestigator(c.investigator) : null;
+	return (c.payload.epicCampaignRuns ?? []).filter((r) => r.investigator === investigator);
+};
+
 const traumaDecks = (c: RenderContext) => {
 	const filter = investigatorFilter(c);
 	const source = deckSource(c);
@@ -1262,6 +1275,30 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		...widget(InvestigatorTraumaView, (c) => ({ decks: traumaDecks(c).decks })),
 		// Compile Settings can keep them off the profile.
 		skip: (c) => !c.payload.settings.showTrauma
+	},
+	ultimatumsBoons: {
+		...widget(UltimatumsBoonsView, (c) => ({ usage: c.payload.ultimatumBoonUsage ?? [] })),
+		// Only once a campaign had one, and the profile shows Ultimatums or Boons.
+		skip: (c) => !c.payload.ultimatumBoonUsage?.length
+	},
+	campaignRefractions: {
+		...widget(RefractionsView, (c) => ({
+			uses: refractionsOf(c),
+			family: c.family ?? '',
+			endings: c.pick(c.payload.endings),
+			logOnly: c.ctx.logOnly
+		})),
+		// Only for a campaign with Refractions, while the profile shows them.
+		skip: (c) => !refractionsOf(c).length
+	},
+	investigatorEpicCampaignMode: {
+		...widget(InvestigatorEpicCampaignView, (c) => ({
+			runs: epicRunsOf(c),
+			campaigns: c.payload.campaigns,
+			group: c.payload.subject.kind === 'group'
+		})),
+		// Only for an investigator who was carried through campaigns, with Epic Campaign Mode on.
+		skip: (c) => !c.payload.settings.epicCampaignMode || !epicRunsOf(c).length
 	},
 	investigatorDeathInsanity: {
 		...widget(InvestigatorDeathInsanityView, (c) => ({

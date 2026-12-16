@@ -24,7 +24,7 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.common_back()} onClick="/archive" />
+		<BackButton label={m.common_back()} onClick="/archive/standalone" />
 	</div>
 
 	<PageLead

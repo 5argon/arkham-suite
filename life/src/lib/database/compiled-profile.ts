@@ -11,7 +11,7 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { SlotValue } from '$lib/campaign/log-sheet/types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 5;
+export const COMPILED_PROFILE_VERSION = 6;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 4;
@@ -127,9 +127,7 @@ export function makeCompiledProfileFile(
 	}
 	return {
 		...envelope(compiled, compiledAt),
-		...(subProfiles.length
-			? { subProfiles: subProfiles.map((p) => envelope(p, compiledAt)) }
-			: {}),
+		...(subProfiles.length ? { subProfiles: subProfiles.map((p) => envelope(p, compiledAt)) } : {}),
 		...(Object.keys(logSheets).length ? { logSheets } : {})
 	};
 }

@@ -11,6 +11,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		Button,
 		DeckBanner,
 		DeckDisplay,
+		FaIcon,
 		FaIconType,
 		getToastContext,
 		ImportDecksModal,
@@ -36,6 +37,11 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import GuestChip from '../GuestChip.svelte';
 	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
 	import DeckTraumaModal from './DeckTraumaModal.svelte';
+	import EpicDeckModal from './EpicDeckModal.svelte';
+	import { epicOf } from '$lib/database/document';
+	import { campaignName } from '$lib/database/record-names';
+	import { carriedExperience, deckExperience, takenOutBefore } from '$lib/campaign/epic/epic';
+	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import TraumaLine from '$lib/components/campaign/TraumaLine.svelte';
 	import { effectiveTrauma, investigatorLimits } from '$lib/campaign/decks/deck-trauma-card';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
@@ -159,6 +165,30 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	const investigatorName = (deck: ResolvedDeck) =>
 		cardByCode(deck.investigator.investigatorCode)?.name ?? deck.investigator.investigatorCode;
 
+	/** The campaign is in an Epic Campaign: each deck says whether its investigator carried on. */
+	const inEpic = $derived(
+		!singleDeck && !!databaseStore.doc && !!epicOf(databaseStore.doc, recordId)
+	);
+	/** The experience a deck's investigator earned here, their run's total so far when they carried on
+	 *  from the campaign before, and an earlier campaign that took them out. */
+	function epicStatus(deck: ResolvedDeck) {
+		const doc = databaseStore.doc;
+		const campaign = doc?.campaigns.find((c) => c.id === recordId);
+		const stored = campaign?.decks.find((d) => d.id === deck.id);
+		if (!doc || !campaign || !stored) return null;
+		const step = { campaign, deck: stored };
+		const xp = deckExperience(stored);
+		const carried = carriedExperience(doc, step);
+		return {
+			xp,
+			total: carried === null ? null : carried + xp,
+			takenOut: takenOutBefore(doc, step)
+		};
+	}
+	/** The deck whose Epic Campaign Mode details are open. */
+	let epicDeckId = $state<string | null>(null);
+	const epicDeck = $derived(decks.find((d) => d.id === epicDeckId) ?? null);
+
 	/** The deck whose contents are shown in the deck modal. */
 	let openDeck = $state<Deck | null>(null);
 
@@ -172,6 +202,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 
 	/** The deck whose removal asks whether to keep it on No Player or delete it. */
 	let removing = $state<ResolvedDeck | null>(null);
+
 	function removeChosen(keep: boolean) {
 		const deck = removing;
 		removing = null;
@@ -293,6 +324,34 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 					<span class="text-primary-700 dark:text-primary-300 text-xs font-semibold">
 						<TraumaLine {trauma} />
 					</span>
+				{/if}
+
+				{#if inEpic}
+					{@const status = epicStatus(deckRow)}
+					{#if status}
+						<!-- Opens the deck's experience to edit, and the rarely needed "a new one" switch. -->
+						<button
+							type="button"
+							class="text-primary-700 dark:text-primary-300 flex cursor-pointer flex-wrap items-center justify-center gap-x-1 text-center text-xs font-semibold hover:underline"
+							onclick={() => (epicDeckId = deckRow.id)}
+						>
+							<span class="shrink-0"><FaIcon icon={FaIconType.EpicCampaignMode} /></span>
+							<span>{m.archive_epic_xp({ xp: status.xp })}</span>
+							{#if status.total !== null}
+								<span>· {m.archive_epic_continued_total({ xp: status.total })}</span>
+							{/if}
+							<span class="shrink-0"><FaIcon icon={FaIconType.Edit} /></span>
+						</button>
+						{#if status.takenOut}
+							<span
+								class="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+							>
+								⚠ {m.archive_epic_taken_out({
+									campaign: campaignName(status.takenOut.campaignCode)
+								})}
+							</span>
+						{/if}
+					{/if}
 				{/if}
 
 				<div class="flex gap-1">
@@ -434,6 +493,13 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	limits={traumaDeck ? investigatorLimits(traumaDeck.investigator) : { health: null, sanity: null }}
 	onChange={(trauma) => traumaDeck && databaseStore.setDeckTrauma(recordId, traumaDeck.id, trauma)}
 	onClose={() => (traumaDeckId = null)}
+/>
+
+<EpicDeckModal
+	{recordId}
+	deckId={epicDeck?.id ?? null}
+	investigatorName={epicDeck ? investigatorName(epicDeck) : ''}
+	onClose={() => (epicDeckId = null)}
 />
 
 <AddInvestigatorModal

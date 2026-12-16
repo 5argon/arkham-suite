@@ -65,7 +65,11 @@
 	);
 </script>
 
-<ScenarioInfo {ctx} showPlays headerCards={view ? [{ ...view.header, objectTop: true }] : []}>
+<ScenarioInfo
+	{ctx}
+	showPlays
+	headerCards={view?.header ? [{ ...view.header, objectTop: true }] : []}
+>
 	{#snippet stats()}
 		<StatNumbers empty={m.campaign_tdc_scenario_empty()} {rows} />
 		{#if hasVersionTable(ctx)}

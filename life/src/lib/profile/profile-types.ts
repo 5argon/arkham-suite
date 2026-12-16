@@ -1,5 +1,6 @@
 /** The shapes of a profile payload, shared by its builder and the profile components. */
 
+import type { RefractionUse, UltimatumBoonUse } from '$lib/campaign/records/ultimatum-boon-usage';
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { ProfileFamily } from '$lib/campaign/achievements/achievement-aggregate';
 import type {
@@ -12,7 +13,7 @@ import type {
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
-import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
+import type { DeckEnd, DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
@@ -450,6 +451,41 @@ export interface LogsSegment {
 	specialInteractions: SpecialInteractionsPartial[];
 	/** Campaign id → how the play ended; joined with the decks at assembly. */
 	playOutcomes: Record<string, PlayOutcome>;
+	/** Epic Campaign Mode runs, most experience first; empty unless `epicCampaignMode`. Each names its
+	 *  players by code; joined with the subject's members at assembly. */
+	epicCampaignRuns: (EpicCampaignRun & { owners: string[] })[];
+	/** The general Ultimatums and Boons the campaigns were played with, most used first: the kinds
+	 *  Compile Settings show, empty when neither. */
+	ultimatumBoonUsage: UltimatumBoonUse[];
+	/** Campaign family → its Refractions, used or not, with the campaigns that used each; empty when
+	 *  Compile Settings hide them. */
+	refractionUsage: Record<string, RefractionUse[]>;
+}
+
+/** An investigator's run through an Epic Campaign: the campaigns they were carried through. */
+export interface EpicCampaignRun {
+	/** The players who played the investigator in it, as indices into the subject's `members`;
+	 *  absent on one person's profile. Each of them has played this run. */
+	members?: number[];
+	/** Canonical investigator code. */
+	investigator: CardCode;
+	/** Each campaign of the run, the first first. */
+	campaigns: EpicCampaignRunStep[];
+	/** The experience earned over every campaign of the run: how well the investigator did. */
+	experience: number;
+	/** How the last campaign took the investigator out; absent when they survived it. */
+	end?: DeckEnd;
+	/** When the run's last campaign finished; null when it has no finish date. */
+	finishDate: number | null;
+}
+
+export interface EpicCampaignRunStep {
+	campaignId: string;
+	/** kohaku `Campaign` value. */
+	campaignCode: string;
+	difficulty: string;
+	/** The experience earned in this campaign. */
+	experience: number;
 }
 
 /** Everything read from the subject's decks — the expensive scan. */
@@ -488,7 +524,7 @@ export interface CardsSegment {
 export interface ProfilePayload
 	extends
 		Omit<MetaSegment, 'playDates' | 'unlisted'>,
-		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
+		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes' | 'epicCampaignRuns'>,
 		Omit<
 			CardsSegment,
 			| 'investigatorsByCampaign'
@@ -498,6 +534,8 @@ export interface ProfilePayload
 			| 'investigatorDecks'
 			| 'standaloneModeInvestigatorDecks'
 		> {
+	/** Epic Campaign Mode runs, most experience first; empty unless `epicCampaignMode`. */
+	epicCampaignRuns: EpicCampaignRun[];
 	subject: ProfileSubject;
 	/** A player's solo play view: only their solo plays count. */
 	soloView: boolean;

@@ -35,6 +35,8 @@ alone.
 		doc: DatabaseDocument;
 		record: CampaignRecord;
 		guests: readonly PastGuest[];
+		/** Where it stands in the Epic Campaign it is part of. */
+		epic?: { n: number; count: number };
 		ticked: boolean;
 		onToggle: () => void;
 		/** Where its players go: the overview's, with this record's own picks on top. */
@@ -46,8 +48,18 @@ alone.
 		/** Drop this record's own picks. */
 		onFollowOverview: () => void;
 	}
-	let { doc, record, guests, ticked, onToggle, mapping, own, onPick, onFollowOverview }: Props =
-		$props();
+	let {
+		doc,
+		record,
+		guests,
+		epic,
+		ticked,
+		onToggle,
+		mapping,
+		own,
+		onPick,
+		onFollowOverview
+	}: Props = $props();
 
 	let open = $state(false);
 
@@ -97,9 +109,11 @@ alone.
 				/>
 			</div>
 			<p class="text-primary-600 dark:text-primary-300 text-xs">
-				{standalone ? m.archive_import_kind_standalone() : m.archive_import_kind_campaign()} · {what}{dates
-					? ` · ${dates}`
-					: ''}
+				{standalone
+					? m.archive_import_kind_standalone()
+					: epic
+						? `${m.archive_epic_campaign()} · ${m.archive_epic_position(epic)}`
+						: m.archive_import_kind_campaign()} · {what}{dates ? ` · ${dates}` : ''}
 			</p>
 		</div>
 		<div class="shrink-0">

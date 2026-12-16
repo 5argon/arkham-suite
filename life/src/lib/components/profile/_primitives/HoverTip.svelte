@@ -1,7 +1,7 @@
-<!-- @component The body of a shared HoverTipState tooltip: a card line, or text; `markup` renders Arkham glyphs. -->
+<!-- @component The body of a shared HoverTipState tooltip: a card line, text, or sections split by a line; `markup` renders Arkham glyphs. -->
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
-	import { CardLine, HoverTooltip } from '@5argon/arkham-life-ui';
+	import { ArkhamRuleText, CardLine, HoverTooltip } from '@5argon/arkham-life-ui';
 	import type { HoverTipState } from './hover-tip.svelte';
 
 	let { tip, markup = false }: { tip: HoverTipState; markup?: boolean } = $props();
@@ -22,6 +22,18 @@
 		<span class="block max-w-xs py-1 text-xs text-neutral-900 dark:text-neutral-100">
 			{#if tip.text}
 				{@render text(tip.text)}
+			{:else if tip.sections.length}
+				{#each tip.sections as section, i (i)}
+					<span
+						class={[
+							'block whitespace-pre-line',
+							i > 0 && 'mt-1.5 border-t border-neutral-300 pt-1.5 dark:border-neutral-600'
+						]}
+						>{#if tip.rule}<ArkhamRuleText text={section} />{:else}{@render text(
+								section
+							)}{/if}</span
+					>
+				{/each}
 			{:else}
 				{#if tip.title}<span class="font-semibold">{@render text(tip.title)}</span>{/if}
 				{#each tip.details as line, i (i)}

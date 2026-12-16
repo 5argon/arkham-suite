@@ -9,13 +9,12 @@ have a log sheet (a Return To uses its base campaign's).
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
-	import { fillSheet } from '$lib/campaign/log-sheet/fill';
 	import { hasLogSheet, logSheetThumbs } from '$lib/campaign/log-sheet/sheets';
 	import type { LogSheet } from '$lib/campaign/log-sheet/types';
 	import type { CampaignRecord } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
-	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import { databaseStore } from '$lib/database/database.svelte';
+	import { recordSheetValues } from './record-sheet';
 	import CampaignLogModal from './CampaignLogModal.svelte';
 	import { openLogSheets } from './open-sheets';
 
@@ -40,13 +39,8 @@ have a log sheet (a Return To uses its base campaign's).
 
 	let open = $state(false);
 	let sheets = $state<LogSheet[] | null>(null);
-	const settings = $derived(resolveProfileSettings(databaseStore.doc?.profileSettings));
 	const values = $derived(
-		log && open
-			? fillSheet(record, log, record.logs, {
-					killedAndInsanePhotos: settings.killedAndInsanePhotos
-				})
-			: new Map()
+		log && open ? recordSheetValues(databaseStore.doc, record, log) : new Map()
 	);
 
 	async function show() {

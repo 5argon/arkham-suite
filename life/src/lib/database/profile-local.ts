@@ -56,6 +56,18 @@ import {
 import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
+import { activeUltimatums, type OrthodoxyRule } from '$lib/campaign/records/ultimatums-boons';
+import {
+	deckEnd,
+	deckExperience,
+	epicLogLines,
+	epicRuns,
+	recordUltimatumsBoons
+} from '$lib/campaign/epic/epic';
+import {
+	buildRefractionUsage,
+	buildUltimatumBoonUsage
+} from '$lib/campaign/records/ultimatum-boon-usage';
 import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
 import {
 	campaignInvestigatorOf,
@@ -182,6 +194,20 @@ interface ProfileScope extends Who {
 	trackLineInTheSand: boolean;
 	/** Count the "… Expertise" achievements. */
 	trackExpertise: boolean;
+	/** When a campaign counts the Ultimatum of Orthodoxy without picking it. */
+	orthodoxy: OrthodoxyRule;
+	/** Compile the Epic Campaign Mode runs. */
+	epicCampaignMode: boolean;
+	/** Which Ultimatums, Boons and Refractions to showcase, and the resolutions and endings under a
+	 *  Refraction. */
+	ultimatumsBoons: {
+		ultimatums: boolean;
+		boons: boolean;
+		refractions: boolean;
+		/** Each by the Refraction's kind. */
+		refractionResolutions: { ultimatum: boolean; boon: boolean };
+		refractionOutcomes: { ultimatum: boolean; boon: boolean };
+	};
 	/** Compile each Calendar campaign's log sheet. */
 	showLogSheets: boolean;
 	/** Killed and insane investigators as photos on the log sheet. */
@@ -207,6 +233,24 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements,
 		trackLineInTheSand: settings.trackLineInTheSand,
 		trackExpertise: settings.trackExpertise,
+		orthodoxy: {
+			withoutTabooCards: settings.orthodoxyWithoutTabooCards,
+			mode: settings.orthodoxyMode
+		},
+		epicCampaignMode: settings.epicCampaignMode,
+		ultimatumsBoons: {
+			ultimatums: settings.showUltimatums,
+			boons: settings.showBoons,
+			refractions: settings.showRefractions,
+			refractionResolutions: {
+				ultimatum: settings.showUltimatumRefractionResolutions,
+				boon: settings.showBoonRefractionResolutions
+			},
+			refractionOutcomes: {
+				ultimatum: settings.showUltimatumRefractionOutcomes,
+				boon: settings.showBoonRefractionOutcomes
+			}
+		},
 		showLogSheets: settings.showLogSheets,
 		killedAndInsanePhotos: settings.killedAndInsanePhotos
 	};
@@ -259,9 +303,11 @@ function playInvestigators(c: DocCampaign): CardCode[] {
 }
 
 function recordFor(
+	doc: DatabaseDocument,
 	c: DocCampaign,
 	log: NonNullable<ReturnType<typeof getCampaignLog>>,
-	playerCodes: Set<string> | null
+	playerCodes: Set<string> | null,
+	orthodoxy: OrthodoxyRule
 ): CampaignRecord {
 	const localLogs = toLocalLogs(c);
 	const recorded = toRecordedState(log, localLogs, {
@@ -273,6 +319,10 @@ function recordFor(
 		investigatorCampaigns: investigatorCampaignsOf(
 			log,
 			c.decks.map((d) => d.investigator.investigatorCode)
+		),
+		ultimatums: activeUltimatums(
+			{ ultimatums: recordUltimatumsBoons(doc, c).ultimatums, decks: c.decks },
+			orthodoxy
 		)
 	});
 	const logResolutions = logResolutionsOf(log, recorded.recordedLogs);
@@ -295,6 +345,7 @@ function recordFor(
 		recorded,
 		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
 		scenarioXp: scenarioXpFromLogs(localLogs),
+		boons: recordUltimatumsBoons(doc, c).boons ?? [],
 		// TDC's tasks as worked out from the decks too (never stored).
 		scenarioChoices,
 		scenarioResolutions,
@@ -362,13 +413,13 @@ function cardTrails(
 }
 
 /** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */
-function subjectRecords(doc: DatabaseDocument, who: Who): CampaignRecord[] {
+function subjectRecords(doc: DatabaseDocument, who: ProfileScope): CampaignRecord[] {
 	const records: CampaignRecord[] = [];
 	for (const c of doc.campaigns) {
 		if (c.draft || !campaignInSubject(c, who)) continue;
 		const log = getCampaignLog(c.campaignCode);
 		if (!log) continue;
-		records.push(recordFor(c, log, who.playerCodes));
+		records.push(recordFor(doc, c, log, who.playerCodes, who.orthodoxy));
 	}
 	return records;
 }
@@ -565,7 +616,10 @@ function buildLogSheets(
 		// An Ending only campaign has no log to write on a sheet.
 		if (c.endingOnly || !log || !hasLogSheet(log) || !onCalendar(c, scope)) continue;
 		out[c.id] = Object.fromEntries(
-			fillSheet(c, log, c.logs, { killedAndInsanePhotos: scope.killedAndInsanePhotos })
+			fillSheet(c, log, c.logs, {
+				killedAndInsanePhotos: scope.killedAndInsanePhotos,
+				epicLines: epicLogLines(doc, c).map((l) => l.text)
+			})
 		);
 	}
 	return out;
@@ -692,7 +746,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 						{
 							key: standaloneKey(s.campaignCode, s.scenario),
 							rec: {
-								...recordFor(s, log, scope.playerCodes),
+								...recordFor(doc, s, log, scope.playerCodes, scope.orthodoxy),
 								playIndex: playIndexOf(s.id, s.difficulty)
 							}
 						}
@@ -745,8 +799,57 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		logSheets: buildLogSheets(doc, scope),
 		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
-		playOutcomes: buildPlayOutcomes(records, mergeReturnTo)
+		playOutcomes: buildPlayOutcomes(records, mergeReturnTo),
+		epicCampaignRuns: scope.epicCampaignMode ? buildEpicCampaignRuns(doc, scope) : [],
+		ultimatumBoonUsage: buildUltimatumBoonUsage(records, scope.ultimatumsBoons),
+		refractionUsage: scope.ultimatumsBoons.refractions
+			? buildRefractionUsage(records, mergeReturnTo, {
+					resolutions: scope.ultimatumsBoons.refractionResolutions,
+					outcomes: scope.ultimatumsBoons.refractionOutcomes
+				})
+			: {}
 	};
+}
+
+/** The subject's Epic Campaign Mode runs, most experience first: each investigator's run through an
+ *  Epic Campaign that any player of the subject played a deck of, every one of those players credited.
+ *  A run stops before a draft campaign. */
+function buildEpicCampaignRuns(
+	doc: DatabaseDocument,
+	scope: ProfileScope
+): LogsSegment['epicCampaignRuns'] {
+	const runs: LogsSegment['epicCampaignRuns'] = [];
+	for (const epic of doc.epics ?? []) {
+		for (const run of epicRuns(doc, epic)) {
+			const draft = run.findIndex((s) => s.campaign.draft);
+			const steps = draft < 0 ? run : run.slice(0, draft);
+			const owners = [
+				...new Set(steps.flatMap((s) => (s.deck.ownerCode ? [s.deck.ownerCode] : [])))
+			];
+			if (!steps.length || !owners.some((o) => deckInSubject(o, scope.playerCodes))) continue;
+			const campaigns = steps.map((s) => ({
+				campaignId: s.campaign.id,
+				campaignCode: s.campaign.campaignCode,
+				difficulty: s.campaign.difficulty,
+				experience: deckExperience(s.deck)
+			}));
+			const last = steps.at(-1)!;
+			const end = deckEnd(last.deck);
+			runs.push({
+				owners,
+				investigator: canonInvestigator(steps[0].deck.investigator.investigatorCode),
+				campaigns,
+				experience: campaigns.reduce((sum, c) => sum + c.experience, 0),
+				...(end ? { end } : {}),
+				finishDate: last.campaign.finishDate ?? null
+			});
+		}
+	}
+	// Most recent first: hardly anyone has more than one, so a ranking would mostly show "1".
+	return runs.sort(
+		(a, b) =>
+			(b.finishDate ?? -Infinity) - (a.finishDate ?? -Infinity) || b.experience - a.experience
+	);
 }
 
 /** Investigator code → classes/traits, for special-interaction roster matching. */
@@ -959,7 +1062,11 @@ function recordToken(c: DocCampaign): string {
 				d.investigator.investigatorCode,
 				d.investigator.alternateFrontCode ?? '',
 				d.investigator.alternateBackCode ?? '',
-				d.versions.map((v) => v.ahdbJson).join('~')
+				d.versions.map((v) => v.ahdbJson).join('~'),
+				// Epic Campaign Mode runs read who carried on, the experience and how a campaign ended.
+				d.epicFresh ? 'F' : '',
+				d.experienceEarned ?? '',
+				d.trauma ? JSON.stringify(d.trauma) : ''
 			].join(':')
 		)
 		.join('|');
@@ -976,20 +1083,26 @@ function recordToken(c: DocCampaign): string {
 		linked,
 		decks,
 		logsToken(c),
-		manual
+		manual,
+		// The Line in the Sand achievements count the Ultimatums; the showcase, the Boons too.
+		[...(c.ultimatums ?? [])].sort().join(','),
+		[...(c.boons ?? [])].sort().join(',')
 	].join('§');
 }
 
 /** What only the log sheet reads beyond `recordToken`: whether the campaign is shown, each deck's
- *  trauma and each player's name. */
-function sheetToken(c: DocCampaign): string {
+ *  trauma, each player's name, and the Epic Campaign Mode lines, which read the campaigns before. */
+function sheetToken(doc: DatabaseDocument, c: DocCampaign): string {
 	return [
 		'LS',
 		c.id,
 		c.endingOnly === true,
 		c.displayInProfile,
 		c.participants.map((p) => `${p.playerCode}=${p.name}`).join(','),
-		c.decks.map((d) => JSON.stringify(d.trauma ?? null)).join('|')
+		c.decks.map((d) => JSON.stringify(d.trauma ?? null)).join('|'),
+		epicLogLines(doc, c)
+			.map((l) => l.text)
+			.join('|')
 	].join('§');
 }
 
@@ -1002,13 +1115,29 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`achievements:${scope.showAchievements ? 1 : 0}:${scope.hideUntrackedAchievements ? 1 : 0}:${scope.trackLineInTheSand ? 1 : 0}:${scope.trackExpertise ? 1 : 0}`,
 		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
-		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
+		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`,
+		`orthodoxy:${scope.orthodoxy.withoutTabooCards ? 1 : 0}:${scope.orthodoxy.mode}`,
+		`epic:${scope.epicCampaignMode ? 1 : 0}`,
+		`ub:${Object.values(scope.ultimatumsBoons)
+			.flatMap((v) => (typeof v === 'boolean' ? [v] : Object.values(v)))
+			.map((on) => (on ? 1 : 0))
+			.join('')}`,
+		// Epic Campaigns: which campaigns, in order, and the Ultimatums they share.
+		...(doc.epics ?? []).map((e) =>
+			[
+				'E',
+				e.id,
+				e.campaignIds.join(','),
+				[...(e.ultimatums ?? [])].sort().join(','),
+				[...(e.boons ?? [])].sort().join(',')
+			].join('§')
+		)
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, scope))
 			continue;
 		parts.push(recordToken(c));
-		if (scope.showLogSheets) parts.push(sheetToken(c));
+		if (scope.showLogSheets) parts.push(sheetToken(doc, c));
 	}
 	for (const s of doc.standalones) {
 		if (!campaignInSubject(s, scope)) continue;
@@ -1238,6 +1367,10 @@ export function assemblePayload(
 			cardClassTraitLookup()
 		),
 		usedOnce: resolveUsedOnce(usedOnceRaw, named, memberCodes),
+		epicCampaignRuns: seg.logs.epicCampaignRuns.map(({ owners, ...run }) => {
+			const members = owners.map((o) => memberCodes.indexOf(o)).filter((i) => i >= 0);
+			return members.length ? { ...run, members } : run;
+		}),
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};

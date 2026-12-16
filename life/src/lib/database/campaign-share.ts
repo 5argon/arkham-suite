@@ -6,6 +6,7 @@
  */
 import {
 	bakeFromRoster,
+	epicOf,
 	findPlayer,
 	findRecord,
 	insertRecord,
@@ -14,7 +15,8 @@ import {
 	rosterByCode,
 	type CampaignParticipant,
 	type CampaignRecord,
-	type DatabaseDocument
+	type DatabaseDocument,
+	type EpicRecord
 } from './document';
 import { DatabaseError } from './errors';
 import { fileStem, saveArtifact } from './file-format';
@@ -28,15 +30,37 @@ interface CampaignShareFile {
 	exportedAt: string;
 	/** Campaign and standalone records, verbatim. */
 	records: CampaignRecord[];
+	/** The Epic Campaigns of those records, naming only records in the file. */
+	epics?: EpicRecord[];
 }
 
-/** The given records as a share file's JSON; null when none of them exists. */
+/** What a share file brings in: its records under fresh ids, and their Epic Campaigns naming them. */
+export interface CampaignShare {
+	records: CampaignRecord[];
+	epics: EpicRecord[];
+}
+
+/** The ids with every campaign of each Epic Campaign among them, so none is shared or imported apart. */
+export function withWholeEpics(
+	epics: readonly EpicRecord[] | undefined,
+	ids: Iterable<string>
+): string[] {
+	const out = new Set<string>();
+	for (const id of ids) {
+		const epic = epics?.find((e) => e.campaignIds.includes(id));
+		for (const x of epic ? epic.campaignIds : [id]) out.add(x);
+	}
+	return [...out];
+}
+
+/** The given records as a share file's JSON, each with the rest of its Epic Campaign; null when none
+ *  of them exists. */
 export function serializeCampaignShare(
 	doc: DatabaseDocument,
 	ids: Iterable<string>
 ): string | null {
 	const records: CampaignRecord[] = [];
-	for (const id of ids) {
+	for (const id of withWholeEpics(doc.epics, ids)) {
 		const r = findRecord(doc, id);
 		if (r) {
 			// Photos stay in the database they were attached in.
@@ -46,30 +70,42 @@ export function serializeCampaignShare(
 	}
 	if (!records.length) return null;
 	bakeFromRoster(records, rosterByCode(doc));
+	const shared = new Set(records.map((r) => r.id));
+	const epics: EpicRecord[] = [];
+	for (const r of records) {
+		const epic = epicOf(doc, r.id);
+		if (!epic || epics.some((e) => e.id === epic.id)) continue;
+		const copy = JSON.parse(JSON.stringify(epic)) as EpicRecord;
+		copy.campaignIds = copy.campaignIds.filter((id) => shared.has(id));
+		epics.push(copy);
+	}
 	const file: CampaignShareFile = {
 		shareVersion: CAMPAIGN_SHARE_VERSION,
 		exportedAt: new Date().toISOString(),
-		records
+		records,
+		...(epics.length ? { epics } : {})
 	};
 	return JSON.stringify(file, null, 2);
 }
 
 /**
- * Save the records as one `.ahlifecam`. One record is named after its title, several after the
- * database owner and `suffix` (e.g. `-campaigns`). False when none exists or the user cancelled.
+ * Save the records as one `.ahlifecam`. One record or one Epic Campaign is named after its title,
+ * anything more after the database owner and `suffix` (e.g. `-campaigns`). False when none exists
+ * or the user cancelled.
  */
 export async function downloadCampaignShare(
 	doc: DatabaseDocument,
 	ids: Iterable<string>,
 	suffix = ''
 ): Promise<boolean> {
-	const list = [...ids];
+	const list = withWholeEpics(doc.epics, ids);
 	const json = serializeCampaignShare(doc, list);
 	if (!json) return false;
-	const stem =
-		list.length === 1
-			? fileStem('arkham-campaign', findRecord(doc, list[0])?.title ?? '')
-			: fileStem('arkham-life', 'archive', suffix);
+	const epic = epicOf(doc, list[0]);
+	const one = list.length === 1 || (!!epic && list.every((id) => epic.campaignIds.includes(id)));
+	const stem = one
+		? fileStem('arkham-campaign', epic?.title ?? findRecord(doc, list[0])?.title ?? '')
+		: fileStem('arkham-life', 'archive', suffix);
 	return (await saveArtifact('campaign', stem, json)) !== null;
 }
 
@@ -87,9 +123,15 @@ function isRecord(src: unknown): src is CampaignRecord {
 	);
 }
 
-/** The records a share file carries, validated and copied under fresh ids. Throws a
- *  `DatabaseError` on a malformed or newer file. */
-export function readCampaignShare(value: unknown): CampaignRecord[] {
+function isEpic(src: unknown): src is EpicRecord {
+	if (typeof src !== 'object' || src === null) return false;
+	const e = src as Partial<EpicRecord>;
+	return typeof e.id === 'string' && Array.isArray(e.campaignIds);
+}
+
+/** The records a share file carries, validated and copied under fresh ids, with their Epic
+ *  Campaigns. Throws a `DatabaseError` on a malformed or newer file. */
+export function readCampaignShare(value: unknown): CampaignShare {
 	if (!isShareFile(value)) throw new DatabaseError('share-unrecognized');
 	if (value.shareVersion > CAMPAIGN_SHARE_VERSION) {
 		throw new DatabaseError('share-newer', { found: value.shareVersion });
@@ -97,14 +139,35 @@ export function readCampaignShare(value: unknown): CampaignRecord[] {
 	if (!value.records.length || !value.records.every(isRecord)) {
 		throw new DatabaseError('share-incomplete');
 	}
+	if (value.epics !== undefined && !(Array.isArray(value.epics) && value.epics.every(isEpic))) {
+		throw new DatabaseError('share-incomplete');
+	}
 	const ts = Date.now();
-	const records = value.records.map((src) => ({
-		...(JSON.parse(JSON.stringify(src)) as CampaignRecord),
-		id: crypto.randomUUID(),
-		createdAt: ts,
-		updatedAt: ts
-	}));
-	return records;
+	const freshIds = new Map<string, string>();
+	const records = value.records.map((src) => {
+		const id = crypto.randomUUID();
+		freshIds.set(src.id, id);
+		return {
+			...(JSON.parse(JSON.stringify(src)) as CampaignRecord),
+			id,
+			createdAt: ts,
+			updatedAt: ts
+		};
+	});
+	const epics = (value.epics ?? []).flatMap((src): EpicRecord[] => {
+		const campaignIds = src.campaignIds.flatMap((id) => freshIds.get(id) ?? []);
+		if (!campaignIds.length) return [];
+		return [
+			{
+				...(JSON.parse(JSON.stringify(src)) as EpicRecord),
+				id: crypto.randomUUID(),
+				campaignIds,
+				createdAt: ts,
+				updatedAt: ts
+			}
+		];
+	});
+	return { records, epics };
 }
 
 /** Where each participant of a record goes: their player code in the file → a player code in this database. A player code
@@ -144,10 +207,11 @@ export function remapRecord(
 }
 
 /** Append records as new copies, each participant of this database's players shown as they are
- *  here. Counts what went where. */
+ *  here, and the Epic Campaigns they make up. Counts what went where. */
 export function insertSharedRecords(
 	doc: DatabaseDocument,
-	records: readonly CampaignRecord[]
+	records: readonly CampaignRecord[],
+	epics: readonly EpicRecord[] = []
 ): { campaigns: number; standalones: number } {
 	let campaigns = 0;
 	let standalones = 0;
@@ -159,6 +223,14 @@ export function insertSharedRecords(
 		insertRecord(doc, r);
 		if (isStandaloneRecord(r)) standalones++;
 		else campaigns++;
+	}
+	const inserted = new Set(records.filter((r) => !isStandaloneRecord(r)).map((r) => r.id));
+	for (const epic of epics) {
+		const campaignIds = epic.campaignIds.filter((id) => inserted.has(id));
+		if (!campaignIds.length) continue;
+		// Read back, not `??=`'s value: in the browser the document is a reactive proxy.
+		if (!doc.epics) doc.epics = [];
+		doc.epics.push({ ...epic, campaignIds });
 	}
 	return { campaigns, standalones };
 }

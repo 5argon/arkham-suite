@@ -1,7 +1,9 @@
 <!--
 @component
 A scenario passport: plays and Succeed/Failed in the corner, resolutions reached and the reward
-highscore, the caller's `stats`, the scenario's achievements (and `achievements`), then `children`. The scenario's name
+highscore, the Refractions made for the scenario (lit once used, with the resolutions reached under
+each when the profile tracks them), the caller's `stats`, the scenario's achievements (and
+`achievements`), then `children`. The scenario's name
 and icon are on the widget frame. Under log-only the plays, results and resolutions are what the
 campaign log alone tells, and the highscore hides. When the profile hides scenario outcomes, the
 corner shows plays in place of Succeed and Failed.
@@ -40,10 +42,13 @@ corner shows plays in place of Succeed and Failed.
 		HoverTip,
 		HoverTipState,
 		SectionLabel,
+		TimesCount,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import CornerStat from './CornerStat.svelte';
+	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import { ultimatumBoonLabel } from '$lib/campaign/records/ultimatums-boons';
 	import WidgetAchievements, { achievementsOf } from './WidgetAchievements.svelte';
 	import ResolutionChips from './ResolutionChips.svelte';
 
@@ -87,6 +92,12 @@ corner shows plays in place of Succeed and Failed.
 	const logOnly = $derived(ctx.logOnly);
 
 	const stat = $derived(ctx.scenarios?.scenarios.find((s) => s.scenario === scenarioId) ?? null);
+	/** The Refractions made for this scenario; a Return To scenario has its original's. */
+	const refractions = $derived(
+		ctx.refractions.filter(
+			(r) => r.scenario && (r.scenario === scenarioId || `return_to_${r.scenario}` === scenarioId)
+		)
+	);
 
 	const scenarioAch = $derived.by(() => {
 		if (ctx.config.hideAchievements === true) return [];
@@ -202,6 +213,44 @@ corner shows plays in place of Succeed and Failed.
 	</div>
 {/snippet}
 
+{#snippet refractionBlock()}
+	<div>
+		<SectionLabel>{m.campaign_scenario_refractions()}</SectionLabel>
+		<ul class="space-y-1.5 text-sm">
+			{#each refractions as r (r.id)}
+				{@const { name, text } = ultimatumBoonLabel(r.id)}
+				{@const used = r.tally.total > 0}
+				<li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+					<span
+						class={[
+							'inline-flex cursor-default items-center gap-2',
+							used ? 'text-black dark:text-white' : 'opacity-40 grayscale'
+						]}
+						role="img"
+						aria-label={name}
+						onmouseenter={(e) => tip.showSections([text], e, true)}
+						onmouseleave={tip.hide}
+					>
+						<FaIcon icon={r.kind === 'boon' ? FaIconType.Boon : FaIconType.Ultimatum} duotone />
+						{name}
+					</span>
+					{#if used}
+						<TimesCount tally={r.tally} label={name} />
+						<!-- What was reached with it in use; the Extra tab's, so not under log-only. -->
+						{#if r.resolutions && !logOnly && resolutionIds.length}
+							<ResolutionChips
+								ids={resolutionIds}
+								visited={new Set(Object.keys(r.resolutions))}
+								{verdicts}
+							/>
+						{/if}
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</div>
+{/snippet}
+
 <div class="flex flex-col gap-4">
 	{#if hasHeaderLead}
 		<!-- Wraps when narrow: the notes keep at least 10rem, else they and the counts take lines of their own. -->
@@ -234,6 +283,8 @@ corner shows plays in place of Succeed and Failed.
 	{:else if showCorner}
 		<div class="flex justify-end">{@render cornerStats()}</div>
 	{/if}
+
+	{#if refractions.length}{@render refractionBlock()}{/if}
 
 	{#if empty}
 		<WidgetEmpty>{empty}</WidgetEmpty>

@@ -11,6 +11,10 @@ export class HoverTipState {
 	details = $state<string[]>([]);
 	/** Shown as its card line, in place of the title. */
 	card = $state<Card | null>(null);
+	/** Blocks of text one under another, a line between each; used when there is no text. */
+	sections = $state<string[]>([]);
+	/** The sections are rule text from the string package, drawn with its card icons. */
+	rule = $state(false);
 
 	showText = (text: string, e: MouseEvent) => {
 		if (!text) return;
@@ -18,6 +22,21 @@ export class HoverTipState {
 		this.title = '';
 		this.details = [];
 		this.card = null;
+		this.sections = [];
+		this.#open(e);
+	};
+
+	/** Empty sections are skipped; a line break inside one starts a paragraph. `rule` for rule text
+	 *  from the string package. */
+	showSections = (sections: string[], e: MouseEvent, rule = false) => {
+		const kept = sections.filter(Boolean);
+		if (!kept.length) return;
+		this.text = '';
+		this.title = '';
+		this.details = [];
+		this.card = null;
+		this.sections = kept;
+		this.rule = rule;
 		this.#open(e);
 	};
 
@@ -27,6 +46,7 @@ export class HoverTipState {
 		this.title = '';
 		this.details = detail ? [detail] : [];
 		this.card = card;
+		this.sections = [];
 		this.#open(e);
 	};
 
@@ -38,6 +58,7 @@ export class HoverTipState {
 		this.title = title;
 		this.details = details;
 		this.card = null;
+		this.sections = [];
 		this.#open(e);
 	};
 

@@ -29,7 +29,6 @@ export { default as InvestigatorSquare } from './InvestigatorSquare.svelte';
 export { default as InvestigatorPortrait } from './InvestigatorPortrait.svelte';
 export { default as LitTileGrid } from './LitTileGrid.svelte';
 export { default as NavTile } from './NavTile.svelte';
-export { default as NonLogPlaceholder } from './NonLogPlaceholder.svelte';
 export { default as OutcomeFace } from './OutcomeFace.svelte';
 export { default as OutcomeList } from './OutcomeList.svelte';
 export { default as PlayedIn } from './PlayedIn.svelte';
@@ -82,3 +81,4 @@ export {
 	ROW_DIVIDER,
 	UNREACHED
 } from './tones';
+export { default as PlayedCampaigns } from './PlayedCampaigns.svelte';

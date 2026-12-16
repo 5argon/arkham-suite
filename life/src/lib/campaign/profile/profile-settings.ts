@@ -16,6 +16,7 @@ import {
 import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import { full, split } from './widget-def';
 import type { Difficulty } from '$lib/database/document';
+
 import type { TabooVersions } from '$lib/campaign/utils/card-forms';
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
@@ -186,6 +187,11 @@ export interface ProfileCheckboxes {
 	showcaseGroupBy: UsageGroupBy;
 }
 
+/** How a campaign not picking the Ultimatum of Orthodoxy (play with the taboo list) may still count
+ *  it: when every deck was built with a taboo list, always, or only when picked. */
+export type OrthodoxyMode = 'auto' | 'always' | 'explicit';
+export const ORTHODOXY_MODES: readonly OrthodoxyMode[] = ['auto', 'always', 'explicit'];
+
 export interface ProfileSettings {
 	version: 1;
 	/** The products unticked in Tracked Products; every other product counts once it is out, so a new
@@ -224,6 +230,32 @@ export interface ProfileSettings {
 	/** Count the "… Expertise" achievements (win on Expert), even with Expert tracked. Off, they are
 	 *  left out everywhere, as if the campaigns had none. */
 	trackExpertise: boolean;
+	/** Count the Ultimatum of Orthodoxy (play with the taboo list) for a campaign that recorded its
+	 *  Ultimatums without it, when no deck ever had a card the latest taboo list changes. */
+	orthodoxyWithoutTabooCards: boolean;
+	/** Otherwise, when such a campaign counts it: every deck built with a taboo list (`auto`), always,
+	 *  or only when picked (`explicit`). */
+	orthodoxyMode: OrthodoxyMode;
+	/** Show the Epic Campaign Mode widgets, built from the Epic Campaigns archived. Archiving one
+	 *  doesn't ask for it. */
+	epicCampaignMode: boolean;
+	/** Show the Ultimatums the campaigns were played with, on the Campaigns page. */
+	showUltimatums: boolean;
+	/** Show the Boons the campaigns were played with, on the Campaigns page. */
+	showBoons: boolean;
+	/** Show each campaign's Refractions: a widget of them on its page, and a scenario's own in its
+	 *  widget. Only with Ultimatums or Boons shown. */
+	showRefractions: boolean;
+	/** In a scenario's widget, show the resolutions reached under each of its Ultimatum Refractions.
+	 *  Only with Refractions shown. On to start. */
+	showUltimatumRefractionResolutions: boolean;
+	/** The same under each Boon Refraction. Off to start. */
+	showBoonRefractionResolutions: boolean;
+	/** In each campaign's Refractions widget, show the endings reached under each Ultimatum
+	 *  Refraction. Only with Refractions shown. On to start. */
+	showUltimatumRefractionOutcomes: boolean;
+	/** The same under each Boon Refraction. Off to start. */
+	showBoonRefractionOutcomes: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
 	/** Let each campaign on the Calendar open on its official campaign log sheet. Off, the sheets
@@ -303,6 +335,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('campaignOverview'),
 			full('clearGrid'),
 			full('allAchievements'),
+			full('ultimatumsBoons'),
 			full('traumaTally'),
 			full('calendar')
 		],
@@ -585,6 +618,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('investigatorVersions'),
 			full('investigatorDecks'),
 			split('investigatorDeathInsanity', 'investigatorTrauma'),
+			full('investigatorEpicCampaignMode'),
 			full('playerCardUsage'),
 			full('investigatorFavoriteCards'),
 			full('investigatorUpgradedCards'),
@@ -607,6 +641,16 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showAchievements: true,
 	trackLineInTheSand: true,
 	trackExpertise: true,
+	orthodoxyWithoutTabooCards: true,
+	orthodoxyMode: 'auto',
+	epicCampaignMode: true,
+	showUltimatums: true,
+	showBoons: true,
+	showRefractions: true,
+	showUltimatumRefractionResolutions: true,
+	showBoonRefractionResolutions: false,
+	showUltimatumRefractionOutcomes: true,
+	showBoonRefractionOutcomes: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
 	showLogSheets: true,
@@ -737,6 +781,24 @@ function normalizeStandalones(raw: unknown): Record<string, ProfileRow[]> {
 	return out;
 }
 
+/** The Ultimatum and Boon showcase, each switch only on while the one it needs is: Refractions need
+ *  Ultimatums or Boons, the resolutions and endings under them need Refractions. */
+function ultimatumBoonSettings(p: Partial<ProfileSettings>) {
+	const showUltimatums = p.showUltimatums !== false;
+	const showBoons = p.showBoons !== false;
+	const showRefractions = p.showRefractions !== false && (showUltimatums || showBoons);
+	return {
+		showUltimatums,
+		showBoons,
+		showRefractions,
+		showUltimatumRefractionResolutions:
+			p.showUltimatumRefractionResolutions !== false && showRefractions,
+		showBoonRefractionResolutions: p.showBoonRefractionResolutions === true && showRefractions,
+		showUltimatumRefractionOutcomes: p.showUltimatumRefractionOutcomes !== false && showRefractions,
+		showBoonRefractionOutcomes: p.showBoonRefractionOutcomes === true && showRefractions
+	};
+}
+
 /** Parse and validate stored settings (a JSON string or an object). */
 export function resolveProfileSettings(
 	raw: string | null | undefined | ProfileSettings
@@ -772,6 +834,12 @@ export function resolveProfileSettings(
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		trackLineInTheSand: p.trackLineInTheSand !== false,
 		trackExpertise: p.trackExpertise !== false,
+		orthodoxyWithoutTabooCards: p.orthodoxyWithoutTabooCards !== false,
+		orthodoxyMode: ORTHODOXY_MODES.includes(p.orthodoxyMode as OrthodoxyMode)
+			? (p.orthodoxyMode as OrthodoxyMode)
+			: 'auto',
+		epicCampaignMode: p.epicCampaignMode !== false,
+		...ultimatumBoonSettings(p),
 		showTrauma: p.showTrauma !== false,
 		showLogSheets: p.showLogSheets !== false,
 		killedAndInsanePhotos: p.killedAndInsanePhotos === true,

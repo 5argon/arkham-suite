@@ -10,6 +10,8 @@ import {
 	rosterByCode,
 	rosterTier,
 	rosterCodes,
+	epicCampaigns,
+	epicOf,
 	type CampaignRecord,
 	type DatabaseDocument,
 	type Difficulty,
@@ -35,9 +37,12 @@ export interface ListCampaign {
 	difficulty: Difficulty;
 	/** Resolved head count, or null when unspecified. */
 	playerCount: number | null;
+	/** An epic campaign whose campaigns had different head counts: the fewest and the most. */
+	playerCountRange: { min: number; max: number } | null;
 	draft: boolean;
-	/** A photo is attached. */
-	hasPhoto: boolean;
+	/** How many of the row's campaigns have a photo attached: one at most, but an epic campaign's row
+	 *  counts every campaign of it. */
+	photoCount: number;
 	startDate: number | null;
 	finishDate: number | null;
 	/** null = no outcome recorded (in progress, abandoned, or no campaign log). */
@@ -49,6 +54,11 @@ export interface ListCampaign {
 	soloHands: number;
 	players: ResolvedPlayer[];
 	decks: { id: string; investigatorCode: string; alternateFrontCode: string | null }[];
+	/** An Epic Campaign's row, standing for all of its campaigns: its id and campaigns, first first.
+	 *  The row is named after the epic; its id is its last campaign's, its start the first one's, its
+	 *  outcome, difficulty and player count the last one's, its players and investigators everyone's.
+	 *  Player counts that differ show as a range. */
+	epic?: { id: string; campaigns: { id: string; campaignCode: string }[] };
 }
 
 /** 'cleared' = any win, 'attempted' = lose, 'unknown' = no outcome recorded. */
@@ -86,7 +96,7 @@ export interface ListResult {
 	campaigns: ListCampaign[];
 	totalCount: number;
 	filterOptions: FilterOptions;
-	/** Every matching id across pages, for Export All. */
+	/** Every matching id across pages, for Export All. An Epic Campaign brings all of its campaigns. */
 	filteredIds: string[];
 }
 
@@ -160,18 +170,50 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 	items = filterIn(items, params.draftModes, draftFilterOf);
 	items.sort(SORTS[params.sort] ?? SORTS.date);
 
-	const campaigns = paginate(items, params.page, params.pageSize).map((c): ListCampaign => {
-		const { players, decks } = resolvedParticipants(doc, c);
+	// An Epic Campaign is one row, where its first matching campaign sorts.
+	const rows: CampaignRecord[][] = [];
+	const epicsListed = new Set<string>();
+	for (const c of items) {
+		const epic = epicOf(doc, c.id);
+		if (!epic) rows.push([c]);
+		else if (!epicsListed.has(epic.id)) {
+			epicsListed.add(epic.id);
+			rows.push(epicCampaigns(doc, epic));
+		}
+	}
+
+	const campaigns = paginate(rows, params.page, params.pageSize).map((row): ListCampaign => {
+		const c = row.at(-1)!;
+		const epic = epicOf(doc, c.id);
+		const resolved = row.map((r) => resolvedParticipants(doc, r));
+		const players = [
+			...new Map(resolved.flatMap((r) => r.players).map((p) => [p.playerCode, p])).values()
+		];
+		// An investigator who carries on through an Epic Campaign is shown once.
+		const decks = [
+			...new Map(
+				resolved
+					.flatMap((r) => r.decks)
+					.map((d) => [
+						`${d.investigator.investigatorCode}/${d.investigator.alternateFrontCode ?? ''}`,
+						d
+					])
+			).values()
+		];
+		const counts = row.map(playerCountOf).filter((n) => n != null);
+		const fewest = Math.min(...counts);
+		const most = Math.max(...counts);
 		const { state: outcome, reachedBestWin } = recordClearState(c);
 		return {
 			id: c.id,
-			title: c.title,
+			title: epic?.title ?? c.title,
 			campaignCode: c.campaignCode,
 			difficulty: c.difficulty,
 			playerCount: playerCountOf(c),
-			draft: c.draft,
-			hasPhoto: !!c.photo,
-			startDate: c.startDate,
+			playerCountRange: fewest < most ? { min: fewest, max: most } : null,
+			draft: row.some((r) => r.draft),
+			photoCount: row.filter((r) => !!r.photo).length,
+			startDate: row[0].startDate,
 			finishDate: c.finishDate,
 			outcome,
 			reachedBestWin,
@@ -182,14 +224,22 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 				id: d.id,
 				investigatorCode: d.investigator.investigatorCode,
 				alternateFrontCode: d.investigator.alternateFrontCode
-			}))
+			})),
+			...(epic
+				? {
+						epic: {
+							id: epic.id,
+							campaigns: row.map((r) => ({ id: r.id, campaignCode: r.campaignCode }))
+						}
+					}
+				: {})
 		};
 	});
 
 	return {
 		campaigns,
-		totalCount: items.length,
+		totalCount: rows.length,
 		filterOptions: buildFilterOptions(doc),
-		filteredIds: items.map((c) => c.id)
+		filteredIds: rows.flat().map((c) => c.id)
 	};
 }

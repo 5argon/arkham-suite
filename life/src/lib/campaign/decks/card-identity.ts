@@ -121,7 +121,8 @@ export function canonPlayerCards(): Card[] {
 	));
 }
 
-const isParallelCode = (code: CardCode): boolean => code.startsWith('90');
+/** A parallel investigator's side: their own front or back, a different card from the regular one. */
+export const isParallelCode = (code: CardCode): boolean => code.startsWith('90');
 
 /** Printed in a Chapter 2 product: the 2026 Core Set or an Investigator Deck. Such an investigator
  *  is new even where a Chapter 1 one has the same name, while a novella or promo printing (or a

@@ -1,5 +1,9 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"home_ub_ultimatums": "Ultimatums",
+	"home_ub_boons": "Boons",
+	"home_ub_name": "Name",
+	"home_ub_campaigns": "Campaigns",
 	"home_calendar_undated": "Undated",
 	"home_calendar_empty": "No dated campaigns yet.",
 	"home_cleargrid_empty": "No tracked campaigns to show.",

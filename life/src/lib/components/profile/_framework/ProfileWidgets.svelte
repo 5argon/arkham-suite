@@ -11,7 +11,6 @@
 	import { standaloneKey } from '$lib/campaign/standalones/define';
 	import { unplayedStandaloneStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { parseStandaloneKey } from '$lib/campaign/profile/widgets/standalone/layout';
-	import NonLogPlaceholder from '../_primitives/NonLogPlaceholder.svelte';
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
 	import { jumpToHash } from './widget-anchor';
 	import type { RenderContext } from './widget-renderer';
@@ -100,15 +99,18 @@
 		return played ?? unplayedStandaloneStat(standaloneParsed.catalogue, standaloneParsed.scenario);
 	}
 
-	/** Leaves out a widget whose renderer skips this page and one the profile's settings hide; a
-	 *  split row that loses one half becomes full, an empty one goes. */
+	/** Leaves out a widget whose renderer skips this page, one the profile's settings hide, and in
+	 *  log-only mode one whose every number comes from outside the campaign log; a split row that
+	 *  loses one half becomes full, an empty one goes. */
 	const visibleRows = $derived.by((): ProfileRow[] => {
 		const keep = (slot: WidgetSlot | null): WidgetSlot | null => {
 			if (!slot) return null;
 			if (isHiddenWidget(slot.id, settings)) return null;
 			const def = WIDGET_BY_ID[slot.id];
-			const skip = WIDGET_RENDERERS[slot.id]?.skip;
-			return def && skip?.(context(slot, def)) ? null : slot;
+			if (!def) return slot;
+			const c = context(slot, def);
+			if (def.nonLog === 'full' && c.ctx.logOnly) return null;
+			return WIDGET_RENDERERS[slot.id]?.skip?.(c) ? null : slot;
 		};
 		return rows.flatMap((row): ProfileRow[] => {
 			if (row.kind === 'full') {
@@ -165,7 +167,8 @@
 				achievements,
 				logOnly,
 				config: slot.config ?? {},
-				standalone: standaloneStatOf(modeOnly)
+				standalone: standaloneStatOf(modeOnly),
+				refractions: family ? (shown?.refractionUsage?.[family] ?? []) : []
 			},
 			slice: (list) => (family ? list.filter((x) => x.family === family) : list),
 			pick: (list) => (family ? (list.find((x) => x.family === family) ?? null) : null)
@@ -193,11 +196,7 @@
 					{#if soloScopable}<SoloScopeSwitch />{/if}
 				</div>
 			{/if}
-			{#if def.nonLog === 'full' && c.ctx.logOnly}
-				<NonLogPlaceholder />
-			{:else}
-				<Body {...renderer.props(c)} />
-			{/if}
+			<Body {...renderer.props(c)} />
 		</WidgetFrame>
 	{/if}
 {/snippet}

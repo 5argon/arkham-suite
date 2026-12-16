@@ -15,6 +15,9 @@ export interface CampaignRecord {
 	/** Scenario id → resolution reached: the Extra tab's, else the one the log names
 	 *  ({@link logResolutions}). */
 	scenarioResolutions?: Record<string, string>;
+	/** The Boons the play had, an epic campaign's for each of its campaigns; Refractions among them.
+	 *  The Ultimatums are `recorded.ultimatums`. */
+	boons?: readonly string[];
 	/** From the campaign log alone: each scenario its notes show was played → the first-choice
 	 *  resolutions they allow (one when the log names it, empty when they fit none). */
 	logResolutions?: Record<string, string[]>;

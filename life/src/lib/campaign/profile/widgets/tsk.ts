@@ -167,6 +167,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'specialInteractions'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		split('tskErased', 'tskSideQuests'),
 		split('tskKeysObtained', 'tskKeysBearer'),

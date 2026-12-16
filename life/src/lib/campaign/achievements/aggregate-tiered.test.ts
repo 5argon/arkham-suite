@@ -453,13 +453,18 @@ describe('win, supplies and artifacts', () => {
 		expect(earned('rttfa', 'who_needs_any_of_this_junk', { won: false })).toBe(false);
 	});
 
-	it('Empty Handed: no artifact but the Horror in Clay, crossed off or not', () => {
+	it("Empty Handed: back from R'lyeh with no artifact but the Horror in Clay, crossed off or not", () => {
 		const artifacts = (...ids: string[]) => ({ artifacts_earned: new Set(ids) });
-		expect(earned('tdc', 'empty_handed', {})).toBe(true);
-		expect(earned('tdc', 'empty_handed', { recordedSectionItems: artifacts('clah_horror') })).toBe(
-			true
-		);
-		expect(earned('tdc', 'empty_handed', { recordedSectionItems: artifacts('shard') })).toBe(false);
+		const back = { scenarioResolutions: { the_doom_of_arkham_part_1: 'R1' } };
+		expect(earned('tdc', 'empty_handed', back)).toBe(true);
+		expect(
+			earned('tdc', 'empty_handed', { ...back, recordedSectionItems: artifacts('clah_horror') })
+		).toBe(true);
+		expect(
+			earned('tdc', 'empty_handed', { ...back, recordedSectionItems: artifacts('shard') })
+		).toBe(false);
+		// Not back from R'lyeh yet.
+		expect(earned('tdc', 'empty_handed', { scenarioResolutions: {} })).toBe(false);
 	});
 
 	it('We Have an Understanding is ticked by hand, warning when damage is left on the Harbinger', async () => {

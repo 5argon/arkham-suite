@@ -4,6 +4,7 @@ One page of the official campaign log with a recorded campaign written on it, in
 the sheet's own ink. The page keeps its proportions and fits the height it is given.
 -->
 <script lang="ts">
+	import { TICK_PATH, TICK_TRANSFORM, TICK_VIEWBOX } from './tick';
 	import { ChaosTokenDisplay, getCardImagePath } from '@5argon/arkham-life-ui';
 	import {
 		layoutPhotos,
@@ -62,12 +63,8 @@ the sheet's own ink. The page keeps its proportions and fits the height it is gi
 	>
 		<defs>
 			<!-- The checkmark every ticked box gets, filled in the sheet's ink. -->
-			<symbol id="{uid}-tick" viewBox="0 0 1238 1073">
-				<g transform="matrix(0.946675,0,0,0.946675,-1315.421211,-975.735488)">
-					<path
-						d="M2609.34,1064.16C2634.79,1052.21 2664.6,1075.15 2661.91,1102.33C2657.55,1125.28 2635.86,1136.93 2619.49,1150.67C2451.96,1286.23 2313.35,1453.88 2192.43,1631.45C2100,1771.25 2018.27,1918.41 1952.55,2072.73C1925.9,2126.92 1853.49,2149.69 1800.13,2122.14C1779.58,2112.23 1762.97,2095.44 1751.56,2075.9C1669.71,1939.5 1564.97,1817.56 1446.56,1711.63C1435.8,1702.13 1423.13,1690.83 1424.63,1674.88C1421.28,1647.46 1451.63,1623.44 1477.56,1633C1592.46,1667.12 1699.64,1725.73 1792.49,1801.37C1806.82,1812.78 1819.91,1825.86 1835.44,1835.84C1882.7,1746.64 1940.24,1663.41 1999.98,1582.22C2161.72,1367.85 2367.6,1183.53 2609.34,1064.16Z"
-					/>
-				</g>
+			<symbol id="{uid}-tick" viewBox={TICK_VIEWBOX}>
+				<g transform={TICK_TRANSFORM}><path d={TICK_PATH} /></g>
 			</symbol>
 			<!-- A soft halo behind writing that sits on a dark print. -->
 			{#each glows as glow, i (glow)}

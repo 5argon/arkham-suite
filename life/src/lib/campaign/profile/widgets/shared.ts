@@ -32,7 +32,7 @@ const WHY: Record<string, string> = {
 		'Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).',
 	supplySupportCards: 'Cards that place, move or pool supplies for other assets (Venturer).',
 	assetSupportCards:
-		"Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's \"[[Weapon]] asset\"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).",
+		'Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective\'s Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst\'s "[[Weapon]] asset"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).',
 	eventSupportCards:
 		'Cards that work with other events: bringing one back (Hunter\'s Instinct), playing one from elsewhere (Eidetic Memory), reacting to one being played (Ritual Dagger), or fetching or caring about a kind of event the text names ("[[Insight]] event").',
 	skillSupportCards:
@@ -44,7 +44,7 @@ const WHY: Record<string, string> = {
 	hurtPayoffCards:
 		"Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)) or for each point taken (Blood Will Have Blood), something a soaking asset does when it is defeated (Brother Xavier's damage, Rookie Cop's clue), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit (\"I've had worse…\", Bandages).",
 	forbiddenCards:
-		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. With each deck\'s own taboo setting respected, only by the decks that held it forbidden. Shown only while the taboo list is counted.',
+		"The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. With each deck's own taboo setting respected, only by the decks that held it forbidden. Shown only while the taboo list is counted.",
 	tabooCheaperCards:
 		"The cards the latest taboo list makes cheaper to buy: a negative chain (Flurry of Blows) or losing Exceptional (Flute of the Outer Gods). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.",
 	tabooCostlierCards:
@@ -163,6 +163,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaigns',
 		['campaignDetail'],
 		'campaignDetail'
+	),
+	def(
+		'campaignRefractions',
+		'refractions',
+		m.widget_refractions,
+		'campaigns',
+		['campaignDetail'],
+		'campaignDetail',
+		wide
+	),
+	def(
+		'ultimatumsBoons',
+		'ultimatums-and-boons',
+		m.widget_ultimatums_and_boons,
+		'campaigns',
+		['campaignsHome'],
+		'campaignsHome',
+		wide
 	),
 	def(
 		'campaignsPlayed',
@@ -1610,31 +1628,81 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('charmAssets', 'charm-asset-usage', m.widget_charm_asset_usage, 'cardsAsset'),
 	usage('clothingAssets', 'clothing-asset-usage', m.widget_clothing_asset_usage, 'cardsAsset'),
 	usage('conditionAssets', 'condition-asset-usage', m.widget_condition_asset_usage, 'cardsAsset'),
-	usage('connectionAssets', 'connection-asset-usage', m.widget_connection_asset_usage, 'cardsAsset'),
+	usage(
+		'connectionAssets',
+		'connection-asset-usage',
+		m.widget_connection_asset_usage,
+		'cardsAsset'
+	),
 	usage('criminalAssets', 'criminal-asset-usage', m.widget_criminal_asset_usage, 'cardsAsset'),
-	usage('dreamlandsAssets', 'dreamlands-asset-usage', m.widget_dreamlands_asset_usage, 'cardsAsset'),
+	usage(
+		'dreamlandsAssets',
+		'dreamlands-asset-usage',
+		m.widget_dreamlands_asset_usage,
+		'cardsAsset'
+	),
 	usage('illicitAssets', 'illicit-asset-usage', m.widget_illicit_asset_usage, 'cardsAsset'),
 	usage('itemAssets', 'item-asset-usage', m.widget_item_asset_usage, 'cardsAsset'),
-	usage('miskatonicAssets', 'miskatonic-asset-usage', m.widget_miskatonic_asset_usage, 'cardsAsset'),
+	usage(
+		'miskatonicAssets',
+		'miskatonic-asset-usage',
+		m.widget_miskatonic_asset_usage,
+		'cardsAsset'
+	),
 	usage('occultAssets', 'occult-asset-usage', m.widget_occult_asset_usage, 'cardsAsset'),
 	usage('rangedAssets', 'ranged-asset-usage', m.widget_ranged_asset_usage, 'cardsAsset'),
 	usage('ritualAssets', 'ritual-asset-usage', m.widget_ritual_asset_usage, 'cardsAsset'),
 	usage('scienceAssets', 'science-asset-usage', m.widget_science_asset_usage, 'cardsAsset'),
 	usage('handAssets', 'hand-slot-asset-usage', m.widget_hand_slot_asset_usage, 'cardsAsset'),
-	usage('twoHandedAssets', 'two-handed-slot-asset-usage', m.widget_two_handed_slot_asset_usage, 'cardsAsset'),
+	usage(
+		'twoHandedAssets',
+		'two-handed-slot-asset-usage',
+		m.widget_two_handed_slot_asset_usage,
+		'cardsAsset'
+	),
 	usage('arcaneAssets', 'arcane-slot-asset-usage', m.widget_arcane_slot_asset_usage, 'cardsAsset'),
 	usage('allyAssets', 'ally-slot-asset-usage', m.widget_ally_slot_asset_usage, 'cardsAsset'),
-	usage('accessoryAssets', 'accessory-slot-asset-usage', m.widget_accessory_slot_asset_usage, 'cardsAsset'),
+	usage(
+		'accessoryAssets',
+		'accessory-slot-asset-usage',
+		m.widget_accessory_slot_asset_usage,
+		'cardsAsset'
+	),
 	usage('bodyAssets', 'body-slot-asset-usage', m.widget_body_slot_asset_usage, 'cardsAsset'),
 	usage('footwearAssets', 'footwear-asset-usage', m.widget_footwear_assets, 'cardsAsset'),
 	usage('talentAssets', 'talent-asset-usage', m.widget_talent_asset_usage, 'cardsAsset'),
 	usage('resourceTalents', 'resource-to-stats-talents', m.widget_resource_talents, 'cardsAsset'),
 	usage('composureAssets', 'composure-asset-usage', m.widget_composure_asset_usage, 'cardsAsset'),
-	usage('patronAllies', 'patron-ally-slot-asset-usage', m.widget_patron_ally_slot_asset_usage, 'cardsAsset'),
-	usage('wayfarerAllies', 'wayfarer-ally-slot-asset-usage', m.widget_wayfarer_ally_slot_asset_usage, 'cardsAsset'),
-	usage('witchAllies', 'witch-ally-slot-asset-usage', m.widget_witch_ally_slot_asset_usage, 'cardsAsset'),
-	usage('summonAllies', 'summon-ally-slot-asset-usage', m.widget_summon_ally_slot_asset_usage, 'cardsAsset'),
-	usage('sorcererAllies', 'sorcerer-ally-slot-asset-usage', m.widget_sorcerer_ally_slot_asset_usage, 'cardsAsset'),
+	usage(
+		'patronAllies',
+		'patron-ally-slot-asset-usage',
+		m.widget_patron_ally_slot_asset_usage,
+		'cardsAsset'
+	),
+	usage(
+		'wayfarerAllies',
+		'wayfarer-ally-slot-asset-usage',
+		m.widget_wayfarer_ally_slot_asset_usage,
+		'cardsAsset'
+	),
+	usage(
+		'witchAllies',
+		'witch-ally-slot-asset-usage',
+		m.widget_witch_ally_slot_asset_usage,
+		'cardsAsset'
+	),
+	usage(
+		'summonAllies',
+		'summon-ally-slot-asset-usage',
+		m.widget_summon_ally_slot_asset_usage,
+		'cardsAsset'
+	),
+	usage(
+		'sorcererAllies',
+		'sorcerer-ally-slot-asset-usage',
+		m.widget_sorcerer_ally_slot_asset_usage,
+		'cardsAsset'
+	),
 	ranking('eventsByClass', 'most-used-events-by-class', m.widget_events_by_class, 'cardsEvent'),
 	ranking(
 		'fastEventsByClass',
@@ -1665,7 +1733,12 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('illicitEvents', 'illicit-event-usage', m.widget_illicit_event_usage, 'cardsEvent'),
 	usage('ritualEvents', 'ritual-event-usage', m.widget_ritual_event_usage, 'cardsEvent'),
 	usage('scienceEvents', 'science-event-usage', m.widget_science_event_usage, 'cardsEvent'),
-	usage('dreamlandsEvents', 'dreamlands-event-usage', m.widget_dreamlands_event_usage, 'cardsEvent'),
+	usage(
+		'dreamlandsEvents',
+		'dreamlands-event-usage',
+		m.widget_dreamlands_event_usage,
+		'cardsEvent'
+	),
 	usage('favorEvents', 'favor-event-usage', m.widget_favor_event_usage, 'cardsEvent'),
 	usage('serviceEvents', 'service-event-usage', m.widget_service_event_usage, 'cardsEvent'),
 	usage('fastEvents', 'fast-event-usage', m.widget_fast_events, 'cardsEvent'),
@@ -1750,6 +1823,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'both',
 		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
 		'investigatorsHome'
+	),
+	def(
+		'investigatorEpicCampaignMode',
+		'epic-campaign-mode',
+		m.widget_investigator_epic_campaign_mode,
+		'both',
+		['investigatorDetail'],
+		'investigatorDetail',
+		wide
 	),
 	def(
 		'cardInvestigators',

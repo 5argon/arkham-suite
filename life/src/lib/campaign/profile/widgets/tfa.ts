@@ -93,6 +93,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'specialInteractions'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tfaCompanions'),
 		full('tfaVengeance'),

@@ -7,13 +7,7 @@ difficulty, start and finish, the investigators, the player count, who played, a
 attached photo and the campaign log.
 -->
 <script lang="ts">
-	import {
-		CardSquare,
-		Checkbox,
-		FaIcon,
-		FaIconType,
-		UserDisplay
-	} from '@5argon/arkham-life-ui';
+	import { CardSquare, Checkbox, FaIcon, FaIconType, UserDisplay } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -41,9 +35,11 @@ attached photo and the campaign log.
 	import { campaignName } from '$lib/database/record-names';
 	import * as m from '$lib/paraglide/messages.js';
 	import CampaignLogButton from '$lib/components/campaign/log-sheet/CampaignLogButton.svelte';
+	import EpicLogButton from '$lib/components/campaign/log-sheet/EpicLogButton.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findRecord } from '$lib/database/document';
 	import ArchiveOutcome from './ArchiveOutcome.svelte';
+	import EpicCampaignsModal from './EpicCampaignsModal.svelte';
 	import type { TableSelection } from './ArchiveListView.svelte';
 	import { campaignOutcome } from './record-outcome';
 	import { soloLabel } from './solo-label';
@@ -52,10 +48,20 @@ attached photo and the campaign log.
 
 	const tip = new HoverTipState();
 
-	function clickRow(e: MouseEvent, id: string) {
-		if (sel.selectionMode && clickFlipsTick(e)) sel.toggle(id, !sel.selected.has(id));
+	/** The campaign ids a row stands for: an Epic Campaign's row, all of its campaigns. */
+	const idsOf = (c: ListCampaign): string[] => c.epic?.campaigns.map((x) => x.id) ?? [c.id];
+	const tickedRow = (c: ListCampaign) => idsOf(c).every((id) => sel.selected.has(id));
+	const tickRow = (c: ListCampaign, on: boolean) => idsOf(c).forEach((id) => sel.toggle(id, on));
+
+	function clickRow(e: MouseEvent, c: ListCampaign) {
+		if (sel.selectionMode && clickFlipsTick(e)) tickRow(c, !tickedRow(c));
 	}
 
+	/** The Epic Campaign whose campaigns are listed to open one. */
+	let epicOpen = $state<string | null>(null);
+
+	/** Investigator squares a row shows before "...". */
+	const MAX_INVESTIGATORS = 4;
 	const th = TABLE_HEAD;
 	const cell = TABLE_CELL;
 	const stay = TABLE_STAY;
@@ -72,13 +78,14 @@ attached photo and the campaign log.
 		<th class={th}>{m.archive_table_investigators()}</th>
 		<th class={th}>{m.archive_table_player_count()}</th>
 		<th class={th}>{m.archive_table_players()}</th>
-		<th class="{th} text-center">{m.archive_photo()}</th>
+		<th class="{th} text-center">{m.archive_table_photo()}</th>
 		<th class={th}>{m.archive_table_log()}</th>
 	{/snippet}
 	{#each campaigns as c (c.id)}
-		{@const ticked = sel.selected.has(c.id)}
+		{@const ticked = tickedRow(c)}
 		{@const name = campaignName(c.campaignCode) || m.archive_campaign_unspecified()}
-		{@const style = campaignPaletteStyle(c.campaignCode)}
+		{@const label = c.title || (c.epic ? m.archive_epic_campaign() : name)}
+		{@const style = c.epic ? undefined : campaignPaletteStyle(c.campaignCode)}
 		{@const solo = soloLabel(c.soloType, c.soloHands)}
 		{@const full = databaseStore.doc ? findRecord(databaseStore.doc, c.id) : undefined}
 		<!-- The tick is the keyboard's way to select; this only widens where a pointer can. -->
@@ -88,7 +95,7 @@ attached photo and the campaign log.
 				sel.selectionMode && 'cursor-pointer',
 				sel.selectionMode && ticked && TABLE_ROW_TICKED
 			]}
-			onclick={(e) => clickRow(e, c.id)}
+			onclick={(e) => clickRow(e, c)}
 		>
 			<td
 				class={[
@@ -105,17 +112,33 @@ attached photo and the campaign log.
 							hideLabel
 							label={m.archive_table_select()}
 							checked={ticked}
-							onChange={() => sel.toggle(c.id, !ticked)}
+							onChange={() => tickRow(c, !ticked)}
 						/>
 					{/if}
-					<CampaignBadge campaignCode={c.campaignCode} size="sm" />
+					{#if c.epic}
+						<span
+							class="text-secondary-600 dark:text-secondary-400 flex size-6 shrink-0 items-center justify-center"
+							role="img"
+							aria-label={m.archive_epic_campaign()}
+						>
+							<FaIcon icon={FaIconType.EpicCampaignMode} />
+						</span>
+					{:else}
+						<CampaignBadge campaignCode={c.campaignCode} size="sm" />
+					{/if}
 					{#if sel.selectionMode}
-						<span class="min-w-0 truncate font-semibold">{c.title || name}</span>
+						<span class="min-w-0 truncate font-semibold">{label}</span>
+					{:else if c.epic}
+						<button
+							type="button"
+							class="min-w-0 cursor-pointer truncate text-left font-semibold hover:underline"
+							onclick={() => (epicOpen = c.epic?.id ?? null)}>{label}</button
+						>
 					{:else}
 						<a
 							href="/archive/edit?id={c.id}"
 							class="min-w-0 truncate font-semibold text-inherit no-underline hover:underline"
-							>{c.title || name}</a
+							>{label}</a
 						>
 					{/if}
 					{#if c.draft}
@@ -131,7 +154,15 @@ attached photo and the campaign log.
 					: 'text-primary-500 dark:text-primary-400'}"
 				{style}
 			>
-				{name}
+				{#if c.epic}
+					<span class="flex items-center gap-1">
+						{#each c.epic.campaigns as x (x.id)}
+							<CampaignBadge campaignCode={x.campaignCode} size="sm" />
+						{/each}
+					</span>
+				{:else}
+					{name}
+				{/if}
 			</td>
 			<td class="{cell} text-center">
 				<ArchiveOutcome
@@ -149,16 +180,22 @@ attached photo and the campaign log.
 			<td class="{cell} tabular-nums">{formatFinishDate(c.startDate)}</td>
 			<td class="{cell} tabular-nums">{formatFinishDate(c.finishDate)}</td>
 			<td class={cell}>
-				<span class="flex gap-1">
-					{#each c.decks as deck (deck.id)}
+				<!-- At most 4 squares; "..." stands for the rest, as an epic campaign can have many more. -->
+				<span class="flex items-center gap-1">
+					{#each c.decks.slice(0, MAX_INVESTIGATORS) as deck (deck.id)}
 						<!-- An absent parallel front is often '' rather than null. -->
 						{@const card = cardByCode(deck.alternateFrontCode || deck.investigatorCode)}
 						{#if card}<CardSquare {card} small />{/if}
 					{/each}
+					{#if c.decks.length > MAX_INVESTIGATORS}
+						<span class="text-primary-500 dark:text-primary-400 px-1">...</span>
+					{/if}
 				</span>
 			</td>
 			<td class={cell}>
-				{#if solo}
+				{#if c.playerCountRange}
+					<PlayerCount players={c.playerCountRange.min} upTo={c.playerCountRange.max} {tip} />
+				{:else if solo}
 					{solo}
 				{:else if c.playerCount}
 					<PlayerCount players={c.playerCount} {tip} />
@@ -177,17 +214,28 @@ attached photo and the campaign log.
 				</span>
 			</td>
 			<td class="{cell} text-center">
-				{#if c.hasPhoto}
-					<span role="img" aria-label={m.archive_photo()}>
-						<FaIcon icon={FaIconType.Photo} class="text-primary-500 dark:text-primary-400" />
+				{#if c.photoCount}
+					<!-- An epic campaign's row says how many of its campaigns have one, past the first. -->
+					<span
+						class="text-primary-500 dark:text-primary-400 inline-flex items-center gap-1"
+						role="img"
+						aria-label={c.photoCount > 1
+							? m.archive_photo_count({ count: c.photoCount })
+							: m.archive_table_photo()}
+					>
+						<FaIcon icon={FaIconType.Photo} />
+						{#if c.photoCount > 1}<span class="text-xs tabular-nums">{c.photoCount}</span>{/if}
 					</span>
 				{/if}
 			</td>
 			<td class={cell}>
-				{#if full}<CampaignLogButton record={full} iconOnly />{/if}
+				{#if c.epic}<EpicLogButton epicId={c.epic.id} />
+				{:else if full}<CampaignLogButton record={full} iconOnly />{/if}
 			</td>
 		</tr>
 	{/each}
 </ListTable>
 
 <HoverTip {tip} />
+
+<EpicCampaignsModal epicId={epicOpen} onClose={() => (epicOpen = null)} />

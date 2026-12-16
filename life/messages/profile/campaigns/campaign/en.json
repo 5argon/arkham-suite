@@ -4,12 +4,8 @@
 	"campaign_random_weakness_never": "Never drawn",
 	"campaign_ranked_rank": [
 		{
-			"declarations": [
-				"input n"
-			],
-			"selectors": [
-				"n"
-			],
+			"declarations": ["input n"],
+			"selectors": ["n"],
 			"match": {
 				"n=1": "1st",
 				"n=2": "2nd",
@@ -49,6 +45,12 @@
 	"campaign_scenario_resolutions": "Resolutions",
 	"campaign_scenario_achievements": "Achievements",
 	"campaign_scenario_vp": "Victory Points Highscore",
+	"campaign_scenario_refractions": "Refractions",
+	"campaign_refractions_name": "Name",
+	"campaign_refractions_scenario": "Scenario",
+	"campaign_refractions_campaigns": "Campaigns",
+	"campaign_refractions_outcomes": "Outcomes",
+	"campaign_refractions_outcomes_hint": "Outcome obtained while the Refraction is active",
 	"campaign_scenario_xp": "Experience Highscore",
 	"campaign_scenario_verdict_success": "Success",
 	"campaign_scenario_verdict_failure": "Failure",
@@ -64,13 +66,8 @@
 	"campaign_summary_not_played_yet": "Not played yet.",
 	"campaign_summary_play": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "play",
 				"countPlural=other": "plays"
@@ -79,13 +76,8 @@
 	],
 	"campaign_summary_tier_plays": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} play",
 				"countPlural=other": "{count} plays"
@@ -94,13 +86,8 @@
 	],
 	"campaign_summary_reached_times": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Reached {count} time",
 				"countPlural=other": "Reached {count} times"
@@ -111,13 +98,8 @@
 	"campaign_special_trait": "{trait} trait",
 	"campaign_special_class": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{factions} class",
 				"countPlural=other": "{factions} classes"

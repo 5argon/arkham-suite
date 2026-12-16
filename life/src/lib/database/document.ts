@@ -13,6 +13,7 @@ import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
 import type { ProfileCache } from './profile-cache';
 import { campaignName } from './record-names';
+import { keptRefractions } from '$lib/campaign/records/ultimatums-boons';
 import { generateUniquePlayerCode, normalizePlayerCode } from './player-code';
 
 /** Bumped only on a breaking change to this document's shape. */
@@ -134,6 +135,13 @@ export interface DeckRecord {
 	hand?: number;
 	/** What the campaign did to the investigator, when recorded: trauma and how it took them out. */
 	trauma?: DeckTrauma;
+	/** Epic Campaign Mode: the same investigator as in the campaign before is a new one, not the one
+	 *  carried on. Absent, a deck of the investigator the campaign before had, who survived it, is them
+	 *  carried on. */
+	epicFresh?: true;
+	/** The experience the investigator earned in this campaign, when the deck's versions don't tell
+	 *  all of it (the last scenario's often has no version). Epic Campaign Mode adds it to the total. */
+	experienceEarned?: number;
 }
 
 /**
@@ -212,6 +220,12 @@ export interface CampaignRecord {
 	/** The one photo attached: its id in the browser's attachment store, where the AVIF is kept apart
 	 *  from the document. */
 	photo?: string;
+	/** The Ultimatums picked: kohaku `Ultimatum` ids and the campaign's own ultimatum-type
+	 *  `Refraction` ids. Absent for none. Compile Settings can count Orthodoxy on top. */
+	ultimatums?: string[];
+	/** The Boons picked: kohaku `Boon` ids and the campaign's own boon-type `Refraction` ids. Absent
+	 *  for none. */
+	boons?: string[];
 }
 
 /**
@@ -241,6 +255,28 @@ export interface DatabaseDocument {
 	profileCache?: ProfileCache;
 	/** Links to other people's hosted profiles, kept to open again. */
 	bookmarks: ProfileBookmark[];
+	/** Epic Campaigns, each grouping campaigns of `campaigns`; absent while there is none. */
+	epics?: EpicRecord[];
+}
+
+/**
+ * An Epic Campaign (Epic Campaign Mode): campaigns played one after another as one, the investigators
+ * who survive one carried into the next. Its campaigns stay in `campaigns` like any other; this names
+ * them in order with what they share. It starts with its first campaign and grows one campaign at a
+ * time after its last, so archived campaigns can't be joined into one afterwards.
+ */
+export interface EpicRecord {
+	id: string;
+	/** The name every campaign of it shows; written to each campaign's `title` too. */
+	title: string;
+	/** Its campaigns, the first first. A campaign is in one epic at most. */
+	campaignIds: string[];
+	/** The Ultimatums and Boons the whole epic is played with, as a campaign's. Its campaigns keep
+	 *  none of their own. */
+	ultimatums?: string[];
+	boons?: string[];
+	createdAt: number;
+	updatedAt: number;
 }
 
 /** A link to someone's profile hosted on Google Drive or Dropbox. Only the link is kept: the
@@ -829,12 +865,148 @@ export function settleStandaloneDifficulties(doc: DatabaseDocument): boolean {
 	return changed;
 }
 
-/** Remove a campaign or standalone by id. */
+/** Remove a campaign or standalone by id; an Epic Campaign left without campaigns goes too. */
 export function removeRecord(doc: DatabaseDocument, id: string): void {
 	const before = doc.campaigns.length + doc.standalones.length;
 	doc.campaigns = doc.campaigns.filter((c) => c.id !== id);
 	doc.standalones = doc.standalones.filter((s) => s.id !== id);
-	if (doc.campaigns.length + doc.standalones.length !== before) touch(doc);
+	if (doc.campaigns.length + doc.standalones.length !== before) {
+		settleEpics(doc);
+		touch(doc);
+	}
+}
+
+// ─── Epic Campaigns ──────────────────────────────────────────────────────────
+
+/** The Epic Campaign a campaign is in. */
+export function epicOf(doc: DatabaseDocument, campaignId: string): EpicRecord | undefined {
+	return doc.epics?.find((e) => e.campaignIds.includes(campaignId));
+}
+
+/** An Epic Campaign's campaigns that are still there, in order. */
+export function epicCampaigns(doc: DatabaseDocument, epic: EpicRecord): CampaignRecord[] {
+	return epic.campaignIds.flatMap((id) => doc.campaigns.find((c) => c.id === id) ?? []);
+}
+
+/** Keep the Epic Campaigns in step with the campaigns: each names only campaigns still there, a
+ *  campaign in one at most, and one with no campaign left goes. Its Refractions are only those its
+ *  campaigns offer, in their order. Returns whether any changed. */
+export function settleEpics(doc: DatabaseDocument): boolean {
+	if (!doc.epics) return false;
+	let changed = false;
+	const ids = new Set(doc.campaigns.map((c) => c.id));
+	const taken = new Set<string>();
+	for (const epic of doc.epics) {
+		const kept = epic.campaignIds.filter((id) => ids.has(id) && !taken.has(id));
+		kept.forEach((id) => taken.add(id));
+		if (kept.length !== epic.campaignIds.length) {
+			epic.campaignIds = kept;
+			changed = true;
+		}
+	}
+	const left = doc.epics.filter((e) => e.campaignIds.length > 0);
+	if (left.length !== doc.epics.length) changed = true;
+	for (const epic of left) {
+		const kept = keptRefractions(
+			epic,
+			epicCampaigns(doc, epic).map((c) => c.campaignCode)
+		);
+		if (
+			JSON.stringify(kept.ultimatums ?? []) !== JSON.stringify(epic.ultimatums ?? []) ||
+			JSON.stringify(kept.boons ?? []) !== JSON.stringify(epic.boons ?? [])
+		) {
+			writeUltimatumsBoons(epic, { ultimatums: kept.ultimatums ?? [], boons: kept.boons ?? [] });
+			changed = true;
+		}
+	}
+	if (left.length) doc.epics = left;
+	else delete doc.epics;
+	return changed;
+}
+
+/** Start an Epic Campaign with its first campaign. */
+export function createEpic(
+	doc: DatabaseDocument,
+	input: { campaignCode: string; title: string }
+): CampaignRecord {
+	const campaign = createCampaign(doc, input);
+	const ts = campaign.createdAt;
+	// Push through `doc.epics` read back, not `??=`'s value: in the browser the document is a
+	// reactive proxy, and `??=` would hand back the plain array, not the one stored.
+	if (!doc.epics) doc.epics = [];
+	doc.epics.push({
+		id: crypto.randomUUID(),
+		title: input.title,
+		campaignIds: [campaign.id],
+		createdAt: ts,
+		updatedAt: ts
+	});
+	return campaign;
+}
+
+/** The next campaign of an Epic Campaign, after its last: the same name, players, player count and
+ *  difficulty to start. */
+export function addEpicCampaign(
+	doc: DatabaseDocument,
+	epicId: string,
+	campaignCode: string
+): CampaignRecord | undefined {
+	const epic = doc.epics?.find((e) => e.id === epicId);
+	const last = epic && epicCampaigns(doc, epic).at(-1);
+	if (!epic || !last) return undefined;
+	const campaign = createCampaign(doc, {
+		campaignCode,
+		title: epic.title,
+		difficulty: last.difficulty
+	});
+	campaign.participants = last.participants.map((p) => ({ ...p }));
+	campaign.playerCount = last.playerCount;
+	if (last.multiHanded) campaign.multiHanded = true;
+	epic.campaignIds.push(campaign.id);
+	epic.updatedAt = campaign.createdAt;
+	return campaign;
+}
+
+/** Rename an Epic Campaign, and each of its campaigns with it. */
+export function renameEpic(doc: DatabaseDocument, epicId: string, title: string): void {
+	const epic = doc.epics?.find((e) => e.id === epicId);
+	if (!epic) return;
+	epic.title = title;
+	for (const c of epicCampaigns(doc, epic)) {
+		c.title = title;
+		c.updatedAt = now();
+	}
+	epic.updatedAt = now();
+	touch(doc);
+}
+
+/** The Ultimatums and Boons a whole Epic Campaign is played with. */
+export function setEpicUltimatumsBoons(
+	doc: DatabaseDocument,
+	epicId: string,
+	picked: { ultimatums: string[]; boons: string[] }
+): void {
+	const epic = doc.epics?.find((e) => e.id === epicId);
+	if (!epic) return;
+	writeUltimatumsBoons(epic, picked);
+	epic.updatedAt = now();
+	touch(doc);
+}
+
+/** A deck of an Epic Campaign's campaign that is the same investigator as the campaign before, as a
+ *  new one (`fresh`) or as the one carried on. */
+export function setDeckEpicFresh(
+	doc: DatabaseDocument,
+	recordId: string,
+	deckId: string,
+	fresh: boolean
+): void {
+	editRecord(doc, recordId, (c) => {
+		const d = c.decks.find((x) => x.id === deckId);
+		if (!d) return false;
+		if (fresh) d.epicFresh = true;
+		else delete d.epicFresh;
+	});
 }
 
 const GENERAL_FIELDS = [
@@ -863,8 +1035,9 @@ export function updateRecordGeneral(
 }
 
 /**
- * Switch a record to another campaign. Its logs, linked log and manual ticks no longer apply, and
- * a title still at the old campaign's default follows the new campaign.
+ * Switch a record to another campaign. Its logs, linked log, manual ticks and the old campaign's own
+ * Ultimatums and Boons no longer apply, and a title still at the old campaign's default follows the
+ * new campaign.
  */
 export function changeCampaignCode(doc: DatabaseDocument, id: string, campaignCode: string): void {
 	editRecord(doc, id, (c) => {
@@ -877,6 +1050,9 @@ export function changeCampaignCode(doc: DatabaseDocument, id: string, campaignCo
 		delete c.fullLog;
 		c.manualAchievements = [];
 		delete c.achievementTrackers;
+		// Another campaign's own Ultimatums and Boons don't apply to this one.
+		const kept = keptRefractions(c, [campaignCode]);
+		writeUltimatumsBoons(c, { ultimatums: kept.ultimatums ?? [], boons: kept.boons ?? [] });
 	});
 }
 
@@ -1136,6 +1312,22 @@ export function assignDeckHand(
 }
 
 /** Records a deck's trauma and end; trauma that holds nothing clears it. */
+/** The experience a deck's investigator earned in its campaign, or with null, what its versions tell. */
+export function setDeckExperienceEarned(
+	doc: DatabaseDocument,
+	recordId: string,
+	deckId: string,
+	experience: number | null
+): void {
+	editRecord(doc, recordId, (c) => {
+		const d = c.decks.find((x) => x.id === deckId);
+		if (!d) return false;
+		if (experience !== null && Number.isFinite(experience) && experience >= 0)
+			d.experienceEarned = Math.floor(experience);
+		else delete d.experienceEarned;
+	});
+}
+
 export function setDeckTrauma(
 	doc: DatabaseDocument,
 	recordId: string,
@@ -1350,6 +1542,26 @@ export function setRecordPhoto(
 			return previous ?? null;
 		}) ?? undefined
 	);
+}
+
+/** Write the Ultimatums and Boons picked, leaving out a kind with none. */
+function writeUltimatumsBoons(
+	holder: { ultimatums?: string[]; boons?: string[] },
+	picked: { ultimatums: string[]; boons: string[] }
+): void {
+	if (picked.ultimatums.length) holder.ultimatums = [...picked.ultimatums];
+	else delete holder.ultimatums;
+	if (picked.boons.length) holder.boons = [...picked.boons];
+	else delete holder.boons;
+}
+
+/** The Ultimatums and Boons a record was played with. */
+export function setRecordUltimatumsBoons(
+	doc: DatabaseDocument,
+	id: string,
+	picked: { ultimatums: string[]; boons: string[] }
+): void {
+	editRecord(doc, id, (c) => writeUltimatumsBoons(c, picked));
 }
 
 /** Validate a stored/opened value as a current-format document. Throws a `DatabaseError` for

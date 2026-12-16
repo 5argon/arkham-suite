@@ -20,8 +20,9 @@
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
-	/** Cthulhu (Ancient Evil), the enemy of The Doom of Arkham: Part II. */
-	const CTHULHU_CODE = '11701';
+	/** Horror in Clay, the Artifact The Doom of Arkham: Part I can give, as the other dive sites show
+	 *  theirs. */
+	const HORROR_IN_CLAY_CODE = '11688';
 	/** The achievements for finishing or winning the campaign. */
 	const ENDING_ACHIEVEMENTS = ['one_first_last_job', 'expertise'];
 
@@ -53,7 +54,7 @@
 	{ctx}
 	achievements={ENDING_ACHIEVEMENTS}
 	showPlays
-	headerCards={[{ code: CTHULHU_CODE, tone: 'danger', objectTop: true }]}
+	headerCards={[{ code: HORROR_IN_CLAY_CODE, objectTop: true }]}
 	empty={hasData ? null : m.campaign_tdc_doom_empty()}
 >
 	{#snippet stats()}

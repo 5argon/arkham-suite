@@ -1,7 +1,7 @@
 <!--
 @component
 The General tab: title, difficulty, dates, draft, profile visibility, the photo, a standalone's
-Standalone Mode Instructions, and the final chaos bag. Every field saves as it changes.
+Standalone Mode Instructions, the Ultimatums and Boons played with, and the final chaos bag. Every field saves as it changes.
 -->
 <script lang="ts">
 	import {
@@ -11,6 +11,8 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		SectionSeparator,
 		TextInput
 	} from '@5argon/arkham-life-ui';
+	import { epicOf } from '$lib/database/document';
+	import { campaignBefore, easierThanBefore } from '$lib/campaign/epic/epic';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
 	import { DIFFICULTY_ORDER, difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -28,6 +30,7 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		StandalonePicks
 	} from '$lib/campaign/standalones/standalone-setup';
 	import PhotoSection from './sections/PhotoSection.svelte';
+	import UltimatumsBoonsSection from './sections/UltimatumsBoonsSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
 
 	interface Props {
@@ -72,6 +75,17 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 	const update = (fields: RecordGeneralFields) =>
 		databaseStore.updateRecordGeneral(record.id, fields);
 
+	/** The Epic Campaign it is in: its name and Ultimatums and Boons are the epic's. */
+	const epic = $derived(
+		!isStandalone && databaseStore.doc ? epicOf(databaseStore.doc, record.id) : undefined
+	);
+	/** The campaign before it in the epic, when it is played easier than that one. */
+	const easierThan = $derived(
+		epic && databaseStore.doc && easierThanBefore(databaseStore.doc, record)
+			? campaignBefore(databaseStore.doc, record)
+			: null
+	);
+
 	const difficultyChoices = $derived(
 		DIFFICULTY_ORDER.filter((d) => !difficultyOptions?.length || difficultyOptions.includes(d)).map(
 			(d) => ({ value: d as Difficulty, label: difficultyLabel(d) })
@@ -84,11 +98,21 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 </script>
 
 <div class="mt-4 max-w-xl space-y-4">
-	<TextInput
-		label={isStandalone ? m.archive_standalone_title() : m.archive_campaign_name()}
-		value={record.title}
-		oninput={(title) => update({ title })}
-	/>
+	<!-- An epic campaign's name is every one of its campaigns' name; the asterisk says so. -->
+	{#if epic}
+		<TextInput
+			label={m.archive_campaign_name()}
+			labelNote={m.archive_epic_shared()}
+			value={epic.title}
+			oninput={(title) => databaseStore.renameEpic(epic.id, title)}
+		/>
+	{:else}
+		<TextInput
+			label={isStandalone ? m.archive_standalone_title() : m.archive_campaign_name()}
+			value={record.title}
+			oninput={(title) => update({ title })}
+		/>
+	{/if}
 
 	{#if difficultyChoices.length <= 1}
 		<div>
@@ -110,6 +134,12 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 			helpHref="/guides/archive/editing#difficulty"
 			choices={difficultyChoices}
 		/>
+	{/if}
+
+	{#if easierThan}
+		<p class="text-sm text-amber-700 dark:text-amber-300">
+			⚠ {m.archive_epic_easier({ difficulty: difficultyLabel(easierThan.difficulty) })}
+		</p>
 	{/if}
 
 	<DateField
@@ -154,11 +184,6 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		choices={displayChoices}
 	/>
 
-	<div class="space-y-3">
-		<SectionSeparator title={m.archive_photo()} />
-		<PhotoSection {record} />
-	</div>
-
 	{#if instructions || (standaloneChoices.length && onPick)}
 		<div class="space-y-3">
 			<SectionSeparator title={m.archive_standalone_mode()} />
@@ -187,4 +212,14 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 			/>
 		</div>
 	{/if}
+
+	<div class="space-y-3">
+		<SectionSeparator title={m.archive_photo()} />
+		<PhotoSection {record} />
+	</div>
+
+	<div class="space-y-3">
+		<SectionSeparator title={m.archive_ultimatums_and_boons()} />
+		<UltimatumsBoonsSection {record} {epic} />
+	</div>
 </div>

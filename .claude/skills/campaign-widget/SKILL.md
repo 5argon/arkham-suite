@@ -161,7 +161,6 @@ Use them instead of writing the colour classes again.
 | An investigator's square portrait in their class colour | `InvestigatorPortrait` | `code`, `href`, `size`, `dim`, `badge`, `marked` (a corner dot). |
 | A card class's colours | `classTone(cls)` | `{fill, text, border, tint, stripe}` class strings; never build a class name from a string. |
 | A tooltip no primitive covers | `HoverTipState` + `HoverTip` | `tip.show(title, detail \| detail[], e)`, `onmouseleave={tip.hide}`, then `<HoverTip {tip} />` once. |
-| The log-only placeholder | `NonLogPlaceholder` | Rendered by the framework for `nonLog: 'full'` widgets. |
 | A passport's corner figure | `CornerStat` (campaigns/campaign/) | Used by `ScenarioInfo` and `TskScenarioInfo`. |
 | A plain count's tile hover | `countDetail` (campaigns/campaign/tile-detail.ts) | Wraps `tallyDetail` for bare numbers. |
 | Version rows for `ScenarioVersionTable` | `hasVersionTable`, `versionRows` (campaigns/campaign/version-table.ts) | |
@@ -289,7 +288,7 @@ the widgets a page can hold (`profile-widgets.test.ts`). The frame and the jump 
 ## Log-only mode
 
 Every widget definition declares `nonLog` when it needs data beyond the campaign log (Extra-tab
-inputs or decks): `'full'` makes the framework render a placeholder in log-only mode; `'partial'`
+inputs or decks): `'full'` makes the framework leave the widget off the page in log-only mode; `'partial'`
 means the widget hides its non-log parts when `ctx.logOnly` (e.g. `nonLog` stat groups). Audited
 campaigns are listed in `profile-widgets.test.ts`.
 

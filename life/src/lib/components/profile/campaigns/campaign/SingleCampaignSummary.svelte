@@ -2,15 +2,14 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
-	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { endingsInOrder } from '$lib/campaign/outcomes/ending-numbers';
 	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 
-	import {
-		ENDING_KIND_ORDER,
-		type WinLossRecord,
-		type ClearGridRow,
-		type CampaignEndings
+	import type {
+		WinLossRecord,
+		ClearGridRow,
+		CampaignEndings
 	} from '$lib/campaign/outcomes/clear-status';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -85,18 +84,7 @@
 	const atTier = (label: string, t: string) => `${difficultyLabel(t)}: ${label}`;
 
 	const outcomes = profileOutcomes();
-	const numberOf = (key: string) =>
-		(endings && endingNumber(endings.family, key)) ?? Number.MAX_SAFE_INTEGER;
-	const sortedEndings = $derived(
-		(endings?.endings ?? [])
-			// An ending the log alone can't establish (DWL's Act-4 R2) would look unreachable.
-			.filter((e) => !(logOnly && e.nonLog))
-			.sort((a, b) =>
-				outcomes.campaign
-					? ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
-					: numberOf(a.key) - numberOf(b.key)
-			)
-	);
+	const sortedEndings = $derived(endingsInOrder(endings, { byKind: outcomes.campaign, logOnly }));
 	const reachDetail = (n: number): string =>
 		n > 0 ? m.campaign_summary_reached_times({ count: n }) : m.campaign_summary_not_reached();
 

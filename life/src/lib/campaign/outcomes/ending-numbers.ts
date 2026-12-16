@@ -6,7 +6,7 @@
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { RT_PAIRS } from '../records/campaign-family';
-import { endingKinds } from './clear-status';
+import { ENDING_KIND_ORDER, endingKinds, type CampaignEndings, type Ending } from './clear-status';
 
 const numbersByFamily = new Map<string, ReadonlyMap<string, number>>();
 
@@ -44,3 +44,21 @@ export function endingNumbers(campaignCode: string): ReadonlyMap<string, number>
 /** An ending's number in its campaign; null for a key that is no ending of it. */
 export const endingNumber = (campaignCode: string, key: string): number | null =>
 	endingNumbers(campaignCode).get(key) ?? null;
+
+/** A campaign's endings as the profile lists them: best kind first while it shows campaign outcomes,
+ *  else in book order. Under log-only, an ending only the Extra tab can establish (DWL's Act-4 R2)
+ *  is left out, as it would look unreachable. */
+export function endingsInOrder(
+	endings: CampaignEndings | null,
+	{ byKind, logOnly }: { byKind: boolean; logOnly: boolean }
+): Ending[] {
+	if (!endings) return [];
+	const numberOf = (key: string) => endingNumber(endings.family, key) ?? Number.MAX_SAFE_INTEGER;
+	return endings.endings
+		.filter((e) => !(logOnly && e.nonLog))
+		.sort((a, b) =>
+			byKind
+				? ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
+				: numberOf(a.key) - numberOf(b.key)
+		);
+}

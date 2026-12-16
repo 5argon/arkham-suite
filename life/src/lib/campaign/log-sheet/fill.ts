@@ -203,6 +203,8 @@ export function fillSheet(
 	options: {
 		/** Paste a photo of each killed or insane investigator instead of writing their name. */
 		killedAndInsanePhotos?: boolean;
+		/** What Epic Campaign Mode writes, put at the top of the Campaign Notes (`epicLogLines`). */
+		epicLines?: readonly string[];
 	} = {}
 ): Map<string, SlotValue> {
 	const out = new Map<string, SlotValue>();
@@ -300,9 +302,22 @@ export function fillSheet(
 		// A name printed on the sheet with a box beside it is ticked once recorded.
 		for (const e of written) out.set(`item.${e.key}`, { kind: 'tick' });
 	}
+	if (options.epicLines?.length) {
+		const notes = out.get(CAMPAIGN_NOTES);
+		out.set(CAMPAIGN_NOTES, {
+			kind: 'lines',
+			lines: [
+				...options.epicLines.map((text) => ({ text })),
+				...(notes?.kind === 'lines' ? notes.lines : [])
+			]
+		});
+	}
 	fillCampaignParts(out, record, log, logs);
 	return out;
 }
+
+/** Every sheet's Campaign Notes area; it flows on into `.2` where the sheet has one. */
+const CAMPAIGN_NOTES = 'section.campaign_notes';
 
 /** What only some sheets have: keys and city codes, supplies, task boxes, the expedition team, seals,
  *  and the chaos bag. */

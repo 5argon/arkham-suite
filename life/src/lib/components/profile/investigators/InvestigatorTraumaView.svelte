@@ -1,4 +1,4 @@
-<!-- @component The physical and mental trauma campaigns left the investigators with. Nearly every deck takes some, so the counts open nothing. -->
+<!-- @component The physical and mental trauma campaigns left the investigators with, zeros included. Nearly every deck takes some, so the counts open nothing. -->
 <script lang="ts">
 	import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 	import { StatNumbers, type StatGroup } from '$lib/components/profile/_primitives';
@@ -19,10 +19,11 @@
 				stats: [
 					{ label: m.investigators_trauma_physical(), value: sum('physical'), trauma: 'physical' },
 					{ label: m.investigators_trauma_mental(), value: sum('mental'), trauma: 'mental' }
-				]
+				],
+				keepEmpty: true
 			}
 		];
 	});
 </script>
 
-<StatNumbers {rows} empty={m.investigators_trauma_empty()} />
+<StatNumbers {rows} />

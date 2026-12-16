@@ -171,6 +171,9 @@ function payload(): ProfilePayload {
 		standaloneModeOnlyBespoke: {},
 		logSheets: {},
 		rewards: [],
+		epicCampaignRuns: [],
+		ultimatumBoonUsage: [],
+		refractionUsage: {},
 		campaignBespoke: {
 			eoe: {
 				family: 'eoe',

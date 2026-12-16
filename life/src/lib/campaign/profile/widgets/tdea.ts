@@ -53,6 +53,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'specialInteractions'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tdeaPlayMode'),
 		split('tdeaBeyondGates', 'tdeaBlackCatInterlude'),

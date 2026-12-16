@@ -27,6 +27,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'resolutionCoverage'),
+		full('campaignRefractions'),
 		full('scenarioXp'),
 		split('cobRiverOfBlood', 'cobNewHorizons'),
 		full('cobBloodMoney'),

@@ -8,10 +8,14 @@ import {
 } from './campaign-share';
 import {
 	addDeck,
+	addEpicCampaign,
 	addParticipant,
 	addPlayer,
 	createCampaign,
+	createEpic,
 	createStandalone,
+	epicCampaigns,
+	epicOf,
 	resolveParticipant,
 	updatePlayer
 } from './document';
@@ -47,7 +51,7 @@ function databaseA() {
 	};
 }
 
-const read = (json: string) => readCampaignShare(JSON.parse(json));
+const read = (json: string) => readCampaignShare(JSON.parse(json)).records;
 
 describe('the .ahlifecam file', () => {
 	it('holds several records, campaigns and standalones alike, under fresh ids on reading', () => {
@@ -126,5 +130,33 @@ describe('importing', () => {
 		const out = remapRecord(docD, camp, { [a.bCode]: CASS });
 		expect(out.participants.find((p) => p.playerCode === CASS)).toMatchObject({ name: 'Cass' });
 		expect(out.decks.map((d) => d.ownerCode)).toEqual([CASS, CASS]);
+	});
+
+	it('carries a whole Epic Campaign, named by the fresh ids, even when one campaign is asked for', () => {
+		const a = databaseA();
+		const first = createEpic(a.doc, { campaignCode: 'the_dunwich_legacy', title: 'Long' });
+		const epic = epicOf(a.doc, first.id)!;
+		const second = addEpicCampaign(a.doc, epic.id, 'the_path_to_carcosa')!;
+		const share = readCampaignShare(JSON.parse(serializeCampaignShare(a.doc, [second.id])!));
+		expect(share.records.map((r) => r.campaignCode)).toEqual([
+			'the_dunwich_legacy',
+			'the_path_to_carcosa'
+		]);
+		expect(share.epics).toHaveLength(1);
+		expect(share.epics[0].id).not.toBe(epic.id);
+		expect(share.epics[0].campaignIds).toEqual(share.records.map((r) => r.id));
+
+		const docD = databaseWithPlayer({ name: 'Dana' });
+		const counts = insertSharedRecords(docD, share.records.slice(0, 1), share.epics);
+		expect(counts.campaigns).toBe(1);
+		const imported = epicCampaigns(docD, docD.epics![0]);
+		expect(imported.map((r) => r.id)).toEqual([share.records[0].id]);
+	});
+
+	it('keeps campaigns apart from any Epic Campaign as they were', () => {
+		const a = databaseA();
+		const share = readCampaignShare(JSON.parse(serializeCampaignShare(a.doc, [a.campaignId])!));
+		expect(share.epics).toEqual([]);
+		expect(JSON.parse(serializeCampaignShare(a.doc, [a.campaignId])!).epics).toBeUndefined();
 	});
 });

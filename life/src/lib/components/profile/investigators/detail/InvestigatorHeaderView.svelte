@@ -3,12 +3,13 @@
 	import {
 		CardMagnifiedModal,
 		HealthSanity,
+		ImageIconClass,
 		ImageIconCommit,
 		getCardBackImagePath,
 		getCardImagePath
 	} from '@5argon/arkham-life-ui';
 	import { ArkhamIcon } from '@5argon/arkham-icon';
-	import type { ArkhamInlineIcon, Card } from '@5argon/arkham-kohaku';
+	import { CardClass, type ArkhamInlineIcon, type Card } from '@5argon/arkham-kohaku';
 	import { investigatorClass, investigatorName } from '$lib/campaign/decks/card-identity';
 	import { DOMINANT_SKILL, WEAK_SKILL } from '$lib/campaign/decks/investigator-views';
 	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
@@ -68,7 +69,12 @@
 			<div class="flex min-w-0 flex-1 flex-col gap-4">
 				<div class="flex flex-col items-center gap-1 text-center">
 					<p class="{classTone(cls).text} flex items-center gap-2 text-2xl leading-tight font-bold">
-						<span class="flex text-xl"><ArkhamIcon icon={`[${cls}]` as ArkhamInlineIcon} /></span>
+						<!-- The coloured class graphic; Neutral has none, so it keeps its glyph. -->
+						{#if cls === CardClass.Neutral}
+							<span class="flex text-xl"><ArkhamIcon icon={`[${cls}]` as ArkhamInlineIcon} /></span>
+						{:else}
+							<ImageIconClass cardClass={cls as CardClass} size="lg" />
+						{/if}
 						{investigatorName(card.code)}
 					</p>
 					{#if card.subname}

@@ -7,6 +7,7 @@ is checked and how it is tracked. A tally or a campaign-wide rule not earned yet
 while the campaign is played: a count, or whether the rule is being attempted or failed.
 -->
 <script lang="ts">
+	import AutoCheck from './AutoCheck.svelte';
 	import { safeMarkup } from '$lib/profile/markup';
 	import type { AchievementProgress, ResolvedAchievement } from '@5argon/arkham-campaign-data';
 	import {
@@ -69,6 +70,15 @@ while the campaign is played: a count, or whether the rule is being attempted or
 				: FaIconType.AchievementManual
 	);
 	let conditionsOpen = $state(false);
+
+	/** A log entry's blank (`#name#`) as a dimmed word in a darker box, so it reads as the part the
+	 *  log fills in. Runs after `safeMarkup`; the word is letters and underscores only. */
+	const withPlaceholders = (html: string) =>
+		html.replace(
+			/#([A-Za-z_]+)#/g,
+			(_, word: string) =>
+				`<span class="rounded bg-black/10 px-1 text-primary-500 dark:bg-black/30 dark:text-primary-400">${word.replace(/_/g, ' ')}</span>`
+		);
 
 	const listItems = $derived.by(() => {
 		if (!isList || !def.items) return [];
@@ -151,11 +161,7 @@ while the campaign is played: a count, or whether the rule is being attempted or
 								onChange={() => onToggle(it.id, !manual.has(key(it.id)))}
 							/>
 						{:else}
-							<span
-								class={itemEarned ? 'text-secondary-500' : 'text-primary-300 dark:text-primary-600'}
-							>
-								<FaIcon icon={FaIconType.CheckBox} />
-							</span>
+							<AutoCheck checked={itemEarned} />
 							<span class="text-primary-700 dark:text-primary-300" class:opacity-50={!itemEarned}
 								>{it.label}</span
 							>
@@ -166,13 +172,15 @@ while the campaign is played: a count, or whether the rule is being attempted or
 		{:else}
 			<div class="mt-1.5">
 				{#if autoEarned}
-					<span class="text-secondary-600 inline-flex items-center gap-1.5 text-xs">
-						<FaIcon icon={FaIconType.CheckBox} />
+					<span
+						class="text-secondary-700 dark:text-secondary-300 inline-flex items-center gap-1.5 text-xs font-semibold"
+					>
+						<AutoCheck checked />
 						{m.archive_ach_earned_auto()}
 					</span>
 				{:else if scope === 'log'}
 					<span class="text-primary-500 inline-flex items-center gap-1.5 text-xs">
-						<FaIcon icon={FaIconType.CheckBox} />
+						<AutoCheck checked={false} />
 						{m.archive_ach_not_earned()}
 					</span>
 				{:else}
@@ -208,6 +216,7 @@ while the campaign is played: a count, or whether the rule is being attempted or
 				{:else}
 					<RadioButtons
 						label={m.archive_ach_rule()}
+						hideLabel
 						selectedValue={typeof tracker === 'string' ? tracker : 'none'}
 						choices={[
 							{ value: 'none', label: m.archive_ach_rule_none() },
@@ -232,7 +241,7 @@ while the campaign is played: a count, or whether the rule is being attempted or
 		{#if conditions.length}
 			<ul class="text-primary-800 dark:text-primary-200 list-disc space-y-1 pl-5">
 				{#each conditions as c, i (i)}
-					<li>{@html safeMarkup(c)}</li>
+					<li>{@html withPlaceholders(safeMarkup(c))}</li>
 				{/each}
 			</ul>
 		{:else}

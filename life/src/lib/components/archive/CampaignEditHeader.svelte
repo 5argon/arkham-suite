@@ -69,7 +69,7 @@ on the right.
 		</div>
 
 		{#if actions}
-			<div class="ml-auto flex shrink-0 flex-wrap justify-end gap-2">
+			<div class="ml-auto flex max-w-full shrink-0 flex-wrap justify-end gap-2">
 				{@render actions()}
 			</div>
 		{/if}

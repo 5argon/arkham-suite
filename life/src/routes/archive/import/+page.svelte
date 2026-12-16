@@ -17,6 +17,7 @@
 	import {
 		readCampaignShare,
 		remapRecord,
+		withWholeEpics,
 		type ParticipantMapping
 	} from '$lib/database/campaign-share';
 	import { cardByCode } from '$lib/card-data';
@@ -32,7 +33,8 @@
 		pastGuests,
 		type CampaignParticipant,
 		type CampaignRecord,
-		type DatabaseDocument
+		type DatabaseDocument,
+		type EpicRecord
 	} from '$lib/database/document';
 	import { errorMessage } from '$lib/database/error-message';
 	import { readDataFile } from '$lib/database/file-format';
@@ -62,8 +64,10 @@
 
 	let error = $state<string | null>(null);
 	let busy = $state(false);
-	/** The file read, its records under fresh ids. */
-	let file = $state.raw<{ name: string; records: CampaignRecord[] } | null>(null);
+	/** The file read, its records under fresh ids, and their Epic Campaigns. */
+	let file = $state.raw<{ name: string; records: CampaignRecord[]; epics: EpicRecord[] } | null>(
+		null
+	);
 	let ticked = $state(new Set<string>());
 	/** Where each player of the file goes, in every record. */
 	let overview = $state<ParticipantMapping>({});
@@ -74,8 +78,8 @@
 		error = null;
 		busy = true;
 		try {
-			const records = readCampaignShare(await readDataFile(picked));
-			file = { name: picked.name, records };
+			const { records, epics } = readCampaignShare(await readDataFile(picked));
+			file = { name: picked.name, records, epics };
 			ticked = new Set(records.map((r) => r.id));
 			overview = {};
 			own = {};
@@ -86,11 +90,21 @@
 		}
 	}
 
+	/** Tick or untick a record, and the rest of its Epic Campaign with it. */
 	function toggle(id: string) {
 		const next = new Set(ticked);
-		if (next.has(id)) next.delete(id);
-		else next.add(id);
+		const on = !next.has(id);
+		for (const x of withWholeEpics(file?.epics, [id])) {
+			if (on) next.add(x);
+			else next.delete(x);
+		}
 		ticked = next;
+	}
+
+	/** Where a record stands in its Epic Campaign. */
+	function epicPlace(id: string): { n: number; count: number } | undefined {
+		const epic = file?.epics.find((e) => e.campaignIds.includes(id));
+		return epic && { n: epic.campaignIds.indexOf(id) + 1, count: epic.campaignIds.length };
 	}
 
 	const players = $derived(file ? filePlayers(file.records) : []);
@@ -146,7 +160,7 @@
 	function finish(records: CampaignRecord[], replaced: Set<string>) {
 		pending = null;
 		try {
-			const counts = databaseStore.importSharedRecords(records, [...replaced]);
+			const counts = databaseStore.importSharedRecords(records, [...replaced], file?.epics);
 			if (!counts) return;
 			const parts = [
 				counts.campaigns ? m.archive_imported_campaigns({ count: counts.campaigns }) : '',
@@ -257,6 +271,7 @@
 							{doc}
 							{record}
 							{guests}
+							epic={epicPlace(record.id)}
 							ticked={ticked.has(record.id)}
 							onToggle={() => toggle(record.id)}
 							mapping={recordMapping(overview, own[record.id])}

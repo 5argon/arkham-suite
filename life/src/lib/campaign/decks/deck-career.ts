@@ -144,6 +144,13 @@ export function deckChainXp(versions: DeckVersionSlots[]): number {
 	return chainXp(sorted, sorted.map(canonSlots));
 }
 
+/** The XP a deck chain had earned by its latest version, as the profile counts it. */
+export function deckEarnedXp(versions: DeckVersionSlots[]): number {
+	const sorted = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
+	if (!sorted.length) return 0;
+	return earnedXpByVersion(sorted, xpByVersion(sorted, sorted.map(canonSlots))).at(-1) ?? 0;
+}
+
 /** The XP its latest version's cards are worth: their levels (exceptional doubled) and customization
  *  ticks. 0 for a deck of level 0 cards only. */
 export function deckListXp(versions: DeckVersionSlots[]): number {

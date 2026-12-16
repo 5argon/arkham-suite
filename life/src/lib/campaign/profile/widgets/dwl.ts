@@ -71,6 +71,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'dwlMissingPersons'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		split('dwlExtracurricular', 'dwlHouseAlwaysWins'),
 		split('dwlMiskatonic', 'dwlEssex'),

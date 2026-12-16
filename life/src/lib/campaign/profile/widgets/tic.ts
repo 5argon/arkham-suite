@@ -63,6 +63,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'resolutionCoverage'),
+		full('campaignRefractions'),
 		full('scenarioXp'),
 		full('ticMemories'),
 		split('ticPit', 'ticHarper'),

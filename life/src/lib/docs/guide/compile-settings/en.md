@@ -31,12 +31,6 @@ Clicking a count lists what it counts.
 
 ![A count of 2 opened on the Day/Night Schedule: Written in Rock on Day 2 lists the two campaigns that played it then](./counted-plays.webp)
 
-### Log-only Mode
-
-For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. A resolution still counts where the log's notes name it. Decks still show, in a campaign or detached. It is off to start. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
-
-![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
-
 ### Names and Dates Stripping
 
 These take things out of the compiled `.ahlifepro`.
@@ -59,7 +53,7 @@ Player names are never stripped. A player's name is public in every profile, the
 
 ![A player's profile without the Solo button, then with it beside the switch between profiles](./solo.webp)
 
-These show once it is on. Both are off to start.
+These can be ticked once it is on. Both are off to start.
 
 - **Separate solo play stats from multiplayer play** takes solo plays out of every other profile, the player's own and their play groups', decks included. Off, solo plays count there too, as any play does.
 - **Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in Solo Play View, between True Solo + Multi-Handed Solo and True Solo Only.
@@ -92,7 +86,7 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Track Standalone Mode / Side-story separately** puts a switch on every standalone widget between Standalone Mode + Side-story and Standalone Mode Only. One switch moves them all, on every Standalones page. The Standalones page also gets Investigator Usage and Player Card Usage of the decks played in Standalone Mode. It is off to start.
 
-**Track challenge scenarios** counts the challenge scenarios of Chapter 1 and Chapter 2. Most come with the Parallel Investigators product, and Where There's Smoke, There's Fire with the 2026 Core Set. Off, their plays leave the standalones and they leave the lists, even with those products tracked. It is on to start. These options show only with the Standalones section.
+**Track challenge scenarios** counts the challenge scenarios of Chapter 1 and Chapter 2. Most come with the Parallel Investigators product, and Where There's Smoke, There's Fire with the 2026 Core Set. Off, their plays leave the standalones and they leave the lists, even with those products tracked. It is on to start. These options can be ticked only with the Standalones section shown.
 
 A challenge scenario not played yet shows only when the product it remixes is tracked too.
 
@@ -113,6 +107,12 @@ A challenge scenario not played yet shows only when the product it remixes is tr
 
 ![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
 
+### Log-only Mode
+
+For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab data** leaves the campaign pages with what the campaign log holds. A resolution still counts where the log's notes name it. Decks still show, in a campaign or detached. It is off to start. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
+
+![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
+
 ### Interpreted Outcome
 
 Which resolutions of a scenario count as a success or a failure, and which ending of a campaign is a win, a loss or special, are our own reading of each. Two options show them, and you can untick either if you read them differently.
@@ -127,7 +127,7 @@ Which resolutions of a scenario count as a success or a failure, and which endin
 
 ### Achievements
 
-**Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. It is on to start. The three below show only while it is on.
+**Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. It is on to start. The three below can be ticked only while it is on.
 
 **Hide achievements that require a difficulty I don't track** leaves out the achievements only a difficulty you don't track (Tracked Difficulty Level) can earn, earned or not. The Drowned City's Season Two asks for Hard or Expert, so it hides when you track neither. Children of Blood's Waterfront Wet Work asks for every difficulty, so it keeps only the difficulties you track, and counts as earned once those are all ticked. It is on to start.
 
@@ -137,13 +137,38 @@ Which resolutions of a scenario count as a success or a failure, and which endin
 
 ![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
 
+### Automatic Ultimatum of Orthodoxy Usage
+
+Playing with the Taboo List is the Ultimatum of Orthodoxy, one of the three Ultimatums a Line in the Sand achievement asks for. A campaign counts the Ultimatums picked in its General tab. These decide when every campaign also counts Orthodoxy without it being picked, on top of the ones picked.
+
+- **Use Orthodoxy automatically if no deck in the campaign uses any card on the latest Taboo List**: every deck's list is known, and none of their versions has a card on the latest Taboo List. The Taboo List then changes nothing for that team, so it was as good as played with. It is on to start.
+- **Otherwise** decides the rest:
+  - **Auto** counts it when every deck's latest version says it was built with a Taboo List, whichever list. The Ultimatum is the whole team's, so one deck without leaves it off. This is the start.
+  - **Always** is for a group that always plays with the Taboo List but doesn't always set it on its decks.
+  - **Do nothing** counts it only when the campaign picks it.
+
+The General tab shows Orthodoxy under the Ultimatums when it counts this way. Hover it to see why.
+
+### Ultimatums and Boons
+
+Showcases the Ultimatums and Boons recorded on each campaign archive. A campaign has the ones picked in its General tab, an epic campaign's for each of its campaigns, and Orthodoxy when [Automatic Ultimatum of Orthodoxy Usage](#automatic-ultimatum-of-orthodoxy-usage) counts it.
+
+- **Show the Ultimatums used on the Campaigns page** and **Show the Boons used on the Campaigns page** fill the **Ultimatums and Boons** widget of the Campaigns page: each one ever used, how many campaigns had it, and the latest three of them. Hover a name for its text, press a campaign to open its log sheet, and press the count for every campaign that had it ([Count Inspection](#count-inspection)). Refractions aren't listed there. Both are on to start.
+- **Show the Refractions used** gives each campaign with Refractions a **Refractions** widget with all of them and how many campaigns had each, darkened until used. A Refraction made for one scenario counts only the campaigns that played that scenario, and also shows in that scenario's widget. It needs the Ultimatums or the Boons shown, and is on to start.
+- **Track the resolutions reached under an Ultimatum Refraction** adds the resolutions reached while it was active under each used Ultimatum Refraction in a scenario's widget. **Track the resolutions reached under a Boon Refraction** does the same for Boon Refractions. Both need the Refractions shown. The first is on to start, the second off.
+- **Track the campaign outcomes obtained under an Ultimatum Refraction** adds an Outcomes column to the Refractions widget: under each Ultimatum Refraction used that covers the whole campaign, the campaign's outcomes, lit once a campaign obtained it with that Refraction active. Press a lit one for those campaigns. A Refraction made for one scenario tracks its resolutions in that scenario's widget instead. **Track the campaign outcomes obtained under a Boon Refraction** does the same for Boon Refractions. Both need the Refractions shown. The first is on to start, the second off.
+
+### Epic Campaign Mode (ECM)
+
+Epic Campaign Mode plays campaigns one after another as one, carrying the investigators who survive one into the next. **Show Epic Campaign Mode widgets** adds the [Epic Campaign Mode](/guides/profiles/player-cards#epic-campaign-mode) widget to investigator pages. It is on to start. Archiving an epic campaign doesn't need it: see [Epic Campaign Mode](/guides/archive/editing#epic-campaign-mode).
+
 ## Player Cards tab
 
 ### Taboo
 
-**Interpret each card as** picks which version of a card changed by the latest taboo list is counted: **Regular version only**, **Latest taboo version only**, or **Both versions at the same time**. It is both to start.
+**Interpret each card as** picks which version of a card changed by the latest Taboo List is counted: **Regular version only**, **Latest taboo version only**, or **Both versions at the same time**. It is both to start.
 
-**Deck's Taboo Settings** decides whether each deck's own taboo list matters. **Ignore and count as both on and off** counts every deck toward the versions picked above. **Strictly respected** counts each deck only for the version it holds: the latest taboo version when the taboo list it was built with already changed the card the same way as the latest list, else the regular version. For a deck that was upgraded, the version that took the card in decides. A deck holding a version not picked above doesn't count toward that card. It is Ignore to start.
+**Deck's Taboo Settings** decides whether each deck's own Taboo List matters. **Ignore and count as both on and off** counts every deck toward the versions picked above. **Strictly respected** counts each deck only for the version it holds: the latest taboo version when the Taboo List it was built with already changed the card the same way as the latest list, else the regular version. For a deck that was upgraded, the version that took the card in decides. A deck holding a version not picked above doesn't count toward that card. It is Ignore to start.
 
 ### Investigator-Player Card Chapter Limiting
 
@@ -178,7 +203,7 @@ The player card showcase widgets show a smaller set of player cards as card squa
 
 The same for the investigator widgets.
 
-- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you track Parallel Investigators, and starts unticked.
+- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It can be ticked when you track Parallel Investigators, and starts unticked.
 - **Group by** starts the investigators grouped by product or by class. It is Product to start.
 
 ![Investigator Usage grouped by class, counting parallel investigators together, then apart](./parallel.webp)

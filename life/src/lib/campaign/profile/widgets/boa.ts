@@ -27,6 +27,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'boaServant'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('boaSpreadingFlames'),
 		full('boaSmokeAndMirrors'),

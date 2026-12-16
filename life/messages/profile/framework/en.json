@@ -86,7 +86,6 @@
 	"framework_widget_tag_search_label": "Search these cards by their tags on arkham-starter.com",
 	"framework_ignore_non_log": "Ignore non-log data",
 	"framework_campaign_log_only": "Log-only mode for this campaign",
-	"framework_non_log_needed": "Needs the Extra tab.",
 	"framework_player_cards_hidden": "Player Cards and Investigators are hidden on this profile. Turn them on under Main Profile Sections in Compile Settings.",
 	"framework_campaigns_hidden": "Campaigns are hidden on this profile. Turn them on under Main Profile Sections in Compile Settings.",
 	"framework_campaigns_hidden_by_viewer": "Campaigns are hidden right now.",

@@ -61,7 +61,7 @@ a mark for an attached photo.
 		<th class={th}>{m.archive_table_date()}</th>
 		<th class={th}>{m.archive_table_investigators()}</th>
 		<th class={th}>{m.archive_table_player_count()}</th>
-		<th class="{th} text-center">{m.archive_photo()}</th>
+		<th class="{th} text-center">{m.archive_table_photo()}</th>
 	{/snippet}
 	{#each standalones as s (s.id)}
 		{@const ticked = sel.selected.has(s.id)}
@@ -149,7 +149,7 @@ a mark for an attached photo.
 			</td>
 			<td class="{cell} text-center">
 				{#if s.hasPhoto}
-					<span role="img" aria-label={m.archive_photo()}>
+					<span role="img" aria-label={m.archive_table_photo()}>
 						<FaIcon icon={FaIconType.Photo} class="text-primary-500 dark:text-primary-400" />
 					</span>
 				{/if}

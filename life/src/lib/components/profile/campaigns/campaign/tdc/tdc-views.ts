@@ -1,4 +1,5 @@
-/** Each TDC dive site's passport: its header card and its logged forks (`TDC_OUTCOMES`) under short labels. */
+/** Each TDC dive site's passport: the Artifact it can give as its header card, and its logged forks
+ *  (`TDC_OUTCOMES`) under short labels. */
 import { logText } from '$lib/campaign/records/campaign-log-source';
 import * as m from '$lib/paraglide/messages.js';
 
@@ -6,8 +7,8 @@ import * as m from '$lib/paraglide/messages.js';
 export type TdcStat = { key: string; label: () => string };
 
 export interface TdcScenarioView {
-	/** The card shown in the passport header. */
-	header: { code: string; tone?: 'primary' | 'danger' };
+	/** The Artifact the scenario can give, shown in the passport header; none where it gives none. */
+	header?: { code: string };
 	groups: { heading?: () => string; stats: TdcStat[] }[];
 }
 
@@ -18,7 +19,6 @@ const artifact = (id: string): TdcStat => ({
 
 export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 	one_last_job: {
-		header: { code: '11765' },
 		groups: [
 			{
 				heading: m.campaign_tdc_bet_heading,
@@ -38,7 +38,6 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 		]
 	},
 	the_western_wall: {
-		header: { code: '11537b', tone: 'danger' },
 		groups: [
 			{
 				heading: m.campaign_tdc_pilgrim_heading,

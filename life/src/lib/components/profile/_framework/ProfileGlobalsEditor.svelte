@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+	import { ArkhamIcon } from '@5argon/arkham-icon';
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly, widgetEditing } from '$lib/features';
 	import {
@@ -46,6 +47,7 @@
 		type CoverageIndicators,
 		type DateDetail,
 		type Difficulty,
+		type OrthodoxyMode,
 		type ProfileSettings,
 		type UsageGroupBy
 	} from '$lib/campaign/profile/profile-settings';
@@ -139,6 +141,46 @@
 	// Stored as what is tracked, ticked as what is ignored.
 	let ignoreLineInTheSand = $state(untrack(() => !initialSettings.trackLineInTheSand));
 	let ignoreExpertise = $state(untrack(() => !initialSettings.trackExpertise));
+	let orthodoxyWithoutTabooCards = $state(
+		untrack(() => initialSettings.orthodoxyWithoutTabooCards)
+	);
+	let orthodoxyMode = $state<OrthodoxyMode>(untrack(() => initialSettings.orthodoxyMode));
+	const ORTHODOXY_CHOICES: { value: OrthodoxyMode; label: string }[] = [
+		{ value: 'auto', label: m.settings_orthodoxy_auto() },
+		{ value: 'always', label: m.settings_orthodoxy_always() },
+		{ value: 'explicit', label: m.settings_orthodoxy_do_nothing() }
+	];
+	/** The chosen one's description, shown under the choices. */
+	const ORTHODOXY_DESCRIPTION: Record<OrthodoxyMode, () => string> = {
+		auto: m.settings_orthodoxy_auto_description,
+		always: m.settings_orthodoxy_always_description,
+		explicit: m.settings_orthodoxy_do_nothing_description
+	};
+	let epicCampaignMode = $state(untrack(() => initialSettings.epicCampaignMode));
+	let showUltimatums = $state(untrack(() => initialSettings.showUltimatums));
+	let showBoons = $state(untrack(() => initialSettings.showBoons));
+	let showRefractions = $state(untrack(() => initialSettings.showRefractions));
+	let showUltimatumRefractionResolutions = $state(
+		untrack(() => initialSettings.showUltimatumRefractionResolutions)
+	);
+	let showBoonRefractionResolutions = $state(
+		untrack(() => initialSettings.showBoonRefractionResolutions)
+	);
+	let showUltimatumRefractionOutcomes = $state(
+		untrack(() => initialSettings.showUltimatumRefractionOutcomes)
+	);
+	let showBoonRefractionOutcomes = $state(
+		untrack(() => initialSettings.showBoonRefractionOutcomes)
+	);
+	/** Refractions need Ultimatums or Boons shown; the resolutions and endings under them need
+	 *  Refractions. */
+	const refractionsOn = $derived(showRefractions && (showUltimatums || showBoons));
+	const ultimatumRefractionResolutionsOn = $derived(
+		showUltimatumRefractionResolutions && refractionsOn
+	);
+	const boonRefractionResolutionsOn = $derived(showBoonRefractionResolutions && refractionsOn);
+	const ultimatumRefractionOutcomesOn = $derived(showUltimatumRefractionOutcomes && refractionsOn);
+	const boonRefractionOutcomesOn = $derived(showBoonRefractionOutcomes && refractionsOn);
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
 	/** Each profile's log sheet size, worked out when asked for; null while the list is closed. */
@@ -177,6 +219,9 @@
 		{ value: 'none', label: m.settings_dates_none() }
 	];
 	let stripOnlyOnCompile = $state(untrack(() => initialSettings.stripOnlyOnCompile));
+	/** Some names or dates are stripped, so stripping only on compile means something. */
+	const stripsAny = $derived(stripCampaignNames || stripDeckNames || dateDetail !== 'day');
+	const parallelTracked = $derived(tracked.has(Product.ParallelInvestigators));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
 	);
@@ -250,6 +295,30 @@
 	const standalonesPageShot = (separate: boolean, challenges: boolean) =>
 		shot(`standalones-page-s${bit(separate)}c${bit(challenges)}`);
 	const STANDALONES_PAGE_SHOTS = BOTH.flatMap((s) => BOTH.map((c) => standalonesPageShot(s, c)));
+	/** The Campaigns page's Ultimatums and Boons widget, by which of the two it shows. */
+	const UB_SHOTS = BOTH.flatMap((u) => BOTH.map((b) => shot(`ub-u${bit(u)}b${bit(b)}`)));
+	/** A scenario's widget without its Refractions, with them, and with the resolutions under them:
+	 *  The Doom of Arkham's Ultimatum Refraction (`refractions-scenario-*`), Fate of the Vale's Boon
+	 *  Refraction (`refractions-boon-scenario-*`). */
+	const refractionScenarioShot = (kind: '' | 'boon-', on: boolean, resolutions: boolean) =>
+		shot(`refractions-${kind}scenario-${!on ? 'off' : resolutions ? 'resolutions' : 'on'}`);
+	const REFRACTION_SCENARIO_SHOTS = ['off', 'on', 'resolutions'].map((v) =>
+		shot(`refractions-scenario-${v}`)
+	);
+	const BOON_REFRACTION_SCENARIO_SHOTS = ['off', 'on', 'resolutions'].map((v) =>
+		shot(`refractions-boon-scenario-${v}`)
+	);
+	/** A campaign's page without its Refractions widget, with it, and with the outcomes under them:
+	 *  The Drowned City's Ultimatum Refractions (`refractions-widget-*`), The Feast of Hemlock Vale's
+	 *  Boon Refractions (`refractions-boon-widget-*`). */
+	const refractionWidgetShot = (kind: '' | 'boon-', on: boolean, outcomes: boolean) =>
+		shot(`refractions-${kind}widget-${!on ? 'off' : outcomes ? 'outcomes' : 'on'}`);
+	const REFRACTION_WIDGET_SHOTS = ['off', 'on', 'outcomes'].map((v) =>
+		shot(`refractions-widget-${v}`)
+	);
+	const BOON_REFRACTION_WIDGET_SHOTS = ['off', 'on', 'outcomes'].map((v) =>
+		shot(`refractions-boon-widget-${v}`)
+	);
 	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
 	/** One investigator's page (Calvin Wright), with and without the same two widgets. */
@@ -361,6 +430,16 @@
 			hideUntrackedDifficultyAchievements: hideExpert,
 			trackLineInTheSand: !ignoreLineInTheSand,
 			trackExpertise: !ignoreExpertise,
+			orthodoxyWithoutTabooCards,
+			orthodoxyMode,
+			epicCampaignMode,
+			showUltimatums,
+			showBoons,
+			showRefractions,
+			showUltimatumRefractionResolutions,
+			showBoonRefractionResolutions,
+			showUltimatumRefractionOutcomes,
+			showBoonRefractionOutcomes,
 			showTrauma,
 			showLogSheets,
 			killedAndInsanePhotos,
@@ -458,20 +537,6 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.settings_log_only_title()} />
-			<HelpParagraph>{m.settings_log_only_description()}</HelpParagraph>
-			<SettingPreviews>
-				<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
-			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_log_only_toggle()}
-				bind:checked={logOnly}
-				onChange={changed}
-			/>
-		</section>
-
-		<section>
 			<SectionSeparator title={m.settings_names_title()} />
 			<HelpParagraph>
 				{m.settings_names_description()}
@@ -508,14 +573,16 @@
 						onChange={changed}
 					/>
 				</div>
-				{#if stripCampaignNames || stripDeckNames || dateDetail !== 'day'}
-					<Checkbox
-						small
-						label={m.settings_strip_only_on_compile()}
-						bind:checked={stripOnlyOnCompile}
-						onChange={changed}
-					/>
-				{/if}
+				<Checkbox
+					small
+					label={m.settings_strip_only_on_compile()}
+					checked={stripsAny && stripOnlyOnCompile}
+					disabled={!stripsAny}
+					onChange={() => {
+						stripOnlyOnCompile = !stripOnlyOnCompile;
+						changed();
+					}}
+				/>
 			</div>
 		</section>
 
@@ -537,13 +604,12 @@
 			<HelpParagraph>{m.settings_solo_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`solo-${onOff(separateSolo)}`)} variants={SOLO_SHOTS} />
-				{#if separateSolo}
-					<SettingPreview
-						src={shot(`true-solo-${onOff(separateTrueSolo)}`)}
-						variants={TRUE_SOLO_SHOTS}
-						caption={m.settings_solo_view_preview()}
-					/>
-				{/if}
+				<SettingPreview
+					src={shot(`true-solo-${onOff(separateSolo && separateTrueSolo)}`)}
+					variants={TRUE_SOLO_SHOTS}
+					caption={m.settings_solo_view_preview()}
+					dim={!separateSolo}
+				/>
 			</SettingPreviews>
 			<Checkbox
 				small
@@ -551,28 +617,34 @@
 				bind:checked={separateSolo}
 				onChange={changed}
 			/>
-			{#if separateSolo}
-				<div class="mt-2">
-					<Checkbox
-						small
-						label={m.settings_exclude_solo()}
-						bind:checked={excludeSoloFromMain}
-						onChange={changed}
-					/>
-					<p class="text-primary-500 mt-1 text-xs">{m.settings_exclude_solo_description()}</p>
-				</div>
-				<div class="mt-2">
-					<Checkbox
-						small
-						label={m.settings_separate_true_solo()}
-						bind:checked={separateTrueSolo}
-						onChange={changed}
-					/>
-					<p class="text-primary-500 mt-1 text-xs">
-						{m.settings_separate_true_solo_description()}
-					</p>
-				</div>
-			{/if}
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_exclude_solo()}
+					checked={separateSolo && excludeSoloFromMain}
+					disabled={!separateSolo}
+					onChange={() => {
+						excludeSoloFromMain = !excludeSoloFromMain;
+						changed();
+					}}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">{m.settings_exclude_solo_description()}</p>
+			</div>
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_separate_true_solo()}
+					checked={separateSolo && separateTrueSolo}
+					disabled={!separateSolo}
+					onChange={() => {
+						separateTrueSolo = !separateTrueSolo;
+						changed();
+					}}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_separate_true_solo_description()}
+				</p>
+			</div>
 		</section>
 	{:else if tab === 'campaigns'}
 		{#if playerCardsOnly}
@@ -606,12 +678,21 @@
 			<HelpParagraph>{m.settings_player_counts_description()}</HelpParagraph>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each [1, 2, 3, 4] as n (n)}
+					<!-- The count as the profile writes it, the number and the per-investigator icon. -->
 					<Checkbox
 						small
-						label={m.settings_player_count({ count: n })}
+						label={m.shared_players({ count: n })}
+						hideLabel
 						checked={playerCounts.has(n)}
 						onChange={() => togglePlayerCount(n)}
-					/>
+					>
+						{#snippet mark()}
+							<span class="inline-flex items-center gap-0.5 select-none">
+								<span class="tabular-nums">{n}</span>
+								<ArkhamIcon icon="[per_investigator]" />
+							</span>
+						{/snippet}
+					</Checkbox>
 				{/each}
 			</div>
 		</section>
@@ -639,13 +720,12 @@
 					src={shot(`standalones-${onOff(showStandalones)}`)}
 					variants={STANDALONE_SHOTS}
 				/>
-				{#if showStandalones}
-					<SettingPreview
-						src={standalonesPageShot(separateStandaloneMode, trackChallenges)}
-						variants={STANDALONES_PAGE_SHOTS}
-						caption={m.settings_standalones_page_preview()}
-					/>
-				{/if}
+				<SettingPreview
+					src={standalonesPageShot(separateStandaloneMode, trackChallenges)}
+					variants={STANDALONES_PAGE_SHOTS}
+					caption={m.settings_standalones_page_preview()}
+					dim={!showStandalones}
+				/>
 			</SettingPreviews>
 			<Checkbox
 				small
@@ -653,44 +733,50 @@
 				bind:checked={showStandalones}
 				onChange={changed}
 			/>
-			{#if showStandalones}
-				<div class="mt-2">
-					<Checkbox
-						small
-						label={m.settings_separate_standalone_mode()}
-						bind:checked={separateStandaloneMode}
-						onChange={changed}
-					/>
-					<p class="text-primary-500 mt-1 text-xs">
-						{m.settings_separate_standalone_mode_description()}
-					</p>
-					<p class="text-primary-500 mt-1 text-xs">
-						{m.settings_separate_standalone_mode_filter_side_story()}
-					</p>
-				</div>
-				<div class="mt-2">
-					<Checkbox
-						small
-						label={m.settings_track_challenges()}
-						bind:checked={trackChallenges}
-						onChange={changed}
-					/>
-					<p class="text-primary-500 mt-1 text-xs">
-						{m.settings_track_challenges_description()}
-					</p>
-				</div>
-				<div class="mt-2">
-					<Checkbox
-						small
-						disabled
-						label={m.settings_track_campaign_scenarios_as_standalone()}
-						checked={false}
-					/>
-					<p class="text-primary-500 mt-1 text-xs">
-						{m.settings_track_campaign_scenarios_as_standalone_description()}
-					</p>
-				</div>
-			{/if}
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_separate_standalone_mode()}
+					checked={showStandalones && separateStandaloneMode}
+					disabled={!showStandalones}
+					onChange={() => {
+						separateStandaloneMode = !separateStandaloneMode;
+						changed();
+					}}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_separate_standalone_mode_description()}
+				</p>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_separate_standalone_mode_filter_side_story()}
+				</p>
+			</div>
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_track_challenges()}
+					checked={showStandalones && trackChallenges}
+					disabled={!showStandalones}
+					onChange={() => {
+						trackChallenges = !trackChallenges;
+						changed();
+					}}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_track_challenges_description()}
+				</p>
+			</div>
+			<div class="mt-2">
+				<Checkbox
+					small
+					disabled
+					label={m.settings_track_campaign_scenarios_as_standalone()}
+					checked={false}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_track_campaign_scenarios_as_standalone_description()}
+				</p>
+			</div>
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_physical_log_title()} />
@@ -728,6 +814,20 @@
 				isOpen={measuringSizes}
 				title={m.settings_physical_log_sizes_title()}
 				message={m.settings_physical_log_sizes_measuring()}
+			/>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_log_only_title()} />
+			<HelpParagraph>{m.settings_log_only_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_log_only_toggle()}
+				bind:checked={logOnly}
+				onChange={changed}
 			/>
 		</section>
 		<section>
@@ -785,39 +885,190 @@
 				bind:checked={showAchievements}
 				onChange={changed}
 			/>
-			{#if showAchievements}
-				<div class="mt-3 flex flex-col gap-2">
-					<div>
-						<Checkbox
-							small
-							label={m.settings_hide_untracked_difficulty()}
-							bind:checked={hideExpert}
-							onChange={changed}
-						/>
-						<p class="text-primary-500 mt-1 text-xs">
-							{m.settings_hide_untracked_difficulty_description()}
-						</p>
-					</div>
-					<div>
-						<Checkbox
-							small
-							label={m.settings_ignore_line_in_the_sand()}
-							bind:checked={ignoreLineInTheSand}
-							onChange={changed}
-						/>
-						<p class="text-primary-500 mt-1 text-xs">{m.settings_line_in_the_sand_description()}</p>
-					</div>
-					<div>
-						<Checkbox
-							small
-							label={m.settings_ignore_expertise()}
-							bind:checked={ignoreExpertise}
-							onChange={changed}
-						/>
-						<p class="text-primary-500 mt-1 text-xs">{m.settings_expertise_description()}</p>
-					</div>
+			<div class="mt-3 flex flex-col gap-2">
+				<div>
+					<Checkbox
+						small
+						label={m.settings_hide_untracked_difficulty()}
+						checked={showAchievements && hideExpert}
+						disabled={!showAchievements}
+						onChange={() => {
+							hideExpert = !hideExpert;
+							changed();
+						}}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_hide_untracked_difficulty_description()}
+					</p>
 				</div>
-			{/if}
+				<div>
+					<Checkbox
+						small
+						label={m.settings_ignore_line_in_the_sand()}
+						checked={showAchievements && ignoreLineInTheSand}
+						disabled={!showAchievements}
+						onChange={() => {
+							ignoreLineInTheSand = !ignoreLineInTheSand;
+							changed();
+						}}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_line_in_the_sand_description()}</p>
+				</div>
+				<div>
+					<Checkbox
+						small
+						label={m.settings_ignore_expertise()}
+						checked={showAchievements && ignoreExpertise}
+						disabled={!showAchievements}
+						onChange={() => {
+							ignoreExpertise = !ignoreExpertise;
+							changed();
+						}}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_expertise_description()}</p>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_orthodoxy_title()} />
+			<HelpParagraph>{m.settings_orthodoxy_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_orthodoxy_exception()}</HelpParagraph>
+			<div class="flex flex-col items-start gap-3">
+				<div>
+					<Checkbox
+						small
+						label={m.settings_orthodoxy_without_taboo_cards()}
+						bind:checked={orthodoxyWithoutTabooCards}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_orthodoxy_without_taboo_cards_description()}
+					</p>
+				</div>
+				<div>
+					<RadioButtons
+						label={m.settings_orthodoxy_otherwise()}
+						choices={ORTHODOXY_CHOICES}
+						bind:selectedValue={orthodoxyMode}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{ORTHODOXY_DESCRIPTION[orthodoxyMode]()}</p>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_ultimatums_boons_title()} />
+			<HelpParagraph>{m.settings_ultimatums_boons_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`ub-u${bit(showUltimatums)}b${bit(showBoons)}`)}
+					variants={UB_SHOTS}
+					caption={m.settings_ultimatums_boons_preview_campaigns()}
+				/>
+				<SettingPreview
+					src={refractionScenarioShot('', refractionsOn, ultimatumRefractionResolutionsOn)}
+					variants={REFRACTION_SCENARIO_SHOTS}
+					caption={m.settings_ultimatums_boons_preview_scenario_ultimatum_refraction()}
+				/>
+				<SettingPreview
+					src={refractionWidgetShot('', refractionsOn, ultimatumRefractionOutcomesOn)}
+					variants={REFRACTION_WIDGET_SHOTS}
+					caption={m.settings_ultimatums_boons_preview_ultimatum_refractions()}
+				/>
+				<SettingPreview
+					src={refractionScenarioShot('boon-', refractionsOn, boonRefractionResolutionsOn)}
+					variants={BOON_REFRACTION_SCENARIO_SHOTS}
+					caption={m.settings_ultimatums_boons_preview_scenario_boon_refraction()}
+				/>
+				<SettingPreview
+					src={refractionWidgetShot('boon-', refractionsOn, boonRefractionOutcomesOn)}
+					variants={BOON_REFRACTION_WIDGET_SHOTS}
+					caption={m.settings_ultimatums_boons_preview_boon_refractions()}
+				/>
+			</SettingPreviews>
+			<div class="flex flex-col items-start gap-3">
+				<Checkbox
+					small
+					label={m.settings_show_ultimatums()}
+					bind:checked={showUltimatums}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.settings_show_boons()}
+					bind:checked={showBoons}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.settings_show_refractions()}
+					checked={refractionsOn}
+					disabled={!showUltimatums && !showBoons}
+					onChange={() => {
+						showRefractions = !refractionsOn;
+						changed();
+					}}
+				/>
+				<Checkbox
+					small
+					label={m.settings_show_ultimatum_refraction_resolutions()}
+					checked={ultimatumRefractionResolutionsOn}
+					disabled={!refractionsOn}
+					onChange={() => {
+						showUltimatumRefractionResolutions = !ultimatumRefractionResolutionsOn;
+						changed();
+					}}
+				/>
+				<Checkbox
+					small
+					label={m.settings_show_boon_refraction_resolutions()}
+					checked={boonRefractionResolutionsOn}
+					disabled={!refractionsOn}
+					onChange={() => {
+						showBoonRefractionResolutions = !boonRefractionResolutionsOn;
+						changed();
+					}}
+				/>
+				<Checkbox
+					small
+					label={m.settings_show_ultimatum_refraction_outcomes()}
+					checked={ultimatumRefractionOutcomesOn}
+					disabled={!refractionsOn}
+					onChange={() => {
+						showUltimatumRefractionOutcomes = !ultimatumRefractionOutcomesOn;
+						changed();
+					}}
+				/>
+				<div>
+					<Checkbox
+						small
+						label={m.settings_show_boon_refraction_outcomes()}
+						checked={boonRefractionOutcomesOn}
+						disabled={!refractionsOn}
+						onChange={() => {
+							showBoonRefractionOutcomes = !boonRefractionOutcomesOn;
+							changed();
+						}}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_refractions_correction_or_challenge()}
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_epic_campaign_mode_title()} />
+			<HelpParagraph>{m.settings_epic_campaign_mode_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_epic_campaign_mode_new_archive()}</HelpParagraph>
+			<Checkbox
+				small
+				label={m.settings_epic_campaign_mode_toggle()}
+				bind:checked={epicCampaignMode}
+				onChange={changed}
+			/>
 		</section>
 	{:else if tab === 'cards'}
 		<section>
@@ -926,23 +1177,28 @@
 		<section>
 			<SectionSeparator title={m.settings_investigator_widgets_title()} />
 			<HelpParagraph>{m.settings_investigator_widgets_description()}</HelpParagraph>
-			{#if tracked.has(Product.ParallelInvestigators)}
-				<SettingPreviews>
-					<SettingPreview
-						src={parallelShot(parallelApart, investigatorsGroupBy)}
-						variants={PARALLEL_SHOTS}
-					/>
-				</SettingPreviews>
-			{/if}
+			<SettingPreviews>
+				<SettingPreview
+					src={parallelShot(parallelTracked && parallelApart, investigatorsGroupBy)}
+					variants={PARALLEL_SHOTS}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
-				{#if tracked.has(Product.ParallelInvestigators)}
+				<div>
 					<Checkbox
 						small
 						label={m.investigators_usage_parallel_apart()}
-						bind:checked={parallelApart}
-						onChange={changed}
+						checked={parallelTracked && parallelApart}
+						disabled={!parallelTracked}
+						onChange={() => {
+							parallelApart = !parallelApart;
+							changed();
+						}}
 					/>
-				{/if}
+					{#if !parallelTracked}
+						<p class="text-primary-500 mt-1 text-xs">{m.settings_parallel_apart_untracked()}</p>
+					{/if}
+				</div>
 				<RadioButtons
 					label={m.settings_group_by()}
 					choices={GROUP_BY_CHOICES}

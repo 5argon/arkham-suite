@@ -95,6 +95,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'specialInteractions'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('ptcDoubtConviction'),
 		full('ptcVips'),

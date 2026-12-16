@@ -62,6 +62,7 @@
 			}
 		}
 	],
+	"shared_players_range": "{min}-{max} players",
 	"shared_players_true_solo": "True Solo",
 	"shared_players_multi_handed": "Multi-Handed Solo",
 	"shared_players_x_handed": "{hands}-Handed Solo",

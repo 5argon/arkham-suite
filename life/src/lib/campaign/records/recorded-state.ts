@@ -216,6 +216,8 @@ export interface ToRecordedOptions {
 	partySize?: number | null;
 	/** The earlier campaigns the investigators come from (`investigatorCampaignsOf`). */
 	investigatorCampaigns?: ReadonlySet<string>;
+	/** The Ultimatums active, the campaign's own included. */
+	ultimatums?: readonly string[];
 }
 
 /** The cards the log's achievement rules look for in decks. */
@@ -330,7 +332,9 @@ export function toRecordedState(
 		recordedLogs,
 		logCounts,
 		recordedSectionItems,
-		finalChaosBag
+		finalChaosBag,
+		// For `resolution` rules: which scenarios were played, and how they ended.
+		scenarioResolutions: scenarioResolutionsFromLogs(localLogs)
 	};
 	if (crossedLogs.size) state.crossedLogs = crossedLogs;
 	if (options.difficulty) state.difficulty = options.difficulty;
@@ -338,6 +342,7 @@ export function toRecordedState(
 	if (Object.keys(scenarioChoiceValues).length) state.scenarioChoiceValues = scenarioChoiceValues;
 	if (options.partySize) state.partySize = options.partySize;
 	if (options.investigatorCampaigns) state.investigatorCampaigns = options.investigatorCampaigns;
+	if (options.ultimatums) state.ultimatums = options.ultimatums;
 	if (options.decks) {
 		const asked = deckCardsAsked(log);
 		if (asked.size) state.deckCards = deckCardsOf(asked, options.decks);

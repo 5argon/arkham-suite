@@ -107,6 +107,7 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'fhvCurse'),
+		full('campaignRefractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('fhvVale'),
 		split('fhvRachel', 'fhvLeah'),

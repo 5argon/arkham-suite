@@ -5,6 +5,7 @@ which is not the same as 0).
 -->
 <script lang="ts">
 	import { TextInput } from '@5argon/arkham-life-ui';
+	import type { Snippet } from 'svelte';
 
 	interface Props {
 		label: string;
@@ -13,6 +14,8 @@ which is not the same as 0).
 		max?: number;
 		placeholder?: string;
 		helpMd?: string;
+		/** Beside the box, such as a button. */
+		trailing?: Snippet;
 		onCommit: (value: number | null) => void;
 	}
 	let {
@@ -22,6 +25,7 @@ which is not the same as 0).
 		max = Number.POSITIVE_INFINITY,
 		placeholder = '—',
 		helpMd,
+		trailing,
 		onCommit
 	}: Props = $props();
 
@@ -42,6 +46,7 @@ which is not the same as 0).
 	{label}
 	{helpMd}
 	{placeholder}
+	{trailing}
 	value={shown}
 	oninput={(v) => (draft = v)}
 	onblur={commit}

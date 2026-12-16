@@ -22,7 +22,9 @@
 	import ArchiveEditor, { type EditorTab } from '$lib/components/archive/edit/ArchiveEditor.svelte';
 	import { downloadCampaignShare } from '$lib/database/campaign-share';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { findRecord, isStandaloneRecord } from '$lib/database/document';
+	import { epicCampaigns, epicOf, findRecord, isStandaloneRecord } from '$lib/database/document';
+	import EpicCampaignsModal from '$lib/components/archive/EpicCampaignsModal.svelte';
+	import EpicNavigator from '$lib/components/archive/edit/EpicNavigator.svelte';
 	import { campaignName } from '$lib/database/record-names';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 	import { listSnapshotsFor, type SnapshotMeta } from '$lib/database/snapshots';
@@ -32,7 +34,20 @@
 	const id = $derived(page.url.searchParams.get('id') ?? '');
 	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, id) : undefined);
 	const isStandalone = $derived(!!record && isStandaloneRecord(record));
-	const deleteLabel = $derived(isStandalone ? m.archive_delete_standalone() : m.archive_delete());
+	/** The Epic Campaign it is in, and whether it is the last campaign of it: only the last grows the
+	 *  epic or can be deleted on its own. */
+	const epic = $derived(databaseStore.doc ? epicOf(databaseStore.doc, id) : undefined);
+	const epicList = $derived(
+		epic && databaseStore.doc ? epicCampaigns(databaseStore.doc, epic) : []
+	);
+	const lastInEpic = $derived(!epic || epicList.at(-1)?.id === id);
+	const deleteLabel = $derived(
+		epic
+			? m.archive_epic_delete_campaign({ n: epicList.length })
+			: isStandalone
+				? m.archive_delete_standalone()
+				: m.archive_delete()
+	);
 	/** Bumped when the record is replaced, to re-seed the editor. */
 	let seed = $state(0);
 
@@ -140,11 +155,46 @@
 	async function deleteRecord() {
 		confirmDeleteOpen = false;
 		// Read before the record is gone.
-		const list = isStandalone ? '/archive/standalone' : '/archive';
+		const standalone = isStandalone;
+		const list = standalone ? '/archive/standalone' : '/archive';
+		// The last campaign of an epic campaign: the one before it is the last one now, and opens.
+		const previous = epic ? epicList.at(-2) : undefined;
+		const n = epicList.length;
 		deleted = true;
 		databaseStore.removeRecord(id);
 		await databaseStore.persistNow();
-		leave(list);
+		if (previous) {
+			await goto(`/archive/edit?id=${previous.id}`, { replaceState: true });
+			deleted = false;
+			toast.success(m.archive_epic_deleted_campaign({ n }));
+		} else {
+			leave(list);
+			toast.success(standalone ? m.archive_deleted_standalone() : m.archive_deleted());
+		}
+	}
+
+	let epicListOpen = $state(false);
+	let nextCampaignOpen = $state(false);
+	async function addNextCampaign(campaign: Campaign | null) {
+		nextCampaignOpen = false;
+		if (!epic) return;
+		const n = epicList.length + 1;
+		const created = databaseStore.addEpicCampaign(epic.id, campaign ?? '');
+		if (!created) return;
+		// The page stays, so the toast is here rather than from `created=1` on mount.
+		await goto(`/archive/edit?id=${created.id}`);
+		toast.success(m.archive_epic_created_campaign({ n }));
+	}
+
+	let confirmDeleteEpicOpen = $state(false);
+	async function deleteEpic() {
+		confirmDeleteEpicOpen = false;
+		if (!epic) return;
+		deleted = true;
+		databaseStore.removeEpic(epic.id);
+		await databaseStore.persistNow();
+		leave('/archive');
+		toast.success(m.archive_epic_deleted());
 	}
 
 	async function exportRecord() {
@@ -169,6 +219,21 @@
 	<DatabaseGate>
 		{#if record}
 			{#snippet actions()}
+				{#if epic}
+					<Button
+						label={m.archive_epic_campaigns()}
+						icon={FaIconType.EpicCampaignMode}
+						hideLabel
+						onClick={() => (epicListOpen = true)}
+					/>
+					{#if lastInEpic}
+						<Button
+							label={m.archive_epic_next()}
+							icon={FaIconType.Add}
+							onClick={() => (nextCampaignOpen = true)}
+						/>
+					{/if}
+				{/if}
 				<Button
 					label={m.archive_export_campaign()}
 					icon={FaIconType.Export}
@@ -189,13 +254,24 @@
 						onClick={() => (changeCampaignOpen = true)}
 					/>
 				{/if}
-				<Button
-					label={deleteLabel}
-					icon={FaIconType.Delete}
-					hideLabel
-					danger
-					onClick={() => (confirmDeleteOpen = true)}
-				/>
+				<!-- Only the last campaign of an Epic Campaign is deleted on its own, and not its only one. -->
+				{#if lastInEpic && epicList.length !== 1}
+					<Button
+						label={deleteLabel}
+						icon={epic ? FaIconType.EpicCampaignDeleteLast : FaIconType.Delete}
+						hideLabel
+						danger
+						onClick={() => (confirmDeleteOpen = true)}
+					/>
+				{/if}
+				{#if epic}
+					<Button
+						label={m.archive_epic_delete()}
+						icon={FaIconType.Delete}
+						danger
+						onClick={() => (confirmDeleteEpicOpen = true)}
+					/>
+				{/if}
 			{/snippet}
 			{#if isStandalone}
 				<div class="mb-4 flex items-center justify-between gap-4">
@@ -212,6 +288,9 @@
 					</div>
 				</div>
 			{:else}
+				{#if epic}
+					<EpicNavigator campaigns={epicList} currentId={id} />
+				{/if}
 				{#key record.campaignCode}
 					<CampaignEditHeader {record} campaignName={headerName} {actions} />
 				{/key}
@@ -259,6 +338,32 @@
 	{m.archive_change_campaign_confirm()}
 </ConfirmModal>
 
+<EpicCampaignsModal
+	epicId={epicListOpen ? (epic?.id ?? null) : null}
+	currentId={id}
+	onClose={() => (epicListOpen = false)}
+/>
+
+<Modal
+	isOpen={nextCampaignOpen}
+	onClose={() => (nextCampaignOpen = false)}
+	title={m.archive_epic_next_title({ epic: epic?.title ?? '' })}
+	maxWidth="lg"
+>
+	<CampaignSelector onSelect={addNextCampaign} />
+</Modal>
+
+<ConfirmModal
+	isOpen={confirmDeleteEpicOpen}
+	title={m.archive_epic_delete()}
+	confirmLabel={m.archive_epic_delete()}
+	danger
+	onConfirm={deleteEpic}
+	onCancel={() => (confirmDeleteEpicOpen = false)}
+>
+	{m.archive_epic_delete_confirm({ count: epicList.length })}
+</ConfirmModal>
+
 <ConfirmModal
 	isOpen={confirmDeleteOpen}
 	title={deleteLabel}
@@ -267,7 +372,11 @@
 	onConfirm={deleteRecord}
 	onCancel={() => (confirmDeleteOpen = false)}
 >
-	{m.archive_delete_confirm()}
+	{epic
+		? m.archive_epic_delete_campaign_confirm({ campaign: headerName, n: epicList.length })
+		: isStandalone
+			? m.archive_delete_confirm_standalone()
+			: m.archive_delete_confirm()}
 </ConfirmModal>
 
 <ConfirmModal

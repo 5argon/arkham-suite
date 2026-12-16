@@ -21,6 +21,10 @@ The Investigators page shows which investigators were played and how they ended.
 - **By class** has a page for each class.
 - **By stat** has a page for the investigators strongest in Willpower, Intellect, Combat or Agility, and one for Other.
 
+### Epic Campaign Mode
+
+With **Show Epic Campaign Mode widgets** on in [Compile Settings](/guides/compile-settings#epic-campaign-mode-ecm), an investigator's page has an **Epic Campaign Mode** widget once they were played in an [epic campaign](/guides/archive/editing#epic-campaign-mode). Its **High Score** on top is the most experience any run earned. Under it, each run is the campaigns they were carried through: when the last one finished, the epic campaign's name, the campaigns in order, and the total experience earned, the run's score. Hovering a campaign shows its name and the experience earned there, and clicking it opens its log sheet when the profile has them. The 3 most recent runs show, and **Show all** lists the rest. A run counts for every player who played the investigator in it, and a play group's profile shows who they were. A run stops before a draft campaign.
+
 ## Single card
 
 **Choose a card** searches the player cards by name. With nothing typed, it lists the cards used most. Investigators, weaknesses and signature cards have no page, and only cards of your tracked products are listed. Reprints of a card share one page.

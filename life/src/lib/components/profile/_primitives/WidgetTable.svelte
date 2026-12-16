@@ -1,8 +1,10 @@
-<!-- @component The table look for widgets; cells come from the `row` snippet, styled with `widgetTableCell`. When the table would scroll sideways, its rows stack: each row's first cell on a line of its own, the other cells after it under their column labels (unlabelled when there is only one). -->
+<!-- @component The table look for widgets; cells come from the `row` snippet, styled with `widgetTableCell`. A column with a `hint` explains itself when its heading is hovered. When the table would scroll sideways, its rows stack: each row's first cell on a line of its own, the other cells after it under their column labels (unlabelled when there is only one). -->
 <script lang="ts" module>
 	export interface WidgetTableColumn {
 		label: string;
 		align?: 'left' | 'center' | 'right';
+		/** What the column holds, on hovering its heading. */
+		hint?: string;
 	}
 	/** Apply to each `<td>` rendered in the `row` snippet for consistent styling. */
 	export const widgetTableCell = 'py-2 pr-3 align-top';
@@ -16,6 +18,8 @@
 
 <script lang="ts" generics="T">
 	import type { Snippet } from 'svelte';
+	import HoverTip from './HoverTip.svelte';
+	import { HoverTipState } from './hover-tip.svelte';
 	import { stackWhenTooWide } from './stack-when-too-wide';
 
 	let {
@@ -35,6 +39,7 @@
 		compact?: boolean;
 	} = $props();
 
+	const tip = new HoverTipState();
 	const alignClass = (a?: string) =>
 		a === 'right' ? 'text-right' : a === 'center' ? 'text-center' : 'text-left';
 </script>
@@ -55,9 +60,20 @@
 					: 'text-xs'}"
 			>
 				{#each columns as c, i (i)}
-					<th class="{compact ? 'py-0.5 pr-2' : 'py-1 pr-3'} font-semibold {alignClass(c.align)}"
-						>{c.label}</th
-					>
+					<th class="{compact ? 'py-0.5 pr-2' : 'py-1 pr-3'} font-semibold {alignClass(c.align)}">
+						{#if c.hint}
+							{@const hint = c.hint}
+							<span
+								class="cursor-help"
+								role="note"
+								aria-label="{c.label}: {hint}"
+								onmouseenter={(e) => tip.showText(hint, e)}
+								onmouseleave={tip.hide}>{c.label}</span
+							>
+						{:else}
+							{c.label}
+						{/if}
+					</th>
 				{/each}
 			</tr>
 		</thead>
@@ -70,6 +86,7 @@
 		</tbody>
 	</table>
 </div>
+<HoverTip {tip} />
 
 <!-- `compact` tightens the consumer's own `<td>` cells (which carry the fixed `widgetTableCell`
      spacing) via a higher-specificity descendant rule, so callers need no change. -->

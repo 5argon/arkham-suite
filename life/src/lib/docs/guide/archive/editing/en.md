@@ -97,6 +97,22 @@ Unticked, any difficulty goes, the choices and scores go away, and the chaos bag
 
 A scenario without instructions, such as the first scenario of most campaigns, uses its campaign's starting bag for the difficulty you pick.
 
+## Ultimatums and Boons
+
+The General tab keeps which Ultimatums and Boons a campaign or standalone was played with. Pick each one under **Ultimatums** and **Boons** by searching its name, or press the cards button beside the box to see each card with its text, filter them by name or text, and add or remove them there. Take one off with its trash can, and hover one to read its text. Nothing picked means none.
+
+The ones only for Campaign Mode say **Campaign Mode Only** under their name. The ones listed for Epic Campaign Mode say **Epic Campaign Mode Only**, as their text doesn't, and are offered only in an [epic campaign](#epic-campaign-mode). Its General tab keeps them for all of its campaigns.
+
+[Automatic Ultimatum of Orthodoxy Usage](/guides/compile-settings#automatic-ultimatum-of-orthodoxy-usage) in Compile Settings can count the Ultimatum of Orthodoxy on top of the ones picked. It then shows under the Ultimatums with its trash can greyed out. Hover it to read its text and see why it counts.
+
+The Line in the Sand achievements, for winning a campaign with at least three Ultimatums active, count the Ultimatums picked here, Refractions and Orthodoxy counted by Compile Settings included. With fewer, the Achievements tab still lets you tick them yourself, for a campaign whose Ultimatums weren't picked here.
+
+### Refractions
+
+Refractions are a campaign's own Ultimatums and Boons, such as the Ultimatum of Bloodlust in Children of Blood. A campaign that has some shows them in their own **Refractions** box, Ultimatums and Boons together, with its own cards button beside it. A Return to campaign offers those of the campaign it revisits. A standalone offers its campaign's own that are for the whole campaign or for its scenario. Under each one's name are its campaign and, for one made for a scenario, the scenario.
+
+An epic campaign offers the Refractions of all of its campaigns, listed by campaign in the order they were played. Deleting a campaign from it, or changing that campaign to another, takes that campaign's Refractions off too.
+
 ## Player count
 
 How many players the campaign counts as, for the profile and the campaign widgets.
@@ -136,3 +152,38 @@ side, and on each investigator's page, where their portrait in **Death and Insan
 once a campaign killed them, drove them insane or devoured them. Each count of **Death and Insanity**
 opens its decks. A play on a difficulty or campaign group the profile doesn't track counts nothing
 there. **Trauma, Death, and Insanity** in Compile Settings can keep them off the profile.
+
+## Epic Campaign Mode
+
+Epic Campaign Mode plays campaigns one after another as one epic campaign, carrying the investigators who survive one into the next. Profiles show it with **Show Epic Campaign Mode widgets** in [Compile Settings](/guides/compile-settings#epic-campaign-mode-ecm).
+
+### Starting one
+
+An epic campaign starts from **New Archive**: tick **Epic Campaign Mode**, then pick its first campaign. Only a new archive can start one, so campaigns archived on their own can't be joined into one later.
+
+The archive list shows an epic campaign as one row with a chain link icon, the icons of its campaigns in order, and the players and investigators of all of them. Its name opens the list of its campaigns, to open one. Ticking the row ticks all of them, and saving one of them as a file saves the whole epic campaign.
+
+### Its campaigns
+
+The top of each campaign of an epic campaign shows where it stands: the icons of its campaigns in order, the one open lit and the others dimmed. Press another icon to go to that campaign, on the same tab. **Campaigns of the Epic Campaign** lists them with their difficulty and finish date. The last one also has **Next Campaign**, which adds the next campaign with the same name, players, player count and difficulty.
+
+Only the last campaign can be deleted on its own. **Delete Epic Campaign** deletes every campaign of it.
+
+### General tab
+
+Its campaigns share their **Campaign Name** and their [Ultimatums, Boons and Refractions](#ultimatums-and-boons). Each of those has an asterisk after its label, and hovering the asterisk says it is shared. Changing them in one campaign changes them in all.
+
+The rules ask each campaign to be on the same difficulty as the one before or higher. A lower one gets a warning, and is kept.
+
+### Who carries on
+
+A deck carries on from the campaign before when that campaign had the same investigator on the same back and they survived it, whoever played them. Any printing of the investigator counts, and the front can change, but a parallel back and the regular back build different decks, so they don't carry on from each other. This is worked out from the decks, so it follows any change to them. Under each deck in **Players & Decks**, a chain link button shows the experience its investigator earned in this campaign, as **ECM: 5 XP**, followed by **Continued (Total: 45 XP)** for a deck that carries on: the experience of its investigator's run so far, this campaign included. A deck of an investigator that an earlier campaign of the epic campaign killed, drove insane or devoured gets a warning.
+
+The button, with its pencil, opens the deck's Epic Campaign Mode details to edit.
+
+- **Experience earned in this campaign** is worked out from the deck's versions. The last scenario's experience often has no version of its own, so type the right number there. **Clear** empties the box and goes back to the deck's.
+- A deck that carries on also has **A new [investigator], not the one carried on from [campaign]**. Tick it when the team took that investigator again as a new one. Their run then starts here.
+
+### The log line
+
+The rules have the campaign log record "[investigator]'s total experience earned: X" for an investigator carried on. The **Logs** tab shows that line at its top, worked out from the campaigns before, so it follows any change to them. It isn't saved in the log.
