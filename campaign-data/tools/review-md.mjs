@@ -36,6 +36,7 @@ function fmt(inf) {
       const r = min != null && max == null ? `≥ ${min}` : max != null && min == null ? `≤ ${max}` : `${min}..${max}`;
       return `section[${section}] count ${r}`;
     }
+    case 'resolution': return `resolution[${inf.scenario}]${inf.is ? ' is ' + [inf.is].flat().join(' / ') : ' recorded'}`;
     case 'allOf': return 'ALL of — ' + inf.of.map(fmt).join('; ');
     case 'anyOf': return 'ANY of — ' + inf.of.map(fmt).join('; ');
     case 'countOf': return `${inf.min ?? 0}${inf.max !== undefined ? '–' + inf.max : '+'} of — ` + inf.of.map(fmt).join('; ');
