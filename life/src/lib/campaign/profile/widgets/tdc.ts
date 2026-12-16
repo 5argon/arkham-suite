@@ -9,6 +9,7 @@ export default campaignWidgets(
 			id: 'tdcGlyphWall',
 			slug: 'alien-glyph-wall',
 			label: m.widget_tdc_glyph_wall,
+			image: '/image/widget/campaign/tdc/alien-glyph-wall.webp',
 			fullWidth: true
 		},
 		{ id: 'tdcFold', slug: 'the-fold', label: m.widget_tdc_fold },
