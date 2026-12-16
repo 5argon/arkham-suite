@@ -6,15 +6,12 @@
 </script>
 
 <OpenGraph
-	description="Encounter set overviews, and quick setup references for each scenario."
+	description={m.resource_campaign_references_description()}
 	image="image/resource/campaign.webp"
-	title="Campaign References"
+	title={m.campaign_title()}
 	url="/campaign"
 />
 
-<PageLead
-	description="Encounter set overviews, and quick setup references for each scenario."
-	title={m.campaign_title()}
-/>
+<PageLead description={m.resource_campaign_references_description()} title={m.campaign_title()} />
 
 <CampaignMenu />

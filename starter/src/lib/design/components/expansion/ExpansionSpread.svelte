@@ -18,10 +18,10 @@
 		productReturnTo,
 		type Product
 	} from '@5argon/arkham-kohaku';
-	import { m, u } from '@5argon/arkham-string';
+	import { m as stringMessages, u } from '@5argon/arkham-string';
 	import ProductTiles from '$lib/design/components/product/ProductTiles.svelte';
 	import RewardSetButton from '$lib/design/components/product/RewardSetButton.svelte';
-	import * as siteMessages from '$lib/paraglide/messages.js';
+	import * as m from '$lib/paraglide/messages.js';
 	import { productToExploreRoute } from '$lib/utility/product';
 	import { rewardRoute } from '$lib/utility/reward';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -51,15 +51,15 @@
 <svelte:window bind:innerWidth />
 
 <PageLead
-	description="View cards inside a particular product to help with purchasing decisions."
-	title="Player Cards"
+	description={m.resource_player_cards_description()}
+	title={m.resource_player_cards_title()}
 />
 
 <div class="flex justify-center">
-	<Button label={siteMessages.player_view_by_environment()} onClick="/player/env" />
+	<Button label={m.player_view_by_environment()} onClick="/player/env" />
 </div>
 
-<SectionSeparator title="Chapter Two" />
+<SectionSeparator title={m.campaign_chapter_two()} />
 
 <div class="flex gap-1">
 	{#each productCoreSetsChapterTwo as product (product)}
@@ -77,7 +77,7 @@
 	{/each}
 </div>
 
-<SectionSeparator inner title={m.productTypeInvestigatorDeck()} />
+<SectionSeparator inner title={stringMessages.productTypeInvestigatorDeck()} />
 
 <div class="flex gap-1">
 	{#each productInvestigatorDeck as product (product)}
@@ -85,7 +85,7 @@
 			<GraphicButton
 				small
 				text={u.productName(product)}
-				subtext={m.productTypeInvestigatorDeck()}
+				subtext={stringMessages.productTypeInvestigatorDeck()}
 				graphic={productImageUrl(product)}
 				accentColor={color.getColor(color.productToColors(product), 950, false)}
 				onClick={'/player/' + productToExploreRoute(product)}
@@ -97,7 +97,7 @@
 </div>
 
 {#if rotatingProducts.length > 0}
-	<SectionSeparator inner title={siteMessages.common_rotating_expansions()} />
+	<SectionSeparator inner title={m.common_rotating_expansions()} />
 	<ProductTiles
 		products={rotatingProducts}
 		onClick={(product) => '/player/' + productToExploreRoute(product)}
@@ -105,13 +105,13 @@
 {/if}
 
 {#if hasRewardCards}
-	<SectionSeparator inner title={m.playerCategoryReward()} />
+	<SectionSeparator inner title={stringMessages.playerCategoryReward()} />
 	<div class="flex gap-1">
 		<RewardSetButton onClick={'/player/' + rewardRoute} />
 	</div>
 {/if}
 
-<SectionSeparator title="Chapter One" />
+<SectionSeparator title={m.campaign_chapter_one()} />
 
 <div class="flex gap-1">
 	{#each productCoreSetsChapterOne as product (product)}
@@ -129,14 +129,14 @@
 	{/each}
 </div>
 
-<SectionSeparator inner title={m.productTypeInvestigatorExpansion()} />
+<SectionSeparator inner title={stringMessages.productTypeInvestigatorExpansion()} />
 
 <div class="flex gap-1">
 	{#each productChapterOneInvestigatorExpansions as product (product)}
 		<div in:slide|global={{ duration: 200, delay: 50, easing: cubicOut }}>
 			<GraphicButton
 				text={u.productName(product, true)}
-				subtext={m.productTypeInvestigatorExpansion()}
+				subtext={stringMessages.productTypeInvestigatorExpansion()}
 				graphic={productImageUrl(product)}
 				accentColor={color.getColor(color.productToColors(product), 950, false)}
 				small
@@ -148,7 +148,7 @@
 	{/each}
 </div>
 
-<SectionSeparator inner title={m.productTypeInvestigatorStarterDeck()} />
+<SectionSeparator inner title={stringMessages.productTypeInvestigatorStarterDeck()} />
 
 <div class="flex gap-1">
 	{#each productInvestigatorStarterDeck as product (product)}
@@ -156,7 +156,7 @@
 			<GraphicButton
 				small
 				text={u.productName(product)}
-				subtext={m.productTypeInvestigatorStarterDeck()}
+				subtext={stringMessages.productTypeInvestigatorStarterDeck()}
 				graphic={productImageUrl(product)}
 				accentColor={color.getColor(color.productToColors(product), 950, false)}
 				onClick={'/player/' + productToExploreRoute(product)}
@@ -186,7 +186,7 @@
 	{/each}
 </div>
 
-<SectionSeparator inner title="Other" />
+<SectionSeparator inner title={m.common_other()} />
 
 <div class="flex gap-1">
 	{#each productOther as product (product)}

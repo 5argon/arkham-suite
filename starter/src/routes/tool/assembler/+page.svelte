@@ -229,7 +229,7 @@
 						quantity: side,
 						id: `${base}-side`,
 						owner: deck.investigator,
-						labels: [{ text: 'Side', color: CardClass.Survivor }, total]
+						labels: [{ text: m.tool_label_side(), color: CardClass.Survivor }, total]
 					});
 				}
 			});
@@ -275,20 +275,32 @@
 	// Tab labels with conditional format
 	const twoPlayerLabel = $derived(
 		filtersActive
-			? `2 Players (${twoPlayerFilteredCount}/${twoPlayerCombinations.length})`
-			: `2 Players (${twoPlayerCombinations.length})`
+			? m.tool_assembler_tab_players_filtered({
+					playerCount: 2,
+					filtered: twoPlayerFilteredCount,
+					total: twoPlayerCombinations.length
+				})
+			: m.tool_assembler_tab_players({ playerCount: 2, total: twoPlayerCombinations.length })
 	);
 
 	const threePlayerLabel = $derived(
 		filtersActive
-			? `3 Players (${threePlayerFilteredCount}/${threePlayerCombinations.length})`
-			: `3 Players (${threePlayerCombinations.length})`
+			? m.tool_assembler_tab_players_filtered({
+					playerCount: 3,
+					filtered: threePlayerFilteredCount,
+					total: threePlayerCombinations.length
+				})
+			: m.tool_assembler_tab_players({ playerCount: 3, total: threePlayerCombinations.length })
 	);
 
 	const fourPlayerLabel = $derived(
 		filtersActive
-			? `4 Players (${fourPlayerFilteredCount}/${fourPlayerCombinations.length})`
-			: `4 Players (${fourPlayerCombinations.length})`
+			? m.tool_assembler_tab_players_filtered({
+					playerCount: 4,
+					filtered: fourPlayerFilteredCount,
+					total: fourPlayerCombinations.length
+				})
+			: m.tool_assembler_tab_players({ playerCount: 4, total: fourPlayerCombinations.length })
 	);
 
 	const currentCombinations = $derived.by(() => {
@@ -312,23 +324,20 @@
 </script>
 
 <OpenGraph
-	description="Import as many decks as you want, then view all possible 2, 3, or 4 player combinations sorted by the fewest overlaps."
+	description={m.tool_assembler_og_description()}
 	image="image/resource/assembler.webp"
-	title="Team Assembler"
+	title={m.tool_assembler_title()}
 	url="/tool/assembler"
 />
 
 <MarginFull>
-	<PageLead
-		description="Find the best team combinations by analyzing card overlaps across all imported decks. Import as many decks as you want, then view all possible 2, 3, or 4 player combinations sorted by fewest overlaps."
-		title={m.tool_assembler_title()}
-	/>
+	<PageLead description={m.tool_assembler_description()} title={m.tool_assembler_title()} />
 
 	{#if importedDecks.length === 0}
 		<BorderedContainer>
 			<div class="flex flex-col items-center gap-4 p-8">
 				<Button
-					label="Import Decks"
+					label={m.tool_import_decks()}
 					icon={FaIconType.Import}
 					onClick={() => (showImportModal = true)}
 				/>
@@ -340,20 +349,20 @@
 				<!-- Actions -->
 				<ButtonGroup align="start">
 					<Button
-						label="Change Decks"
+						label={m.tool_assembler_change_decks()}
 						icon={FaIconType.Import}
 						onClick={() => (showImportModal = true)}
 					/>
-					<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecks} />
-					<Checkbox label="Zero Overlap Only" bind:checked={zeroOverlapOnly} />
-					<Checkbox label="Exclude Side Decks" bind:checked={excludeSideDecks} />
+					<Button label={m.tool_clear_all()} icon={FaIconType.Delete} onClick={handleClearDecks} />
+					<Checkbox label={m.tool_assembler_zero_overlap_only()} bind:checked={zeroOverlapOnly} />
+					<Checkbox label={m.tool_exclude_side_decks()} bind:checked={excludeSideDecks} />
 					<Checkbox
 						label={m.tool_assembler_unique_investigator_classes()}
 						bind:checked={uniqueClassesOnly}
 					/>
-					<Checkbox label="Scans" bind:checked={useScanView} />
+					<Checkbox label={m.tool_assembler_scans()} bind:checked={useScanView} />
 					<div class="ml-auto text-sm text-primary-700 dark:text-primary-300">
-						{importedDecks.length} deck{importedDecks.length === 1 ? '' : 's'} imported
+						{m.tool_assembler_decks_imported({ count: importedDecks.length })}
 					</div>
 				</ButtonGroup>
 			</BorderedContainer>
@@ -385,8 +394,7 @@
 				<BorderedContainer>
 					<p class="p-4 text-center text-muted">
 						{#if importedDecks.length < activeTeamSize}
-							Not enough decks for {activeTeamSize} player combinations. Import at least {activeTeamSize}
-							decks.
+							{m.tool_assembler_not_enough_decks({ playerCount: activeTeamSize })}
 						{:else}
 							{m.tool_assembler_no_filter_matches({ playerCount: activeTeamSize })}
 						{/if}
@@ -431,13 +439,13 @@
 									{#if combo.overlaps.length === 0}
 										<div class="flex items-center justify-center h-full">
 											<p class="text-rogue-600 dark:text-rogue-400 font-semibold text-lg">
-												✓ No overlaps!
+												✓ {m.tool_assembler_no_overlaps()}
 											</p>
 										</div>
 									{:else}
 										<div class="mb-2 flex flex-wrap items-center gap-2">
 											<h3 class="text-lg font-semibold text-primary-800 dark:text-primary-200">
-												{combo.overlaps.length} Overlap{combo.overlaps.length === 1 ? '' : 's'}
+												{m.tool_assembler_overlap_count({ count: combo.overlaps.length })}
 											</h3>
 											{#if comboResolved(combo)}
 												<span
@@ -490,7 +498,7 @@
 	{localSources}
 	batchImport={true}
 	{cardResolver}
-	confirmButtonText="Import Decks"
+	confirmButtonText={m.tool_import_decks()}
 	initialDeckIds={importedDecks.map((deck) => String(deck.id))}
 	isOpen={showImportModal}
 	onClose={() => (showImportModal = false)}
@@ -502,7 +510,7 @@
 	isOpen={deckModalDeck != null}
 	maxWidth="full"
 	onClose={() => (deckModalDeck = null)}
-	title="Deck Details"
+	title={m.tool_deck_details()}
 >
 	<DeckDisplay
 		{cardResolver}

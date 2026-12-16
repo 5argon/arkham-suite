@@ -90,11 +90,13 @@
 			class="border-secondary-400 bg-secondary-50 dark:border-secondary-500 dark:bg-secondary-950 mb-4 flex flex-wrap items-center gap-3 rounded border px-3 py-2 text-sm"
 		>
 			<span class="text-primary-800 dark:text-primary-200">
-				Filtered to <strong
-					>{[where ? argsLabel(where) : '', unlessLabel].filter(Boolean).join(' · ')}</strong
-				>
+				{m.tool_tag_browser_filtered_to()}
+				<strong>{[where ? argsLabel(where) : '', unlessLabel].filter(Boolean).join(' · ')}</strong>
 			</span>
-			<Button label={`Show all ${tagName(type)} (${tagCards.length})`} onClick={tagHref(type)} />
+			<Button
+				label={m.tool_tag_browser_show_all({ name: tagName(type), count: tagCards.length })}
+				onClick={tagHref(type)}
+			/>
 		</div>
 	{/if}
 

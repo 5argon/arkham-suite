@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		xpLock: boolean;
@@ -18,7 +19,7 @@
 
 <td class="xp-lock-cell col-actions">
 	<button
-		aria-label="Toggle manual XP calculation"
+		aria-label={m.tool_upgrade_toggle_manual_xp()}
 		class="icon-button"
 		class:active={checked}
 		onclick={toggleIcon}

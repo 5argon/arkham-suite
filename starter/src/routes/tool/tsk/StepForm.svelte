@@ -2,6 +2,7 @@
 	import { EncounterSetIcon } from '@5argon/arkham-icon';
 	import { Button, Checkbox, Dropdown, FaIconType, type Option } from '@5argon/arkham-life-ui';
 	import { decisionText, isAutoFile, optionsForDecision, optionText, playableFilesAt, reachableDestinations, resolutionOffers, selectableDecisions, visibleSelectableDecisions, type CampaignState, type PlanStep, type PlanTrajectory, type SimStep } from '@5argon/arkham-tsk-solver';
+	import * as m from '$lib/paraglide/messages.js';
 	import MapPickerModal from './MapPickerModal.svelte';
 	import StepState from './StepState.svelte';
 	import StepTime from './StepTime.svelte';
@@ -29,9 +30,9 @@
 	let { id, role, fromState, sim, finalState, step, canMoveUp, canMoveDown, onUpdate, onRemove, onMove, trajectory, index, desi = '', onDesi }: Props = $props();
 
 	const desiOptions = [
-		{ value: '', label: 'Desi: default (unknown)' },
-		{ value: 'desiReal', label: 'Desi was the real Desi' },
-		{ value: 'desiImpostor', label: 'Desi was an impostor' },
+		{ value: '', label: m.tool_tsk_desi_default() },
+		{ value: 'desiReal', label: m.tool_tsk_desi_real() },
+		{ value: 'desiImpostor', label: m.tool_tsk_desi_impostor() },
 	];
 
 	// Local edit state — initialized once from `step`; the form is keyed by a stable id in the parent.
@@ -53,7 +54,7 @@
 	// Time the currently-selected stop costs (excludes travel) — what "Do nothing here" would save.
 	// When already travelling, sim carries no stop time, so there's nothing to advertise saving.
 	const stopTime = $derived(travelOnly ? 0 : sim.timeAfter - sim.entryTime);
-	const doNothingLabel = $derived(!travelOnly && stopTime > 0 ? `Do nothing here (saves ${stopTime} time)` : 'Do nothing here');
+	const doNothingLabel = $derived(!travelOnly && stopTime > 0 ? m.tool_tsk_do_nothing_saves({ time: stopTime }) : m.tool_tsk_do_nothing());
 
 	const destinations = $derived(reachableDestinations(fromState));
 	// The opening files (prologue + Foundation) are pinned at the front and never offered as a revisit.
@@ -68,7 +69,7 @@
 			.filter((d) => d.files.length > 0)
 			.map((d) => ({
 				value: d.node,
-				label: `${d.name} · ${d.files.map((f) => fileLabel(f.fileCode, f.isSideStory)).join(' / ')} · ${d.travel != null ? `+${d.travel}` : 'unreachable'}${d.locked ? ' 🔒' : ''}`,
+				label: `${d.name} · ${d.files.map((f) => fileLabel(f.fileCode, f.isSideStory)).join(' / ')} · ${d.travel != null ? `+${d.travel}` : m.tool_tsk_unreachable()}${d.locked ? ' 🔒' : ''}`,
 			})),
 	);
 	const fileOptions = $derived<Option<string>[]>(filesHere.map((f) => ({ value: f.fileCode, label: fileLabel(f.fileCode, f.isSideStory) })));
@@ -135,34 +136,34 @@
 		<div class="mt-2 flex flex-col gap-2">
 			{#if role === 'middle'}
 				<div class="flex flex-wrap items-end gap-2">
-					<div class="min-w-72 grow"><Dropdown value={location} label="Go to" options={destOptions} onchange={onLocationChange} /></div>
-					<div class="shrink-0 pb-0.5"><Button label="Pick on map" icon={FaIconType.Map} onClick={() => (mapOpen = true)} /></div>
+					<div class="min-w-72 grow"><Dropdown value={location} label={m.tool_tsk_go_to()} options={destOptions} onchange={onLocationChange} /></div>
+					<div class="shrink-0 pb-0.5"><Button label={m.tool_tsk_pick_on_map()} icon={FaIconType.Map} onClick={() => (mapOpen = true)} /></div>
 				</div>
 				<div class="flex flex-wrap items-center gap-4">
 					<Checkbox bind:checked={travelOnly} label={doNothingLabel} onChange={emit} />
-					<Checkbox bind:checked={useTicket} label="Ticket jump" onChange={emit} />
+					<Checkbox bind:checked={useTicket} label={m.tool_tsk_ticket_jump()} onChange={emit} />
 				</div>
 			{/if}
 
 			{#if !travelOnly}
 				{#if role === 'middle' && filesHere.length > 1}
-					<div class="max-w-lg"><Dropdown value={fileCode} label="Play" options={fileOptions} onchange={onFileChange} /></div>
+					<div class="max-w-lg"><Dropdown value={fileCode} label={m.tool_tsk_play()} options={fileOptions} onchange={onFileChange} /></div>
 				{/if}
 				{#if auto}
-					<div class="text-xs italic text-primary-400">The game resolves this from your log automatically — reorder this step to change the outcome.</div>
+					<div class="text-xs italic text-primary-400">{m.tool_tsk_auto_resolved()}</div>
 				{:else}
 					{#each decisions as d (d.decisionId)}
 						<div class="max-w-lg"><Dropdown value={choices[d.decisionId] ?? ''} label={decisionText(fileCode, d.decisionId)?.label ?? d.decisionId} options={decisionOptions(d)} onchange={(v) => onChoiceChange(d.decisionId, v)} /></div>
 					{/each}
 				{/if}
 				{#if role === 'finale' && onDesi}
-					<div class="max-w-lg"><Dropdown value={desi} label="Was Desi real?" options={desiOptions} onchange={(v) => onDesi(v)} /></div>
-					<div class="text-xs italic text-primary-400">Dancing Mad doesn't record whether Desi was genuine — but it decides his vote here.</div>
+					<div class="max-w-lg"><Dropdown value={desi} label={m.tool_tsk_was_desi_real()} options={desiOptions} onchange={(v) => onDesi(v)} /></div>
+					<div class="text-xs italic text-primary-400">{m.tool_tsk_desi_help()}</div>
 				{/if}
 			{/if}
 
 			{#if role === 'finale'}
-				<div class="text-xs italic text-primary-400">Always the final step — the Congress of the Keys. The vote is predicted from your campaign log.</div>
+				<div class="text-xs italic text-primary-400">{m.tool_tsk_finale_help()}</div>
 			{/if}
 		</div>
 
@@ -171,9 +172,9 @@
 
 	{#if role === 'middle'}
 		<div class="flex shrink-0 flex-col gap-1">
-			<button class="px-1 text-primary-400 hover:text-primary-700 disabled:opacity-30" disabled={!canMoveUp} onclick={() => onMove(id, -1)} aria-label="Move up"><i class="fa-solid fa-chevron-up"></i></button>
-			<button class="px-1 text-primary-400 hover:text-primary-700 disabled:opacity-30" disabled={!canMoveDown} onclick={() => onMove(id, 1)} aria-label="Move down"><i class="fa-solid fa-chevron-down"></i></button>
-			<button class="px-1 text-survivor-500 hover:text-survivor-700" onclick={() => onRemove(id)} aria-label="Remove step"><i class="fa-solid fa-trash"></i></button>
+			<button class="px-1 text-primary-400 hover:text-primary-700 disabled:opacity-30" disabled={!canMoveUp} onclick={() => onMove(id, -1)} aria-label={m.tool_tsk_move_up()}><i class="fa-solid fa-chevron-up"></i></button>
+			<button class="px-1 text-primary-400 hover:text-primary-700 disabled:opacity-30" disabled={!canMoveDown} onclick={() => onMove(id, 1)} aria-label={m.tool_tsk_move_down()}><i class="fa-solid fa-chevron-down"></i></button>
+			<button class="px-1 text-survivor-500 hover:text-survivor-700" onclick={() => onRemove(id)} aria-label={m.tool_tsk_remove_step()}><i class="fa-solid fa-trash"></i></button>
 		</div>
 	{/if}
 </li>

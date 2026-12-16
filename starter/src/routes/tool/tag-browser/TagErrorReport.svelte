@@ -9,6 +9,7 @@ rest as wrong.
 	import { CardFormMultiple } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import MarkdownReportPanel from './MarkdownReportPanel.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		tagType,
@@ -39,43 +40,60 @@ rest as wrong.
 		const wrong = invert
 			? members.map((c) => c.code).filter((code) => !picked.includes(code))
 			: picked;
-		const lines = [
-			`### ${kind} audit: ${tagDisplayName} (\`${tagType}\`)`,
-			'',
-			`**Wrongly tagged cards${invert ? ' (all members except the ones marked correct)' : ''}:**`
-		];
-		if (wrong.length === 0) lines.push('- (none selected)');
+		const audit =
+			kind === 'Tag'
+				? m.tool_tag_browser_report_tag_audit({ name: tagDisplayName })
+				: m.tool_tag_browser_report_compound_audit({ name: tagDisplayName });
+		const wrongHeading = invert
+			? m.tool_tag_browser_report_wrong_cards_inverted()
+			: m.tool_tag_browser_report_wrong_cards();
+		const lines = [`### ${audit} (\`${tagType}\`)`, '', `**${wrongHeading}**`];
+		if (wrong.length === 0) lines.push(`- ${m.tool_tag_browser_report_none_selected()}`);
 		for (const code of wrong) lines.push(`- ${nameOf(code)} (${code})`);
-		lines.push('', '**Reason:**', reason || '(none given)');
-		lines.push('', `**All ${members.length} cards with this ${kind.toLowerCase()}:**`);
+		lines.push(
+			'',
+			`**${m.tool_tag_browser_report_reason()}**`,
+			reason || m.tool_tag_browser_report_none_given()
+		);
+		const allMembers =
+			kind === 'Tag'
+				? m.tool_tag_browser_report_all_tag_cards({ count: members.length })
+				: m.tool_tag_browser_report_all_compound_cards({ count: members.length });
+		lines.push('', `**${allMembers}**`);
 		for (const c of members) lines.push(`- ${c.name} (${c.code})`);
 		return lines.join('\n');
 	}
 </script>
 
 <MarkdownReportPanel
-	title="Report errors"
+	title={m.tool_tag_browser_report_errors()}
 	class="mt-10"
-	reasonLabel="Reason"
-	placeholder="Why is the tagging wrong, and what should it be?"
+	reasonLabel={m.tool_tag_browser_reason()}
+	placeholder={m.tool_tag_browser_reason_placeholder()}
 	{buildMarkdown}
 >
 	{#snippet intro()}
-		Mark cards for <strong>{tagDisplayName}</strong>, give a reason, then copy a Markdown report.
-		The report always lists all {members.length} member cards. Use invert when most are wrong.
+		{m.tool_tag_browser_error_intro_before_name()}
+		<strong>{tagDisplayName}</strong>{m.tool_tag_browser_error_intro_after_name({
+			count: members.length
+		})}
 	{/snippet}
 	{#snippet children(touch)}
 		<label class="mb-3 flex items-center gap-2 text-sm">
 			<input type="checkbox" bind:checked={invert} onchange={touch} />
 			<span class="text-primary-700 dark:text-primary-200">
-				The cards I pick are the <strong>correct</strong> ones — report every other member as wrong
+				{m.tool_tag_browser_invert_before_correct()}
+				<strong>{m.tool_tag_browser_invert_correct()}</strong>
+				{m.tool_tag_browser_invert_after_correct()}
 			</span>
 		</label>
 
 		<CardFormMultiple
 			cards={allCards}
 			filter={(card: Card) => memberCodes.has(card.code)}
-			label={invert ? 'Correct cards (the exceptions)' : 'Wrongly tagged cards'}
+			label={invert
+				? m.tool_tag_browser_correct_cards()
+				: m.tool_tag_browser_wrongly_tagged_cards()}
 			selectedCodes={picked}
 			onSelectionChange={(codes: string[]) => {
 				picked = codes;

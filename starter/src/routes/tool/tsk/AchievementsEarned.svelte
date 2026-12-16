@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { catalog, evaluateAchievements, resolveLocalized, type PlanTrajectory } from '@5argon/arkham-tsk-solver';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let { trajectory }: { trajectory: PlanTrajectory } = $props();
 
@@ -9,8 +10,8 @@
 </script>
 
 <p class="mb-2 text-sm text-primary-500 dark:text-primary-400">
-	The achievements this plan earns or sets up. <b>✓</b> = guaranteed by the plan;
-	<b>◐ in-session</b> = the plan sets it up, but pulling it off is on you at the table.
+	{m.tool_tsk_achievements_legend_intro()} <b>✓</b> {m.tool_tsk_achievements_legend_guaranteed()}
+	<b>◐ {m.tool_tsk_in_session()}</b> {m.tool_tsk_achievements_legend_in_session()}
 </p>
 {#if earned.length}
 	<ul class="flex flex-col gap-2">
@@ -21,12 +22,12 @@
 				</span>
 				<div>
 					<span class="font-medium text-primary-900 dark:text-primary-100">{resolveLocalized(a.label, 'en')}</span>
-					{#if a.status !== 'guaranteed'}<span class="ml-1 text-xs uppercase tracking-wide text-primary-400">in-session</span>{/if}
+					{#if a.status !== 'guaranteed'}<span class="ml-1 text-xs uppercase tracking-wide text-primary-400">{m.tool_tsk_in_session()}</span>{/if}
 					{#if descById.get(a.id)}<p class="text-xs text-primary-500 dark:text-primary-400">{descById.get(a.id)}</p>{/if}
 				</div>
 			</li>
 		{/each}
 	</ul>
 {:else}
-	<p class="text-sm italic text-primary-500 dark:text-primary-400">This plan doesn't earn or enable any tracked achievements yet.</p>
+	<p class="text-sm italic text-primary-500 dark:text-primary-400">{m.tool_tsk_achievements_none()}</p>
 {/if}

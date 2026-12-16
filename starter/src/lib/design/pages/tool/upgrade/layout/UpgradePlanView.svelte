@@ -14,6 +14,7 @@ after.
 	import type { RestoreResult } from '$lib/tool/script/export/proto-string-restore';
 	import { getLatestTaboo } from '$lib/tool/upgrade/taboo-helper';
 	import { calculateXps } from '$lib/tool/upgrade/upgrade-table/xp-calculate';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Prop {
 		plan: RestoreResult;
@@ -110,7 +111,7 @@ after.
 
 {#if onEdit}
 	<div class="mb-4 flex justify-center">
-		<Button icon={FaIconType.Edit} label="Edit Plan" onClick={onEdit} />
+		<Button icon={FaIconType.Edit} label={m.tool_upgrade_edit_plan()} onClick={onEdit} />
 	</div>
 {/if}
 <div class="plan-outer mx-auto">
@@ -123,8 +124,8 @@ after.
 					<th class="col-card"></th>
 					<th class="col-arrow"></th>
 					<th class="col-card"></th>
-					<th class="col-xp header">Cost</th>
-					<th class="col-xp header">Total</th>
+					<th class="col-xp header">{m.tool_upgrade_cost()}</th>
+					<th class="col-xp header">{m.tool_upgrade_total()}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -162,7 +163,7 @@ after.
 					>
 						<span class="divider-text">{row.text}</span>
 						<span class="text-sm whitespace-nowrap">
-							<span class="header">Total</span>
+							<span class="header">{m.tool_upgrade_total()}</span>
 							{@render xp(row.total)}
 						</span>
 					</div>
@@ -177,11 +178,11 @@ after.
 								<span class="mark-cell">{row.mark}</span>
 							{/if}
 							<span class="ml-auto whitespace-nowrap">
-								<span class="header">Cost</span>
+								<span class="header">{m.tool_upgrade_cost()}</span>
 								{@render xp(row.cost)}
 							</span>
 							<span class="whitespace-nowrap">
-								<span class="header">Total</span>
+								<span class="header">{m.tool_upgrade_total()}</span>
 								{@render xp(row.total)}
 							</span>
 						</div>

@@ -120,29 +120,25 @@
 	async function copyToClipboard() {
 		try {
 			await navigator.clipboard.writeText(generatedHtml);
-			alert('HTML copied to clipboard!');
+			alert(m.tool_thumbnails_copied_alert());
 		} catch (err) {
 			console.error('Failed to copy:', err);
-			alert('Failed to copy to clipboard');
+			alert(m.tool_thumbnails_copy_failed_alert());
 		}
 	}
 </script>
 
 <OpenGraph
-	description="Generate HTML code for card thumbnail tables."
+	description={m.tool_thumbnails_og_description()}
 	image="image/resource/thumbnails.webp"
-	title="Card Thumbnails"
+	title={m.tool_thumbnails_title()}
 	url="/tool/thumbnails"
 />
 
-<PageLead
-	description="Generate HTML code for card thumbnail tables. Add rows, select cards, and copy the generated HTML to use in your deck guides. Image hosting in the generated code is courtesy of arkham.build. Thank you!"
-	title="Card Thumbnails"
-/>
+<PageLead description={m.tool_thumbnails_description()} title={m.tool_thumbnails_title()} />
 
 <HelpParagraph>
-	Rounded corners stop working after you publish the deck on arkhamdb.com for some reason, but
-	everything else works fine.
+	{m.tool_thumbnails_rounded_corners_help()}
 </HelpParagraph>
 
 <MarginFull>
@@ -150,13 +146,13 @@
 		<RadioButtons
 			bind:selectedValue={filterMode}
 			choices={[
-				{ value: 'deckbuilding', label: 'Deckbuilding Player Cards' },
-				{ value: 'all', label: 'All Player Cards' }
+				{ value: 'deckbuilding', label: m.tool_thumbnails_deckbuilding_player_cards() },
+				{ value: 'all', label: m.tool_thumbnails_all_player_cards() }
 			]}
-			label="Card Filter"
+			label={m.tool_thumbnails_card_filter()}
 		/>
 
-		<Button label="Add Row" onClick={addRow} />
+		<Button label={m.tool_thumbnails_add_row()} onClick={addRow} />
 	</FormRow>
 
 	<!-- Rows -->
@@ -166,18 +162,17 @@
 				<div class="mb-4 flex items-center justify-between">
 					<div class="flex items-center gap-4">
 						<h3 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
-							Row {i + 1} ({row.length}
-							{row.length === 1 ? 'card' : 'cards'})
+							{m.tool_thumbnails_row_heading({ row: i + 1, count: row.length })}
 						</h3>
-						<Checkbox label="Square" bind:checked={rowSquareModes[i]} />
+						<Checkbox label={m.tool_thumbnails_square()} bind:checked={rowSquareModes[i]} />
 					</div>
 					{#if rows.length > 1}
-						<Button label="Remove Row" onClick={() => removeRow(i)} />
+						<Button label={m.tool_thumbnails_remove_row()} onClick={() => removeRow(i)} />
 					{/if}
 				</div>
 
 				<CardFormMultiple
-					label="Search for cards (max 6 per row)"
+					label={m.tool_thumbnails_search_label()}
 					cards={allCards}
 					selectedCodes={row}
 					onSelectionChange={(codes: string[]) => {
@@ -194,7 +189,9 @@
 	<!-- Preview -->
 	{#if generatedHtml}
 		<div class="mt-8">
-			<h2 class="text-primary-900 dark:text-primary-100 mb-4 text-xl font-bold">Preview</h2>
+			<h2 class="text-primary-900 dark:text-primary-100 mb-4 text-xl font-bold">
+				{m.tool_thumbnails_preview()}
+			</h2>
 			<div
 				class="bg-primary-50 dark:bg-primary-900/30 border-primary-300 dark:border-primary-700 rounded border p-6"
 			>
@@ -206,8 +203,10 @@
 		<!-- Generated HTML -->
 		<div class="mt-8">
 			<div class="mb-4 flex items-center justify-between">
-				<h2 class="text-primary-900 dark:text-primary-100 text-xl font-bold">Generated HTML</h2>
-				<Button label="Copy to Clipboard" onClick={copyToClipboard} />
+				<h2 class="text-primary-900 dark:text-primary-100 text-xl font-bold">
+					{m.tool_thumbnails_generated_html()}
+				</h2>
+				<Button label={m.tool_thumbnails_copy_to_clipboard()} onClick={copyToClipboard} />
 			</div>
 			<textarea
 				class="bg-primary-50 dark:bg-primary-900 text-primary-900 dark:text-primary-100 border-primary-300 dark:border-primary-700 w-full rounded border p-4 font-mono text-sm"

@@ -1,4 +1,11 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"errata_title": "Errata Patch Cards"
+	"errata_title": "Errata Patch Cards",
+	"errata_patch_intro": "Apply a \"patch\" to your copy of Campaign Expansion that was printed before a certain errata version by sliding these cards under. The original card is placed on the empty space.",
+	"errata_check_version": "Your copy may already have a certain errata version applied, you should check and selectively choose just versions newer than that.",
+	"errata_orientation": "Orientation of these cards are depending on card type which it patches. Back side graphic is also available, which it say just the target card in big font.",
+	"errata_new": "New!",
+	"errata_mpc_before_link": ": This project is available on",
+	"errata_mpc_between_links": "to generate your own copy of",
+	"errata_mpc_after_link": "project to order prints from them."
 }

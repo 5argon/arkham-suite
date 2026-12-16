@@ -4,7 +4,9 @@
 	import { resolve } from '$app/paths';
 	import { Button, MarginFull, MarginText, PageLead, SectionSeparator, TextParagraph } from '@5argon/arkham-life-ui';
 	import { COTERIE_ATTEMPT_PREFIX, coterieAttemptAssertion, initialState, simulatePlan, type CoterieAttempt, type PlanStep } from '@5argon/arkham-tsk-solver';
+	import { m as stringMessages } from '@5argon/arkham-string';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 	import AchievementsEarned from './AchievementsEarned.svelte';
 	import ChaosTrail from './ChaosTrail.svelte';
 	import FinaleInsights from './FinaleInsights.svelte';
@@ -117,42 +119,39 @@
 </script>
 
 <OpenGraph
-	description="Hand-plan The Scarlet Keys campaign step by step — the app tracks time, trust, keys, allies, achievements, and the Congress of the Keys ending at every decision."
+	description={m.tool_tsk_description()}
 	image="image/resource/tskdoc.webp"
-	title="The Scarlet Keys : Campaign Planner"
+	title={m.tool_tsk_title()}
 	url="/tool/tsk"
 />
 
 {#if !revealed}
 	<MarginText>
 		<div class="mx-auto mt-10 max-w-2xl rounded-lg border-2 border-survivor-400 dark:border-survivor-700 p-8 text-center">
-			<div class="font-heading text-3xl text-survivor-700 dark:text-survivor-300 mb-4">⚠ Heavy Spoiler Warning</div>
+			<div class="font-heading text-3xl text-survivor-700 dark:text-survivor-300 mb-4">⚠ {m.tool_tsk_heavy_spoiler_warning()}</div>
 			<TextParagraph>
-				The TSK Campaign Planner lets you build a route through <i>The Scarlet Keys</i> by hand — choosing
-				where to go and what to do at each stop — while it tracks the full campaign state for you.
+				{m.tool_tsk_spoiler_planner_before_campaign()} <i>{stringMessages.campaignNameTheScarletKeys()}</i> {m.tool_tsk_spoiler_planner_after_campaign()}
 			</TextParagraph>
 			<TextParagraph>
-				Seeing the scenarios, resolutions, keys, allies, and endings laid out reveals much of the campaign's
-				structure and many surprises. This is for <b>replays</b>, achievement runs, and custom "gauntlet"
-				planning. Please play the campaign normally at least once first.
+				{m.tool_tsk_spoiler_reveals_before_replays()} <b>{m.tool_tsk_spoiler_reveals_replays()}</b>{m.tool_tsk_spoiler_reveals_after_replays()}
 			</TextParagraph>
 			<div class="mt-6">
-				<Button label="I understand — reveal the planner" onClick={reveal} highlighted />
+				<Button label={m.tool_tsk_reveal_planner()} onClick={reveal} highlighted />
 			</div>
 		</div>
 	</MarginText>
 {:else}
 	<MarginFull>
 		<PageLead
-			title="The Scarlet Keys : Campaign Planner"
-			description="Edit any step at any time; the app computes travel time, campaign state, the achievements you earn, and how the Congress of the Keys ends. Riddles and Rain opens and Congress closes the run."
+			title={m.tool_tsk_title()}
+			description={m.tool_tsk_lead()}
 		/>
 	</MarginFull>
 
 	<MarginText>
 		<div class="mb-3 flex justify-end gap-2">
-			<Button label="Preview (read-only)" onClick={preview} />
-			<Button label={copied ? 'Link copied!' : 'Share plan link'} onClick={share} highlighted />
+			<Button label={m.tool_tsk_preview_read_only()} onClick={preview} />
+			<Button label={copied ? m.tool_tsk_link_copied() : m.tool_tsk_share_plan_link()} onClick={share} highlighted />
 		</div>
 
 		<div class="mb-3"><StrategyLinks /></div>
@@ -160,13 +159,13 @@
 		<div class="mb-4 flex flex-col gap-2 rounded-lg border border-primary-200 dark:border-primary-800 p-3">
 			<input
 				class="w-full bg-transparent text-lg font-heading text-primary-900 dark:text-primary-100 placeholder:text-primary-400 focus:outline-none"
-				placeholder="Name this route (e.g. &quot;All Keys, no Coterie deals&quot;)"
+				placeholder={m.tool_tsk_route_name_placeholder()}
 				bind:value={routeName}
 				maxlength="120"
 			/>
 			<textarea
 				class="w-full resize-y bg-transparent text-sm text-primary-700 dark:text-primary-300 placeholder:text-primary-400 focus:outline-none"
-				placeholder="Describe the route's purpose — shared with anyone who opens the link."
+				placeholder={m.tool_tsk_route_description_placeholder()}
 				bind:value={routeDescription}
 				rows="2"
 				maxlength="600"
@@ -176,7 +175,7 @@
 		<PlanSummary {trajectory} />
 
 		<div class="mt-3"><TskMap {trajectory} /></div>
-		<p class="mt-1 text-xs italic text-primary-400">The full planned course, start to finish. Use "Pick on map" on a step to choose its destination.</p>
+		<p class="mt-1 text-xs italic text-primary-400">{m.tool_tsk_map_caption()}</p>
 
 		<ol class="my-4 flex flex-col">
 			{#each entries as e, i (e.id)}
@@ -198,20 +197,20 @@
 					onDesi={i === lastIndex ? (v) => (desi = v) : undefined}
 				/>
 				{#if i === lastIndex - 1}
-					<li class="mb-4 ml-4 list-none"><Button label="+ Add step" onClick={addStep} /></li>
+					<li class="mb-4 ml-4 list-none"><Button label={m.tool_tsk_add_step()} onClick={addStep} /></li>
 				{/if}
 			{/each}
 		</ol>
 
-		<SectionSeparator title="Chaos Bag Trail" />
-		<p class="mb-2 text-xs italic text-primary-400">Every Trust / Deception act that tips the chaos bag, in play order — separate from the Foundation Trust / Cell Deception epilogue tallies.</p>
+		<SectionSeparator title={m.tool_tsk_chaos_bag_trail()} />
+		<p class="mb-2 text-xs italic text-primary-400">{m.tool_tsk_chaos_bag_trail_help()}</p>
 		<div class="mb-4"><ChaosTrail {trajectory} /></div>
 
-		<SectionSeparator title="Achievements" />
+		<SectionSeparator title={m.tool_tsk_achievements()} />
 		<div class="mb-4"><AchievementsEarned {trajectory} /></div>
 
 		<SectionSeparator title="The Congress of the Keys" />
-		<p class="mb-3 text-xs italic text-primary-400">How the Coterie votes on the cell, the endings the plan opens, and the Foundation Trust / Cell Deception tally read from the campaign log.</p>
+		<p class="mb-3 text-xs italic text-primary-400">{m.tool_tsk_congress_help()}</p>
 		<div class="mb-4"><FinaleInsights {trajectory} attempt={coterieAttempt} onAttempt={(v) => (coterieAttempt = v)} /></div>
 	</MarginText>
 {/if}

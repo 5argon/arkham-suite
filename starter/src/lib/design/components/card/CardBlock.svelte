@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { CardLine } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		card?: Card | null;
@@ -152,7 +153,7 @@
 	tabindex="-1"
 >
 	{#if cardId === 'p'}
-		<span class="text-primary-700 dark:text-primary-300">Placeholder</span>
+		<span class="text-primary-700 dark:text-primary-300">{m.common_placeholder()}</span>
 	{:else if card}
 		<CardLine
 			{card}
@@ -162,7 +163,9 @@
 			hideCardTypeIcon
 		/>
 	{:else}
-		<span class="text-primary-700 dark:text-primary-300">Card not found: {cardId}</span>
+		<span class="text-primary-700 dark:text-primary-300"
+			>{m.common_card_not_found({ code: cardId })}</span
+		>
 	{/if}
 </div>
 

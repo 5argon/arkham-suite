@@ -6,5 +6,6 @@
 	"card_filter_mode": "Card Type",
 	"card_filter_player": "Player Cards",
 	"card_filter_campaign": "Campaign Cards",
-	"card_single_mode": "Single Card Mode"
+	"card_single_mode": "Single Card Mode",
+	"card_description": "Conjure any card by name and line them up on this virtual table. Click on a card to view it in detail."
 }

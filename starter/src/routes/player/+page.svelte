@@ -1,5 +1,6 @@
 <script lang="ts">
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import type { ExploreData } from './+page';
 	import ExpansionSpread from '$lib/design/components/expansion/ExpansionSpread.svelte';
@@ -9,9 +10,9 @@
 </script>
 
 <OpenGraph
-	description="View cards inside a particular product to help with purchasing decisions."
+	description={m.resource_player_cards_description()}
 	image="image/resource/player.webp"
-	title="Player Cards"
+	title={m.resource_player_cards_title()}
 	url="/player"
 />
 

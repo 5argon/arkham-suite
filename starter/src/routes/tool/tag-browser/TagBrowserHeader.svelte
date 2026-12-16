@@ -33,9 +33,9 @@ The title and the Tags / Cards / Search tabs of the tag browser's front pages.
 </script>
 
 <OpenGraph
-	description="Browse every game-effect tag and compound archetype, and see which cards carry them."
+	description={m.tool_tag_browser_description()}
 	image="image/resource/card.webp"
-	title="Tag Browser"
+	title={m.tool_tag_browser_title()}
 	url="/tool/tag-browser"
 />
 
@@ -43,10 +43,7 @@ The title and the Tags / Cards / Search tabs of the tag browser's front pages.
 	<title>{m.tool_tag_browser_page_title()}</title>
 </svelte:head>
 
-<PageLead
-	description="Browse every game-effect tag and compound archetype, and see which cards carry them."
-	title={m.tool_tag_browser_title()}
-/>
+<PageLead description={m.tool_tag_browser_description()} title={m.tool_tag_browser_title()} />
 
 <MarginFull>
 	<Tabs

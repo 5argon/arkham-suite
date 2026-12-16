@@ -33,6 +33,7 @@
 	import { type CalculatedXp, calculateXps } from '$lib/tool/upgrade/upgrade-table/xp-calculate';
 	import { getLatestTaboo } from '$lib/tool/upgrade/taboo-helper';
 	import { convertCardClass, getProductDisplayName } from '$lib/tool/upgrade/card-helper';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import UpgradeExportModalContent from '../export/UpgradeExportModalContent.svelte';
 	import UpgradePlanView from './UpgradePlanView.svelte';
@@ -73,8 +74,8 @@
 				xpColumn: true
 			},
 			headers: {
-				costHeader: 'Cost',
-				totalHeader: 'Total'
+				costHeader: m.tool_upgrade_cost(),
+				totalHeader: m.tool_upgrade_total()
 			},
 			ignoreSmall: false,
 			simpleList: false,
@@ -84,7 +85,7 @@
 				blockStyle: UpgradeExportOptions_SimpleListOptions_BlockStyle.A
 			},
 			showLink: true,
-			showLinkText: '(View at arkham-starter.com)',
+			showLinkText: m.tool_upgrade_view_link_text(),
 			upgradeExportStyle: UpgradeExportOptions_UpgradeExportStyle.MarkdownArkhamDb
 		};
 	const getInitialExportOptions = () =>
@@ -151,7 +152,8 @@
 			const noZeroCus = card.customizationOptions?.filter((x) => x.xp > 0) ?? [];
 			const selectedCus = noZeroCus[r.customizationChoice];
 			const customizableChoiceName =
-				selectedCus?.text?.title ?? (selectedCus ? `${selectedCus.xp}XP Option` : '');
+				selectedCus?.text?.title ??
+				(selectedCus ? m.tool_upgrade_xp_option({ xp: selectedCus.xp }) : '');
 
 			return {
 				cardName: card.name,
@@ -387,17 +389,14 @@
 	};
 </script>
 
-<PageLead
-	description="Plan out how you progress your deck throughout the campaign with automatic XP calculations in each step. Your plan can be saved as a URL, or export to text for pasting to your deck description."
-	title={pageTitle}
-/>
+<PageLead description={m.tool_upgrade_description()} title={pageTitle} />
 <Modal
 	isOpen={showingExportModal}
 	maxWidth="lg"
 	onClose={() => {
 		showingExportModal = false;
 	}}
-	title="Export Upgrade Plan"
+	title={m.tool_upgrade_export_title()}
 >
 	<UpgradeExportModalContent
 		cardsMain={stagingCards1}

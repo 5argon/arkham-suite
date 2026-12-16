@@ -7,6 +7,7 @@
 		TableRowEditEvents
 	} from '$lib/tool/upgrade/upgrade-table/row-events';
 	import { calculateXps } from '$lib/tool/upgrade/upgrade-table/xp-calculate';
+	import * as m from '$lib/paraglide/messages.js';
 
 	import RowDropTarget from './RowDropTarget.svelte';
 	import UpgradeRow from './UpgradeRow.svelte';
@@ -37,8 +38,8 @@
 				<th class="header-cell col-arrow"></th>
 				<th class="header-cell col-card"></th>
 				{#if rows.length > 0}
-					<th class="header-cell col-xp xp-header">Cost</th>
-					<th class="header-cell col-xp xp-header">Total</th>
+					<th class="header-cell col-xp xp-header">{m.tool_upgrade_cost()}</th>
+					<th class="header-cell col-xp xp-header">{m.tool_upgrade_total()}</th>
 				{/if}
 				<th class="header-cell col-actions"></th>
 			</tr>

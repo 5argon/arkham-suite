@@ -5,12 +5,13 @@
 	import helpMd from '$lib/md/divider-cut.md?raw';
 	import { markdownTokens } from '$lib/md/markdown-tokens';
 	import { PageLead } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 </script>
 
 <svelte:head>
-	<title>arkham-starter.com | The 3mm Divider : Cutting Tips</title>
+	<title>{m.divider_cut_page_title()}</title>
 </svelte:head>
 
-<PageLead title="The 3mm Divider : Cutting Tips" />
+<PageLead title={m.divider_cut_title()} />
 
 <SvelteMarkdown renderers={{ image: MarkdownImage }} source={markdownTokens(helpMd)} />

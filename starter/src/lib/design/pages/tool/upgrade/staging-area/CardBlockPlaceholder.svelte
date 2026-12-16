@@ -2,6 +2,7 @@
 	import CardBlock from '$lib/design/components/card/CardBlock.svelte';
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import { placeholderCard } from '$lib/tool/upgrade/interface';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		onAddToLeftSide?: (cardId: string) => void;
@@ -22,13 +23,13 @@
 	<Button
 		hideLabel
 		icon={FaIconType.ArrowLeftBordered}
-		label="Add to left side"
+		label={m.tool_upgrade_add_to_left()}
 		onClick={() => onAddToLeftSide(placeholderCard)}
 	/>
 	<Button
 		hideLabel
 		icon={FaIconType.ArrowRightBordered}
-		label="Add to right side"
+		label={m.tool_upgrade_add_to_right()}
 		onClick={() => onAddToRightSide(placeholderCard)}
 	/>
 </div>

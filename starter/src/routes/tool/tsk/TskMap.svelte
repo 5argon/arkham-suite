@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { loadLogic, locationName, mapRoute, metadata, shortestPath, type CampaignState, type PlanTrajectory, type RouteStop } from '@5argon/arkham-tsk-solver';
+	import * as m from '$lib/paraglide/messages.js';
 	import { drawnLegs, routeColor, type EdgeLeg } from './mapRender';
 
 	// `onNodeClick` makes nodes clickable (the per-step destination picker); the overview map omits it.
@@ -35,13 +36,13 @@
 
 	// Stops keyed by node (a node revisited across steps holds several); the pure pass-through set.
 	const stopsByNode = $derived.by(() => {
-		const m = new Map<string, RouteStop[]>();
+		const byNode = new Map<string, RouteStop[]>();
 		for (const st of route.stops) {
-			const arr = m.get(st.node);
+			const arr = byNode.get(st.node);
 			if (arr) arr.push(st);
-			else m.set(st.node, [st]);
+			else byNode.set(st.node, [st]);
 		}
-		return m;
+		return byNode;
 	});
 	const passThrough = $derived(new Set(route.passThrough));
 	/** Travel-order progress (0..1) for the gradient: stop #1 = 0, last stop = 1. */
@@ -84,8 +85,8 @@
 </script>
 
 <div class="relative w-full overflow-hidden rounded-lg border border-primary-200 dark:border-primary-800" style="aspect-ratio: {W} / {H}">
-	<img {src} alt="The Scarlet Keys world map" class="absolute inset-0 h-full w-full object-fill" loading="lazy" />
-	<svg class="absolute inset-0 h-full w-full" viewBox="0 0 {W} {H}" role="img" aria-label="Planned course">
+	<img {src} alt={m.tool_tsk_map_alt()} class="absolute inset-0 h-full w-full object-fill" loading="lazy" />
+	<svg class="absolute inset-0 h-full w-full" viewBox="0 0 {W} {H}" role="img" aria-label={m.tool_tsk_planned_course()}>
 		<!-- planned course: one polyline per hop, shaded by travel order (early = amber, late = gold) -->
 		{#each polylines as leg, i (i)}
 			<polyline points={pts(leg.points)} fill="none" stroke={routeColor(prog(leg.order), leg.ticket)} stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray={leg.ticket ? '36 28' : undefined} opacity="0.92" />
@@ -139,19 +140,19 @@
 		{#if hoverNode && previewHops > 0}
 			<g pointer-events="none">
 				<rect x={px(hoverNode) - 52} y={py(hoverNode) - 78} width="104" height="40" rx="8" fill="#00ccff" />
-				<text x={px(hoverNode)} y={py(hoverNode) - 50} text-anchor="middle" fill="white" font-size="28" font-weight="700">+{previewHops} time</text>
+				<text x={px(hoverNode)} y={py(hoverNode) - 50} text-anchor="middle" fill="white" font-size="28" font-weight="700">{m.tool_tsk_plus_time({ count: previewHops })}</text>
 			</g>
 		{/if}
 	</svg>
 </div>
 <div class="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-primary-500 dark:text-primary-400">
-	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#1e7bff"></span> scenario</span>
-	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#ff2424"></span> locked</span>
-	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#14d63a"></span> side story</span>
-	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#c81fff"></span> secret</span>
-	<span><span class="inline-block h-1 w-5 align-middle" style="background:linear-gradient(to right,#d97706,#fde047)"></span> route (1 → last)</span>
-	<span><span class="inline-block h-1 w-5 align-middle" style="background:#ff19d4"></span> ticket warp</span>
-	<span><span class="inline-block h-3 w-3 rounded-full align-middle" style="border:2px solid #d97706"></span> stop (numbered)</span>
-	<span><span class="inline-block h-3 w-3 rounded-full align-middle" style="border:2px dashed #fcd34d"></span> pass-through</span>
-	{#if onNodeClick}<span><span class="inline-block h-1 w-5 align-middle" style="background:#00ccff"></span> hover preview</span>{/if}
+	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#1e7bff"></span> {m.tool_tsk_legend_scenario()}</span>
+	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#ff2424"></span> {m.tool_tsk_legend_locked()}</span>
+	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#14d63a"></span> {m.tool_tsk_legend_side_story()}</span>
+	<span><span class="inline-block h-2 w-2 rounded-full align-middle" style="background:#c81fff"></span> {m.tool_tsk_legend_secret()}</span>
+	<span><span class="inline-block h-1 w-5 align-middle" style="background:linear-gradient(to right,#d97706,#fde047)"></span> {m.tool_tsk_legend_route()}</span>
+	<span><span class="inline-block h-1 w-5 align-middle" style="background:#ff19d4"></span> {m.tool_tsk_legend_ticket_warp()}</span>
+	<span><span class="inline-block h-3 w-3 rounded-full align-middle" style="border:2px solid #d97706"></span> {m.tool_tsk_legend_stop()}</span>
+	<span><span class="inline-block h-3 w-3 rounded-full align-middle" style="border:2px dashed #fcd34d"></span> {m.tool_tsk_legend_pass_through()}</span>
+	{#if onNodeClick}<span><span class="inline-block h-1 w-5 align-middle" style="background:#00ccff"></span> {m.tool_tsk_legend_hover_preview()}</span>{/if}
 </div>

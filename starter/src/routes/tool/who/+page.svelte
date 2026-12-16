@@ -17,6 +17,7 @@
 		TableCardList
 	} from '@5argon/arkham-life-ui';
 	import { card, type Card, CardClass, type DecodedMeta, Product } from '@5argon/arkham-kohaku';
+	import { u as stringUtils } from '@5argon/arkham-string';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
@@ -108,20 +109,7 @@
 		}
 
 		function cardClassToName(cardClass: CardClass): string {
-			switch (cardClass) {
-				case CardClass.Guardian:
-					return 'Guardian';
-				case CardClass.Seeker:
-					return 'Seeker';
-				case CardClass.Rogue:
-					return 'Rogue';
-				case CardClass.Mystic:
-					return 'Mystic';
-				case CardClass.Survivor:
-					return 'Survivor';
-				case CardClass.Neutral:
-					return 'Neutral';
-			}
+			return stringUtils.cardClass(cardClass);
 		}
 
 		function formatMetaDisplay(inv: Card, meta: DecodedMeta): string {
@@ -152,7 +140,7 @@
 			return parts.length > 0 ? `(${parts.join(', ')})` : '';
 		}
 
-		const whoCanUse = 'Who Can Use :';
+		const whoCanUse = m.tool_who_copy_heading();
 		const query = selectedCards.map((c) => {
 			const cardName = c.name;
 			const cardClass1 = c.cardClass?.class1;
@@ -161,7 +149,7 @@
 			const levelString = c.xp !== undefined && c.xp > 0 ? `(${c.xp})` : '';
 			return `- ${cardClassToEmoji(cardClass1)}${cardClassToEmoji(cardClass2)}${cardClassToEmoji(cardClass3)} ${cardName} ${levelString}`;
 		});
-		const result = 'Result : ';
+		const result = m.tool_who_copy_result();
 		const resultList = eligibleInvestigators.map((item) => {
 			const investigator = item.card;
 			const parallelStatus = investigator.product === Product.ParallelInvestigators;
@@ -184,9 +172,9 @@
 </script>
 
 <OpenGraph
-	description="Query eligible investigators that could run combo cards you are interested in together in their deck."
+	description={m.tool_who_description()}
 	image="image/resource/who.webp"
-	title="Who Can Use"
+	title={m.tool_who_title()}
 	url="/tool/who"
 />
 
@@ -200,21 +188,15 @@
 	<title>{m.tool_who_page_title()}</title>
 </svelte:head>
 
-<PageLead
-	description="Query eligible investigators that could run combo cards you are interested in together in their deck."
-	title={m.tool_who_title()}
-/>
+<PageLead description={m.tool_who_description()} title={m.tool_who_title()} />
 
 <MarginText>
 	<HelpParagraph>
-		Essentially an inversed deckbuilder in a sense that regular arkhamdb deckbuilder have you select
-		an investigator first, then it shows all eligible cards.
+		{m.tool_who_help_inversed()}
 	</HelpParagraph>
 
 	<HelpParagraph>
-		Caveat is that it performs the check card-by-card. Therefore it can't account for amount limit
-		on when all your query are combined. For example, if you list six Lv. 0 Survivor cards, it shows
-		Zoey Samaras as one of the result despite she can only take five off-class cards.
+		{m.tool_who_help_caveat()}
 	</HelpParagraph>
 </MarginText>
 
@@ -249,7 +231,7 @@
 			<SectionSeparator title={m.tool_who_result()} />
 			<div class="mb-4 flex gap-2">
 				<Button
-					label="Copy Text"
+					label={m.tool_who_copy_text()}
 					onClick={() => {
 						copyToClipboard(false);
 					}}

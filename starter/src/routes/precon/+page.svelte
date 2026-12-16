@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { PageLead, TextParagraph } from '@5argon/arkham-life-ui';
+	import { Product } from '@5argon/arkham-kohaku';
+	import { u as stringUtils } from '@5argon/arkham-string';
 	import { createCardResolver } from '$lib/card-data';
+	import * as m from '$lib/paraglide/messages.js';
 	import PreconListBanner from './PreconListBanner.svelte';
 
 	const cardResolver = createCardResolver();
@@ -18,41 +21,30 @@
 		slug: inv.slug,
 		imageUrl: `/image/precon/${inv.slug}.webp`
 	}));
+
+	const core = stringUtils.productName(Product.CoreSet2026);
 </script>
 
 <svelte:head>
-	<title>Precon In-Depth</title>
+	<title>{m.precon_title()}</title>
 </svelte:head>
 
-<PageLead title="Precon In-Depth" image="/image/resource/precon.webp" />
+<PageLead title={m.precon_title()} image="/image/resource/precon.webp" />
 
 <div class="mx-auto max-w-4xl px-4 py-6">
 	<TextParagraph>
-		Just opened your Core Set 2026 box, picked your first investigator, and is looking for longer
-		read than provided in the play guide to get the most out of it? This guide is a comprehensive
-		reviews for each card's interaction with this investigator, and other teammates <strong
-			>all assuming using precon decks</strong
-		>.
+		{m.precon_intro_before_strong({ core })} <strong>{m.precon_intro_strong()}</strong
+		>{m.precon_intro_after_strong()}
     </TextParagraph>
 
 	<TextParagraph>
-		The design of preconstructed decks is that they give each one each of <strong
-			>all possible</strong
-		>
-		class-colored Lv. 0 cards in the game that the investigator could access. It is great to learn the
-		core set player card text together as a team as they come up. The higher the player count, the more
-		possible fun combo and moments could be realized due to everyone having a bit of everything.
+		{m.precon_design_before_strong()} <strong>{m.precon_design_strong()}</strong>
+		{m.precon_design_after_strong()}
 	</TextParagraph>
 
 	<TextParagraph>
-		The common advice was "precon sucks" and a modification is needed even before your first play.
-		But I've tried them as-is and the above's advantage can't be underestimated especially in 3~4
-		players. It's a lot of fun to cover each other's inconsistencies, too see clearly which one you
-		are going to cut or add more in your upcoming first time deckbuilding, and you definitely learn
-		a lot more multiplayer interactions in one short session. <strong
-			>Two players and above, I highly recommended just using the pre-con and see the magic works
-			out.</strong
-		> In Core 2026 I suggest modifying the deck immediately only if you are playing solo.
+		{m.precon_advice_before_strong()} <strong>{m.precon_advice_strong()}</strong>
+		{m.precon_advice_after_strong()}
 	</TextParagraph>
 
 	<div class="flex flex-col gap-4">

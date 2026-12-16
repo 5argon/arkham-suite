@@ -13,6 +13,7 @@
 		type PlanTrajectory,
 		type Vote,
 	} from '@5argon/arkham-tsk-solver';
+	import * as m from '$lib/paraglide/messages.js';
 	import { epilogueLabel, judgmentLabel } from './helpers';
 
 	// `attempt` is the plan's current "you may overthrow/join" choice ('' = let the game decide).
@@ -27,19 +28,19 @@
 
 	// Vote groups. Nay = wants the cell spared; Yea = wants it condemned (a tie counts as Yea);
 	// the rest abstain or are eerily silent (silent feeds the "destroyed from within" ending).
-	const byVote = (v: Vote) => fd.members.filter((m) => m.vote === v);
+	const byVote = (v: Vote) => fd.members.filter((voter) => voter.vote === v);
 	const nay = $derived(byVote('nay'));
 	const yea = $derived(byVote('yea'));
-	const neither = $derived(fd.members.filter((m) => m.vote === 'abstain' || m.vote === 'silent'));
+	const neither = $derived(fd.members.filter((voter) => voter.vote === 'abstain' || voter.vote === 'silent'));
 	const silentCount = $derived(byVote('silent').length);
 
 	const attemptText: Record<CoterieAttempt, string> = {
-		overthrow: 'Attempt to overthrow the Coterie',
-		join: 'Join the Coterie',
-		asset: 'Decline — remain an asset',
+		overthrow: m.tool_tsk_attempt_overthrow(),
+		join: m.tool_tsk_join_the_coterie(),
+		asset: m.tool_tsk_attempt_decline(),
 	};
 	const attemptOptions = $derived<Option<string>[]>([
-		{ value: '', label: 'Let the Congress decide (default)' },
+		{ value: '', label: m.tool_tsk_attempt_default() },
 		...fd.attemptOptions.map((a) => ({ value: a, label: attemptText[a] })),
 	]);
 	// Keep the chosen attempt valid: if it's no longer one the table offers, fall back to default.
@@ -48,16 +49,16 @@
 	const voteWord: Record<Vote, string> = { nay: 'Nay', yea: 'Yea', abstain: 'Abstain', silent: 'Silent' };
 </script>
 
-{#snippet member(m: MemberVoteDetail)}
+{#snippet member(voter: MemberVoteDetail)}
 	<li class="flex flex-col">
 		<span class="text-primary-800 dark:text-primary-200">
-			{characterName(m.member)}
-			{#if m.vote === 'silent'}<i class="fa-solid fa-volume-xmark ml-1 text-primary-400" title="eerily silent"></i>{/if}
+			{characterName(voter.member)}
+			{#if voter.vote === 'silent'}<i class="fa-solid fa-volume-xmark ml-1 text-primary-400" title={m.tool_tsk_eerily_silent()}></i>{/if}
 		</span>
-		{#if !m.isDefault && m.viaLog}
-			<span class="text-[0.7rem] text-primary-400">↳ {logText(m.viaLog)}</span>
-		{:else if m.note}
-			<span class="text-[0.7rem] text-primary-400">↳ {m.note === 'coinFlipLightOfPharosBearer' ? 'coin flip (Light of Pharos bearer)' : m.note === 'leadInvestigatorForcedToVoteYea' ? 'the lead is forced to vote Yea' : m.note}</span>
+		{#if !voter.isDefault && voter.viaLog}
+			<span class="text-[0.7rem] text-primary-400">↳ {logText(voter.viaLog)}</span>
+		{:else if voter.note}
+			<span class="text-[0.7rem] text-primary-400">↳ {voter.note === 'coinFlipLightOfPharosBearer' ? m.tool_tsk_note_coin_flip_light_of_pharos() : voter.note === 'leadInvestigatorForcedToVoteYea' ? m.tool_tsk_note_lead_forced_yea() : voter.note}</span>
 		{/if}
 	</li>
 {/snippet}
@@ -67,22 +68,22 @@
 		<div class="flex items-center justify-between gap-2">
 			<span class="font-heading text-primary-900 dark:text-primary-100">{title}</span>
 			{#if check.eligible}
-				<span class="rounded bg-secondary-200 px-1.5 py-0.5 text-[0.7rem] font-medium text-secondary-800 dark:bg-secondary-900 dark:text-secondary-200">Open</span>
+				<span class="rounded bg-secondary-200 px-1.5 py-0.5 text-[0.7rem] font-medium text-secondary-800 dark:bg-secondary-900 dark:text-secondary-200">{m.tool_tsk_path_open()}</span>
 			{:else}
-				<span class="rounded bg-primary-100 px-1.5 py-0.5 text-[0.7rem] font-medium text-primary-500 dark:bg-primary-900 dark:text-primary-400">Blocked</span>
+				<span class="rounded bg-primary-100 px-1.5 py-0.5 text-[0.7rem] font-medium text-primary-500 dark:bg-primary-900 dark:text-primary-400">{m.tool_tsk_path_blocked()}</span>
 			{/if}
 		</div>
-		<p class="mt-1 text-xs text-primary-500 dark:text-primary-400">Nays must win, and all three must vote Nay:</p>
+		<p class="mt-1 text-xs text-primary-500 dark:text-primary-400">{m.tool_tsk_path_requirement()}</p>
 		<ul class="mt-1 flex flex-col gap-0.5 text-sm">
 			{#each check.requiredNay as id (id)}
 				{@const ok = check.metNay.includes(id)}
 				<li class={ok ? 'text-secondary-700 dark:text-secondary-300' : 'text-survivor-700 dark:text-survivor-300'}>
-					<i class="fa-solid {ok ? 'fa-check' : 'fa-xmark'} mr-1"></i>{characterName(id)}{ok ? '' : ' — not voting Nay'}
+					<i class="fa-solid {ok ? 'fa-check' : 'fa-xmark'} mr-1"></i>{ok ? characterName(id) : m.tool_tsk_not_voting_nay({ name: characterName(id) })}
 				</li>
 			{/each}
 		</ul>
 		{#if !check.nayWins}
-			<p class="mt-1 text-xs text-survivor-600 dark:text-survivor-400">The Yeas win the overall tally, so this path is closed regardless.</p>
+			<p class="mt-1 text-xs text-survivor-600 dark:text-survivor-400">{m.tool_tsk_path_closed_yeas_win()}</p>
 		{/if}
 	</div>
 {/snippet}
@@ -92,16 +93,16 @@
 	<div class="rounded-lg border border-primary-200 dark:border-primary-800 p-4">
 		<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 			<span class="font-heading text-lg text-primary-900 dark:text-primary-100">{judgmentLabel(pred.judgment)}</span>
-			<span class="text-sm text-primary-400">finale v.{version}</span>
+			<span class="text-sm text-primary-400">{m.tool_tsk_finale_version({ version })}</span>
 		</div>
 		{#if judgmentCondition}<p class="mt-1 text-sm text-primary-600 dark:text-primary-300">{judgmentCondition}</p>{/if}
 		<div class="mt-2 flex flex-wrap gap-4 text-sm text-primary-700 dark:text-primary-300">
 			<span class="flex items-center gap-1.5"><i class="fa-solid fa-flag-checkered text-primary-400"></i>{epilogueLabel(pred.epilogue)}</span>
-			<span class="flex items-center gap-1.5" title="Foundation Trust">
-				<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenTablet} noColor /></span>{pred.trust} Foundation Trust
+			<span class="flex items-center gap-1.5" title={m.tool_tsk_foundation_trust()}>
+				<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenTablet} noColor /></span>{m.tool_tsk_foundation_trust_count({ count: pred.trust })}
 			</span>
-			<span class="flex items-center gap-1.5" title="Cell Deception">
-				<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenElderThing} noColor /></span>{pred.deception} Cell Deception
+			<span class="flex items-center gap-1.5" title={m.tool_tsk_cell_deception()}>
+				<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenElderThing} noColor /></span>{m.tool_tsk_cell_deception_count({ count: pred.deception })}
 			</span>
 		</div>
 	</div>
@@ -109,54 +110,54 @@
 	<!-- Vote table -->
 	<div class="rounded-lg border border-primary-200 dark:border-primary-800 p-4">
 		<div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-			<h4 class="font-heading text-primary-900 dark:text-primary-100">The Coterie vote</h4>
-			<span class="text-xs text-primary-400">Nays {pred.nay} · Yeas {pred.yea} — {pred.nayWins ? 'the cell is spared (Nays win)' : 'the cell is condemned (a tie counts as Yea)'}</span>
+			<h4 class="font-heading text-primary-900 dark:text-primary-100">{m.tool_tsk_coterie_vote()}</h4>
+			<span class="text-xs text-primary-400">{pred.nayWins ? m.tool_tsk_vote_tally_spared({ nay: pred.nay, yea: pred.yea }) : m.tool_tsk_vote_tally_condemned({ nay: pred.nay, yea: pred.yea })}</span>
 		</div>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
 			<div>
-				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-secondary-700 dark:text-secondary-300">Nay — spare the cell ({nay.length})</div>
-				<ul class="flex flex-col gap-1 text-sm">{#each nay as m (m.member)}{@render member(m)}{/each}{#if !nay.length}<li class="text-xs italic text-primary-400">none</li>{/if}</ul>
+				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-secondary-700 dark:text-secondary-300">{m.tool_tsk_vote_nay_heading({ count: nay.length })}</div>
+				<ul class="flex flex-col gap-1 text-sm">{#each nay as voter (voter.member)}{@render member(voter)}{/each}{#if !nay.length}<li class="text-xs italic text-primary-400">{m.tool_tsk_none()}</li>{/if}</ul>
 			</div>
 			<div>
-				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-survivor-700 dark:text-survivor-300">Yea — condemn the cell ({yea.length})</div>
-				<ul class="flex flex-col gap-1 text-sm">{#each yea as m (m.member)}{@render member(m)}{/each}{#if !yea.length}<li class="text-xs italic text-primary-400">none</li>{/if}</ul>
+				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-survivor-700 dark:text-survivor-300">{m.tool_tsk_vote_yea_heading({ count: yea.length })}</div>
+				<ul class="flex flex-col gap-1 text-sm">{#each yea as voter (voter.member)}{@render member(voter)}{/each}{#if !yea.length}<li class="text-xs italic text-primary-400">{m.tool_tsk_none()}</li>{/if}</ul>
 			</div>
 			<div>
-				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-500 dark:text-primary-400">Abstain / silent ({neither.length})</div>
-				<ul class="flex flex-col gap-1 text-sm">{#each neither as m (m.member)}{@render member(m)}{/each}{#if !neither.length}<li class="text-xs italic text-primary-400">none</li>{/if}</ul>
+				<div class="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-500 dark:text-primary-400">{m.tool_tsk_vote_abstain_heading({ count: neither.length })}</div>
+				<ul class="flex flex-col gap-1 text-sm">{#each neither as voter (voter.member)}{@render member(voter)}{/each}{#if !neither.length}<li class="text-xs italic text-primary-400">{m.tool_tsk_none()}</li>{/if}</ul>
 			</div>
 		</div>
 		{#if silentCount >= 3}
-			<p class="mt-2 text-xs text-primary-600 dark:text-primary-300"><i class="fa-solid fa-volume-xmark mr-1"></i>{silentCount} members are eerily silent (3+) — the Coterie is destroyed from within.</p>
+			<p class="mt-2 text-xs text-primary-600 dark:text-primary-300"><i class="fa-solid fa-volume-xmark mr-1"></i>{m.tool_tsk_eerily_silent_destroyed({ count: silentCount })}</p>
 		{/if}
 	</div>
 
 	<!-- Overthrow / Join paths -->
 	<div>
 		<div class="mb-2 flex flex-col gap-2 sm:flex-row">
-			{@render pathCard(fd.overthrow, 'Overthrow the Coterie')}
-			{@render pathCard(fd.join, 'Join the Coterie')}
+			{@render pathCard(fd.overthrow, m.tool_tsk_overthrow_the_coterie())}
+			{@render pathCard(fd.join, m.tool_tsk_join_the_coterie())}
 		</div>
 		{#if fd.attemptOptions.length}
 			{#if onAttempt}
 				<div class="max-w-md">
-					<Dropdown value={effectiveAttempt} label="At the Congress, you may…" options={attemptOptions} onchange={(v) => onAttempt(v)} />
-					<p class="mt-1 text-xs italic text-primary-400">Nays won and a coalition is in place — the guide lets you choose to overthrow, be inducted, or decline and remain an asset.</p>
+					<Dropdown value={effectiveAttempt} label={m.tool_tsk_attempt_label()} options={attemptOptions} onchange={(v) => onAttempt(v)} />
+					<p class="mt-1 text-xs italic text-primary-400">{m.tool_tsk_attempt_help()}</p>
 				</div>
 			{:else if effectiveAttempt}
-				<p class="text-sm text-primary-700 dark:text-primary-300"><i class="fa-solid fa-gavel mr-1 text-primary-400"></i>At the Congress: {attemptText[effectiveAttempt as CoterieAttempt]}.</p>
+				<p class="text-sm text-primary-700 dark:text-primary-300"><i class="fa-solid fa-gavel mr-1 text-primary-400"></i>{m.tool_tsk_at_the_congress({ choice: attemptText[effectiveAttempt as CoterieAttempt] })}</p>
 			{/if}
 		{/if}
 	</div>
 
 	<!-- Epilogue tally -->
 	<div class="rounded-lg border border-primary-200 dark:border-primary-800 p-4">
-		<h4 class="mb-1 font-heading text-primary-900 dark:text-primary-100">Epilogue — Foundation Trust vs Cell Deception</h4>
-		<p class="mb-3 text-xs text-primary-500 dark:text-primary-400">Each recorded note below counts once. The larger tally decides whether the cell earns a permanent position or is dismantled.</p>
+		<h4 class="mb-1 font-heading text-primary-900 dark:text-primary-100">{m.tool_tsk_epilogue_heading()}</h4>
+		<p class="mb-3 text-xs text-primary-500 dark:text-primary-400">{m.tool_tsk_epilogue_help()}</p>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 			<div>
 				<div class="mb-1 flex items-center gap-1.5 text-sm font-semibold text-primary-800 dark:text-primary-200">
-					<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenTablet} noColor /></span>Foundation Trust · {pred.trust}
+					<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenTablet} noColor /></span>{m.tool_tsk_foundation_trust_tally({ count: pred.trust })}
 				</div>
 				<ul class="flex flex-col gap-0.5 text-sm">
 					{#each fd.foundationTrust as c (c.log)}
@@ -168,7 +169,7 @@
 			</div>
 			<div>
 				<div class="mb-1 flex items-center gap-1.5 text-sm font-semibold text-primary-800 dark:text-primary-200">
-					<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenElderThing} noColor /></span>Cell Deception · {pred.deception}
+					<span class="flex text-base"><ChaosTokenIcon chaosToken={ChaosToken.TokenElderThing} noColor /></span>{m.tool_tsk_cell_deception_tally({ count: pred.deception })}
 				</div>
 				<ul class="flex flex-col gap-0.5 text-sm">
 					{#each fd.cellDeception as c (c.log)}

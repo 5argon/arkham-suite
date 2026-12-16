@@ -92,7 +92,7 @@ Stays in view while scrolling on a large screen.
 			<div class="p-2 md:p-0">
 				{#if backImage}
 					<img
-						alt={`${card.name} (back)`}
+						alt={m.review_card_back_alt({ name: card.name })}
 						class="mb-3 rounded-md {scanClass}"
 						loading="lazy"
 						src={backImage}

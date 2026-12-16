@@ -17,6 +17,7 @@ Display overlap resolution mappings with algorithm selection
 		TableCardList
 	} from '@5argon/arkham-life-ui';
 	import { CardClass } from '@5argon/arkham-kohaku';
+	import * as m from '$lib/paraglide/messages.js';
 	import { SvelteMap } from 'svelte/reactivity';
 	import type {
 		CampaignSide,
@@ -43,11 +44,11 @@ Display overlap resolution mappings with algorithm selection
 	const algorithmOptions: { value: MappingAlgorithm; label: string }[] = [
 		{
 			value: 'deck-import-order',
-			label: 'Deck Import Order Priority'
+			label: m.tool_campaign_overlaps_algorithm_import_order()
 		},
 		{
 			value: 'same-deck-index',
-			label: 'Same Deck Index Priority'
+			label: m.tool_campaign_overlaps_algorithm_same_index()
 		}
 	];
 
@@ -55,7 +56,7 @@ Display overlap resolution mappings with algorithm selection
 	const subPriorityOptions: { value: SubPriority; label: string }[] = [
 		{
 			value: 'main-deck',
-			label: 'Main Deck'
+			label: m.tool_campaign_overlaps_main_deck()
 		},
 		{
 			value: 'investigator',
@@ -87,12 +88,12 @@ Display overlap resolution mappings with algorithm selection
 		// Deck part (only SIDE and EXTRA, MAIN is implied)
 		if (deckPart === 'side') {
 			labels.push({
-				text: 'Side',
+				text: m.tool_label_side(),
 				color: CardClass.Survivor
 			});
 		} else if (deckPart === 'extra') {
 			labels.push({
-				text: 'Extra',
+				text: m.tool_label_extra(),
 				color: CardClass.Neutral
 			});
 		}
@@ -194,7 +195,7 @@ Display overlap resolution mappings with algorithm selection
 					<div class="flex-1">
 						<Dropdown
 							bind:value={selectedAlgorithm}
-							label="Resolution Algorithm"
+							label={m.tool_campaign_overlaps_resolution_algorithm()}
 							options={algorithmOptions}
 						/>
 					</div>
@@ -202,31 +203,27 @@ Display overlap resolution mappings with algorithm selection
 						<RadioButtons
 							bind:selectedValue={selectedSubPriority}
 							choices={subPriorityOptions}
-							label="Sub-Priority"
+							label={m.tool_campaign_overlaps_sub_priority()}
 						/>
 					</div>
 				</div>
 				<div class="text-sm text-muted">
 					{#if selectedAlgorithm === 'deck-import-order'}
 						<HelpParagraph>
-							Pairs cards from Campaign A to Campaign B in the order decks were imported.
+							{m.tool_campaign_overlaps_help_import_order()}
 							{#if selectedSubPriority === 'investigator'}
-								Processes all cards from each investigator (main → side → extra) before moving to
-								the next.
+								{m.tool_campaign_overlaps_help_import_order_investigator()}
 							{:else}
-								Processes all main decks first across all investigators, then side decks, then extra
-								decks. Minimizes non-main deck card movement.
+								{m.tool_campaign_overlaps_help_import_order_main_deck()}
 							{/if}
 						</HelpParagraph>
 					{:else if selectedAlgorithm === 'same-deck-index'}
 						<HelpParagraph>
-							First tries to match cards between decks at the same import position (1st deck with
-							1st deck, 2nd with 2nd, etc.).
+							{m.tool_campaign_overlaps_help_same_index()}
 							{#if selectedSubPriority === 'investigator'}
-								Then processes remaining cards by investigator (main → side → extra).
+								{m.tool_campaign_overlaps_help_same_index_investigator()}
 							{:else}
-								Then processes remaining cards by deck type (main → side → extra) across all
-								investigators. Minimizes non-main deck card movement.
+								{m.tool_campaign_overlaps_help_same_index_main_deck()}
 							{/if}
 						</HelpParagraph>
 					{/if}
@@ -235,7 +232,7 @@ Display overlap resolution mappings with algorithm selection
 
 			<!-- Mappings Table -->
 			{#if groups.length === 0}
-				<p class="text-center text-muted">No mappings available</p>
+				<p class="text-center text-muted">{m.tool_campaign_overlaps_no_mappings()}</p>
 			{:else}
 				<TableCardList
 					{groups}

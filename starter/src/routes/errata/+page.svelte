@@ -8,12 +8,13 @@
 	} from '@5argon/arkham-life-ui';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { m as stringMessages } from '@5argon/arkham-string';
 </script>
 
 <OpenGraph
-	description="Apply changes from official errata in a per-card basis by sliding a new card under it."
+	description={m.resource_errata_patch_cards_description()}
 	image="image/resource/errata.webp"
-	title="Errata Patch Cards"
+	title={m.errata_title()}
 	url="/errata"
 />
 
@@ -22,38 +23,36 @@
 </MarginFull>
 
 <MarginText>
-	<img alt="Asset" src="/image/custom/errata/patch-1.jpg" />
+	<img alt={stringMessages.playerCardTypeAsset()} src="/image/custom/errata/patch-1.jpg" />
 
-	<img alt="Asset" src="/image/custom/errata/patch-2.jpg" />
+	<img alt={stringMessages.playerCardTypeAsset()} src="/image/custom/errata/patch-2.jpg" />
 
 	<TextParagraph>
-		Apply a "patch" to your copy of Campaign Expansion that was printed before a certain errata
-		version by sliding these cards under. The original card is placed on the empty space.
+		{m.errata_patch_intro()}
 	</TextParagraph>
 
 	<TextParagraph>
-		Your copy may already have a certain errata version applied, you should check and selectively
-		choose just versions newer than that.
+		{m.errata_check_version()}
 	</TextParagraph>
 
 	<TextParagraph>
-		Orientation of these cards are depending on card type which it patches. Back side graphic is
-		also available, which it say just the target card in big font.
+		{m.errata_orientation()}
 	</TextParagraph>
 
 	<TextParagraph>
-		<b>New!</b> : This project is available on
-		<a href="https://mpc.north101.co.uk/projects/" target="_blank">Inexorable Fate</a> to generate
-		your own copy of
-		<a href="http://makeplayingcards.com/" target="_blank">MPC (Make Playing Cards)</a> project to order
-		prints from them.
+		<b>{m.errata_new()}</b>
+		{m.errata_mpc_before_link()}
+		<a href="https://mpc.north101.co.uk/projects/" target="_blank">Inexorable Fate</a>
+		{m.errata_mpc_between_links()}
+		<a href="http://makeplayingcards.com/" target="_blank">MPC (Make Playing Cards)</a>
+		{m.errata_mpc_after_link()}
 	</TextParagraph>
 
 	<LinkList
 		items={[
 			{
 				href: 'https://drive.google.com/drive/folders/1F8-_jYU7ShWN0PphUSBewUXQVtdzYIaz?usp=share_link',
-				label: 'Google Drive Link'
+				label: m.common_google_drive_link()
 			}
 		]}
 	/>

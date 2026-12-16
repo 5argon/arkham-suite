@@ -15,6 +15,7 @@ import {
 	type SimStep,
 } from '@5argon/arkham-tsk-solver';
 import { type EncounterSet, getScenarioData, Scenario } from '@5argon/arkham-kohaku';
+import * as m from '$lib/paraglide/messages.js';
 
 /** Fixed campaign endpoints — the plan always opens at the prologue and ends at the finale. */
 export const PROLOGUE_LOCATION = 'london';
@@ -139,13 +140,14 @@ function scenarioBadge(s: SimStep): string | undefined {
 
 export function stepTitle(step: SimStep): string {
 	const place = locationName(step.location);
-	if (step.travelOnly) return `Travel to ${place} — do nothing`;
-	if (step.kind === 'sideStory') return `Side story — ${sideStoryProductName(step.fileCode)} at ${place}`;
+	if (step.travelOnly) return m.tool_tsk_step_travel_only({ place });
+	if (step.kind === 'sideStory')
+		return m.tool_tsk_step_side_story({ name: sideStoryProductName(step.fileCode), place });
 	const title = fileTitle(step.fileCode);
-	if (step.kind === 'finale') return `Finale — ${title} at ${place}`;
-	if (step.kind === 'prologue') return `Prologue — ${title} at ${place}`;
-	if (step.kind === 'scenario') return `Play ${title} at ${place}`;
-	return `${title} at ${place}`;
+	if (step.kind === 'finale') return m.tool_tsk_step_finale({ title, place });
+	if (step.kind === 'prologue') return m.tool_tsk_step_prologue({ title, place });
+	if (step.kind === 'scenario') return m.tool_tsk_step_scenario({ title, place });
+	return m.tool_tsk_step_at({ title, place });
 }
 
 /** Display label for a playable file at a location: page code + scenario/event name, or side-story name. */

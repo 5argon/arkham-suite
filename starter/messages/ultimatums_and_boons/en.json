@@ -1,0 +1,15 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"ultimatums_and_boons_description": "Browse official Ultimatums, Boons, and Refractions to alter gameplay difficulty.",
+	"ultimatums_and_boons_campaign_reference": "Campaign Reference",
+	"ultimatums_and_boons_card_image_not_available": "Card image not available yet",
+	"ultimatums_and_boons_intro_before_faq_link": "Each Ultimatum is a restriction, limitation, or additional rule that makes the game harder for that group of investigators. Conversely, Boons reduce certain limitations and restrictions to make the game easier for a group of investigators. For more details, read \"Ultimatums and Boons\" section in the",
+	"ultimatums_and_boons_intro_faq_link": "FAQ version 2.5",
+	"ultimatums_and_boons_intro_between_links": "(Chapter 1) and",
+	"ultimatums_and_boons_intro_after_links": "(Chapter 2).",
+	"ultimatums_and_boons_graphics_before_link": "These visual representation aren't official and only made for easier browsing. If you are interested in these graphic assets, you can find them in this",
+	"ultimatums_and_boons_graphics_link": "Google Drive folder",
+	"ultimatums_and_boons_graphics_after_link": ".",
+	"ultimatums_and_boons_chapter": "Chapter {chapter}",
+	"ultimatums_and_boons_select_item": "Select an item to view its card"
+}

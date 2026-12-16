@@ -15,22 +15,25 @@
 <script lang="ts">
 	import { dividerData } from './divider-data';
 	import { Button, PageLead, SectionSeparator } from '@5argon/arkham-life-ui';
+	import { Campaign } from '@5argon/arkham-kohaku';
+	import { u as stringUtils } from '@5argon/arkham-string';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let selectedLanguageIndex = 0;
 	let selectedOuterIndex = 0;
 	let selectedInnerIndex = 0;
 	const languages: Language[] = [
-		{ code: 'en', text: 'English' },
-		{ code: 'de', text: 'German' },
-		{ code: 'it', text: 'Italian' },
-		{ code: 'ru', text: 'Russian' },
-		{ code: 'es', text: 'Spanish' },
-		{ code: 'fr', text: 'French' },
-		{ code: 'pt', text: 'Portuguese' },
-		{ code: 'pl', text: 'Polish' },
-		{ code: 'cs', text: 'Czech' },
-		{ code: 'th', text: 'Thai' },
-		{ code: 'hu', text: 'Hungarian' }
+		{ code: 'en', text: m.divider_language_english() },
+		{ code: 'de', text: m.divider_language_german() },
+		{ code: 'it', text: m.divider_language_italian() },
+		{ code: 'ru', text: m.divider_language_russian() },
+		{ code: 'es', text: m.divider_language_spanish() },
+		{ code: 'fr', text: m.divider_language_french() },
+		{ code: 'pt', text: m.divider_language_portuguese() },
+		{ code: 'pl', text: m.divider_language_polish() },
+		{ code: 'cs', text: m.divider_language_czech() },
+		{ code: 'th', text: m.divider_language_thai() },
+		{ code: 'hu', text: m.divider_language_hungarian() }
 	];
 	const dirs = jsonDir as DividerDir[];
 
@@ -68,22 +71,21 @@
 </script>
 
 <svelte:head>
-	<title>arkham-starter.com | The 3mm Divider : Download</title>
+	<title>{m.divider_download_page_title()}</title>
 </svelte:head>
 
-<PageLead title={'The 3mm Divider : Download'} />
+<PageLead title={m.divider_download_title()} />
 
 <p>
-	<a href="/divider">Back to the main divider page</a>
+	<a href="/divider">{m.divider_back_to_main()}</a>
 </p>
 
 <p>
-	I'm moving the hosting of dividers to Google Drive. There you could batch download the whole
-	folder easier with the right click menu. You can also switch from list view to thumbnail view.
+	{m.divider_download_moving_to_drive()}
 </p>
 
 <Button
-	label="Go to Google Drive"
+	label={m.divider_go_to_google_drive()}
 	onClick={() => {
 		window.open(
 			'https://drive.google.com/drive/folders/1WdXXcRYv4CfTCN_XUb29eX-e84oXxazp?usp=share_link',
@@ -92,28 +94,24 @@
 	}}
 />
 
-<SectionSeparator title="Available Languages" />
+<SectionSeparator title={m.divider_available_languages()} />
 
 <ul>
 	{#each languages as l (l.code)}
-		<li>{l.text} (Folder: {l.code})</li>
+		<li>{m.divider_language_folder({ language: l.text, code: l.code })}</li>
 	{/each}
 </ul>
 
-<SectionSeparator title="Premade PDF (English Only)" />
+<SectionSeparator title={m.divider_premade_pdf_english_only()} />
 
 <img alt="PDF" src="/image/documentation/divider/pdf.webp" />
 
 <p>
-	Instead of picking individual graphics, these are PDF files with graphics already laid out and cut
-	lines extended to the paper's edge. When print shop see this file, they will be happy as layout
-	work is saved for them, and likely willing to cut them for you since the cut lines are there.
+	{m.divider_premade_pdf_about()}
 </p>
 
 <p>
-	The disadvantage is that I cannot maintain this for all languages, you might not want all of what
-	I decided to pack in, and also paper size is locked to A4. This make it inefficient for print shop
-	that can print larger size to fit more dividers.
+	{m.divider_premade_pdf_disadvantage()}
 </p>
 
 <ul>
@@ -122,22 +120,18 @@
 			href="https://drive.google.com/file/d/1wN-ZsYtzIhRgoL4iMHm4BPDhHOXTR5l0/view?usp=share_link"
 			target="_blank"
 			><b
-				>Massive All Campaign Dividers (Core Encounters, Night of the Zealot to The Feast of Hemlock
-				Vale)</b
+				>{m.divider_all_campaign_link({
+					first: stringUtils.campaignName(Campaign.NightOfTheZealot),
+					last: stringUtils.campaignName(Campaign.TheFeastOfHemlockVale)
+				})}</b
 			></a
-		>. 27 pages, 211 dividers, 283.8 MB. Since they are sorted chronologically, maybe you can print
-		only pages of what you really want and discard minimal amount of dividers?
+		>{m.divider_all_campaign_after_link()}
 	</li>
 	<li>
 		<a
 			href="https://drive.google.com/file/d/1wXM8Yj_z1IhBA_7UyB49N3jSP5wf6O0W/view?usp=share_link"
-			target="_blank"><b>Selected Player Card Dividers</b></a
-		>. 4 pages, 32 dividers, 42.7 MB. I choose the Lv. 0 vs Lv. 1~5 per class organization, which I
-		think is the most popular way that could scale well. There are dividers for investigator by
-		their class, basic weakness, etc. I also tried to cater to as many users as possible with stuff
-		like Permanent, Bonded, or even Parallel Investigator dividers for when you decided to dip into
-		those and don't want to mix with regular ones. You might have to discard some of them that you
-		think are excessive if you don't like separating them out of the other section.
+			target="_blank"><b>{m.divider_player_card_link()}</b></a
+		>{m.divider_player_card_after_link()}
 	</li>
 </ul>
 

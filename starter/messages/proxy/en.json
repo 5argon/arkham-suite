@@ -1,4 +1,16 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"proxy_title": "Proxy Template"
+	"proxy_title": "Proxy Template",
+	"proxy_intro_frames": "Generic black and white card frames with the class edited out so you can focus on what's truly matter : your awesome proxy art.",
+	"proxy_intro_photocopy": "It is also photocopy-friendly. Unlike a monochrome printer it cannot reproduce detailed greys.",
+	"proxy_purpose_before_bold": "Proxies are for resolving card overlaps, creating a bit more copies of card you",
+	"proxy_purpose_bold": "already own",
+	"proxy_purpose_after_bold": "to make unconventional team composition possible, or fix accidents such as lost cards. They are not meant for you to skip buying an Investigator Expansion by getting a few cards out of it for free.",
+	"proxy_premade_a4_pdf": "Premade A4 PDF",
+	"proxy_sizing": "They are designed so the size comes out a bit smaller than an actual card. Then you can overlay inside a clear sleeve and still see genuine card back, without the proxy paper accidentally blep off the edge and revealing it is a proxy from the back side.",
+	"proxy_pdf_icons_1_2_3": "{asset}, {event}, {skill} : 1, 2, 3 skill icons",
+	"proxy_pdf_icons_2_3_4": "{asset}, {event}, {skill} : 2, 3, 4 skill icons",
+	"proxy_pdf_icons_0": "{asset}, {event}, {skill} : 0 skill icon",
+	"proxy_pdf_icons_various": "{skill} : Various skill icons",
+	"proxy_individual_images": "Individual images below if you want an exact amount of a specific frame."
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import type { ResultItem } from './result';
 
 	let { item }: { item: ResultItem } = $props();
@@ -13,7 +14,7 @@
 	</div>
 	{#if multipleCopies}
 		<div class="text-xs text-secondary-600 dark:text-secondary-400 mb-2">
-			Recommended Copies: {quantityFirstCopy}
+			{m.utility_mini_recommended_copies({ count: quantityFirstCopy })}
 		</div>
 	{/if}
 	<div class="text-sm text-secondary-700 dark:text-secondary-300 mb-3">
@@ -23,14 +24,14 @@
 		{#each item.members as member, i (i)}
 			<div class="flex flex-row shadow-md">
 				<img
-					alt="front"
+					alt={m.utility_mini_front()}
 					class="rounded-l-xl"
 					src={'image/custom/utility-mini-card/' +
 						member.frontName.replace(/\.[^/.]+$/, '') +
 						'.webp'}
 				/>
 				<img
-					alt="back"
+					alt={m.utility_mini_back()}
 					class="rounded-r-xl"
 					src={'image/custom/utility-mini-card/' +
 						member.backName.replace(/\.[^/.]+$/, '') +

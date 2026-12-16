@@ -28,7 +28,7 @@ export function clampTeamInfo(info: TeamInfo): TeamInfo {
 
 /**
  * Per-deck names and descriptions derived from the team info and its share
- * link at runtime (never serialized): "Investigator — Team", and
+ * link at runtime (never serialized): "Investigator (Team)", and
  * "View Team: URL" followed by the team description.
  */
 export function deckMetaFor(team: EvergreenState, resolver: CardResolver, url: string): DeckMeta[] {

@@ -58,16 +58,13 @@
 </script>
 
 <OpenGraph
-	description="Conjure any card by name and line them up on this virtual table. Click on a card to view it in detail."
+	description={m.card_description()}
 	image="image/resource/card.webp"
-	title="Card Table"
+	title={m.card_title()}
 	url="/tool/card"
 />
 
-<PageLead
-	description="Conjure any card by name and line them up on this virtual table. Click on a card to view it in detail."
-	title={m.card_title()}
-/>
+<PageLead description={m.card_description()} title={m.card_title()} />
 
 <MarginFull>
 	<FormRow>

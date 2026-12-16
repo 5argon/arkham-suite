@@ -2,6 +2,7 @@
 	import type { CampaignState, PlanTrajectory } from '@5argon/arkham-tsk-solver';
 	import { lockPageScroll } from '@5argon/arkham-life-ui';
 
+	import * as m from '$lib/paraglide/messages.js';
 	import TskMap from './TskMap.svelte';
 
 	interface Props {
@@ -28,10 +29,10 @@
 	<div class="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4" onpointerdown={(e) => (pressedBackdrop = e.target === e.currentTarget)} onclick={(e) => { if (pressedBackdrop && e.target === e.currentTarget) onClose(); pressedBackdrop = false; }} role="presentation" {@attach lockPageScroll}>
 		<div class="relative max-h-[92vh] w-full max-w-5xl overflow-auto rounded-lg bg-primary-50 p-4 shadow-2xl dark:bg-primary-950" onclick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" tabindex="-1">
 			<div class="mb-2 flex items-center justify-between">
-				<h3 class="font-heading text-lg text-primary-900 dark:text-primary-100">Choose a destination</h3>
-				<button class="px-2 text-xl text-primary-400 hover:text-primary-700" onclick={onClose} aria-label="Close">✕</button>
+				<h3 class="font-heading text-lg text-primary-900 dark:text-primary-100">{m.tool_tsk_choose_destination()}</h3>
+				<button class="px-2 text-xl text-primary-400 hover:text-primary-700" onclick={onClose} aria-label={m.tool_tsk_close()}>✕</button>
 			</div>
-			<p class="mb-2 text-xs italic text-primary-500 dark:text-primary-400">The drawn course runs up to your current position; hover a node to preview the hop-by-hop trip, click to travel there for this step.</p>
+			<p class="mb-2 text-xs italic text-primary-500 dark:text-primary-400">{m.tool_tsk_map_picker_help()}</p>
 			<TskMap {trajectory} {untilStep} {fromState} onNodeClick={onPick} />
 		</div>
 	</div>
