@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import {
 		type EncounterSet,
 		isEncounterSetWithModification,
@@ -10,7 +11,7 @@
 	import { Campaign as KohakuCampaign, ChaosToken } from '@5argon/arkham-kohaku';
 
 	import EncounterIconWithLabel from './EncounterIconWithLabel.svelte';
-	import { m } from '@5argon/arkham-string';
+	import { m as stringMessages } from '@5argon/arkham-string';
 	import type { Snippet } from 'svelte';
 
 	interface Props {
@@ -107,7 +108,7 @@
 		{#if !notCommon}
 			<div class="my-1">
 				<FaIcon duotone icon={FaIconType.SetupReferenceSetupChanges} />
-				<span class="text-primary-700 dark:text-primary-300">Setup Changes</span>
+				<span class="text-primary-700 dark:text-primary-300">{m.campaign_setup_changes()}</span>
 			</div>
 		{/if}
 		<div
@@ -116,7 +117,12 @@
 				: ''}
 		>
 			{#if setup.addBasicWeakness !== undefined}
-				{@render levelTwo('Add ' + m.playerCategoryBasicWeakness(), basicWeaknessContent)}
+				{@render levelTwo(
+					m.campaign_add_basic_weakness({
+						basicWeakness: stringMessages.playerCategoryBasicWeakness()
+					}),
+					basicWeaknessContent
+				)}
 			{/if}
 
 			{#snippet basicWeaknessContent()}
@@ -128,7 +134,7 @@
 			{/snippet}
 
 			{#if setup.addChaosToken !== undefined || setup.addChaosTokenPerDifficulty !== undefined || setup.addChaosTokenConditional !== undefined}
-				{@render levelTwo('Add Chaos Token', chaosTokenContent)}
+				{@render levelTwo(m.campaign_add_chaos_token(), chaosTokenContent)}
 			{/if}
 
 			{#snippet chaosTokenContent()}
@@ -138,14 +144,20 @@
 					{/each}
 				{:else if setup.addChaosTokenPerDifficulty !== undefined}
 					<div class="flex flex-wrap gap-x-2 gap-y-1">
-						{@render difficultySection(m.gameDifficultyEasy, setup.addChaosTokenPerDifficulty.easy)}
 						{@render difficultySection(
-							m.gameDifficultyStandard,
+							stringMessages.gameDifficultyEasy,
+							setup.addChaosTokenPerDifficulty.easy
+						)}
+						{@render difficultySection(
+							stringMessages.gameDifficultyStandard,
 							setup.addChaosTokenPerDifficulty.standard
 						)}
-						{@render difficultySection(m.gameDifficultyHard, setup.addChaosTokenPerDifficulty.hard)}
 						{@render difficultySection(
-							m.gameDifficultyExpert,
+							stringMessages.gameDifficultyHard,
+							setup.addChaosTokenPerDifficulty.hard
+						)}
+						{@render difficultySection(
+							stringMessages.gameDifficultyExpert,
 							setup.addChaosTokenPerDifficulty.expert
 						)}
 					</div>
@@ -174,7 +186,7 @@
 			{/snippet}
 
 			{#if setup.startingDoom !== undefined}
-				{@render levelTwo('Starting Doom', startingDoomContent)}
+				{@render levelTwo(m.campaign_starting_doom(), startingDoomContent)}
 			{/if}
 
 			{#snippet startingDoomContent()}
@@ -202,7 +214,7 @@
 			{#if !notCommon}
 				<div class="my-1">
 					<FaIcon duotone icon={FaIconType.SetupReferenceNotes} />
-					<span class="text-primary-700 dark:text-primary-300">Notes</span>
+					<span class="text-primary-700 dark:text-primary-300">{m.campaign_notes()}</span>
 				</div>
 			{/if}
 			{#each sortedNotes as n, i (i)}
@@ -243,7 +255,7 @@
 	{#if setup.specialGather !== undefined}
 		<div class="my-1">
 			<FaIcon duotone icon={FaIconType.SetupReferenceAdditionalCards} />
-			<span class="text-primary-700 dark:text-primary-300">Additional Cards</span>
+			<span class="text-primary-700 dark:text-primary-300">{m.campaign_additional_cards()}</span>
 		</div>
 		<div
 			class={notCommon ? 'pl-4 border-l border-secondary-700/20 dark:border-secondary-300/20' : ''}

@@ -132,11 +132,11 @@
 
 <div class:hidden={hideContent}>
 <div class="my-4 flex gap-4">
-	<Checkbox bind:checked={showSetCount} label="Show Set Count" />
-	<Checkbox bind:checked={showName} label="Show Name" />
+	<Checkbox bind:checked={showSetCount} label={m.campaign_show_set_count()} />
+	<Checkbox bind:checked={showName} label={m.campaign_show_name()} />
 </div>
 
-<SectionSeparator title="Required Core Encounter Sets" />
+<SectionSeparator title={m.campaign_required_core_encounter_sets()} />
 <EncounterIconFlex
 	encounterSets={coreEncounters}
 	hideNumbers={!showSetCount}
@@ -145,7 +145,7 @@
 />
 
 {#if campaign.commonEncounterSets !== undefined}
-	<SectionSeparator title="Situational Encounter Sets" />
+	<SectionSeparator title={m.campaign_situational_encounter_sets()} />
 	<EncounterIconFlex
 		encounterSets={campaign.commonEncounterSets}
 		{showName}

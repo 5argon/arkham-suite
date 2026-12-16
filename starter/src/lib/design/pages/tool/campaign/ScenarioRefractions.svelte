@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import {
 		type Campaign,
 		type Refraction,
@@ -40,7 +41,7 @@
 
 {#if scenarioRefractions.length > 0}
 	<div class="mx-auto mt-8 max-w-2xl">
-		<SectionSeparator title="Refractions" />
+		<SectionSeparator title={m.campaign_refractions()} />
 		<ul class="mt-3 space-y-4">
 			{#each scenarioRefractions as refraction (refraction)}
 				<li>

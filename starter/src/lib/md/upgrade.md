@@ -150,8 +150,8 @@ interrupt" the flow of cumulative XP to stop here, and start with a new value th
 
 ## Use Latest Taboo
 
-Use this checkbox to use or not use the latest taboo. It affects XP calculation for chained / unchained cards, and also
-some cards gain Exceptional keyword in the taboo.
+Use this checkbox to use or not use the latest Taboo List. It affects XP calculation for chained / unchained cards, and also
+some cards gain Exceptional keyword in the Taboo List.
 
 ## Export
 

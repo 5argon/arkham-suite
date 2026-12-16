@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import { type Campaign } from '$lib/core/campaign';
 	import { Button, Dropdown, FaIconType, FormLabelWithHelp } from '@5argon/arkham-life-ui';
 
@@ -45,7 +46,7 @@
 				disabled={selectedScenarioIndex === 0}
 				hideLabel
 				icon={FaIconType.ArrowLeftBordered}
-				label="Previous Scenario"
+				label={m.campaign_previous_scenario()}
 				onClick={() => {
 					onDropdownIndexChanged(selectedScenarioIndex - 1);
 				}}
@@ -54,7 +55,7 @@
 	</FormLabelWithHelp>
 	<div in:fly|global={{ y: -10, duration: 200 }}>
 		<Dropdown
-			label="Select Scenario"
+			label={m.campaign_select_scenario()}
 			name="scenarios"
 			onchange={(value) => onDropdownIndexChanged(value)}
 			options={dropdownOptions}
@@ -67,7 +68,7 @@
 				disabled={selectedScenarioIndex === scenarios.length - 1}
 				hideLabel
 				icon={FaIconType.ArrowRightBordered}
-				label="Next Scenario"
+				label={m.campaign_next_scenario()}
 				onClick={() => {
 					onDropdownIndexChanged(selectedScenarioIndex + 1);
 				}}
