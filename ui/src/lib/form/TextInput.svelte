@@ -64,6 +64,11 @@
 		 */
 		helpMd?: string;
 
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
+		/** A note on the field, shown on hover over an asterisk after the label. */
+		labelNote?: string;
+
 		/**
 		 * Callback when input changes. Receives the new value.
 		 */
@@ -84,6 +89,8 @@
 		feedback,
 		help,
 		helpMd,
+		helpHref,
+		labelNote,
 		oninput,
 		onblur
 	}: Prop = $props();
@@ -108,7 +115,7 @@
 {/snippet}
 
 <div class="mb-2">
-	<FormLabelWithHelp {label} {help} {helpMd}>
+	<FormLabelWithHelp {label} {help} {helpMd} {helpHref} {labelNote}>
 		<TextBox bind:value {disabled} {placeholder} {oninput} {onblur} />
 		{#if loading}
 			<div class="absolute right-2">

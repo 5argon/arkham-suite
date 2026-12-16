@@ -94,6 +94,8 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Logout]: 'fa-right-from-bracket',
 		[FaIconType.WidgetRequiresExtra]: 'fa-clipboard',
 		[FaIconType.StandaloneSource]: 'fa-puzzle-piece',
+		[FaIconType.EpicCampaignMode]: 'fa-link',
+		[FaIconType.EpicCampaignDeleteLast]: 'fa-link-slash',
 		[FaIconType.Key]: 'fa-key',
 		[FaIconType.Achievement]: 'fa-trophy',
 		[FaIconType.AchievementManual]: 'fa-pencil',

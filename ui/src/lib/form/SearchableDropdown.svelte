@@ -75,6 +75,13 @@
 		 * that opens a modal — better for mobile and multi-paragraph explanations.
 		 */
 		helpMd?: string;
+
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
+		/** A note on the field, shown on hover over an asterisk after the label. */
+		labelNote?: string;
+		/** Beside the search box, such as a button. */
+		trailing?: Snippet;
 	}
 
 	let {
@@ -89,7 +96,10 @@
 		maxResults = 50,
 		fuzzyThreshold = 0.2,
 		width,
-		helpMd
+		helpMd,
+		helpHref,
+		labelNote,
+		trailing
 	}: Prop<T> = $props();
 
 	let searchText = $state('');
@@ -236,6 +246,9 @@
 			{label}
 			{placeholder}
 			{helpMd}
+			{helpHref}
+			{labelNote}
+			{trailing}
 			onblur={() => {
 				// Small delay to allow click events to fire
 				setTimeout(() => {

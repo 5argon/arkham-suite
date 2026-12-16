@@ -95,6 +95,10 @@ export enum FaIconType {
 
 	/** A log entry contributed by a standalone scenario played inside the campaign. */
 	StandaloneSource,
+	/** Epic Campaign Mode: an investigator carried on from an earlier campaign. */
+	EpicCampaignMode,
+	/** Epic Campaign Mode: delete the last campaign of the chain. */
+	EpicCampaignDeleteLast,
 
 	/** A key (The Scarlet Keys). */
 	Key,
