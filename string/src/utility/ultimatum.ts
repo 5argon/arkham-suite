@@ -57,3 +57,39 @@ export function ultimatumName(ultimatum: Ultimatum): string {
       throw new Error(`Unknown ultimatum: ${ultimatum}`);
   }
 }
+
+const ULTIMATUM_TEXT: Record<Ultimatum, () => string> = {
+  [Ultimatum.Agony]: m.ultimatumAgonyText,
+  [Ultimatum.BrokenPromises]: m.ultimatumBrokenPromisesText,
+  [Ultimatum.BrokenVeil]: m.ultimatumBrokenVeilText,
+  [Ultimatum.Chaos]: m.ultimatumChaosText,
+  [Ultimatum.Disaster]: m.ultimatumDisasterText,
+  [Ultimatum.Dread]: m.ultimatumDreadText,
+  [Ultimatum.Exile]: m.ultimatumExileText,
+  [Ultimatum.Failure]: m.ultimatumFailureText,
+  [Ultimatum.Finality]: m.ultimatumFinalityText,
+  [Ultimatum.ForbiddenKnowledge]: m.ultimatumForbiddenKnowledgeText,
+  [Ultimatum.Hardship]: m.ultimatumHardshipText,
+  [Ultimatum.Highlander]: m.ultimatumHighlanderText,
+  [Ultimatum.Induction]: m.ultimatumInductionText,
+  [Ultimatum.Malevolence]: m.ultimatumMalevolenceText,
+  [Ultimatum.Orthodoxy]: m.ultimatumOrthodoxyText,
+  [Ultimatum.TheScream]: m.ultimatumTheScreamText,
+  [Ultimatum.Spiral]: m.ultimatumSpiralText,
+  [Ultimatum.Survival]: m.ultimatumSurvivalText,
+  [Ultimatum.Ultimatums]: m.ultimatumUltimatumsText,
+  [Ultimatum.Baggage]: m.ultimatumBaggageText,
+  [Ultimatum.Decay]: m.ultimatumDecayText,
+  [Ultimatum.TheEye]: m.ultimatumTheEyeText,
+  [Ultimatum.Loss]: m.ultimatumLossText,
+};
+
+/**
+ * Get the translated rule text of an ultimatum, as printed on its card, in Arkham markup: `**bold**`,
+ * `*italic*`, `[[Trait]]`, icon tokens such as `[action]`, and a line break between paragraphs. A card
+ * number follows the icon printed before it: `[campaign:dwl]` for a kohaku `Campaign`'s icon or
+ * `[set:fate_of_the_vale]` for a kohaku `EncounterSet`'s, as in "([campaign:dwl] 255)".
+ */
+export function ultimatumText(ultimatum: Ultimatum): string {
+  return ULTIMATUM_TEXT[ultimatum]();
+}
