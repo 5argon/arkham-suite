@@ -22,9 +22,9 @@ The row above the search picks which kind to show.
 
 ## Whose decks are where
 
-- A player's page has their decks from the Campaign Archive and their detached decks. These count toward the player's profile.
+- A player's page has their decks from the Campaign Archive and their detached decks. These count toward the player's profile, except the decks of a campaign or standalone in [Draft Mode](/guides/archive/editing#draft-mode), which have a **Draft** chip. Solo plays can count apart from the rest, see [Solo Play](/guides/solo-play).
 - **No Player** has the campaign decks nobody was given, and the detached decks moved or imported there.
-- **Guests** has the campaign decks of guests. A guest is someone in your campaigns who has no profile, such as a player you removed.
+- **Guests** has the campaign and standalone decks of guests. A guest is someone in your campaigns who has no profile, such as a player you removed.
 
 No Player and Guests count toward no profile. With one player and no decks on No Player or Guests, the Decks page opens that player's page right away.
 

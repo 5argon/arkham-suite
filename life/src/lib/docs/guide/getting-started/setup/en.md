@@ -27,10 +27,10 @@ Since you can't really do much with a database that has no players, you will be 
 
 Here is a rundown of the features:
 
-- Each player gets a display name and an avatar for easier identification.
-- Each player gets a randomized "player code" (it looks like `XXX-YYY-ZZZ`). You can change it to anything you want within the allowed characters, and it is not displayed anywhere in the profile. It is only useful in more advanced features that pair players across different databases. Both sides could have edited the display name or avatar, but if the player code remains the same, those features can sync or migrate the player properly.
+- Each player gets a display name and a **Player Icon** for easier identification.
+- Each player gets a randomized "player code" (it looks like `XXX-YYY-ZZZ`). You can change it to another code of the same shape, without O, 0, I or 1, that no other player, guest or play group in the database has. It is not shown on the profile's pages. It is only useful when pairing players across different databases, which **Import .ahlifecam** does. Both sides could have edited the display name or Player Icon, but if the player code remains the same, the import pairs the player properly.
 - You can star players so they appear more prominently across the site. Often, unstarred players require one more click to show all players before they are visible. I play with my cousin roughly once or twice a year at a family gathering. This cousin can be a registered player but not starred, so I still see the 4 players of my usual play group more readily.
-- When you record a campaign, you can also add guests on the fly. All guests added so far are gathered on the Players & Play Groups page. The difference is that guests are hidden from most of the UI and they get no profile compilation. You can promote a guest to a real player at any time. Deleting a player demotes them to a guest, and the campaigns containing decks linked to that deleted player are then shown as belonging to a guest.
+- When you record a campaign, you can also add guests on the fly. All guests added so far are gathered on the Players & Play Groups page. The difference is that guests are hidden from most of the UI and they get no profile compilation. You can promote a guest to a real player at any time. Removing a player who played in a campaign or standalone demotes them to a guest, and those records then show them as a guest. They also leave every play group and sub-profile they were in, and their detached decks are deleted or moved to No Player (see [Removing a player](/guides/decks/no-player#removing-a-player)).
 
 ![Players and guests both live in the database. Each player compiles to an .ahlifepro and starred players show first. Guests get no profile. Make them a player turns a guest into a player, and Remove makes a player a guest](./diagrams/players-and-guests.svg)
 
@@ -56,3 +56,7 @@ Because I can view the profile page of just `E` at any time, I can always tell w
 Suddenly, `E` wanted to play the game seriously! He found `F` and `G` and formed their own frequent play group. `E` began using arkham.life on his own, got a new randomized player code, and registered players `E, F, G` in their database. `E` then wanted all the times they played with me once a year (`A, B, E`) to add up in their profile. What I can do is first edit the player code of `E` to match theirs, then filter all recorded campaigns that have `E` and export these campaigns in a package (it's called `.ahlifecam`) that they can import into their database. On import, my brother and I (`A, B`) automatically turn into guests there (as they only have `E, F, G` registered), and `E` is correctly mapped thanks to the matching player code.
 
 ![The campaign A, B and E played is exported from your database as an .ahlifecam and imported into E's database. There E matches by player code, and A and B come in as guests, in the campaign and in the database's guests](./diagrams/campaigns-to-another-database.svg)
+
+## Next: import your decks
+
+Your database has its players. [Importing Decks from arkham.build](/guides/getting-started/arkham-build) shows how to bring in the decks they played.

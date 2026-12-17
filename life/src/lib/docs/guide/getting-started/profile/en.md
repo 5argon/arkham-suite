@@ -6,20 +6,22 @@ order: 3
 ## Viewing is compiling
 
 Choose **Profile > View** in the menu bar, then press **Compile and View** beside a player or play group. What you
-see is their profile compiled into an `.ahlifepro` and shown to you right away. No file is saved, and
-nothing leaves this browser.
+see is their profile, compiled as it would be into an `.ahlifepro` and shown to you. No file is made, and
+nothing leaves this browser. If [Compile Settings](/guides/compile-settings#names-and-dates-stripping) strip names and dates
+only when compiling to a file, the view still shows them.
 
 Each time you view a profile, arkham.life checks whether anything in the database changed since it last
-compiled it. If something did, it compiles again first, so the profile always matches your database.
-If nothing changed, it opens at once.
+compiled it. If something did, it compiles the changed parts again first, so the profile always matches your database.
+It also does this in the background after each change, so little is usually left to do. Either way, a short
+wait shows before the profile opens.
 
-![Viewing a profile compiles the database into an .ahlifepro and shows it at once, all in the browser](./diagrams/viewing-is-compiling.svg)
+![Viewing a profile compiles the database as it would for an .ahlifepro and shows it, all in the browser, with no file made](./diagrams/viewing-is-compiling.svg)
 
 ## Sharing it with a friend
 
 To show your profile to a friend, compile it into a real `.ahlifepro` file with **Profile > Compile to File**
 (see [Compile to File](/guides/profiles/compile)). You can send them the file in a chat app, such as
-Discord or Messenger. They open it with **Open .ahlifepro…** on
+Discord or Messenger. They open it with **Open .ahlifepro...** on
 [View Shared Profile](/guides/profiles/external) and see the same profile, without a database of their
 own.
 

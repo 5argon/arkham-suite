@@ -19,11 +19,24 @@ the Extra tab. This page lists what each campaign's log tells on its own.
   resolution lights up.
 - **Outside Log-only Mode** the Extra tab's resolution counts first. The log's fills in only where
   the Extra tab is blank. The Extra tab itself is never filled in for you.
-- **Never from the log:** the victory display, the Extra questions, scenarios marked as skipped and
-  side-stories played inside a campaign. A widget made only of these leaves the page, and one that
-  mixes both keeps only its log parts.
+- **Never from the log:** the victory display, the Extra questions and scenarios marked as skipped.
+  A widget made only of these leaves the page, and one that mixes both keeps only its log parts.
+- **Side-stories** played inside a campaign still count as played, but their resolution, victory
+  display and choices are not read. **Standalone Usage** shows no resolutions.
+- **Rewards.** An Extra answer earns no reward card: Chosen of Zburamoarte from Blood Money's
+  question and Aziza Steer from Traces to Nowhere's. A ticked achievement still does, so "And All I
+  Got Were These Bloody Fangs" still unlocks Chosen of Zburamoarte.
+- **Achievements** still read Extra answers.
+- **Campaign wins** that hang on an Extra answer still count as wins, though their endings are
+  hidden. See [Campaign Quirks](/guides/campaign-quirks#every-campaign).
+- **The Standalones pages** don't follow Log-only Mode, except for reward cards.
 - **Decks** always show.
-- **Return to** boxes read their resolutions like their original campaign.
+- **Earned Story Assets/Weaknesses** counts as part of the log. It is the only place a paper log
+  shows what is in a deck.
+- **Return-to campaigns** ask the same Extra questions as their original campaign, and Return to
+  Threads of Fate also asks about its fourth act deck. Their logs name the same resolutions as the
+  original's, plus two that only Return to The Circle Undone has: Return to The Witching Hour's R5
+  and Return to The Wages of Sin's R3.
 
 Each campaign has a table of its scenarios with more than one resolution.
 
@@ -57,6 +70,7 @@ Each campaign has a table of its scenarios with more than one resolution.
 - **Versions from the log:** Extracurricular Activity, The House Always Wins, Where Doom Awaits.
 - **Extra questions:**
   - The Miskatonic Museum: How you got into the museum.
+  - Undimensioned and Unseen: Random basic weakness added.
   - Lost in Time and Space: Act reached when it ended (decides the no-resolution ending).
 
 ## The Path to Carcosa
@@ -75,13 +89,13 @@ Each campaign has a table of its scenarios with more than one resolution.
 - **Versions from the Extra tab:** Echoes of the Past, The Unspeakable Oath, A Phantom of Truth, The Pallid Mask, Dim Carcosa.
 - **Extra questions:**
   - Curtain Call: Act 2b advanced.
-  - The Last King: Stranger defeated (this scenario); VIPs slain at the party.
-  - Echoes of the Past: Stranger defeated (this scenario); Slew Sebastien Moreau here?.
-  - The Unspeakable Oath: Lost Soul — Daniel's fate; Stranger defeated (this scenario); Investigators who went insane; Slew Constance Dumaine here?.
-  - A Phantom of Truth: Doubt / Conviction (the vision); Stranger defeated (this scenario); Slew Jordan Perry here?.
-  - The Pallid Mask: Doubt / Conviction (how Act 2 advanced); Stranger defeated (this scenario); Random basic weakness added (read Act 2); Investigator who drew each (same order as above); Slew Ishimaru Haruko here?.
-  - Black Stars Rise: Random basic weakness added; Investigator who drew each (same order as above); Doubt / Conviction; Stranger defeated (this scenario); Slew Ashleigh Clarke here?.
-  - Dim Carcosa: Hastur version; Stranger defeated (this scenario).
+  - The Last King: Stranger defeated (this scenario). VIPs slain at the party.
+  - Echoes of the Past: Stranger defeated (this scenario). Slew Sebastien Moreau here?
+  - The Unspeakable Oath: Lost Soul - Daniel's fate. Stranger defeated (this scenario). Investigators who went insane. Slew Constance Dumaine here?
+  - A Phantom of Truth: Doubt / Conviction (the vision). Stranger defeated (this scenario). Slew Jordan Perry here?
+  - The Pallid Mask: Doubt / Conviction (how Act 2 advanced). Stranger defeated (this scenario). Random basic weakness added (read Act 2). Slew Ishimaru Haruko here?
+  - Black Stars Rise: Random basic weakness added. Doubt / Conviction. Stranger defeated (this scenario). Slew Ashleigh Clarke here?
+  - Dim Carcosa: Hastur version. Stranger defeated (this scenario).
 
 ## The Forgotten Age
 
@@ -99,12 +113,12 @@ Each campaign has a table of its scenarios with more than one resolution.
 | Turn Back Time              | R1                   | Sometimes         |
 
 - **Extra questions:**
-  - The Untamed Wilds: Investigators who gained the Poisoned weakness.
-  - The Doom of Eztli: Times you replayed The Doom of Eztli; Damage on the Harbinger of Valusia; Investigators who gained the Poisoned weakness.
-  - Threads of Fate: When Ichtaca confronted you.
-  - Heart of the Elders, Part 1: Whom you consulted; Investigators who gained the Poisoned weakness.
-  - Heart of the Elders, Part 2: Damage on the Harbinger of Valusia; Investigators who gained the Poisoned weakness.
-  - The City of Archives: Investigators who suffered the Yithian aftermath.
+  - The Untamed Wilds: Supplies purchased at the start of the campaign. Investigators who gained the Poisoned weakness.
+  - The Doom of Eztli: Times you replayed The Doom of Eztli. Damage on the Harbinger of Valusia. Investigators who gained the Poisoned weakness.
+  - Threads of Fate: Supplies purchased. When Ichtaca confronted you. Which stage of the act “a/b” deck was in play? Which stage of the act “c/d” deck was in play? Which stage of the act “e/f” deck was in play?
+  - Heart of the Elders, Part 1: Times you replayed Heart of the Elders, Part 1. Whom you consulted. Investigators who gained the Poisoned weakness.
+  - Heart of the Elders, Part 2: Damage on the Harbinger of Valusia. Investigators who gained the Poisoned weakness.
+  - The City of Archives: Investigators who must use the Body of a Yithian for the remainder of the campaign.
   - The Depths of Yoth: Final depth reached.
 
 ## The Circle Undone
@@ -131,6 +145,9 @@ Each campaign has a table of its scenarios with more than one resolution.
 | The Search for Kadath     | No resolution (defeated) | Sometimes         |
 | Dark Side of the Moon     | All                      | Always            |
 | Where the Gods Dwell      | All                      | Always            |
+
+- **Extra questions:**
+  - The Search for Kadath: Region sailed to first. Region sailed to second. Region sailed to third. Region sailed to fourth.
 
 ## The Web of Dreams
 
@@ -190,8 +207,8 @@ Each campaign has a table of its scenarios with more than one resolution.
 - **Versions from the Extra tab:** Riddles and Rain, Dead Heat, Sanguine Shadows, Dealings in the Dark, On Thin Ice, Dogs of War, Shades of Suffering, Without a Trace, Congress of the Keys.
 - **Extra questions:**
   - Riddles and Rain: Travel to London (chaos-bag swap).
-  - Dead Heat: Rescued Civilians; Slain Civilians.
-  - Sanguine Shadows: Targets; What you told Oficial Bolívar (chaos-bag swap).
+  - Dead Heat: Rescued Civilians. Slain Civilians.
+  - Sanguine Shadows: Targets. What you told Oficial Bolívar (chaos-bag swap).
   - Dealings in the Dark: Act 2 Setup (revealed token).
   - On Thin Ice: Raw Deal — Thorne's offer (chaos-bag swap).
   - Congress of the Keys: The back side of Desi is.
@@ -214,12 +231,17 @@ Each campaign has a table of its scenarios with more than one resolution.
 
 - **Versions from the log:** Fate of the Vale.
 - **Extra questions:**
-  - Written in Rock: Which day/night you played this on.
-  - Hemlock House: Which day/night you played this on; The Argument (Codex Σ): whose side did you take?.
-  - The Silent Heath: Which day/night you played this on.
-  - The Lost Sister: Which day/night you played this on.
-  - The Thing in the Depths: Which day/night you played this on.
-  - The Longest Night: At the farm, did you confront or hide from Mother Rachel?; Damage on the Captives at the end (0 = flawless defense).
+  - Welcome to Hemlock Vale!: Residents whose Codex entry was read.
+  - Written in Rock: Which day/night you played this on. Residents whose Codex entry was read.
+  - Hemlock House: Which day/night you played this on. The Argument (Codex Σ): whose side did you take? Residents whose Codex entry was read.
+  - The Silent Heath: Which day/night you played this on. Residents whose Codex entry was read.
+  - The Lost Sister: Which day/night you played this on. Residents whose Codex entry was read.
+  - The Thing in the Depths: Which day/night you played this on. Residents whose Codex entry was read.
+  - Dawn of the Second Day: Residents whose Codex entry was read.
+  - The Longest Night: At the farm, did you confront or hide from Mother Rachel? Damage on the Captives at the end (0 = flawless defense). Residents whose Codex entry was read.
+  - Dawn of the Final Day: Residents whose Codex entry was read.
+  - The Final Evening: Residents whose Codex entry was read.
+  - Fate of the Vale: Residents whose Codex entry was read.
 
 ## The Drowned City
 
@@ -235,6 +257,8 @@ Each campaign has a table of its scenarios with more than one resolution.
 | Sepulchre of the Sleeper    | R1                   | Sometimes         |
 | The Doom of Arkham: Part I  | None                 | —                 |
 | The Doom of Arkham: Part II | All                  | Always            |
+
+- **Versions from the log:** The Western Wall, The Drowned Quarter, The Apiary, The Grand Vault, Court of the Ancients, Obsidian Canyons.
 
 ## Brethren of Ash
 
@@ -253,6 +277,7 @@ Each campaign has a table of its scenarios with more than one resolution.
 | Blood Money    | R1                   | Always            |
 
 - **Extra questions:**
+  - New Horizons: When the investigators searched New Horizons.
   - Blood Money: At least 1 investigator has The Blood Blight weakness in their deck.
 
 ## Guardians of the Abyss

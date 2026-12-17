@@ -5,9 +5,9 @@ order: 2
 
 ## What compiling makes
 
-Compiling turns one player's or one play group's profile into a single `.ahlifepro` file. The file holds what the profile shows, ready to display. It holds no campaigns and no decks, and none can be taken back out of it.
+Compiling turns one player's or one play group's profile into a single `.ahlifepro` file. The file holds what the profile shows, ready to display. That includes deck entries, campaign data and, when they are on, Physical Log Simulations. The campaign data stays in the file even with **Campaigns and Standalones** off. None of it loads back into a database.
 
-![Compile reads the campaigns and decks in the database and keeps only what the profile shows. Nothing in an .ahlifepro turns back into campaigns or decks](./diagrams/compile-one-way.svg)
+![Compile reads the campaigns and decks in the database into a profile. Nothing in an .ahlifepro loads back into a database](./diagrams/compile-one-way.svg)
 
 Use it to keep a snapshot of a profile, or to give your profile to someone without giving them your whole database.
 

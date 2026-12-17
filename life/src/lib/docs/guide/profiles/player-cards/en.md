@@ -3,7 +3,7 @@ title: 'Player Cards and Investigators'
 order: 5
 ---
 
-Two sections of a profile are read from decks: **Player Cards** and **Investigators**. Both count the decks of the Campaign Archive and the detached decks alike. The rows at the top of each section lead to its pages.
+Two sections of a profile are read from decks: **Player Cards** and **Investigators**. Both count the decks of the Campaign Archive and the detached decks alike. The decks of an archive in **Draft Mode** don't count. The rows at the top of each section lead to its pages.
 
 ## Player Cards
 
@@ -19,11 +19,11 @@ The Investigators page shows which investigators were played and how they ended.
 
 - **By investigator** opens one investigator's page. Press its button to choose them.
 - **By class** has a page for each class.
-- **By stat** has a page for the investigators strongest in Willpower, Intellect, Combat or Agility, and one for Other.
+- **By stat** has the **Willpower 4+**, **Intellect 4+**, **Combat 4+** and **Agility 4+** pages. Each lists every investigator with 4 or more in that skill, so one investigator can be on several. **Other** is for those with none.
 
 ### Epic Campaign Mode
 
-With **Show Epic Campaign Mode widgets** on in [Compile Settings](/guides/compile-settings#epic-campaign-mode-ecm), an investigator's page has an **Epic Campaign Mode** widget once they were played in an [epic campaign](/guides/archive/editing#epic-campaign-mode). Its **High Score** on top is the most experience any run earned. Under it, each run is the campaigns they were carried through: when the last one finished, the epic campaign's name, the campaigns in order, and the total experience earned, the run's score. Hovering a campaign shows its name and the experience earned there, and clicking it opens its log sheet when the profile has them. The 3 most recent runs show, and **Show all** lists the rest. A run counts for every player who played the investigator in it, and a play group's profile shows who they were. A run stops before a draft campaign.
+With **Show Epic Campaign Mode widgets** on in [Compile Settings](/guides/compile-settings#epic-campaign-mode-ecm) and both [Main Profile Sections](/guides/compile-settings#main-profile-sections) on, an investigator's page has an **Epic Campaign Mode** widget once they were played in an [epic campaign](/guides/archive/editing#epic-campaign-mode). Its **High Score** on top is the most experience any run earned. Under it, each run is the campaigns they were carried through: when the last one finished, the epic campaign's name, the campaigns in order, and the total experience earned, the run's score. Hovering a campaign shows its name and the experience earned there, and clicking it opens its Physical Log Simulation when the profile has them. The 3 most recent runs show, and **Show all** lists the rest. A run counts for every player who played the investigator in it, and a play group's profile shows who they were. A run stops before a draft campaign. [Hide Campaigns](/guides/profiles/external#spoilers) hides the widget too.
 
 ## Single card
 

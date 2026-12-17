@@ -9,8 +9,8 @@ Some players keep their solo campaigns apart from the ones they play with friend
 
 A campaign or standalone is solo when its player count is 1. The player count is on its **Players & Decks** tab, see [Player count](/guides/archive/editing#player-count).
 
-- **True solo** is one player with one deck.
-- **Multi-handed solo** is one player with more decks. Tick **Multi-Handed** and give each deck a hand number, and the play shows as 2-Handed Solo, 3-Handed Solo and so on.
+- **True solo** is one player with **Solo style** at **True Solo**, the default. It stays true solo whatever the number of decks, such as when an investigator was replaced.
+- **Multi-handed solo** is one player with more decks. Pick **Multi-Handed** in **Solo style** and give each deck a **Hand** number, and the play shows as 2-Handed Solo, 3-Handed Solo and so on.
 
 Both are solo. A multi-handed solo still counts each of its decks, as a play of that many players does.
 
@@ -36,7 +36,7 @@ At first, solo plays also count in the player's own profile and in their play gr
 
 ## True Solo Only
 
-**Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in the Solo Play View: the profile home, and the Campaigns, Standalones, Player Cards and Investigators pages. True Solo Only counts the plays of one player with one deck, so the widget shows what the player did with a single investigator. One switch moves them all, on every top page.
+**Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in the Solo Play View: the profile home, and the Campaigns, Standalones, Player Cards and Investigators pages. True Solo Only counts the true solo plays and leaves out the multi-handed ones. One switch moves them all, on every top page.
 
 The pages under them, such as a campaign's or a card's own page, count every solo play.
 

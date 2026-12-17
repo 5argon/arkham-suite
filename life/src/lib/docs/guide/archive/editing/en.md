@@ -23,19 +23,19 @@ Optional. Each archival has a built-in timestamp of create date. But players oft
 
 Just the start or finish date alone can help identify what you played in what years.
 
-It is ideal if both start and finish dates are provided. Searching your archive for a specific date will then hit any date between start and finish. It also helps a calendar-like visualization show how long it took to finish the campaign, accounting for all the off days in between.
+It is ideal if both start and finish dates are provided. The archive list and the campaign's header then show both.
 
 ### Unfortunately
 
-I've confirmed with the developer of ArkhamCard that it does have a "created at" stored with each campaign, but it is hidden. For now, let's focus on recording Finish Date which is visible as the last modified date.
+I've confirmed with the developer of ArkhamCards that it does have a "created at" stored with each campaign, but it is hidden. For now, let's focus on recording Finish Date which is visible as the last modified date.
 
 ## Finish date
 
-Optional. For some groups, a campaign might take months to finish. The finish date can identify the campaign better than the start date.
+Optional, and filled in with the day the archive is created. For some groups, a campaign might take months to finish. The finish date can identify the campaign better than the start date.
 
-Just the start or finish date alone can help identify what you played in what years. If the start and finish dates span across years, the start date is prioritized as the year you played it.
+Just the start or finish date alone can help identify what you played in what years. If the start and finish dates span across years, the finish date is prioritized as the year you played it.
 
-It is ideal if both start and finish dates are provided. Searching your archive for a specific date will then hit any date between start and finish. It also helps a calendar-like widget to show how long it took to finish the campaign, accounting for all the off days in between.
+It is ideal if both start and finish dates are provided. The archive list and the campaign's header then show both.
 
 ### Where to find it in ArkhamCards
 
@@ -43,11 +43,12 @@ It is ideal if both start and finish dates are provided. Searching your archive 
 
 When you look at older archived campaign, this "last modified date" here is your Finish Date. **Make sure to not accidentally modify anything in this campaign, or you will permanently lose this date!**
 
-## Draft mode
+## Draft Mode
 
-While this is checked, nothing in this archive contributes to anyone's profile. It's left out of
-profile statistics and of any compiled profile you deploy or export. Use it for a campaign you're
-still setting up, or one you don't want counted yet.
+While this is checked, nothing in this archive contributes to anyone's profile. It isn't listed
+anywhere in a profile, such as **Recently Played** or the **Calendar**. It counts toward no
+statistic, and its decks don't count. The Decks page still lists its decks, with a **Draft** chip.
+Use it for a campaign you're still setting up, or one you don't want counted yet.
 
 ## Ending only
 
@@ -57,16 +58,16 @@ The ending counts toward clears, endings and wins like a full campaign log. Widg
 
 Turning it on keeps what the **Logs** and **Extra** tabs held, but nothing reads it while Ending only is on. The **Ending** tab starts at the ending that log reached. Turning it off brings the log back as it was, without the ending picked here. A campaign with no log before keeps the picked ending as its log, so you can fill in the rest from there. The chaos bag stays either way.
 
-## Display in profile
+## Display in Profile
 
-**Display in Profile** decides whether this campaign is listed on your profile, in the calendar and the campaigns played.
+**Display in Profile**, on campaigns only, decides whether this campaign is listed on your profile, in the **Calendar** and **Recently Played**.
 
 - **Visible**: listed, under its name.
 - **Hidden**: left off those lists. Its decks still show, under the official campaign name without yours, as if you stripped campaign names.
 
 Your statistics count it either way: cards played, investigators, clears and achievements. To leave a campaign out of everything, make it a draft.
 
-To hide every campaign's name or dates instead, use **Names and Dates Stripping** in [Compile Settings](/settings).
+To hide every campaign's name or dates instead, use **Names and Dates Stripping** in [Compile Settings](/guides/compile-settings#names-and-dates-stripping).
 
 ## Photo
 
@@ -84,7 +85,7 @@ Photos are only for you. They are saved in your `.ahlifedb`, an exported `.ahlif
 
 ## Standalone Mode Instructions
 
-Most scenarios' setup in the campaign guide ends with **Standalone Mode** instructions in a box: the chaos bag to play the scenario with on its own, and anything the campaign would have decided before it. A standalone of a scenario that has them shows a **Standalone Mode Instructions** section on the General tab.
+Most scenarios' setup in the campaign guide ends with **Standalone Mode Instructions**: the chaos bag to play the scenario with on its own, and anything the campaign would have decided before it. A standalone of a scenario that has them shows a **Standalone Mode Instructions** section on the General tab.
 
 **Played with the Standalone Mode Instructions** is ticked at first. Untick it when you set the scenario up some other way, such as playing the campaign up to it. Ticked:
 
@@ -105,7 +106,7 @@ The ones only for Campaign Mode say **Campaign Mode Only** under their name. The
 
 [Automatic Ultimatum of Orthodoxy Usage](/guides/compile-settings#automatic-ultimatum-of-orthodoxy-usage) in Compile Settings can count the Ultimatum of Orthodoxy on top of the ones picked. It then shows under the Ultimatums with its trash can greyed out. Hover it to read its text and see why it counts.
 
-The Line in the Sand achievements, for winning a campaign with at least three Ultimatums active, count the Ultimatums picked here, Refractions and Orthodoxy counted by Compile Settings included. With fewer, the Achievements tab still lets you tick them yourself, for a campaign whose Ultimatums weren't picked here.
+The Line in the Sand achievements, for winning a campaign with at least three Ultimatums active, count the Ultimatums picked here, Ultimatum Refractions and Orthodoxy counted by Compile Settings included. With fewer, the Achievements tab still lets you tick them yourself, for a campaign whose Ultimatums weren't picked here.
 
 ### Refractions
 
@@ -150,8 +151,29 @@ back. Killed, driven insane or devoured picked by hand stays, whatever their tra
 A profile shows them on its Investigators pages, in **Death and Insanity** and **Trauma** side by
 side, and on each investigator's page, where their portrait in **Death and Insanity** fades to sepia
 once a campaign killed them, drove them insane or devoured them. Each count of **Death and Insanity**
-opens its decks. A play on a difficulty or campaign group the profile doesn't track counts nothing
-there. **Trauma, Death, and Insanity** in Compile Settings can keep them off the profile.
+opens its decks. A play on a difficulty the profile doesn't track, or of a product left out of
+**Tracked Products**, counts nothing there. **Trauma, Death, and Insanity** in Compile Settings can
+keep them off the profile.
+
+## Earned Story Assets/Weaknesses
+
+The printed campaign log has a box for each investigator's earned story assets and weaknesses. The
+Logs tab has the same box for each investigator, below the log's sections.
+
+A deck recorded with its cards fills its box with the story assets and weaknesses of its last
+version. Pick or remove cards to match your paper log. Your changes stay on top of the deck, so a
+later update of the deck still comes in. **Match the deck** drops your changes.
+
+A deck without its cards has an empty box, for you to fill. The search offers this campaign's story
+cards, those of its side-stories and every basic weakness. Tick **Offer story cards from every
+campaign** for a card from another campaign, such as one carried over in Epic Campaign Mode.
+
+The box counts as part of the log, even in Log-only Mode. It is the only place a paper log shows
+what is in a deck. The Physical Log Simulation writes each box as it stands, and some achievements
+are read from it.
+
+arkham.life takes the box as filled in correctly. The Grimoire and the campaign guides often only
+say to add a card to a deck, without saying to write it in the box.
 
 ## Epic Campaign Mode
 
@@ -159,9 +181,9 @@ Epic Campaign Mode plays campaigns one after another as one epic campaign, carry
 
 ### Starting one
 
-An epic campaign starts from **New Archive**: tick **Epic Campaign Mode**, then pick its first campaign. Only a new archive can start one, so campaigns archived on their own can't be joined into one later.
+An epic campaign starts from **New Campaign Archive**: on **Select Campaign**, tick **Epic Campaign Mode**, then pick its first campaign. Only a new archive can start one, so campaigns archived on their own can't be joined into one later.
 
-The archive list shows an epic campaign as one row with a chain link icon, the icons of its campaigns in order, and the players and investigators of all of them. Its name opens the list of its campaigns, to open one. Ticking the row ticks all of them, and saving one of them as a file saves the whole epic campaign.
+The archive list shows an epic campaign as one row with a chain link icon, the icons of its campaigns in order, and the players and investigators of all of them. Its name opens the list of its campaigns, to open one. Ticking the row ticks all of them, and **Export .ahlifecam** on one of them exports the whole epic campaign.
 
 ### Its campaigns
 
@@ -182,7 +204,7 @@ A deck carries on from the campaign before when that campaign had the same inves
 The button, with its pencil, opens the deck's Epic Campaign Mode details to edit.
 
 - **Experience earned in this campaign** is worked out from the deck's versions. The last scenario's experience often has no version of its own, so type the right number there. **Clear** empties the box and goes back to the deck's.
-- A deck that carries on also has **A new [investigator], not the one carried on from [campaign]**. Tick it when the team took that investigator again as a new one. Their run then starts here.
+- A deck that carries on also has **Force this investigator ([investigator]) to be new instead of carried over from [campaign]**. Tick it when the team took that investigator again as a new one. Their run then starts here.
 
 ### The log line
 

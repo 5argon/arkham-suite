@@ -394,13 +394,13 @@ ${caption(456, 276, 'Firefox')}`
 	'save-and-open': svg(
 		640,
 		300,
-		'Save writes the in-browser database to an .ahlifedb file on your device. Open reads it back.',
+		'Save writes the in-browser database to an .ahlifedb file on your device. Load reads it back.',
 		`${device(24, 24, 592, 252, 'Your device')}
 ${browser(56, 72, 264, 180)}
 ${database(164, 132)}
 ${caption(188, 222, 'In-browser database')}
 ${action(330, 141, 462, 141, 'Save')}
-${action(462, 183, 330, 183, 'Open')}
+${action(462, 183, 330, 183, 'Load')}
 ${file(474, 130, 'db')}
 ${caption(500, 222, '.ahlifedb')}`
 	),
@@ -726,14 +726,11 @@ const profileDiagrams = {
 	'viewing-is-compiling': svg(
 		640,
 		244,
-		'Viewing a profile compiles it into an .ahlifepro and shows it at once, in the browser. It compiles again only when the database changed since the last time.',
+		'Viewing a profile compiles it in the browser and shows it. It compiles again only when the database changed since the last time.',
 		`${browser(24, 24, 592, 196)}
 ${database(76, 92)}
 ${caption(100, 186, 'Database')}
-${action(140, 120, 270, 120, 'Compile')}
-${file(294, 88, 'chart')}
-${caption(320, 186, '.ahlifepro')}
-${action(368, 120, 468, 120, 'View')}
+${action(140, 120, 468, 120, 'Compile and View')}
 ${profilePage(532, 118)}
 ${caption(532, 186, 'Profile page')}`
 	),
@@ -759,7 +756,7 @@ ${action(160, 442, 160, 486, 'Open')}
 ${action(480, 424, 480, 486, 'Open')}
 ${browser(48, 492, 224, 96)}
 ${scaled(160, 556, 0.5, profilePage(160, 556))}
-${browser(368, 492, 224, 96, 'arkham.life/p/…')}
+${browser(368, 492, 224, 96, 'arkham.life/p/...')}
 ${scaled(480, 556, 0.5, profilePage(480, 556))}`
 	)
 };
@@ -969,7 +966,7 @@ ${caption(520, 396, '.ahlifepro')}`
 	'compile-one-way': svg(
 		640,
 		260,
-		'Compile reads the campaigns and decks in the database and keeps only what the profile shows. Nothing in an .ahlifepro turns back into campaigns or decks.',
+		'Compile reads the campaigns and decks in the database into a profile. Nothing in an .ahlifepro loads back into a database.',
 		`${databaseBox(16, 16, 290, 228)}
 ${[96, 161, 226].map((x) => campaignIcon(x, 120, 32)).join('')}
 ${[96, 161, 226].map((x) => deck(x, 192, 34)).join('')}
@@ -982,29 +979,29 @@ ${blockedArrow(444, 142, 314)}`
 	'sub-profiles': svg(
 		640,
 		560,
-		"Sub-profiles are a setting on each player. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them.",
+		"Sub-profiles are a setting on each player and each play group. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them.",
 		subProfiles()
 	),
 
 	'private-and-opened': svg(
 		640,
 		330,
-		'Your own profiles open at /p/private/…, compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/…, read-only, and never joins your database.',
-		`${browser(24, 24, 292, 282, 'arkham.life/p/private/…')}
+		'Your own profiles open at /p/private/..., compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/..., read-only, and never joins your database.',
+		`${browser(24, 24, 292, 282, 'arkham.life/p/private/...')}
 ${database(148, 84, 44, 50)}
 ${action(170, 142, 170, 206, 'Compile')}
 ${profilePage(170, 246)}
 ${file(444, 24, 'chart')}
 ${text(506, 64, '.ahlifepro')}
 ${action(470, 96, 470, 150, 'Open')}
-${browser(324, 156, 292, 150, 'arkham.life/p/opened/…')}
+${browser(324, 156, 292, 150, 'arkham.life/p/opened/...')}
 ${profilePage(470, 248)}`
 	),
 
 	'hosted-profile': svg(
 		640,
 		500,
-		'Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/… or /p/dr/…, which downloads the file again on every visit, so a replaced file shows to everyone.',
+		'Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/... or /p/dr/..., which downloads the file again on every visit, so a replaced file shows to everyone.',
 		`${device(24, 24, 200, 176, 'Your device')}
 ${file(98, 74, 'chart')}
 ${caption(124, 166, '.ahlifepro')}
@@ -1015,9 +1012,9 @@ ${action(440, 166, 440, 232, 'Create')}
 ${linkChip(440, 256, 'Share link')}
 ${thinArrow(396, 276, 180, 328)}
 ${thinArrow(484, 276, 476, 328)}
-${browser(24, 336, 280, 140, 'arkham.life/p/gd/…')}
+${browser(24, 336, 280, 140, 'arkham.life/p/gd/...')}
 ${profilePage(164, 422)}
-${browser(336, 336, 280, 140, 'arkham.life/p/gd/…')}
+${browser(336, 336, 280, 140, 'arkham.life/p/gd/...')}
 ${profilePage(476, 422)}`
 	)
 };
@@ -1177,7 +1174,7 @@ ${ownedDeck(110, 150, 'A')}${ownedDeck(190, 150, null)}${ownedDeck(270, 150, 'F'
 ${section(356, 64, 244, 170, 'Detached decks')}
 ${ownedDeck(436, 150, 'A', { detached: true })}${ownedDeck(520, 150, null, { detached: true })}
 ${[130, 320, 510].map((x) => thinArrow(x, 258, x, 294)).join('')}
-${decksPage(40, 300, 180, 172, '/decks/ABC…', "A's Decks", [
+${decksPage(40, 300, 180, 172, '/decks/ABC...', "A's Decks", [
 	['A', {}],
 	['A', { detached: true }]
 ])}
@@ -1303,7 +1300,7 @@ const detachedDeckDiagrams = {
 	'deck-kinds': svg(
 		720,
 		370,
-		'What each kind of deck counts toward. A campaign-tied deck counts as a play of its investigator, toward card stats, and toward wins, achievements and trauma. A detached deck counts as a play and toward card stats. An investigator-only deck counts only as a play.',
+		'What each kind of deck counts toward. A campaign-tied deck counts as a play of its investigator, toward card stats when it has its cards, and toward what its campaign decides, such as wins, achievements and trauma. A detached deck counts as a play and toward card stats. An investigator-only deck counts only as a play.',
 		deckKinds()
 	)
 };
@@ -1356,7 +1353,7 @@ ${action(310, 130, 404, 130, 'Open')}
 ${faIcon('fa-cloud', 480, 126, 48, C.line)}
 ${caption(480, 186, 'Google Drive, Dropbox')}
 ${thinArrow(480, 200, 480, 250)}
-${browser(330, 258, 286, 140, 'arkham.life/p/gd/…')}
+${browser(330, 258, 286, 140, 'arkham.life/p/gd/...')}
 ${profilePage(473, 344)}`
 	),
 	'private-and-opened': conceptFileDiagrams['private-and-opened']

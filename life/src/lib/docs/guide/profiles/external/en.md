@@ -3,7 +3,7 @@ title: 'View Shared Profile'
 order: 3
 ---
 
-This page opens a profile someone else compiled. You don't need a database of your own. It never adds anything to your database.
+This page opens a profile someone else compiled. You don't need a database of your own. Opening a profile here never adds it to your database.
 
 ## Create a share link
 
@@ -11,9 +11,9 @@ Hosting an `.ahlifepro` on Google Drive or Dropbox is what gives its profile a s
 
 Paste the Google Drive or Dropbox link of an `.ahlifepro` and press **Create**. The file must be shared with anyone who has the link. arkham.life downloads it once to check that it opens, then shows the share link and whose profile it opens. Press **Open** to see the profile, or **Copy Link** to send the share link to someone.
 
-The share link opens the profile at `/p/gd/…` for Google Drive or `/p/dr/…` for Dropbox. A linked profile is never kept. It downloads again every time someone visits, so they always see what its owner shares now. When the owner replaces the file with a newer one, the same share link shows the newer profile.
+The share link opens the profile at `/p/gd/...` for Google Drive or `/p/dr/...` for Dropbox. A linked profile is never kept. It downloads again every time someone visits, so they always see what its owner shares now. When the owner replaces the file with a newer one, the same share link shows the newer profile.
 
-![Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/… or /p/dr/…, which downloads the file again on every visit](./diagrams/hosted-profile.svg)
+![Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/... or /p/dr/..., which downloads the file again on every visit](./diagrams/hosted-profile.svg)
 
 The address of any page of the profile works as a share link too. Copy it from the address bar to send someone straight to that page.
 
@@ -27,9 +27,9 @@ A bookmark keeps only the link, labelled with the name and portrait the profile 
 
 ## Open a file
 
-Press **Open .ahlifepro…** and pick the file someone gave you. It isn't kept, so after a reload or in a new tab, open the file again.
+Press **Open .ahlifepro...** and pick the file someone gave you. It isn't kept, so after a reload or in a new tab, open the file again.
 
-![Your own profiles open at /p/private/…, compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/…, read-only, and never joins your database](./diagrams/private-and-opened.svg)
+![Your own profiles open at /p/private/..., compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/..., read-only, and never joins your database](./diagrams/private-and-opened.svg)
 
 ## Sharing your own profile
 
@@ -42,12 +42,12 @@ To update your profile later, replace the file behind the same Google Drive or D
 
 ## Read-only
 
-Someone else's profile shows what its owner compiled. It can't be customized or recompiled here.
+Someone else's profile shows what its owner compiled. It can't be recompiled here.
 
 ## Spoilers
 
-A profile's campaign pages show campaign logs and endings. They can spoil campaigns you haven't played. A profile with campaigns asks before showing them, until you agree once in this browser. The profiles of your own players ask too.
+A profile's campaign pages show campaign logs and endings. They can spoil campaigns you haven't played. A profile with campaigns asks before showing any of its pages, until you press **Show Campaigns** once in this browser. The warning offers **Leave**, **Hide Campaigns** and **Show Campaigns**. The profiles of your own players ask too.
 
-Press **Hide Campaigns** to see every profile as if it was compiled without campaigns. The Player Cards and Investigators pages still show. **Campaigns hidden** stays in the title bar on those profiles, and **Show** beside it brings the campaigns back. To hide them again later, choose **Hide All Campaign Profiles** in the **Profile** menu.
+Press **Hide Campaigns** to see every profile as if it was compiled without campaigns. It is offered only on a profile that shows Player Cards and Investigators, and those pages still show. **Campaigns hidden** stays in the title bar on those profiles, and **Show** beside it brings the campaigns back. To hide them again later, choose **Hide All Campaign Profiles** in the **Profile** menu. It is there while a profile page that shows campaigns is open.
 
 A profile compiled without campaigns never asks.

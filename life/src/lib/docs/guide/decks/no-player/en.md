@@ -3,7 +3,7 @@ title: 'No Player and Guests'
 order: 4
 ---
 
-Two places on the Decks page hold decks that count toward no profile. They are below the players.
+Two places on the Decks page hold decks that count toward no profile. They are below the players, and are listed only once there is a player.
 
 ## No Player
 
@@ -17,7 +17,7 @@ No Player's page works like a player's. Its imports and **Create Investigator-on
 
 ## Guests
 
-**Guests** has the campaign and standalone decks of guests. A guest is someone in your campaigns who has no profile. A player you remove becomes a guest. It shows only when a guest has a deck.
+**Guests** has the campaign and standalone decks of guests. A guest is someone in your campaigns who has no profile. A player you remove becomes a guest of the campaigns and standalones they played in. It shows only when a guest has a deck.
 
 The table has a **Player** column with each deck's guest. Nothing can be added here, and the decks can't be moved or removed, since each belongs to its campaign. To count a guest's decks again, make the guest a player on the Players page.
 
@@ -25,6 +25,6 @@ The table has a **Player** column with each deck's guest. Nothing can be added h
 
 Removing a player on the Players page keeps their campaigns, where they become a guest. Their campaign decks go to Guests with them.
 
-When the player has detached decks, the removal asks about them too. **Remove and Move Decks to No Player** keeps the decks for no one. **Remove and Delete Decks** takes them out of the database.
+When the player has detached decks, the removal asks about them too. **Remove Player and Move Decks to No Player** keeps the decks for no one. **Remove Player and Delete Decks** takes them out of the database.
 
 ![Removing player B: B's campaign deck stays in its campaign as a guest's and is on Guests. B's detached deck moves to No Player, or is deleted](./diagrams/remove-player.svg)
