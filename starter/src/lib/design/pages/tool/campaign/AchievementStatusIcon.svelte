@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { InferenceLogSource } from '@5argon/arkham-campaign-data';
 	import { FaIcon, FaIconType, HoverTooltip } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -7,13 +8,19 @@
 	// caller's modal listing what is looked for. `manual` ones are checked by hand.
 	let {
 		scope,
-		implied,
+		source = 'notes',
+		partlyInferred = false,
+		opensRules = false,
 		onClick
 	}: {
 		scope: 'log' | 'extra' | 'manual';
-		/** A manual one that some plays prove earned: from the campaign log, or from other things
-		 *  such as the decks. */
-		implied?: 'log' | 'other';
+		/** Where the check reads the log (`achievementLogSource`): for a manual one, what proves the
+		 *  plays it can tell. */
+		source?: InferenceLogSource;
+		/** A manual one that some plays prove earned. */
+		partlyInferred?: boolean;
+		/** A manual one whose window has rules to show (what proves it, what it needs). */
+		opensRules?: boolean;
 		onClick?: () => void;
 	} = $props();
 
@@ -22,20 +29,24 @@
 	let referenceElement: HTMLElement | null = $state(null);
 
 	const icon = $derived(isGear ? FaIconType.AchievementInferred : FaIconType.AchievementManual);
-	const label = $derived(
-		scope === 'log'
-			? m.campaign_achievement_tip_log()
-			: scope === 'extra'
-				? m.campaign_achievement_tip_extra()
-				: implied === 'log'
-					? m.campaign_achievement_tip_manual_partly_log()
-					: implied === 'other'
-						? m.campaign_achievement_tip_manual_partly()
-						: m.campaign_achievement_tip_manual()
-	);
+	const label = $derived.by(() => {
+		if (scope === 'log')
+			return source === 'storyBox'
+				? m.campaign_achievement_tip_story_box()
+				: source === 'both'
+					? m.campaign_achievement_tip_log_story_box()
+					: m.campaign_achievement_tip_log();
+		if (scope === 'extra') return m.campaign_achievement_tip_extra();
+		if (!partlyInferred) return m.campaign_achievement_tip_manual();
+		return source === 'storyBox'
+			? m.campaign_achievement_tip_manual_partly_story_box()
+			: source === 'none'
+				? m.campaign_achievement_tip_manual_partly()
+				: m.campaign_achievement_tip_manual_partly_log();
+	});
 </script>
 
-{#if isGear}
+{#if isGear || opensRules}
 	<button
 		type="button"
 		bind:this={referenceElement}
