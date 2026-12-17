@@ -120,21 +120,21 @@ describe('DWL Lost in Time and Space R2', () => {
 });
 
 describe('combining Return to The Dunwich Legacy', () => {
-	// The original's best ending is Yog-Sothoth fleeing; Return to's is closing the tear.
+	// Both versions' best ending is Yog-Sothoth fleeing; closing the tear is a plain win.
 	const FLED = 'campaign_notes.yog_sothoth_fled';
 	const TEAR = 'campaign_notes.closed_tear';
 	const records = [
 		rec('dwl', { difficulty: 'standard', recordedLogs: new Set([TEAR]) }),
-		rec('rtdwl', { difficulty: 'hard', recordedLogs: new Set([TEAR]) }),
+		rec('rtdwl', { difficulty: 'hard', recordedLogs: new Set([FLED]) }),
 		rec('dwl', { difficulty: 'standard', recordedLogs: new Set([FLED]) })
 	];
 
-	it('judges the best ending by the version each play was in, and keeps the Return-to share', () => {
+	it('takes the same best ending in both versions, and keeps the Return-to share', () => {
 		const [dwl] = buildWinLossRecord(records, true, true);
 		expect(dwl.family).toBe('dwl');
 		expect(dwl.plays).toBe(3);
 		expect(dwl.wins).toBe(3);
-		expect(dwl.best).toBe(2); // the Return-to tear and the original's flight
+		expect(dwl.best).toBe(2); // the Return-to flight and the original's flight
 		expect(dwl.byDifficulty.standard.best).toBe(1);
 		expect(dwl.byDifficulty.hard.best).toBe(1);
 		expect(dwl.returnTo).toEqual({

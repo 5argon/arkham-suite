@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 import { buildScenarioStats } from './scenario-stats';
 import { buildEndings, buildWinLossRecord } from '../outcomes/clear-status';
+import { buildPtc } from '../campaigns/ptc';
+import { buildTfa } from '../campaigns/tfa';
+import { originalScenarioOf, RT_PAIRS } from '../records/campaign-family';
 import type { CampaignRecord } from '../records/campaign-record';
 
 function rec(campaignCode: string, scenario: string, resolution: string): CampaignRecord {
@@ -72,5 +76,61 @@ describe('Return-to merge', () => {
 		expect(
 			buildWinLossRecord(rttfaPlay(), true, true).find((r) => r.family === 'tfa')
 		).toBeTruthy();
+	});
+});
+
+describe('Return-to Extra questions', () => {
+	it.each(RT_PAIRS)("$rt asks every question $base asks, on the scenario a play records", (pair) => {
+		const base = getCampaignLog(pair.base)!;
+		const rt = getCampaignLog(pair.rt)!;
+		for (const scenario of playableScenarios(rt)) {
+			const original = originalScenarioOf(pair.rt, scenario);
+			const asked = base.db.scenarioMeta?.find((m) => m.id === original)?.choices ?? [];
+			const own = rt.db.scenarioMeta?.find((m) => m.id === scenario)?.choices ?? [];
+			for (const c of asked) {
+				const label = (log: typeof base, id: string) =>
+					log.en.scenarioChoices?.[`${id}.${c.id}`]?.label;
+				expect(own.map((o) => o.id), `${scenario}.${c.id}`).toContain(c.id);
+				expect(label(rt, scenario), `${scenario}.${c.id}`).toBe(label(base, original));
+			}
+		}
+	});
+
+	const play = (campaignCode: string, scenarioChoices: Record<string, string>): CampaignRecord =>
+		({
+			campaignCode,
+			recorded: { difficulty: 'standard', recordedLogs: new Set() },
+			scenarioChoices,
+			manual: new Set()
+		}) as unknown as CampaignRecord;
+
+	it('a Return to The Path to Carcosa play reaches the PtC widgets', () => {
+		const ptc = buildPtc([
+			play('rtptc', {
+				'return_to_curtain_call.act_2b': 'alaran_mists',
+				'return_to_the_last_king.slain_vips': '03077',
+				'a_phantom_of_truth.slew_vip': 'slain',
+				'a_phantom_of_truth.doubt_conviction': 'doubt'
+			})
+		])!;
+		expect(ptc.curtainCall.act2b.find((a) => a.id === 'alaran_mists')?.plays.total).toBe(1);
+		expect(ptc.lastKing.slainVips['03077'].total).toBe(1);
+		expect(ptc.vipHelp.a_phantom_of_truth.slainHere.total).toBe(1);
+		expect(ptc.dcRuns.mostB?.beads).toContainEqual({
+			scenario: 'a_phantom_of_truth',
+			side: 'doubt',
+			amount: 1
+		});
+	});
+
+	it('a Return to The Forgotten Age play reaches the TFA widgets', () => {
+		const tfa = buildTfa([
+			play('rttfa', {
+				'return_to_heart_of_the_elders_part_1.consult': 'journal',
+				'return_to_the_depths_of_yoth.final_depth': '4'
+			})
+		])!;
+		expect(tfa.heartOfElders.consultJournal.total).toBe(1);
+		expect(tfa.depthsOfYoth.finalDepth).toEqual({ max: 4, min: 4 });
 	});
 });

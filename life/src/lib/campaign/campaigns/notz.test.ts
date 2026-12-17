@@ -129,9 +129,21 @@ describe('buildNotz', () => {
 		expect(n.devourerBelow.endings.map((e) => [e.kind, e.resolutions])).toEqual([
 			['best', ['R2']],
 			['win', ['R1']],
-			['special', ['R3']],
+			['win', ['R3']],
 			['loss', ['no_resolution']]
 		]);
+	});
+
+	it('counts Lita sacrificed as a win, in the Return-to box too', () => {
+		const lita = (campaignCode: string) => ({
+			...rec({ logs: ['house_standing', 'lita_sacrificed'], coreOnly: true }),
+			campaignCode
+		});
+		const merged = buildNotz([lita('notz'), lita('rtnotz')])!;
+		expect(merged.wins).toBe(2);
+		expect(merged.purist.coreOnlyClears.total).toBe(2);
+		const sacrifice = merged.devourerBelow.endings.find((e) => e.id === 'sacrifice')!;
+		expect(sacrifice.tally.total).toBe(2);
 	});
 
 	it('ranges the cultists that got away into The Devourer Below over plays that reached it', () => {

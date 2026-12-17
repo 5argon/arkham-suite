@@ -114,7 +114,6 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		totalEscaped += gotAway.size;
 		if (reachedDevourer(p)) devourerCultists.push(gotAway.size);
 
-		// campaign-data marks `lita_sacrificed` with no win outcome, so `isCleared` would miss it.
 		if (!(p.has('umordhoth_repelled') || p.has('ritual_broken') || p.has('lita_sacrificed')))
 			continue;
 		wins += 1;
