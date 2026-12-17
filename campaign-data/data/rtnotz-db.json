@@ -338,9 +338,32 @@
       "type": "binary",
       "family": "notz",
       "shared": true,
-      "infer": {
-        "type": "log",
-        "key": "campaign_notes.lita_finds_others"
+      "impliedBy": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "log",
+            "key": "campaign_notes.lita_finds_others"
+          },
+          {
+            "type": "countOf",
+            "max": 0,
+            "of": [
+              {
+                "type": "storyCard",
+                "cards": [
+                  "01117"
+                ]
+              },
+              {
+                "type": "deckHas",
+                "cards": [
+                  "01117"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "scenario": "return_to_the_gathering"
     },
@@ -487,5 +510,6 @@
       ],
       "scenario": "tentacles"
     }
-  ]
+  ],
+  "storyCards": []
 }

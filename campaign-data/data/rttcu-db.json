@@ -2741,5 +2741,18 @@
       ],
       "scenario": "union_and_disillusion"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "54041"
+      ],
+      "scenarios": [
+        "return_to_the_wages_of_sin"
+      ],
+      "log": [
+        "campaign_notes.erynn_joined_investigators"
+      ]
+    }
   ]
 }

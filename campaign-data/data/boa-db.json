@@ -482,5 +482,26 @@
       ],
       "scenario": "03_queen_of_ash"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "12115"
+      ],
+      "scenarios": [
+        "spreading_flames"
+      ],
+      "log": [
+        "campaign_notes.defeated_their_masked_pursuer"
+      ]
+    },
+    {
+      "codes": [
+        "12137"
+      ],
+      "scenarios": [
+        "smoke_and_mirrors"
+      ]
+    }
   ]
 }

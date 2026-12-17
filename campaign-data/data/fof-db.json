@@ -344,5 +344,23 @@
       "scenario": "fortune_and_folly_part_2"
     }
   ],
-  "achievements": []
+  "achievements": [],
+  "storyCards": [
+    {
+      "codes": [
+        "88043"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ]
+    },
+    {
+      "codes": [
+        "88044"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ]
+    }
+  ]
 }

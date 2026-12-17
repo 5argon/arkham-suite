@@ -104,6 +104,18 @@ function validate(code) {
       bucket.push(`infer ${aid}: unknown type "${inf.type}"`);
     }
   };
+  // Story cards: each with codes, its scenarios known to the log, its log keys known to the log.
+  const scenarioIds = new Set([...(db.scenarios || []), ...(db.scenarioMeta || []).map((m) => m.id)]);
+  const seenCodes = new Set();
+  for (const [i, sc] of (db.storyCards || []).entries()) {
+    if (!Array.isArray(sc.codes) || !sc.codes.length) errs.push(`storyCards[${i}] has no codes`);
+    for (const c of sc.codes || []) {
+      if (seenCodes.has(c)) errs.push(`storyCards: ${c} listed twice`);
+      seenCodes.add(c);
+    }
+    for (const s of sc.scenarios || []) if (!scenarioIds.has(s)) errs.push(`storyCards ${sc.codes}: unknown scenario "${s}"`);
+    for (const k of sc.log || []) if (!(k in en.entries)) errs.push(`storyCards ${sc.codes}: unknown log key "${k}"`);
+  }
   const dbAch = new Set(db.achievements.map((a) => a.id));
   for (const a of db.achievements) {
     if (!(a.id in en.achievements)) errs.push(`achievement ${a.id} has no en`);

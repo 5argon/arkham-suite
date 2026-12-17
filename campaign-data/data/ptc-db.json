@@ -1623,5 +1623,58 @@
       ],
       "scenario": "dim_carcosa"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "03059"
+      ],
+      "scenarios": [
+        "curtain_call"
+      ],
+      "log": [
+        "campaign_notes.stranger_is_on_to_you"
+      ]
+    },
+    {
+      "codes": [
+        "03142"
+      ],
+      "scenarios": [
+        "echoes_of_the_past"
+      ],
+      "log": [
+        "campaign_notes.took_onyx_clasp"
+      ]
+    },
+    {
+      "codes": [
+        "03143"
+      ],
+      "scenarios": [
+        "echoes_of_the_past"
+      ],
+      "log": [
+        "campaign_notes.destroyed_the_oathspeaker"
+      ]
+    },
+    {
+      "codes": [
+        "03227"
+      ],
+      "scenarios": [
+        "a_phantom_of_truth"
+      ]
+    },
+    {
+      "codes": [
+        "01097",
+        "01597",
+        "12101"
+      ],
+      "scenarios": [
+        "a_phantom_of_truth"
+      ]
+    }
   ]
 }

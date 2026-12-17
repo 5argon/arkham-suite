@@ -4565,5 +4565,95 @@
       ],
       "scenario": "14_fate_of_the_vale"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "10522"
+      ],
+      "scenarios": [
+        "written_in_rock"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "10548"
+      ],
+      "scenarios": [
+        "hemlock_house"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "10713"
+      ],
+      "scenarios": [
+        "the_first_evening"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "10714"
+      ],
+      "scenarios": [
+        "dawn_of_the_second_day"
+      ],
+      "canLeave": true,
+      "log": [
+        "rachel.mother_rachel_intervened"
+      ]
+    },
+    {
+      "codes": [
+        "10715"
+      ],
+      "scenarios": [
+        "the_second_evening"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.madame_pearls_diary_was_recovered"
+      ]
+    },
+    {
+      "codes": [
+        "10703"
+      ],
+      "scenarios": [
+        "the_first_evening",
+        "the_second_evening"
+      ],
+      "log": [
+        "campaign_notes.helen_peters_joined_the_survey"
+      ]
+    },
+    {
+      "codes": [
+        "10642"
+      ],
+      "scenarios": [
+        "the_longest_night"
+      ]
+    },
+    {
+      "codes": [
+        "10702"
+      ],
+      "scenarios": [
+        "the_longest_night"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "10685"
+      ],
+      "scenarios": [
+        "dawn_of_the_second_day"
+      ]
+    }
   ]
 }

@@ -737,5 +737,36 @@
       ],
       "scenario": "weaver_of_the_cosmos"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "06079"
+      ],
+      "scenarios": [
+        "waking_nightmare"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "06189"
+      ],
+      "scenarios": [
+        "a_thousand_shapes_of_horror"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.possess_silver_key"
+      ]
+    },
+    {
+      "codes": [
+        "06275"
+      ],
+      "scenarios": [
+        "point_of_no_return"
+      ]
+    }
   ]
 }

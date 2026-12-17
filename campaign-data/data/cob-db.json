@@ -601,10 +601,34 @@
       "type": "binary",
       "family": "cob",
       "infer": {
-        "type": "scenarioChoice",
-        "scenario": "blood_money",
-        "choice": "check_chosen_of_zburamoarte",
-        "is": "yes"
+        "type": "anyOf",
+        "of": [
+          {
+            "type": "scenarioChoice",
+            "scenario": "blood_money",
+            "choice": "check_chosen_of_zburamoarte",
+            "is": "yes"
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "resolution",
+                "scenario": "blood_money",
+                "is": [
+                  "R1",
+                  "R2"
+                ]
+              },
+              {
+                "type": "storyCard",
+                "cards": [
+                  "13118"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "scenario": "blood_money"
     },
@@ -723,6 +747,58 @@
         }
       },
       "acrossCampaigns": true
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "13029"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13030"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13066"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13067"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13105"
+      ],
+      "scenarios": [
+        "friends_in_low_places"
+      ]
+    },
+    {
+      "codes": [
+        "13118"
+      ],
+      "scenarios": [
+        "river_of_blood",
+        "new_horizons",
+        "blood_money"
+      ]
     }
   ]
 }

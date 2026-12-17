@@ -1465,5 +1465,18 @@
       ],
       "scenario": "lost_in_time_and_space"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "51052"
+      ],
+      "scenarios": [
+        "return_to_where_doom_awaits"
+      ],
+      "log": [
+        "campaign_notes.naomi_has_back"
+      ]
+    }
   ]
 }

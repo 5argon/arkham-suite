@@ -1,14 +1,11 @@
 <script lang="ts">
-	import type {
-		AchievementInference,
-		CampaignLog,
-		ResolvedAchievement
-	} from '@5argon/arkham-campaign-data';
+	import type { CampaignLog, ResolvedAchievement } from '@5argon/arkham-campaign-data';
 	import {
 		achievementInferScope,
-		describeAchievementInference
+		achievementLogSource,
+		traceAchievement
 	} from '@5argon/arkham-campaign-data';
-	import { FaIcon, FaIconType, Modal, parseArkhamMarkup } from '@5argon/arkham-life-ui';
+	import { FaIcon, FaIconType, Modal, RuleTree, parseArkhamMarkup } from '@5argon/arkham-life-ui';
 	import AchievementStatusIcon from './AchievementStatusIcon.svelte';
 	import AchievementTrackingIcon from './AchievementTrackingIcon.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -18,31 +15,18 @@
 		$props();
 
 	const scope = $derived(achievementInferScope(achievement.def));
-
-	/** Rules read from something other than the campaign log: the decks, the difficulty, the party. */
-	const NOT_FROM_LOG = new Set<AchievementInference['type']>([
-		'deckHas',
-		'difficulty',
-		'partySize',
-		'investigatorCampaigns',
-		'ultimatums',
-		'scenarioChoice'
-	]);
-	function readsLog(rule: AchievementInference): boolean {
-		if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf')
-			return rule.of.some(readsLog);
-		return !NOT_FROM_LOG.has(rule.type);
-	}
-	const implied = $derived(
-		achievement.def.impliedBy ? (readsLog(achievement.def.impliedBy) ? 'log' : 'other') : undefined
-	);
-	const conditions = $derived(
+	const source = $derived(achievementLogSource(achievement.def));
+	/** Its rules as trees, for the window its icon opens; no play here, so no results. */
+	const trace = $derived(
 		log
-			? describeAchievementInference(achievement.def, log, {
+			? traceAchievement(achievement.def, log, {
 					extraMark: false,
 					cardName: (code) => getAllCards().find((c) => c.code === code)?.name ?? code
 				})
-			: []
+			: {}
+	);
+	const hasRules = $derived(
+		!!(trace.earnedWhen || trace.items?.length || trace.impliedWhen || trace.needs)
 	);
 	let conditionsOpen = $state(false);
 
@@ -56,6 +40,10 @@
 	});
 </script>
 
+{#snippet conditionText(text: string)}
+	{@html parseArkhamMarkup(text)}
+{/snippet}
+
 <li class="flex gap-3">
 	<span class="mt-0.5 text-secondary-500 dark:text-secondary-400">
 		<FaIcon icon={FaIconType.Achievement} />
@@ -63,7 +51,13 @@
 	<div class="min-w-0">
 		<div class="flex items-center gap-2 font-bold text-secondary-900 dark:text-secondary-100">
 			{achievement.en.title}
-			<AchievementStatusIcon {scope} {implied} onClick={() => (conditionsOpen = true)} />
+			<AchievementStatusIcon
+				{scope}
+				{source}
+				partlyInferred={Boolean(achievement.def.impliedBy)}
+				opensRules={!!(trace.impliedWhen || trace.needs)}
+				onClick={() => (conditionsOpen = true)}
+			/>
 			{#if achievement.def.acrossCampaigns}
 				<AchievementTrackingIcon kind="campaigns" />
 			{/if}
@@ -95,28 +89,49 @@
 	</div>
 </li>
 
-{#if scope !== 'manual'}
+{#if scope !== 'manual' || trace.impliedWhen || trace.needs}
 	<Modal
 		isOpen={conditionsOpen}
 		onClose={() => (conditionsOpen = false)}
 		title={achievement.en.title}
 	>
-		<div class="space-y-3 py-2 text-sm">
-			<p class="text-primary-600 dark:text-primary-300">
-				{scope === 'extra'
-					? m.campaign_achievement_modal_extra()
-					: m.campaign_achievement_modal_log()}
-			</p>
-			{#if conditions.length}
-				<ul class="list-disc space-y-1 pl-5 text-primary-800 dark:text-primary-200">
-					{#each conditions as c, i (i)}
-						<li>{@html parseArkhamMarkup(c)}</li>
+		<div class="space-y-4 py-2 text-sm text-primary-800 dark:text-primary-200">
+			{#if trace.earnedWhen || trace.items?.length}
+				<div class="space-y-2">
+					<p class="text-primary-600 dark:text-primary-300">
+						{scope === 'extra'
+							? m.campaign_achievement_modal_extra()
+							: m.campaign_achievement_modal_log()}
+					</p>
+					{#if trace.earnedWhen}
+						<RuleTree node={trace.earnedWhen} text={conditionText} />
+					{/if}
+					{#each trace.items ?? [] as item (item.id)}
+						<div class="space-y-1">
+							<p class="font-medium">{item.label}</p>
+							<RuleTree node={item.node} text={conditionText} />
+						</div>
 					{/each}
-				</ul>
-			{:else}
-				<p class="text-primary-800 dark:text-primary-200">
-					{@html parseArkhamMarkup(achievement.en.text)}
-				</p>
+				</div>
+			{/if}
+			{#if trace.impliedWhen}
+				<div class="space-y-2">
+					<p class="text-primary-600 dark:text-primary-300">
+						{m.campaign_achievement_modal_implied()}
+					</p>
+					<RuleTree node={trace.impliedWhen} text={conditionText} />
+				</div>
+			{/if}
+			{#if trace.needs}
+				<div class="space-y-2">
+					<p class="text-primary-600 dark:text-primary-300">
+						{m.campaign_achievement_modal_needs()}
+					</p>
+					<RuleTree node={trace.needs} text={conditionText} />
+				</div>
+			{/if}
+			{#if !hasRules}
+				<p>{@html parseArkhamMarkup(achievement.en.text)}</p>
 			{/if}
 		</div>
 	</Modal>

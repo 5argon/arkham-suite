@@ -221,5 +221,40 @@
       "scenario": "the_nights_usurper"
     }
   ],
-  "achievements": []
+  "achievements": [],
+  "storyCards": [
+    {
+      "codes": [
+        "83055"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ]
+    },
+    {
+      "codes": [
+        "83056"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ]
+    },
+    {
+      "codes": [
+        "83057"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ]
+    },
+    {
+      "codes": [
+        "83058"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ],
+      "canLeave": true
+    }
+  ]
 }

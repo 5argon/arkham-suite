@@ -1137,5 +1137,39 @@
       ],
       "scenario": "the_great_ones"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "06059"
+      ],
+      "scenarios": [
+        "beyond_the_gates_of_sleep"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "06233"
+      ],
+      "scenarios": [
+        "dark_side_of_the_moon"
+      ],
+      "log": [
+        "campaign_notes.carried_to_the_cold_wastes",
+        "campaign_notes.randolph_did_not_survive_the_voyage"
+      ]
+    },
+    {
+      "codes": [
+        "06189"
+      ],
+      "scenarios": [
+        "the_great_ones"
+      ],
+      "log": [
+        "campaign_notes.possess_silver_key"
+      ]
+    }
   ]
 }

@@ -2106,5 +2106,146 @@
       ],
       "scenario": "the_doom_of_arkham_part_2"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "11753a",
+        "11753b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11754a",
+        "11754b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11755a",
+        "11755b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11756a",
+        "11756b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11757a",
+        "11757b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11758a",
+        "11758b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11759a",
+        "11759b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11760a",
+        "11760b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11766"
+      ],
+      "scenarios": [
+        "expedition_to_ryleh"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.expedition_headed_west"
+      ]
+    },
+    {
+      "codes": [
+        "11765"
+      ],
+      "scenarios": [
+        "expedition_to_ryleh"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.expedition_headed_east"
+      ]
+    },
+    {
+      "codes": [
+        "11535"
+      ],
+      "scenarios": [
+        "the_western_wall"
+      ],
+      "log": [
+        "campaign_notes.expedition_helped_pilgrim"
+      ]
+    },
+    {
+      "codes": [
+        "11583"
+      ],
+      "scenarios": [
+        "the_apiary"
+      ]
+    },
+    {
+      "codes": [
+        "11687"
+      ],
+      "scenarios": [
+        "the_doom_of_arkham_part_1"
+      ]
+    }
   ]
 }
