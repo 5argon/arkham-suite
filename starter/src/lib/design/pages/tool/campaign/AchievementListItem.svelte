@@ -1,5 +1,9 @@
 <script lang="ts">
-	import type { CampaignLog, ResolvedAchievement } from '@5argon/arkham-campaign-data';
+	import type {
+		AchievementInference,
+		CampaignLog,
+		ResolvedAchievement
+	} from '@5argon/arkham-campaign-data';
 	import {
 		achievementInferScope,
 		describeAchievementInference
@@ -8,13 +12,37 @@
 	import AchievementStatusIcon from './AchievementStatusIcon.svelte';
 	import AchievementTrackingIcon from './AchievementTrackingIcon.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { getAllCards } from '$lib/card-data';
 
 	let { achievement, log }: { achievement: ResolvedAchievement; log: CampaignLog | undefined } =
 		$props();
 
 	const scope = $derived(achievementInferScope(achievement.def));
+
+	/** Rules read from something other than the campaign log: the decks, the difficulty, the party. */
+	const NOT_FROM_LOG = new Set<AchievementInference['type']>([
+		'deckHas',
+		'difficulty',
+		'partySize',
+		'investigatorCampaigns',
+		'ultimatums',
+		'scenarioChoice'
+	]);
+	function readsLog(rule: AchievementInference): boolean {
+		if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf')
+			return rule.of.some(readsLog);
+		return !NOT_FROM_LOG.has(rule.type);
+	}
+	const implied = $derived(
+		achievement.def.impliedBy ? (readsLog(achievement.def.impliedBy) ? 'log' : 'other') : undefined
+	);
 	const conditions = $derived(
-		log ? describeAchievementInference(achievement.def, log, { extraMark: false }) : []
+		log
+			? describeAchievementInference(achievement.def, log, {
+					extraMark: false,
+					cardName: (code) => getAllCards().find((c) => c.code === code)?.name ?? code
+				})
+			: []
 	);
 	let conditionsOpen = $state(false);
 
@@ -35,11 +63,7 @@
 	<div class="min-w-0">
 		<div class="flex items-center gap-2 font-bold text-secondary-900 dark:text-secondary-100">
 			{achievement.en.title}
-			<AchievementStatusIcon
-				{scope}
-				partlyInferred={Boolean(achievement.def.impliedBy)}
-				onClick={() => (conditionsOpen = true)}
-			/>
+			<AchievementStatusIcon {scope} {implied} onClick={() => (conditionsOpen = true)} />
 			{#if achievement.def.acrossCampaigns}
 				<AchievementTrackingIcon kind="campaigns" />
 			{/if}

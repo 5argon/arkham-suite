@@ -96,8 +96,8 @@ function validate(code) {
       if (inf.min === undefined && inf.max === undefined) bucket.push(`infer ${aid}: partySize without a range`);
     } else if (inf.type === 'investigatorCampaigns') {
       if (!(inf.min > 0)) bucket.push(`infer ${aid}: investigatorCampaigns without min`);
-    } else if (inf.type === 'deckHas') {
-      if (!Array.isArray(inf.cards) || !inf.cards.length) bucket.push(`infer ${aid}: deckHas without cards`);
+    } else if (inf.type === 'deckHas' || inf.type === 'storyCard') {
+      if (!Array.isArray(inf.cards) || !inf.cards.length) bucket.push(`infer ${aid}: ${inf.type} without cards`);
     } else if (inf.type === 'allOf' || inf.type === 'anyOf' || inf.type === 'countOf') {
       (inf.of || []).forEach((s) => checkInfer(s, aid, bucket));
     } else if (!['difficulty', 'ultimatums', 'chaosToken'].includes(inf.type)) {

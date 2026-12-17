@@ -322,7 +322,8 @@
       "id": "lita_sacrificed",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "return_to_the_devourer_below"
+      "scenario": "return_to_the_devourer_below",
+      "outcome": "win"
     }
   ],
   "achievements": [

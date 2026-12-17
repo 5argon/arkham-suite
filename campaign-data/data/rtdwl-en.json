@@ -206,20 +206,11 @@
     }
   },
   "scenarioChoices": {
-    "the_miskatonic_museum.approach": {
+    "return_to_the_miskatonic_museum.approach": {
       "label": "How you got into the museum",
       "options": {
         "broke_in": "Broke in",
         "spoke_to_adam": "Spoke to Adam Lynch"
-      }
-    },
-    "lost_in_time_and_space.final_act": {
-      "label": "Act reached when it ended (decides the no-resolution ending)",
-      "options": {
-        "act_1": "Act 1",
-        "act_2": "Act 2",
-        "act_3": "Act 3",
-        "act_4": "Act 4"
       }
     },
     "return_to_undimensioned_and_unseen.randomized_weakness": {
@@ -227,6 +218,15 @@
     },
     "return_to_undimensioned_and_unseen.randomized_weakness_investigator": {
       "label": "Investigator who drew each (same order as above)"
+    },
+    "return_to_lost_in_time_and_space.final_act": {
+      "label": "Act reached when it ended (decides the no-resolution ending)",
+      "options": {
+        "act_1": "Act 1",
+        "act_2": "Act 2",
+        "act_3": "Act 3",
+        "act_4": "Act 4"
+      }
     }
   },
   "standaloneInstructions": {

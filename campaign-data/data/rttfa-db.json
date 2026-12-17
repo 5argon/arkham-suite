@@ -511,6 +511,17 @@
           "options": [],
           "control": "supplies",
           "section": "supplies"
+        },
+        {
+          "id": "poisoned",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
         }
       ]
     },
@@ -527,13 +538,15 @@
       "resolutionNotes": {
         "no_resolution_defeated": {
           "possible": [
-            "campaign_notes.alejandro_recovered_relic"
+            "campaign_notes.alejandro_recovered_relic",
+            "hidden.rtdoe_gain_mysterious_scepter"
           ]
         },
         "no_resolution_resigned": {
           "possible": [
             "campaign_notes.alejandro_recovered_relic",
-            "campaign_notes.investigators_recovered_relic"
+            "campaign_notes.investigators_recovered_relic",
+            "hidden.rtdoe_gain_mysterious_scepter"
           ]
         },
         "R1": {
@@ -541,13 +554,15 @@
             "campaign_notes.investigators_recovered_relic"
           ],
           "possible": [
-            "campaign_notes.alejandro_recovered_relic"
+            "campaign_notes.alejandro_recovered_relic",
+            "hidden.rtdoe_gain_mysterious_scepter"
           ]
         },
         "R3": {
           "possible": [
             "campaign_notes.alejandro_recovered_relic",
-            "campaign_notes.investigators_recovered_relic"
+            "campaign_notes.investigators_recovered_relic",
+            "hidden.rtdoe_gain_mysterious_scepter"
           ]
         }
       },
@@ -584,6 +599,25 @@
           "control": "counter",
           "min": 0,
           "max": 12
+        },
+        {
+          "id": "harbinger_damage",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 7,
+          "after": "resolution"
+        },
+        {
+          "id": "poisoned",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
         }
       ]
     },
@@ -596,9 +630,30 @@
         "R1"
       ],
       "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.alejandro_is_missing",
+            "campaign_notes.forged_bond_with_ichtaca",
+            "campaign_notes.forging_own_path",
+            "campaign_notes.found_missing_relic",
+            "campaign_notes.ichtaca_in_the_dark",
+            "campaign_notes.recruited_help_of_another_expedition",
+            "campaign_notes.rescued_alejandro",
+            "hidden.ichtaca_left_without_you",
+            "hidden.listened_to_ichtaca"
+          ]
+        },
         "R1": {
           "possible": [
-            "campaign_notes.recruited_help_of_another_expedition"
+            "campaign_notes.alejandro_is_missing",
+            "campaign_notes.forged_bond_with_ichtaca",
+            "campaign_notes.forging_own_path",
+            "campaign_notes.found_missing_relic",
+            "campaign_notes.ichtaca_in_the_dark",
+            "campaign_notes.recruited_help_of_another_expedition",
+            "campaign_notes.rescued_alejandro",
+            "hidden.ichtaca_left_without_you",
+            "hidden.listened_to_ichtaca"
           ]
         }
       },
@@ -646,6 +701,14 @@
           "options": [],
           "control": "supplies",
           "section": "supplies"
+        },
+        {
+          "id": "ichtaca_conversation",
+          "options": [
+            "stop_her",
+            "let_her_leave"
+          ],
+          "control": "radio"
         },
         {
           "id": "act_ab",
@@ -748,6 +811,7 @@
       "resolutionNotes": {
         "no_resolution": {
           "possible": [
+            "campaign_notes.jungle_watches",
             "hidden.hote_consult_alejandro",
             "hidden.hote_consult_ichtaca",
             "hidden.hote_consult_journal",
@@ -755,6 +819,15 @@
           ]
         },
         "R1": {
+          "possible": [
+            "campaign_notes.jungle_watches",
+            "hidden.hote_consult_alejandro",
+            "hidden.hote_consult_ichtaca",
+            "hidden.hote_consult_journal",
+            "hidden.jungle_beckons_reminder"
+          ]
+        },
+        "R2": {
           "possible": [
             "campaign_notes.jungle_watches",
             "hidden.hote_consult_alejandro",
@@ -806,6 +879,27 @@
           "control": "counter",
           "min": 0,
           "max": 12
+        },
+        {
+          "id": "consult",
+          "options": [
+            "ichtaca",
+            "alejandro",
+            "journal",
+            "nothing"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "poisoned",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
         }
       ]
     },
@@ -818,11 +912,49 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.rthote2_gain_sticky_goop"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.rthote2_gain_sticky_goop"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.rthote2_gain_sticky_goop"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
         "R2": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "harbinger_damage",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 7,
+          "after": "resolution"
+        },
+        {
+          "id": "poisoned",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "return_to_the_city_of_archives",
@@ -984,7 +1116,17 @@
         "R1": "win",
         "R2": "win"
       },
-      "standaloneUnwinnable": true
+      "standaloneUnwinnable": true,
+      "choices": [
+        {
+          "id": "final_depth",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 15,
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "return_to_shattered_aeons",

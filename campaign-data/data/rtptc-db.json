@@ -132,7 +132,21 @@
         "R1": "win",
         "R2": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "act_2b",
+          "options": [
+            "a_city_aflame",
+            "the_path_is_mine",
+            "the_shores_of_hali",
+            "alaran_mists",
+            "under_the_city",
+            "here_is_my_reply"
+          ],
+          "control": "dropdown"
+        }
+      ]
     },
     {
       "id": "return_to_the_last_king",
@@ -191,7 +205,30 @@
         "R3": "win",
         "no_resolution_defeated": "loss",
         "no_resolution_resigned": "neutral"
-      }
+      },
+      "choices": [
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "slain_vips",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "03076a",
+              "03077",
+              "03078",
+              "03079",
+              "03080"
+            ]
+          },
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "ptc_interlude1",
@@ -289,7 +326,23 @@
         "R3": "win",
         "R4": "loss",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "slew_vip",
+          "options": [
+            "slain"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "the_unspeakable_oath",
@@ -374,7 +427,33 @@
             "possessed",
             "neither"
           ],
-          "control": "radio"
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "insane_investigators",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
+        },
+        {
+          "id": "slew_vip",
+          "options": [
+            "slain"
+          ],
+          "control": "radio",
+          "after": "resolution"
         }
       ]
     },
@@ -469,7 +548,31 @@
         "R2": "win",
         "R3": "loss",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "doubt_conviction",
+          "options": [
+            "conviction",
+            "doubt"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "slew_vip",
+          "options": [
+            "slain"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "the_pallid_mask",
@@ -561,7 +664,56 @@
         "R1": "win",
         "R2": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "doubt_conviction",
+          "options": [
+            "conviction",
+            "doubt"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "randomized_weakness",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "subtypes": [
+              "basicweakness"
+            ],
+            "traits": [
+              "Madness",
+              "Pact"
+            ]
+          },
+          "after": "resolution"
+        },
+        {
+          "id": "randomized_weakness_investigator",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          }
+        },
+        {
+          "id": "slew_vip",
+          "options": [
+            "slain"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "black_stars_rise",
@@ -671,7 +823,57 @@
         "R2": "win",
         "R3": "loss",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "randomized_weakness",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "subtypes": [
+              "basicweakness"
+            ],
+            "traits": [
+              "Madness",
+              "Pact",
+              "Cultist",
+              "Detective"
+            ]
+          }
+        },
+        {
+          "id": "randomized_weakness_investigator",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          }
+        },
+        {
+          "id": "doubt_conviction",
+          "options": [
+            "conviction",
+            "doubt"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
+        },
+        {
+          "id": "slew_vip",
+          "options": [
+            "slain"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "dim_carcosa",
@@ -814,6 +1016,12 @@
             "II",
             "III"
           ]
+        },
+        {
+          "id": "stranger_defeats",
+          "options": [],
+          "control": "counter",
+          "min": 0
         }
       ]
     },

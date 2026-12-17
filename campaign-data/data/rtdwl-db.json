@@ -159,17 +159,7 @@
         "R1": "win",
         "R2": "win",
         "no_resolution": "loss"
-      },
-      "choices": [
-        {
-          "id": "approach",
-          "options": [
-            "broke_in",
-            "spoke_to_adam"
-          ],
-          "control": "radio"
-        }
-      ]
+      }
     },
     {
       "id": "return_to_the_essex_county_express",
@@ -380,21 +370,9 @@
       },
       "resolutionOutcomes": {
         "R1": "win",
-        "R3": "loss",
+        "R3": "win",
         "no_resolution": "loss"
-      },
-      "choices": [
-        {
-          "id": "final_act",
-          "options": [
-            "act_1",
-            "act_2",
-            "act_3",
-            "act_4"
-          ],
-          "control": "radio"
-        }
-      ]
+      }
     },
     {
       "id": "dwl_epilogue",
@@ -554,7 +532,17 @@
         "R1": "win",
         "R2": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "approach",
+          "options": [
+            "broke_in",
+            "spoke_to_adam"
+          ],
+          "control": "radio"
+        }
+      ]
     },
     {
       "id": "return_to_essex_county_express",
@@ -908,9 +896,21 @@
       },
       "resolutionOutcomes": {
         "R1": "win",
-        "R3": "loss",
+        "R3": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "final_act",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "act_4"
+          ],
+          "control": "radio"
+        }
+      ]
     }
   ],
   "startingChaosBag": {
@@ -1162,15 +1162,15 @@
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "lost_in_time_and_space",
-      "outcome": "win",
-      "outcomeQuality": "best"
+      "outcome": "win"
     },
     {
       "id": "yog_sothoth_fled",
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "lost_in_time_and_space",
-      "outcome": "win"
+      "outcome": "win",
+      "outcomeQuality": "best"
     },
     {
       "id": "yog_sothoth_became_one_with_reality",

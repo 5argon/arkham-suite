@@ -544,6 +544,9 @@
       "resolutionNotes": {
         "no_resolution": {
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
+            "campaign_notes.witches_spell_cast",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -552,11 +555,19 @@
             "hidden.campaign_reading_justice_reversed",
             "hidden.campaign_reading_lovers_reversed",
             "hidden.campaign_reading_temperance_reversed",
-            "hidden.campaign_reading_wheel_of_fortune_reversed"
+            "hidden.campaign_reading_wheel_of_fortune_reversed",
+            "mementos.mesmerizing_flute"
           ]
         },
         "R1": {
+          "always": [
+            "campaign_notes.witches_spell_broken",
+            "mementos.mesmerizing_flute",
+            "mementos.ritual_components"
+          ],
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -569,7 +580,14 @@
           ]
         },
         "R2": {
+          "always": [
+            "campaign_notes.witches_spell_broken",
+            "mementos.mesmerizing_flute",
+            "mementos.scrap_of_torn_shadow"
+          ],
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -582,7 +600,12 @@
           ]
         },
         "R3": {
+          "always": [
+            "campaign_notes.witches_spell_cast"
+          ],
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -591,11 +614,18 @@
             "hidden.campaign_reading_justice_reversed",
             "hidden.campaign_reading_lovers_reversed",
             "hidden.campaign_reading_temperance_reversed",
-            "hidden.campaign_reading_wheel_of_fortune_reversed"
+            "hidden.campaign_reading_wheel_of_fortune_reversed",
+            "mementos.mesmerizing_flute"
           ]
         },
         "R4": {
+          "always": [
+            "campaign_notes.witches_spell_cast",
+            "mementos.mesmerizing_flute"
+          ],
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -610,10 +640,13 @@
         "R5": {
           "always": [
             "campaign_notes.erynn_wants_to_meet",
+            "campaign_notes.witches_spell_cast",
             "mementos.mesmerizing_flute",
             "mementos.strange_incantation"
           ],
           "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
             "hidden.campaign_reading",
             "hidden.campaign_reading_chariot_reversed",
             "hidden.campaign_reading_hanged_man_reversed",
@@ -803,6 +836,34 @@
         "R3"
       ],
       "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.survived_the_watchers_embrace"
+          ],
+          "possible": [
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "no_resolution_resigned": {
+          "possible": [
+            "mementos.corn_husk_doll",
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "mementos.corn_husk_doll",
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.survived_the_watchers_embrace"
+          ],
+          "possible": [
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
         "R3": {
           "always": [
             "campaign_notes.erynn_joined_investigators",
@@ -923,9 +984,82 @@
         "R5"
       ],
       "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.anette_mason_is_possessed_by_evil",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.left_column",
+            "hidden.right_column",
+            "hidden.uad_add_chaos_token",
+            "hidden.uad_no_investigators_alive"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "campaign_notes.true_work_of_silver_twilight_lodge_has_begun",
+            "hidden.act_3_v2",
+            "hidden.uad_add_chaos_token"
+          ]
+        },
         "R4": {
           "possible": [
-            "campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp"
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.anette_mason_is_possessed_by_evil",
+            "campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.uad_add_chaos_token"
+          ]
+        },
+        "R5": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.anette_mason_is_possessed_by_evil",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.left_column",
+            "hidden.right_column",
+            "hidden.uad_add_chaos_token",
+            "hidden.uad_no_investigators_alive"
           ]
         }
       },
@@ -1121,6 +1255,11 @@
             "campaign_notes.azathoth_devoured_the_universe",
             "campaign_notes.azathoth_slumbers",
             "campaign_notes.signed_the_black_book"
+          ]
+        },
+        "R6": {
+          "always": [
+            "campaign_notes.azathoth_slumbers"
           ]
         }
       },

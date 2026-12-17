@@ -211,6 +211,32 @@
     }
   },
   "scenarioChoices": {
+    "return_to_curtain_call.act_2b": {
+      "label": "Act 2b advanced",
+      "options": {
+        "a_city_aflame": "A City Aflame (+2 cultist)",
+        "the_path_is_mine": "The Path is Mine (+2 tablet)",
+        "the_shores_of_hali": "The Shores of Hali (+2 elder thing)",
+        "alaran_mists": "Alaran Mists (+1 cultist, +1 tablet)",
+        "under_the_city": "Under the City (+1 cultist, +1 elder thing)",
+        "here_is_my_reply": "Here Is My Reply (+1 tablet, +1 elder thing)"
+      }
+    },
+    "return_to_the_last_king.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "return_to_the_last_king.slain_vips": {
+      "label": "VIPs slain at the party"
+    },
+    "echoes_of_the_past.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "echoes_of_the_past.slew_vip": {
+      "label": "Slew Sebastien Moreau here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
     "the_unspeakable_oath.daniel_fate": {
       "label": "Lost Soul - Daniel's fate",
       "options": {
@@ -219,8 +245,83 @@
         "neither": "If neither of the above are true."
       }
     },
+    "the_unspeakable_oath.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "the_unspeakable_oath.insane_investigators": {
+      "label": "Investigators who went insane"
+    },
+    "the_unspeakable_oath.slew_vip": {
+      "label": "Slew Constance Dumaine here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "a_phantom_of_truth.doubt_conviction": {
+      "label": "Doubt / Conviction (the vision)",
+      "options": {
+        "conviction": "“How could any of this be beautiful to you?” (+1 Conviction)",
+        "doubt": "“What exactly am I looking at?” (+1 Doubt)"
+      }
+    },
+    "a_phantom_of_truth.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "a_phantom_of_truth.slew_vip": {
+      "label": "Slew Jordan Perry here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "the_pallid_mask.doubt_conviction": {
+      "label": "Doubt / Conviction (how Act 2 advanced)",
+      "options": {
+        "conviction": "2 Conviction",
+        "doubt": "2 Doubt"
+      }
+    },
+    "the_pallid_mask.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "the_pallid_mask.randomized_weakness": {
+      "label": "Random basic weakness added (read Act 2)"
+    },
+    "the_pallid_mask.randomized_weakness_investigator": {
+      "label": "Investigator who drew each (same order as above)"
+    },
+    "the_pallid_mask.slew_vip": {
+      "label": "Slew Ishimaru Haruko here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "black_stars_rise.randomized_weakness": {
+      "label": "Random basic weakness added"
+    },
+    "black_stars_rise.randomized_weakness_investigator": {
+      "label": "Investigator who drew each (same order as above)"
+    },
+    "black_stars_rise.doubt_conviction": {
+      "label": "Doubt / Conviction",
+      "options": {
+        "conviction": "Conviction",
+        "doubt": "Doubt"
+      }
+    },
+    "black_stars_rise.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "black_stars_rise.slew_vip": {
+      "label": "Slew Ashleigh Clarke here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
     "dim_carcosa.hastur_version": {
       "label": "Hastur version"
+    },
+    "dim_carcosa.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
     }
   },
   "standaloneChoices": {
