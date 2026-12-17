@@ -601,10 +601,34 @@
       "type": "binary",
       "family": "cob",
       "infer": {
-        "type": "scenarioChoice",
-        "scenario": "blood_money",
-        "choice": "check_chosen_of_zburamoarte",
-        "is": "yes"
+        "type": "anyOf",
+        "of": [
+          {
+            "type": "scenarioChoice",
+            "scenario": "blood_money",
+            "choice": "check_chosen_of_zburamoarte",
+            "is": "yes"
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "resolution",
+                "scenario": "blood_money",
+                "is": [
+                  "R1",
+                  "R2"
+                ]
+              },
+              {
+                "type": "storyCard",
+                "cards": [
+                  "13118"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "scenario": "blood_money"
     },
