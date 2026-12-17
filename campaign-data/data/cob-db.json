@@ -497,8 +497,8 @@
       "type": "binary",
       "family": "cob",
       "scenario": "river_of_blood",
-      "impliedBy": {
-        "type": "deckHas",
+      "infer": {
+        "type": "storyCard",
         "cards": [
           "13030"
         ]
@@ -515,8 +515,8 @@
       "type": "binary",
       "family": "cob",
       "scenario": "new_horizons",
-      "impliedBy": {
-        "type": "deckHas",
+      "infer": {
+        "type": "storyCard",
         "cards": [
           "13066",
           "13067"
@@ -540,8 +540,8 @@
       "type": "binary",
       "family": "cob",
       "scenario": "blood_money",
-      "impliedBy": {
-        "type": "deckHas",
+      "infer": {
+        "type": "storyCard",
         "cards": [
           "13105"
         ]

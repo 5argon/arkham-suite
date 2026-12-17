@@ -294,6 +294,9 @@ export interface RecordedCampaignState {
   /** Card codes in any version of any deck of the play, for `deckHas` rules. The campaign log has
    *  no decks, so only a consumer that keeps them fills this in. */
   deckCards?: ReadonlySet<string>;
+  /** Card codes in any investigator's Earned Story Assets/Weaknesses box, for `storyCard` rules. The
+   *  printed log has the box; a consumer that keeps it fills this in. */
+  storyCards?: ReadonlySet<string>;
   /** How many investigators the play had at a time (its players, or a solo player's hands). */
   partySize?: number;
   /** Whether the campaign was won, for `won` rules; unknown when the ending isn't recorded. A
@@ -383,6 +386,8 @@ export function evaluateInference(
     }
     case 'deckHas':
       return state.deckCards ? infer.cards.some((c) => state.deckCards!.has(c)) : undefined;
+    case 'storyCard':
+      return state.storyCards ? infer.cards.some((c) => state.storyCards!.has(c)) : undefined;
     case 'won':
       return state.won;
     case 'resolution': {
@@ -498,7 +503,12 @@ const numRange = (min?: number, max?: number): string =>
   min !== undefined && max !== undefined ? (min === max ? `${min}` : `${min}–${max}`) : min !== undefined ? `${min}+` : max === 0 ? '0' : max !== undefined ? `≤${max}` : 'any';
 
 /** One human-readable line for an inference rule, resolving log keys / scenarios to their display text. */
-function describeRule(rule: AchievementInference, log: CampaignLog, extraMark: boolean): string {
+function describeRule(
+  rule: AchievementInference,
+  log: CampaignLog,
+  extraMark: boolean,
+  cardName: (code: string) => string
+): string {
   const noteText = (key: string) => log.en.entries?.[key]?.text ?? key.replace(/^campaign_notes\./, '');
   const sectionName = (section: string) => log.en.sections?.[section] ?? section.replace(/_/g, ' ');
   // A section's item is named in `items` (a card, a partner), or by its entry (a checklist's line).
@@ -547,17 +557,19 @@ function describeRule(rule: AchievementInference, log: CampaignLog, extraMark: b
       return `${itemName(rule.section, rule.partner)} ${rule.absent ? 'is not' : 'is'} ${status} in ${sectionName(rule.section)}`;
     }
     case 'deckHas':
-      return `A deck holds one of ${rule.cards.join(', ')}`;
+      return `A deck holds one of ${rule.cards.map(cardName).join(', ')}`;
+    case 'storyCard':
+      return `Earned Story Assets/Weaknesses holds ${rule.cards.map(cardName).join(' or ')}`;
     case 'partySize':
       return `${numRange(rule.min, rule.max)} investigators`;
     case 'investigatorCampaigns':
       return `Investigators from ${rule.min} different earlier campaigns`;
     case 'allOf':
-      return `All of: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
+      return `All of: ${rule.of.map((r) => describeRule(r, log, extraMark, cardName)).join(', ')}`;
     case 'anyOf':
-      return `Any of the following: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
+      return `Any of the following: ${rule.of.map((r) => describeRule(r, log, extraMark, cardName)).join(', ')}`;
     case 'countOf':
-      return `${numRange(rule.min, rule.max)} of the following: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
+      return `${numRange(rule.min, rule.max)} of the following: ${rule.of.map((r) => describeRule(r, log, extraMark, cardName)).join(', ')}`;
   }
 }
 
@@ -567,9 +579,14 @@ function describeRule(rule: AchievementInference, log: CampaignLog, extraMark: b
  * `lifeInfer` one with no expressible rule (the consumer can fall back to the achievement's own text).
  * `extraMark` starts a scenario result's line with "(Extra) ", naming arkham.life's Extra tab.
  */
-export function describeAchievementInference(def: AchievementDef, log: CampaignLog, { extraMark = true } = {}): string[] {
-  if (def.infer) return def.infer.type === 'allOf' ? def.infer.of.map((r) => describeRule(r, log, extraMark)) : [describeRule(def.infer, log, extraMark)];
-  if (def.itemInfer) return Object.values(def.itemInfer).map((r) => describeRule(r, log, extraMark));
+/** `cardName` names a card code (the rules list cards by code); without it the codes are shown. */
+export function describeAchievementInference(
+  def: AchievementDef,
+  log: CampaignLog,
+  { extraMark = true, cardName = (code: string) => code }: { extraMark?: boolean; cardName?: (code: string) => string } = {}
+): string[] {
+  if (def.infer) return def.infer.type === 'allOf' ? def.infer.of.map((r) => describeRule(r, log, extraMark, cardName)) : [describeRule(def.infer, log, extraMark, cardName)];
+  if (def.itemInfer) return Object.values(def.itemInfer).map((r) => describeRule(r, log, extraMark, cardName));
   return [];
 }
 

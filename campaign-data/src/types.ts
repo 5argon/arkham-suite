@@ -687,6 +687,8 @@ export type AchievementInference =
    * `RecordedCampaignState.deckCards`.
    */
   | { type: 'deckHas'; cards: string[] }
+  /** One of these cards is in an investigator's Earned Story Assets/Weaknesses box of the log. */
+  | { type: 'storyCard'; cards: string[] }
   /** The play's investigators at a time (its players, or a solo player's hands) is within range. */
   | { type: 'partySize'; min?: number; max?: number }
   /**
