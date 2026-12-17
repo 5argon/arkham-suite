@@ -2,5 +2,15 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"basic_no_card": "No Card",
 	"basic_card_count_singular": "{cardCount} Card",
-	"basic_card_count_plural": "{cardCount} Cards"
+	"basic_card_count_plural": "{cardCount} Cards",
+	"basic_rule_all": "All of these:",
+	"basic_rule_any": "Any one of these:",
+	"basic_rule_count_min": "At least {min} of these:",
+	"basic_rule_count_max": "At most {max} of these:",
+	"basic_rule_count_between": "{min} to {max} of these:",
+	"basic_rule_count_none": "None of these:",
+	"basic_rule_met": "Met",
+	"basic_rule_unmet": "Not met",
+	"basic_rule_unknown": "Not recorded",
+	"basic_rule_recorded": "recorded: {value}"
 }
