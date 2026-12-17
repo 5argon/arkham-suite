@@ -8,10 +8,11 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		achievementInferScope,
 		achievementsFor,
 		checkPrerequisite,
-		describeAchievementInference,
 		evaluateAchievement,
 		isCleared,
+		traceAchievement,
 		type AchievementDef,
+		type AchievementTrace,
 		type AchievementProgress,
 		type CampaignLog,
 		type RecordedCampaignState,
@@ -56,13 +57,21 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		return evaluateAchievement(def, recorded);
 	}
 
-	/** The gear modal's condition lines. */
-	function conditionsFor(def: AchievementDef): string[] {
-		const fromRule = describeAchievementInference(def, log, {
+	/** Every rule of the achievement as a tree, checked against this play. TSK's Trust ones word
+	 *  their own conditions, all of them needed. */
+	function traceFor(def: AchievementDef): AchievementTrace {
+		const conditions = def.lifeInfer ? tskTrustAchievementConditions(def.id) : [];
+		if (conditions.length)
+			return {
+				earnedWhen: {
+					kind: 'all',
+					children: conditions.map((text) => ({ kind: 'leaf' as const, text }))
+				}
+			};
+		return traceAchievement(def, log, {
+			state: recorded,
 			cardName: (code) => cardByCode(code)?.name ?? code
 		});
-		if (fromRule.length) return fromRule;
-		return def.lifeInfer ? tskTrustAchievementConditions(def.id) : [];
 	}
 
 	interface Group {
@@ -111,7 +120,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 						resolved={a}
 						progress={progressFor(a.def)}
 						scope={achievementInferScope(a.def)}
-						conditions={conditionsFor(a.def)}
+						trace={traceFor(a.def)}
 						{manual}
 						prereq={a.def.requires ? checkPrerequisite(a.def, recorded) : 'ok'}
 						implied={impliedEarned(a.def, recorded)}

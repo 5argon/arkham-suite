@@ -9,13 +9,19 @@ while the campaign is played: a count, or whether the rule is being attempted or
 <script lang="ts">
 	import AutoCheck from './AutoCheck.svelte';
 	import { safeMarkup } from '$lib/profile/markup';
-	import type { AchievementProgress, ResolvedAchievement } from '@5argon/arkham-campaign-data';
+	import type {
+		AchievementProgress,
+		AchievementTrace,
+		ResolvedAchievement
+	} from '@5argon/arkham-campaign-data';
+	import { achievementLogSource } from '@5argon/arkham-campaign-data';
 	import {
 		Checkbox,
 		FaIcon,
 		FaIconType,
 		Modal,
 		RadioButtons,
+		RuleTree,
 		Stepper
 	} from '@5argon/arkham-life-ui';
 	import type { AchievementTracker } from '$lib/database/document';
@@ -33,8 +39,8 @@ while the campaign is played: a count, or whether the rule is being attempted or
 		progress: AchievementProgress;
 		/** How it checks itself: from the log, from the log plus Extra inputs, or not at all. */
 		scope: 'log' | 'extra' | 'manual';
-		/** What it checks, for the gear modal; empty for manual ones. */
-		conditions: string[];
+		/** Its rules as trees, checked against this play, for the window its icon opens. */
+		trace: AchievementTrace;
 		/** Manual tick keys (see `manualTickKey`). */
 		manual: Set<string>;
 		prereq: 'ok' | 'warn' | 'unknown';
@@ -50,7 +56,7 @@ while the campaign is played: a count, or whether the rule is being attempted or
 		resolved,
 		progress,
 		scope,
-		conditions,
+		trace,
 		manual,
 		prereq,
 		implied = false,
@@ -70,6 +76,11 @@ while the campaign is played: a count, or whether the rule is being attempted or
 				: FaIconType.AchievementManual
 	);
 	let conditionsOpen = $state(false);
+	/** A hand-ticked one opens the window too when a rule proves it or it has a prerequisite. */
+	const opensRules = $derived(inferred || !!trace.impliedWhen || !!trace.needs);
+	const hasRules = $derived(
+		!!(trace.earnedWhen || trace.items?.length || trace.impliedWhen || trace.needs)
+	);
 
 	/** A log entry's blank (`#name#`) as a dimmed word in a darker box, so it reads as the part the
 	 *  log fills in. Runs after `safeMarkup`; the word is letters and underscores only. */
@@ -91,15 +102,21 @@ while the campaign is played: a count, or whether the rule is being attempted or
 	/** An `extra` achievement also takes a manual tick, for players who never fill the Extra tab. */
 	const earned = $derived(scope === 'log' ? autoEarned : autoEarned || manual.has(def.id));
 
-	const tipText = $derived(
-		scope === 'extra'
-			? m.archive_ach_tip_extra()
-			: scope === 'log'
-				? m.archive_ach_tip_log()
-				: def.impliedBy
-					? m.archive_ach_tip_manual_partly()
-					: m.archive_ach_tip_manual()
-	);
+	/** Where the check reads the log: its notes, the Earned Story Assets/Weaknesses boxes, or both. */
+	const source = $derived(achievementLogSource(def));
+	const tipText = $derived.by(() => {
+		if (scope === 'extra') return m.archive_ach_tip_extra();
+		if (scope === 'log')
+			return source === 'storyBox'
+				? m.archive_ach_tip_story_box()
+				: source === 'both'
+					? m.archive_ach_tip_log_story_box()
+					: m.archive_ach_tip_log();
+		if (!def.impliedBy) return m.archive_ach_tip_manual();
+		return source === 'storyBox'
+			? m.archive_ach_tip_manual_partly_story_box()
+			: m.archive_ach_tip_manual_partly();
+	});
 	const tip = new HoverTipState();
 </script>
 
@@ -113,7 +130,7 @@ while the campaign is played: a count, or whether the rule is being attempted or
 			class:opacity-60={!earned}
 		>
 			{resolved.en.title}
-			{#if inferred}
+			{#if opensRules}
 				<button
 					type="button"
 					class="text-primary-400 hover:text-secondary-500 cursor-pointer"
@@ -233,21 +250,42 @@ while the campaign is played: a count, or whether the rule is being attempted or
 	<HoverTip {tip} />
 </li>
 
+{#snippet conditionText(text: string)}
+	{@html withPlaceholders(safeMarkup(text))}
+{/snippet}
+
 <Modal isOpen={conditionsOpen} onClose={() => (conditionsOpen = false)} title={resolved.en.title}>
-	<div class="space-y-3 py-2 text-sm">
-		<p class="text-primary-600 dark:text-primary-300">
-			{scope === 'extra' ? m.archive_ach_modal_extra() : m.archive_ach_modal_log()}
-		</p>
-		{#if conditions.length}
-			<ul class="text-primary-800 dark:text-primary-200 list-disc space-y-1 pl-5">
-				{#each conditions as c, i (i)}
-					<li>{@html withPlaceholders(safeMarkup(c))}</li>
+	<div class="text-primary-800 dark:text-primary-200 space-y-4 py-2 text-sm">
+		{#if trace.earnedWhen || trace.items?.length}
+			<div class="space-y-2">
+				<p class="text-primary-600 dark:text-primary-300">
+					{scope === 'extra' ? m.archive_ach_modal_extra() : m.archive_ach_modal_log()}
+				</p>
+				{#if trace.earnedWhen}
+					<RuleTree node={trace.earnedWhen} text={conditionText} />
+				{/if}
+				{#each trace.items ?? [] as item (item.id)}
+					<div class="space-y-1">
+						<p class="font-medium">{item.label}</p>
+						<RuleTree node={item.node} text={conditionText} />
+					</div>
 				{/each}
-			</ul>
-		{:else}
-			<p class="text-primary-800 dark:text-primary-200">
-				{@html safeMarkup(cleanGlyphText(resolved.en.text))}
-			</p>
+			</div>
+		{/if}
+		{#if trace.impliedWhen}
+			<div class="space-y-2">
+				<p class="text-primary-600 dark:text-primary-300">{m.archive_ach_modal_implied()}</p>
+				<RuleTree node={trace.impliedWhen} text={conditionText} />
+			</div>
+		{/if}
+		{#if trace.needs}
+			<div class="space-y-2">
+				<p class="text-primary-600 dark:text-primary-300">{m.archive_ach_modal_needs()}</p>
+				<RuleTree node={trace.needs} text={conditionText} />
+			</div>
+		{/if}
+		{#if !hasRules}
+			<p>{@html safeMarkup(cleanGlyphText(resolved.en.text))}</p>
 		{/if}
 	</div>
 </Modal>
