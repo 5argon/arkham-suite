@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allStoryCardCodes, getCampaignLog } from '@5argon/arkham-campaign-data';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import { RESERVED, type LocalLog } from './recorded-state';
 import {
@@ -6,9 +7,9 @@ import {
 	earnedStoryBox,
 	playStoryCards,
 	storyCardEdits,
+	campaignStoryCodes,
 	storyCardPool,
 	storyEditsFor,
-	storyEncounterSets,
 	withStoryCardEdits
 } from './story-cards';
 
@@ -51,24 +52,81 @@ describe('Earned Story Assets/Weaknesses boxes', () => {
 		expect(playStoryCards([withFang, bare], logs)).toEqual(new Set(['13030', '13105']));
 	});
 
-	it("offers the campaign's story cards and basic weaknesses, or every story card once unlocked", () => {
-		const cards = getAllCards();
-		const pool = storyCardPool(cards, storyEncounterSets('cob', []));
-		const codes = new Set(pool.map((c) => c.code));
-		expect(codes.has('13066')).toBe(true);
-		expect(codes.has('13105')).toBe(true);
-		expect(codes.has('01096')).toBe(true);
-		expect(codes.has('01006')).toBe(false);
-		expect(pool.every((c) => c.subtypeCode === 'basicweakness' || c.encounterSet)).toBe(true);
-		const every = storyCardPool(cards, null);
-		expect(every.length).toBeGreaterThan(pool.length);
-		expect(cardByCode('01000') && every.some((c) => c.code === '01000')).toBe(false);
+	const codesOf = (campaign: string, sideStories: string[] = []) =>
+		new Set(
+			storyCardPool(getAllCards(), campaignStoryCodes(campaign, sideStories)).map((c) => c.code)
+		);
+
+	it("offers a campaign's story cards and every basic weakness, but no card a log section keeps", () => {
+		const cob = codesOf('cob');
+		expect(cob.has('13066')).toBe(true);
+		expect(cob.has('01096')).toBe(true);
+		expect(cob.has('01006')).toBe(false);
+		// The Drowned City's Tidal Tablet is an artifact; Edge of the Earth's Dyer is a partner.
+		expect(codesOf('tdc').has('11611')).toBe(false);
+		expect(codesOf('eote').has('08714')).toBe(false);
+		// The Circle Undone's Ace of Rods is a player card the campaign gives.
+		expect(codesOf('tcu').has('05040')).toBe(true);
 	});
 
-	it("adds a Return-to campaign's original and its side stories", () => {
-		const rt = storyEncounterSets('rtnotz', []);
-		for (const set of storyEncounterSets('notz', [])) expect(rt.has(set)).toBe(true);
-		const withSide = storyEncounterSets('cob', ['carnevale_of_horrors']);
-		expect(withSide.size).toBeGreaterThan(storyEncounterSets('cob', []).size);
+	it("adds a Return-to campaign's original and the side stories played in it", () => {
+		for (const [rt, original] of [
+			['rtnotz', 'notz'],
+			['rtdwl', 'dwl'],
+			['rtptc', 'ptc'],
+			['rttfa', 'tfa'],
+			['rttcu', 'tcu']
+		])
+			for (const code of codesOf(original))
+				expect(codesOf(rt).has(code), `${rt} ${code}`).toBe(true);
+		expect(codesOf('rtnotz').has('01117')).toBe(true);
+		expect(codesOf('cob', ['carnevale_of_horrors']).has('82023')).toBe(true);
+		expect(codesOf('cob').has('82023')).toBe(false);
+	});
+
+	it("offers every campaign's story cards once unlocked, still without section cards", () => {
+		const every = new Set(storyCardPool(getAllCards(), null).map((c) => c.code));
+		expect(every.has('13066')).toBe(true);
+		expect(every.has('01117')).toBe(true);
+		expect(every.has('11611')).toBe(false);
+		expect(every.has('08714')).toBe(false);
+	});
+
+	it('fills a box with a player card a campaign lists', () => {
+		expect(deckStoryCodes(deck('d3', { '01006': 1 }, { '01006': 1, '05040': 1 }))).toEqual([
+			'05040'
+		]);
+	});
+});
+
+describe('the story card lists of campaign-data', () => {
+	it('name real cards, none of them a key, an artifact or a partner', () => {
+		for (const code of allStoryCardCodes()) {
+			const card = cardByCode(code);
+			expect(card, code).toBeDefined();
+			expect(card!.cardType, code).not.toBe('key');
+			expect(card!.traits ?? [], code).not.toContain('Artifact');
+			expect(String(card!.encounterSet ?? ''), code).not.toBe('expedition_team');
+		}
+	});
+
+	it('cover every campaign with a printed log', () => {
+		for (const code of [
+			'notz',
+			'dwl',
+			'ptc',
+			'tfa',
+			'tcu',
+			'tdea',
+			'tdeb',
+			'tic',
+			'eoe',
+			'tskc',
+			'fhv',
+			'tdc',
+			'boa',
+			'cob'
+		])
+			expect(getCampaignLog(code)?.db.storyCards?.length, code).toBeGreaterThan(0);
 	});
 });

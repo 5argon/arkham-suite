@@ -2,8 +2,8 @@
 @component
 Each investigator's Earned Story Assets/Weaknesses box of the printed campaign log. A deck with its
 cards fills its box; picking or removing cards here saves the difference as edits on top of the deck
-(`story-cards.ts`). The pool is the campaign's story cards, its side stories' and every basic weakness,
-or every story card once unlocked (cards carried over from another campaign).
+(`story-cards.ts`). The pool is the story cards campaign-data lists for the campaign and its side
+stories, and every basic weakness, or every campaign's once unlocked (cards carried over).
 -->
 <script lang="ts">
 	import type { Card, CardCode } from '@5argon/arkham-kohaku';
@@ -20,7 +20,7 @@ or every story card once unlocked (cards carried over from another campaign).
 		storyCardEdits,
 		storyCardPool,
 		storyEditsFor,
-		storyEncounterSets,
+		campaignStoryCodes,
 		withStoryCardEdits
 	} from '$lib/campaign/records/story-cards';
 	import { standalonesFromLogs, type LocalLog } from '$lib/campaign/records/recorded-state';
@@ -40,13 +40,13 @@ or every story card once unlocked (cards carried over from another campaign).
 	let everyCampaign = $state(false);
 
 	const edits = $derived(storyCardEdits(localLogs));
-	const sets = $derived(
-		storyEncounterSets(
+	const codes = $derived(
+		campaignStoryCodes(
 			campaignCode,
 			standalonesFromLogs(localLogs).map((s) => s.standalone)
 		)
 	);
-	const pool = $derived(storyCardPool(cards, everyCampaign ? null : sets));
+	const pool = $derived(storyCardPool(cards, everyCampaign ? null : codes));
 
 	/** The pool, plus the cards already in the box that it leaves out, so each still shows. */
 	function poolFor(box: readonly string[]): Card[] {

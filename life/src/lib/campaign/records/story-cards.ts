@@ -4,15 +4,8 @@
  * top, saved per deck in the reserved `storyCards` log section as cards added and cards taken out. A
  * deck without cards has only what the player entered.
  */
-import {
-	campaignEncounterSetsMap,
-	returnToCampaignOriginal,
-	standaloneEncounterSetsMap,
-	type Campaign,
-	type Card,
-	type EncounterSet,
-	type StandaloneScenario
-} from '@5argon/arkham-kohaku';
+import { allStoryCardCodes, campaignStoryCards } from '@5argon/arkham-campaign-data';
+import type { Card } from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import { REWARDS } from '$lib/campaign/rewards/reward-defs';
@@ -23,13 +16,22 @@ import { RESERVED, makeEntry, type LocalLog } from './recorded-state';
 const RANDOM_BASIC_WEAKNESS = '01000';
 /** Reward cards a scenario grants (Collector): earned, but not story assets or weaknesses. */
 const REWARD_CODES = new Set(REWARDS.map((r) => r.code));
+/** The campaign-data catalogue of the side stories. */
+const SIDE_STORIES = 'side';
+
+let listed: Set<string> | null = null;
+/** Every story card any campaign or side story lists (`storyCards` in campaign-data). */
+function listedStoryCards(): Set<string> {
+	return (listed ??= allStoryCardCodes());
+}
 
 interface DeckCards {
 	versions: { sequenceIndex: number; ahdbJson: string }[];
 }
 
-/** Story assets and weaknesses the campaign put in the deck: campaign cards in its last version, and
- *  weaknesses its first version didn't have. Reward cards are left out. A deck starts with one basic
+/** Story assets and weaknesses the campaign put in the deck: campaign cards in its last version, cards
+ *  a campaign lists as story cards (The Circle Undone's Ace of Rods is a player card), and weaknesses
+ *  its first version didn't have. Reward cards are left out. A deck starts with one basic
  *  weakness (or more, as its first version holds), so a basic weakness drawn for that start, where
  *  the first version had the random one or none, isn't counted as added. */
 export function deckStoryCodes(deck: DeckCards): string[] {
@@ -53,7 +55,12 @@ export function deckStoryCodes(deck: DeckCards): string[] {
 		if (!card || REWARD_CODES.has(code) || code === RANDOM_BASIC_WEAKNESS) continue;
 		const basic = card.subtypeCode === 'basicweakness';
 		const weakness = card.subtypeCode === 'weakness' || basic;
-		if (card.encounterSet === undefined && !(weakness && !first.has(code))) continue;
+		if (
+			card.encounterSet === undefined &&
+			!listedStoryCards().has(code) &&
+			!(weakness && !first.has(code))
+		)
+			continue;
 		if (basic && !first.has(code)) {
 			const skip = Math.min(drawnForStart, count);
 			drawnForStart -= skip;
@@ -129,42 +136,27 @@ export function playStoryCards(
 	return new Set(decks.flatMap((d) => earnedStoryBox(d, edits.get(d.id))));
 }
 
-/** A card the box can hold: an encounter set's asset or weakness, or a basic weakness. */
-function isStoryCard(card: Card): boolean {
-	if (card.code === RANDOM_BASIC_WEAKNESS) return false;
-	if (card.subtypeCode === 'basicweakness') return true;
-	return (
-		card.encounterSet !== undefined &&
-		(card.cardType === 'asset' || card.subtypeCode === 'weakness')
-	);
-}
-
-/** The encounter sets a campaign's story cards come from: its own, its original's for a Return-to
- *  campaign, and those of the side stories played in it. */
-export function storyEncounterSets(
+/** The story cards a campaign's boxes can hold: its own list (with its original's for a Return-to
+ *  campaign) and those of the side stories played in it. */
+export function campaignStoryCodes(
 	campaignCode: string,
 	sideStories: readonly string[]
-): Set<EncounterSet> {
-	const campaign = campaignCode as Campaign;
-	const original = returnToCampaignOriginal[campaign];
+): Set<string> {
+	const played = new Set(sideStories);
 	return new Set([
-		...(campaignEncounterSetsMap[campaign] ?? []),
-		...(original ? (campaignEncounterSetsMap[original] ?? []) : []),
-		...sideStories.flatMap((s) => standaloneEncounterSetsMap[s as StandaloneScenario] ?? [])
+		...campaignStoryCards(campaignCode).flatMap((s) => s.codes),
+		...campaignStoryCards(SIDE_STORIES)
+			.filter((s) => s.scenarios?.some((id) => played.has(id)))
+			.flatMap((s) => s.codes)
 	]);
 }
 
-/** The cards the box offers: story cards of these encounter sets and every basic weakness, or every
- *  story card when `sets` is null. */
-export function storyCardPool(
-	cards: readonly Card[],
-	sets: ReadonlySet<EncounterSet> | null
-): Card[] {
+/** The cards the box offers: these story cards and every basic weakness, or every campaign's story
+ *  cards when `codes` is null. */
+export function storyCardPool(cards: readonly Card[], codes: ReadonlySet<string> | null): Card[] {
+	const offered = codes ?? listedStoryCards();
 	return cards.filter(
 		(c) =>
-			isStoryCard(c) &&
-			(sets === null ||
-				c.subtypeCode === 'basicweakness' ||
-				(c.encounterSet !== undefined && sets.has(c.encounterSet)))
+			c.code !== RANDOM_BASIC_WEAKNESS && (c.subtypeCode === 'basicweakness' || offered.has(c.code))
 	);
 }

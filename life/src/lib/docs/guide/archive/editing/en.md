@@ -166,7 +166,9 @@ later update of the deck still comes in. **Match the deck** drops your changes.
 
 A deck without its cards has an empty box, for you to fill. The search offers this campaign's story
 cards, those of its side-stories and every basic weakness. Tick **Offer story cards from every
-campaign** for a card from another campaign, such as one carried over in Epic Campaign Mode.
+campaign** for a card from another campaign, such as one carried over in Epic Campaign Mode. Cards the
+log keeps in a section of their own, such as The Drowned City's artifacts, Edge of the Earth's
+partners and The Scarlet Keys' keys, are never offered, since they never go in a deck.
 
 The box counts as part of the log, even in Log-only Mode. It is the only place a paper log shows
 what is in a deck. The Physical Log Simulation writes each box as it stands, and some achievements
