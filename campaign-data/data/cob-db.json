@@ -724,5 +724,57 @@
       },
       "acrossCampaigns": true
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "13029"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13030"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13066"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13067"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13105"
+      ],
+      "scenarios": [
+        "friends_in_low_places"
+      ]
+    },
+    {
+      "codes": [
+        "13118"
+      ],
+      "scenarios": [
+        "river_of_blood",
+        "new_horizons",
+        "blood_money"
+      ]
+    }
   ]
 }

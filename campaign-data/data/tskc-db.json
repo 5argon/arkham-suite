@@ -2594,5 +2594,67 @@
       ],
       "scenario": "28_epilogue"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "09765"
+      ],
+      "scenarios": [
+        "san_francisco",
+        "moscow"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "09762"
+      ],
+      "scenarios": [
+        "shanghai",
+        "shades_of_suffering"
+      ]
+    },
+    {
+      "codes": [
+        "09766"
+      ],
+      "scenarios": [
+        "tokyo",
+        "lagos"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.cell_is_delivering_foundation_intel"
+      ]
+    },
+    {
+      "codes": [
+        "09764"
+      ],
+      "scenarios": [
+        "manokwari"
+      ],
+      "log": [
+        "campaign_notes.dr_irawan_joined_the_cell"
+      ]
+    },
+    {
+      "codes": [
+        "09763"
+      ],
+      "scenarios": [
+        "without_a_trace"
+      ],
+      "log": [
+        "campaign_notes.agent_quinn_has_your_back",
+        "campaign_notes.cell_threw_away_the_whistle"
+      ]
+    },
+    {
+      "codes": [
+        "09767"
+      ]
+    }
   ]
 }

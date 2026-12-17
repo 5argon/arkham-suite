@@ -2882,5 +2882,190 @@
       ],
       "scenario": "fatal_mirage"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "08614"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.green_soapstone"
+      ]
+    },
+    {
+      "codes": [
+        "08615"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.wooden_sledge"
+      ]
+    },
+    {
+      "codes": [
+        "08616"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.dynamite"
+      ]
+    },
+    {
+      "codes": [
+        "08617"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.miasmic_crystal"
+      ]
+    },
+    {
+      "codes": [
+        "08618"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.mineral_specimen"
+      ]
+    },
+    {
+      "codes": [
+        "08619"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.small_radio"
+      ]
+    },
+    {
+      "codes": [
+        "08620"
+      ],
+      "scenarios": [
+        "to_the_forbidden_peaks"
+      ],
+      "log": [
+        "supplies_recovered.spare_parts"
+      ]
+    },
+    {
+      "codes": [
+        "08730"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08731"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08732"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08733"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08734"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08735"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08736"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08737"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08738"
+      ],
+      "scenarios": [
+        "restful_night",
+        "endless_night",
+        "final_night"
+      ]
+    },
+    {
+      "codes": [
+        "08646"
+      ],
+      "scenarios": [
+        "city_of_the_elder_things"
+      ]
+    },
+    {
+      "codes": [
+        "08647"
+      ],
+      "scenarios": [
+        "city_of_the_elder_things"
+      ]
+    }
   ]
 }

@@ -1815,5 +1815,88 @@
       },
       "role": "lead"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "04051"
+      ],
+      "scenarios": [
+        "the_untamed_wilds",
+        "tfa_interlude2",
+        "threads_of_fate"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "04061"
+      ],
+      "scenarios": [
+        "the_doom_of_eztli",
+        "threads_of_fate"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "04191"
+      ],
+      "scenarios": [
+        "the_boundary_beyond"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.found_missing_relic"
+      ]
+    },
+    {
+      "codes": [
+        "04303"
+      ],
+      "scenarios": [
+        "tfa_interlude5"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.investigators_recovered_relic",
+        "campaign_notes.found_missing_relic",
+        "campaign_notes.forging_own_path"
+      ]
+    },
+    {
+      "codes": [
+        "04147"
+      ],
+      "scenarios": [
+        "threads_of_fate"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.forged_bond_with_ichtaca"
+      ]
+    },
+    {
+      "codes": [
+        "04148"
+      ],
+      "scenarios": [
+        "threads_of_fate"
+      ]
+    },
+    {
+      "codes": [
+        "04102"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "04264"
+      ],
+      "scenarios": [
+        "tfa_interlude4"
+      ]
+    }
   ]
 }

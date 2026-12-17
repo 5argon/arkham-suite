@@ -58,6 +58,26 @@ export interface CampaignLogDb {
   specialInteractions?: SpecialInteractionDef[];
   /** Consistency rules over recorded entries, for the UI to warn on. */
   validators?: LogValidator[];
+  /**
+   * The story assets and story weaknesses this campaign can put in an investigator's deck, and so
+   * in their Earned Story Assets/Weaknesses box. A Return-to campaign lists only what it adds (see
+   * `campaignStoryCards`). Cards the log keeps in a section of their own and that never enter a deck
+   * (The Drowned City's artifacts, Edge of the Earth's partners, The Scarlet Keys' keys) are not
+   * here, nor are random basic weaknesses.
+   */
+  storyCards?: StoryCardDef[];
+}
+
+/** One story card a campaign can put in a deck. */
+export interface StoryCardDef {
+  /** Every printing that counts as this card, by card code. */
+  codes: string[];
+  /** The scenarios or interludes that give it, by scenario id. */
+  scenarios?: string[];
+  /** A later effect can take it out of the deck, or swap it for another card. */
+  canLeave?: true;
+  /** Log keys (`"section.id"`) that go with having it, for consistency checks. */
+  log?: string[];
 }
 
 /**

@@ -5226,5 +5226,417 @@
       "scenario": "where_theres_smoke_theres_fire"
     }
   ],
-  "achievements": []
+  "achievements": [],
+  "storyCards": [
+    {
+      "codes": [
+        "71017"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71018"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71019"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71023"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71024"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71025"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71029"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71030"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71031"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71035"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71036"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71037"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71041"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71042"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71043"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "81019"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ],
+      "log": [
+        "campaign_notes.rougarou_destroyed_and_curse_is_lifted"
+      ]
+    },
+    {
+      "codes": [
+        "81029"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "81030"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ],
+      "log": [
+        "campaign_notes.rougarou_escaped_and_embrace_curse"
+      ]
+    },
+    {
+      "codes": [
+        "82022"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ]
+    },
+    {
+      "codes": [
+        "82023"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "82024"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "82025"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "82026"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "83055"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ]
+    },
+    {
+      "codes": [
+        "83056"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "83057"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "83058"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "84006"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "84007"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ]
+    },
+    {
+      "codes": [
+        "84008"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ]
+    },
+    {
+      "codes": [
+        "85029"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "85030"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "85031"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "85032"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89019"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89020"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89021"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "86051"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "86052"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ]
+    },
+    {
+      "codes": [
+        "86053"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ]
+    },
+    {
+      "codes": [
+        "86054"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "86055"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "87014"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ]
+    },
+    {
+      "codes": [
+        "87023"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ]
+    },
+    {
+      "codes": [
+        "87032"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "72024"
+      ],
+      "scenarios": [
+        "film_fatale"
+      ]
+    },
+    {
+      "codes": [
+        "88043"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "88044"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ]
+    }
+  ]
 }

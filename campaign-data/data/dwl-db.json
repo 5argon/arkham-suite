@@ -1123,5 +1123,88 @@
       ],
       "scenario": "lost_in_time_and_space"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "02040"
+      ],
+      "scenarios": [
+        "armitages_fate",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02061"
+      ],
+      "scenarios": [
+        "extracurricular_activity",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02080"
+      ],
+      "scenarios": [
+        "the_house_always_wins",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02140"
+      ],
+      "scenarios": [
+        "the_miskatonic_museum"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.took_necronomicon"
+      ]
+    },
+    {
+      "codes": [
+        "02178"
+      ],
+      "scenarios": [
+        "the_essex_county_express"
+      ]
+    },
+    {
+      "codes": [
+        "02217"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "log": [
+        "campaign_notes.zebulon_whateley_survived"
+      ]
+    },
+    {
+      "codes": [
+        "02218"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "log": [
+        "campaign_notes.earl_sawyer_survived"
+      ]
+    },
+    {
+      "codes": [
+        "02219"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    }
   ]
 }

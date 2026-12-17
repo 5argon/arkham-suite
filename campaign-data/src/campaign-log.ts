@@ -19,6 +19,7 @@ import type {
   SpecialInteractionDef,
   EnSpecialInteraction,
   StandaloneSetup,
+  StoryCardDef,
 } from './types.js';
 import { DB, EN } from './generated.js';
 
@@ -38,6 +39,26 @@ export interface CampaignLog {
 }
 
 /** Returns the db+en pair for a campaign (kohaku `Campaign` or code), or undefined. */
+/** A Return-to campaign's `originalId` (ArkhamCards' id) where it differs from our campaign code. */
+const ORIGINAL_CODES: Record<string, string> = { core: 'notz' };
+
+/** The story cards a campaign can put in a deck: its own, and for a Return-to campaign its
+ *  original's too. */
+export function campaignStoryCards(campaign: Campaign | string): StoryCardDef[] {
+  const log = getCampaignLog(campaign);
+  if (!log) return [];
+  const originalId = log.db.originalId;
+  const original = originalId ? getCampaignLog(ORIGINAL_CODES[originalId] ?? originalId) : undefined;
+  return [...(original?.db.storyCards ?? []), ...(log.db.storyCards ?? [])];
+}
+
+/** Every campaign's story cards, side stories included, by card code. */
+export function allStoryCardCodes(): Set<string> {
+  const codes = new Set<string>();
+  for (const code of Object.keys(DB)) for (const s of DB[code]!.storyCards ?? []) for (const c of s.codes) codes.add(c);
+  return codes;
+}
+
 export function getCampaignLog(campaign: Campaign | string): CampaignLog | undefined {
   const code = resolveCode(campaign);
   const db = DB[code];

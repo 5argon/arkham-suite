@@ -1780,5 +1780,66 @@
       ],
       "scenario": "into_the_maelstrom"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "07083"
+      ],
+      "scenarios": [
+        "the_syzygy"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.mission_succeeded"
+      ]
+    },
+    {
+      "codes": [
+        "07151"
+      ],
+      "scenarios": [
+        "in_too_deep"
+      ],
+      "log": [
+        "memories_recovered.a_followed_lead"
+      ]
+    },
+    {
+      "codes": [
+        "07179"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_a_strange_idol",
+        "campaign_notes.idol_brought_to_the_lighthouse"
+      ]
+    },
+    {
+      "codes": [
+        "07180"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_an_unholy_mantle",
+        "campaign_notes.mantle_brought_to_the_lighthouse"
+      ]
+    },
+    {
+      "codes": [
+        "07181"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_a_mystical_relic",
+        "campaign_notes.headdress_brought_to_the_lighthouse"
+      ]
+    }
   ]
 }

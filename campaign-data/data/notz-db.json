@@ -504,5 +504,16 @@
       ],
       "scenario": "arkham"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "01117"
+      ],
+      "scenarios": [
+        "the_gathering"
+      ],
+      "canLeave": true
+    }
   ]
 }

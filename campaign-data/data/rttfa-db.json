@@ -2310,5 +2310,18 @@
       ],
       "scenario": "shattered_aeons"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "53037"
+      ],
+      "scenarios": [
+        "return_to_threads_of_fate"
+      ],
+      "log": [
+        "campaign_notes.recruited_help_of_another_expedition"
+      ]
+    }
   ]
 }

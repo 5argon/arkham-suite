@@ -1997,5 +1997,87 @@
       ],
       "scenario": "union_and_disillusion"
     }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "05150"
+      ],
+      "scenarios": [
+        "the_secret_name"
+      ]
+    },
+    {
+      "codes": [
+        "05228"
+      ],
+      "scenarios": [
+        "for_the_greater_good"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.discovered_how_to_open_the_puzzle_box"
+      ]
+    },
+    {
+      "codes": [
+        "05042"
+      ],
+      "scenarios": [
+        "the_witching_hour"
+      ]
+    },
+    {
+      "codes": [
+        "05040"
+      ],
+      "scenarios": [
+        "the_witching_hour"
+      ]
+    },
+    {
+      "codes": [
+        "05258"
+      ],
+      "scenarios": [
+        "union_and_disillusion"
+      ],
+      "log": [
+        "05046.alive"
+      ]
+    },
+    {
+      "codes": [
+        "05259"
+      ],
+      "scenarios": [
+        "union_and_disillusion"
+      ],
+      "log": [
+        "05047.alive"
+      ]
+    },
+    {
+      "codes": [
+        "05260"
+      ],
+      "scenarios": [
+        "union_and_disillusion"
+      ],
+      "log": [
+        "05049.alive"
+      ]
+    },
+    {
+      "codes": [
+        "05261"
+      ],
+      "scenarios": [
+        "union_and_disillusion"
+      ],
+      "log": [
+        "05048.alive"
+      ]
+    }
   ]
 }
