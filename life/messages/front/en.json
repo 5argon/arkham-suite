@@ -5,7 +5,6 @@
 	"front_overview_size": "File size",
 	"front_overview_last_saved": "Last saved",
 	"front_overview_saved_at": "{time} ({ago})",
-	"front_overview_unsaved": "Unsaved changes",
 	"front_overview_dates": "Campaign dates",
 	"front_overview_campaigns": "Campaigns",
 	"front_overview_standalones": "Standalones",

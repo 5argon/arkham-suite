@@ -35,7 +35,6 @@
 	const facts = $derived([
 		{ label: m.front_overview_size(), value: file ? fileSize(file.bytes) : '—' },
 		{ label: m.front_overview_last_saved(), value: lastSaved },
-		{ label: m.front_overview_unsaved(), value: String(saveStatus.changes) },
 		{ label: m.front_overview_dates(), value: dates }
 	]);
 

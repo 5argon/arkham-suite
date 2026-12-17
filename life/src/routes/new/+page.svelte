@@ -4,6 +4,7 @@
 		Button,
 		Checkbox,
 		FaIconType,
+		GuideLink,
 		HelpParagraph,
 		MarginFull,
 		RadioButtons,
@@ -162,6 +163,10 @@
 				</h3>
 				{#if step === 'spoilers'}
 					{@render note(m.database_new_spoilers_body())}
+					<!-- Opens beside the questions, to read along. -->
+					<div class="mt-3">
+						<GuideLink href="/guides/getting-started" label={m.database_new_getting_started()} />
+					</div>
 				{:else if step === 'shows'}
 					{@render note(m.database_new_shows_help())}
 					<RadioButtons vertical label="" choices={SHOWS} bind:selectedValue={answers.shows} />
