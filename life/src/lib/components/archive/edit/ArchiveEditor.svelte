@@ -287,6 +287,9 @@ page re-keys this component when the record is replaced (campaign change, restor
 		onChaosBagChange={setChaosBag}
 		{onDifficultyChange}
 		onEndingOnlyChange={!standalone && campaignLog ? onEndingOnlyChange : undefined}
+		sideStories={!standalone && campaignLog && !record.endingOnly
+			? { logs: localLogs, onLogsChange: setLogs }
+			: undefined}
 	/>
 {:else if tab === 'decks'}
 	<PlayersAndDecksTab {record} isStandalone={!!standalone} />

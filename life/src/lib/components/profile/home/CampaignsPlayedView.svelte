@@ -1,4 +1,4 @@
-<!-- @component The five listed campaigns with the latest finish dates, drafts included, each with its campaign's art, icon and color. -->
+<!-- @component The five listed campaigns with the latest finish dates, each with its campaign's art, icon and color. -->
 <script lang="ts">
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignName } from '$lib/database/record-names';
@@ -68,13 +68,6 @@
 							>
 								{campaignName(campaign.campaignCode)}
 							</span>
-							{#if campaign.draft}
-								<span
-									class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 ml-1 rounded px-1 py-0.5 text-xs"
-								>
-									{m.home_campaigns_played_draft_badge()}
-								</span>
-							{/if}
 						</p>
 					</div>
 				</div>

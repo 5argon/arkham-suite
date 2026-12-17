@@ -633,7 +633,7 @@ export function logSheetsFor(
 	return buildLogSheets(doc, { ...profileScope(doc, key), showLogSheets: true });
 }
 
-/** The listed campaigns (drafts included) and the chronological calendar. */
+/** The listed campaigns and the chronological calendar. A draft is in neither. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
 	const { trackedDifficulties, trackedProducts } = scope;
 	const toProfile = (c: DocCampaign): ProfileCampaign => {
@@ -650,12 +650,12 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 				: {}),
 			finishDate: c.finishDate,
 			startDate: c.startDate,
-			draft: c.draft,
 			players: c.participants.map((p) => ({ name: p.name, iconCardCode: p.iconCardCode }))
 		};
 	};
 	const counted = doc.campaigns.filter(
 		(c) =>
+			!c.draft &&
 			c.campaignCode &&
 			getCampaignLog(c.campaignCode) &&
 			campaignInSubject(c, scope) &&
@@ -796,6 +796,9 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			: [],
 		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
+		rewardsFromLog: buildRewards(
+			[...records, ...standalonePlays.map((p) => p.rec)].map(logOnlyRecord)
+		),
 		logSheets: buildLogSheets(doc, scope),
 		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),

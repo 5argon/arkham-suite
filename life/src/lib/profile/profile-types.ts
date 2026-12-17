@@ -52,7 +52,6 @@ export interface ProfileCampaign {
 	hands?: number;
 	finishDate: number | null;
 	startDate: number | null;
-	draft: boolean;
 	/** Who played it, with their avatar's investigator. Player names are public. */
 	players: { name: string; iconCardCode: string }[];
 }
@@ -445,6 +444,9 @@ export interface LogsSegment {
 	logSheets: Record<string, Record<string, SlotValue>>;
 	/** Every campaign reward card, unlocked or not. */
 	rewards: RewardUnlock[];
+	/** The same from the campaign log alone, for Log-only mode: an Extra answer earns no reward, a
+	 *  ticked achievement still does. */
+	rewardsFromLog: RewardUnlock[];
 	/** Bespoke campaign pages' aggregates, by campaign family. */
 	campaignBespoke: BespokeBlobs;
 	/** Joined with each campaign's roster at assembly. */

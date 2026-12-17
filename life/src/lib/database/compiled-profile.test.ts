@@ -46,7 +46,6 @@ function payload(): ProfilePayload {
 				playerCount: 2,
 				finishDate: 1,
 				startDate: null,
-				draft: false,
 				players: []
 			}
 		],
@@ -171,6 +170,7 @@ function payload(): ProfilePayload {
 		standaloneModeOnlyBespoke: {},
 		logSheets: {},
 		rewards: [],
+		rewardsFromLog: [],
 		epicCampaignRuns: [],
 		ultimatumBoonUsage: [],
 		refractionUsage: {},

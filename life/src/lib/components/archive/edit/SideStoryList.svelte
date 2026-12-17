@@ -1,12 +1,11 @@
 <!--
 @component
-The side stories played somewhere inside the campaign, in order (what was played, not where), each
-with its resolution, victory display and its own Extra choices.
+The Extra inputs of each side story picked on the General tab (`SideStoryPicker`): its resolution,
+victory display and its own Extra choices.
 -->
 <script lang="ts">
 	import { standaloneScenarios } from '@5argon/arkham-campaign-data';
-	import { Button, Dropdown, FaIconType } from '@5argon/arkham-life-ui';
-	import { untrack } from 'svelte';
+	import { Dropdown } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
 		RESERVED,
@@ -31,36 +30,21 @@ with its resolution, victory display and its own Extra choices.
 	}
 	let { logs, investigators, onLogsChange }: Props = $props();
 
-	const catalog = standaloneScenarios();
-	const byId = new Map(catalog.map((s) => [s.scenario, s]));
-	const standaloneOptions = [
-		{ value: '', label: m.archive_side_story_pick() },
-		...catalog.map((s) => ({ value: s.scenario, label: s.name }))
-	];
+	const byId = new Map(standaloneScenarios().map((s) => [s.scenario, s]));
 	const resolutionOptions = (id: string) => [
 		BLANK_OPTION,
 		...(byId.get(id)?.resolutions ?? []).map((r) => ({ value: r, label: resolutionLabel(r) }))
 	];
 
+	// Every stored row, picked or not, so an edit writes each back in its place.
 	const rows = $derived(standaloneDraftsFromLogs(logs));
+	const picked = $derived(
+		rows.flatMap((st, i) => (st.standalone ? [{ st, i, key: `${i}:${st.standalone}` }] : []))
+	);
 
-	// Row identities for keyed rendering: the stored rows are positional, and re-encoded on every edit.
-	let nextRowId = 0;
-	let rowIds = $state(untrack(() => rows.map(() => nextRowId++)));
-
-	function write(list: StandaloneEntry[]) {
+	function update(i: number, patch: (e: StandaloneEntry) => StandaloneEntry) {
+		const list = rows.map((e, j) => (j === i ? patch(e) : e));
 		onLogsChange(replaceSection(logs, RESERVED.standalones, standalonesToEntries(list)));
-	}
-	const update = (i: number, patch: (e: StandaloneEntry) => StandaloneEntry) =>
-		write(rows.map((e, j) => (j === i ? patch(e) : e)));
-
-	function add() {
-		rowIds = [...rowIds, nextRowId++];
-		write([...rows, { standalone: '' }]);
-	}
-	function remove(i: number) {
-		rowIds = rowIds.filter((_, j) => j !== i);
-		write(rows.filter((_, j) => j !== i));
 	}
 	function setChoice(i: number, choiceId: string, value: string) {
 		update(i, (e) => {
@@ -73,23 +57,18 @@ with its resolution, victory display and its own Extra choices.
 
 <div class="border-primary-200 dark:border-primary-700 mt-6 border-t pt-4">
 	<p class="mb-1 font-medium text-black dark:text-white">{m.archive_side_story_title()}</p>
-	<p class="text-primary-500 mb-3 text-sm">{m.archive_side_story_help()}</p>
+	<p class="text-primary-500 mb-3 text-sm">{m.archive_side_story_extra_help()}</p>
 
-	{#if rows.length}
+	{#if picked.length}
 		<div class="space-y-2">
-			{#each rows as st, i (rowIds[i] ?? `new-${i}`)}
+			{#each picked as { st, i, key } (key)}
 				<div
 					class="border-primary-100 dark:border-primary-800 flex flex-col gap-3 rounded border p-2"
 				>
+					<p class="font-medium text-black dark:text-white">
+						{byId.get(st.standalone)?.name ?? st.standalone}
+					</p>
 					<div class="flex flex-wrap items-end gap-3">
-						<div class="min-w-0 flex-1">
-							<Dropdown
-								label={m.archive_side_story_scenario()}
-								value={st.standalone}
-								options={standaloneOptions}
-								onchange={(v) => update(i, () => ({ standalone: v }))}
-							/>
-						</div>
 						<div class="w-40 shrink-0">
 							<Dropdown
 								label={m.archive_extra_resolution()}
@@ -105,38 +84,19 @@ with its resolution, victory display and its own Extra choices.
 								onCommit={(n) => update(i, (e) => ({ ...e, victoryDisplay: n ?? undefined }))}
 							/>
 						</div>
-						<Button
-							label={m.archive_side_story_remove()}
-							icon={FaIconType.Clear}
-							hideLabel
-							danger
-							onClick={() => remove(i)}
-						/>
 					</div>
-
-					{#if st.standalone}
-						{#each choicesForStandalone(st.standalone) as choice (choice.id)}
-							<ExtraChoiceControl
-								{choice}
-								{investigators}
-								value={st.choices?.[choice.id] ?? ''}
-								onChange={(v) => setChoice(i, choice.id, v)}
-							/>
-						{/each}
-						<p
-							class="text-primary-400 border-primary-100 dark:border-primary-800 border-t pt-2 text-xs italic"
-						>
-							{m.archive_side_story_logs_hint()}
-						</p>
-					{/if}
+					{#each choicesForStandalone(st.standalone) as choice (choice.id)}
+						<ExtraChoiceControl
+							{choice}
+							{investigators}
+							value={st.choices?.[choice.id] ?? ''}
+							onChange={(v) => setChoice(i, choice.id, v)}
+						/>
+					{/each}
 				</div>
 			{/each}
 		</div>
 	{:else}
-		<p class="text-primary-400 text-sm">{m.archive_side_story_empty()}</p>
+		<p class="text-primary-400 text-sm">{m.archive_side_story_extra_empty()}</p>
 	{/if}
-
-	<div class="mt-3">
-		<Button label={m.archive_side_story_add()} icon={FaIconType.Add} onClick={add} />
-	</div>
 </div>

@@ -128,15 +128,14 @@ export function overviewSummary(
 	focus: Difficulty | null = null
 ): OverviewSummary {
 	const inView = ALL_DIFFICULTIES.filter((t) => (focus ? t === focus : tiers.includes(t)));
-	const played = campaigns.filter((c) => !c.draft);
-	const shown = played.filter((c) => (inView as string[]).includes(c.difficulty));
+	const shown = campaigns.filter((c) => (inView as string[]).includes(c.difficulty));
 	const dates = shown.flatMap((c) =>
 		[c.startDate, c.finishDate].filter((d): d is number => d !== null)
 	);
 	const byDifficulty: OverviewSummary['byDifficulty'] = {};
 	for (const t of ALL_DIFFICULTIES) {
 		if (!tiers.includes(t)) continue;
-		const n = played.filter((c) => c.difficulty === t).length;
+		const n = campaigns.filter((c) => c.difficulty === t).length;
 		if (n) byDifficulty[t] = n;
 	}
 	const levels: Record<EndingKind, number> = { best: 0, win: 0, special: 0, loss: 0 };

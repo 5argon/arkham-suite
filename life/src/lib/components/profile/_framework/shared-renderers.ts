@@ -720,14 +720,18 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		special: c.pick(c.payload.specialInteractions),
 		source: deckSource(c)
 	})),
-	standaloneUsage: widget(StandaloneUsageView, (c) => ({
-		rows: c.family
+	standaloneUsage: widget(StandaloneUsageView, (c) => {
+		const rows = c.family
 			? (c.pick(c.payload.standaloneUsage)?.standalones ?? [])
-			: mergeStandaloneUsage(c.payload.standaloneUsage),
-		family: c.family
-	})),
+			: mergeStandaloneUsage(c.payload.standaloneUsage);
+		// Log-only mode counts a side story as played but reads no resolution for it.
+		return {
+			rows: c.ctx.logOnly ? rows.map((r) => ({ ...r, resolutions: [] })) : rows,
+			family: c.family
+		};
+	}),
 	rewardsUnlocked: widget(RewardCards, (c) => ({
-		rewards: c.payload.rewards.filter(
+		rewards: rewardsOf(c).filter(
 			(r) => r.earned.total > 0 || isCardTracked(cardByCode(r.code)?.product, pageProducts(c))
 		)
 	})),
@@ -749,7 +753,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 				c.payload.settings.trackChallenges
 			),
 			c.payload.standaloneBespoke,
-			c.payload.rewards
+			rewardsOf(c)
 		)
 	})),
 	challengeScore: widget(
@@ -1361,9 +1365,14 @@ function pageChallenge(c: RenderContext): Challenge | null {
 }
 
 /** The reward card a standalone page's scenario grants, with the subject's unlocks of it. */
+/** Every reward card, as Log-only mode counts them when it is on. */
+function rewardsOf(c: RenderContext): RewardUnlock[] {
+	return c.ctx.logOnly ? c.payload.rewardsFromLog : c.payload.rewards;
+}
+
 /** The reward cards the page's campaign grants. */
 function campaignRewards(c: RenderContext): RewardUnlock[] {
-	return c.family ? c.payload.rewards.filter((r) => r.catalogue === c.family) : [];
+	return c.family ? rewardsOf(c).filter((r) => r.catalogue === c.family) : [];
 }
 
 function pageReward(c: RenderContext): RewardUnlock | null {
@@ -1371,6 +1380,6 @@ function pageReward(c: RenderContext): RewardUnlock | null {
 	const catalogue = stat && getCampaignLog(stat.catalogueCode)?.db.code;
 	if (!stat || !catalogue) return null;
 	return (
-		c.payload.rewards.find((r) => r.catalogue === catalogue && r.scenario === stat.scenario) ?? null
+		rewardsOf(c).find((r) => r.catalogue === catalogue && r.scenario === stat.scenario) ?? null
 	);
 }

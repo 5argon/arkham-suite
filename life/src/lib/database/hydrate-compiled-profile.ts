@@ -100,6 +100,8 @@ export function hydrateCompiledProfile(
 		),
 		// A file from before solo play views has none.
 		soloView: p.soloView === true,
+		// A format 6 file or older has no Log-only rewards: its rewards serve both.
+		rewardsFromLog: p.rewardsFromLog ?? p.rewards,
 		settings: resolveProfileSettings(p.settings),
 		achievements: {
 			families: p.achievements.families.map((f) => {

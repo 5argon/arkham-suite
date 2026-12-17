@@ -3,6 +3,7 @@ import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { AZIZA_STEER_REWARD_CODE, CHOSEN_OF_ZBURAMOARTE_CODE, COLLECTOR_CODE } from './reward-defs';
 import { buildRewards } from './rewards';
+import { logOnlyRecord } from '../records/log-resolutions';
 
 const k = (id: string) => (id.includes('.') ? id : `campaign_notes.${id}`);
 
@@ -92,5 +93,21 @@ describe('buildRewards', () => {
 		expect(unlocked([inserted], AZIZA_STEER_REWARD_CODE).difficulties).toEqual([
 			{ difficulty: 'hard', plays: 1, firstDate: null }
 		]);
+	});
+
+	it('under Log-only mode, earns no reward from an Extra answer, but still from a ticked achievement', () => {
+		const records = [
+			rec('cob', 'standard', ['stopped_the_children_of_blood'], {
+				scenarioChoices: { 'blood_money.check_chosen_of_zburamoarte': 'yes' }
+			}),
+			rec('cob', 'standard', ['stopped_the_children_of_blood'], {
+				manual: new Set(['and_all_i_got'])
+			}),
+			rec('side', 'standard', ['saved_lina_husserl'], {
+				scenarioChoices: { 'traces_to_nowhere.ask_control_aziza': 'yes' }
+			})
+		].map(logOnlyRecord);
+		expect(unlocked(records, CHOSEN_OF_ZBURAMOARTE_CODE).earned.total).toBe(1);
+		expect(unlocked(records, AZIZA_STEER_REWARD_CODE).earned.total).toBe(0);
 	});
 });

@@ -1,7 +1,7 @@
 <!--
 @component
-The General tab: title, difficulty, dates, draft, profile visibility, the photo, a standalone's
-Standalone Mode Instructions, the Ultimatums and Boons played with, and the final chaos bag. Every field saves as it changes.
+The General tab: title, difficulty, dates, draft, a campaign's profile visibility, the photo, a standalone's
+Standalone Mode Instructions, the side stories played, the Ultimatums and Boons played with, and the final chaos bag. Every field saves as it changes.
 -->
 <script lang="ts">
 	import {
@@ -30,6 +30,7 @@ Standalone Mode Instructions, the Ultimatums and Boons played with, and the fina
 		StandalonePicks
 	} from '$lib/campaign/standalones/standalone-setup';
 	import PhotoSection from './sections/PhotoSection.svelte';
+	import SideStoryPicker from './SideStoryPicker.svelte';
 	import UltimatumsBoonsSection from './sections/UltimatumsBoonsSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
 
@@ -55,6 +56,8 @@ Standalone Mode Instructions, the Ultimatums and Boons played with, and the fina
 		onDifficultyChange: (next: Difficulty, previous: Difficulty) => void;
 		/** Ending only was ticked or unticked; absent where it doesn't apply (standalones, no log). */
 		onEndingOnlyChange?: (on: boolean) => void;
+		/** A campaign with a log to record: the side stories played in it. */
+		sideStories?: { logs: LocalLog[]; onLogsChange: (next: LocalLog[]) => void };
 	}
 	let {
 		record,
@@ -69,7 +72,8 @@ Standalone Mode Instructions, the Ultimatums and Boons played with, and the fina
 		chaosBagEntries,
 		onChaosBagChange,
 		onDifficultyChange,
-		onEndingOnlyChange
+		onEndingOnlyChange,
+		sideStories
 	}: Props = $props();
 
 	const update = (fields: RecordGeneralFields) =>
@@ -176,13 +180,15 @@ Standalone Mode Instructions, the Ultimatums and Boons played with, and the fina
 		/>
 	{/if}
 
-	<RadioButtons
-		label={m.archive_display_in_profile()}
-		selectedValue={record.displayInProfile}
-		onChange={(displayInProfile) => update({ displayInProfile })}
-		helpHref="/guides/archive/editing#display-in-profile"
-		choices={displayChoices}
-	/>
+	{#if !isStandalone}
+		<RadioButtons
+			label={m.archive_display_in_profile()}
+			selectedValue={record.displayInProfile}
+			onChange={(displayInProfile) => update({ displayInProfile })}
+			helpHref="/guides/archive/editing#display-in-profile"
+			choices={displayChoices}
+		/>
+	{/if}
 
 	{#if instructions || (standaloneChoices.length && onPick)}
 		<div class="space-y-3">
@@ -198,6 +204,13 @@ Standalone Mode Instructions, the Ultimatums and Boons played with, and the fina
 			{#if standaloneChoices.length && onPick}
 				<StandaloneChoicesSection choices={standaloneChoices} {picks} {onPick} />
 			{/if}
+		</div>
+	{/if}
+
+	{#if sideStories}
+		<div class="space-y-3">
+			<SectionSeparator title={m.archive_side_story_title()} />
+			<SideStoryPicker logs={sideStories.logs} onLogsChange={sideStories.onLogsChange} />
 		</div>
 	{/if}
 

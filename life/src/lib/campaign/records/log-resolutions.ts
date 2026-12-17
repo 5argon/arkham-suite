@@ -59,7 +59,8 @@ function logTabChoices(
 }
 
 /** A play as Log-only mode counts it: no Extra input but the Log tab's own questions, resolutions
- *  only where the log names them, and the TSK tiers those resolutions imply. */
+ *  only where the log names them, and the TSK tiers those resolutions imply. Its side stories still
+ *  count as played, without their resolution, victory display or choices. */
 export function logOnlyRecord(rec: CampaignRecord): CampaignRecord {
 	let out = logOnlyRecords.get(rec);
 	if (!out) {
@@ -75,7 +76,7 @@ export function logOnlyRecord(rec: CampaignRecord): CampaignRecord {
 			scenarioResolutions: resolutions,
 			scenarioSkipped: undefined,
 			scenarioTiers: tiers,
-			standalones: undefined
+			standalones: rec.standalones?.map(({ standalone }) => ({ standalone }))
 		};
 		logOnlyRecords.set(rec, out);
 	}

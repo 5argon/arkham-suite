@@ -166,7 +166,7 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 });
 
 describe('a draft feeds no statistic', () => {
-	it('a draft campaign is listed but leaves the logs and cards segments alone', () => {
+	it('a draft campaign is not listed and leaves the logs and cards segments alone', () => {
 		const { doc, c1 } = build();
 		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
 		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
@@ -179,7 +179,7 @@ describe('a draft feeds no statistic', () => {
 		expect(s1.logs).not.toBe(s0.logs);
 
 		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		expect(after.campaigns.find((c) => c.id === c1.id)?.draft).toBe(true);
+		expect(after.campaigns.find((c) => c.id === c1.id)).toBeUndefined();
 		expect(after.summary.campaignPlays).toBe(1);
 		expect(after.winLossRecord.reduce((n, r) => n + r.plays, 0)).toBe(1);
 		expect(after.deckHistory).toHaveLength(1);

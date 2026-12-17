@@ -1,7 +1,7 @@
 <!--
 @component
 The Extra tab: per-scenario facts the final campaign log does not keep (victory display, resolution,
-campaign-data's curated choices), and the side stories played inside the campaign.
+campaign-data's curated choices), and the same of each side story picked on the General tab.
 -->
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';

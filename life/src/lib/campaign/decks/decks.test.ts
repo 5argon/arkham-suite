@@ -615,7 +615,6 @@ describe('deck history', () => {
 				playerCount: 2,
 				finishDate: 1,
 				startDate: null,
-				draft: false,
 				players: []
 			}
 		],

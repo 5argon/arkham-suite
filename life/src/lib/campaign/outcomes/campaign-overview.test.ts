@@ -109,8 +109,7 @@ describe('overviewSummary', () => {
 		difficulty: 'standard' | 'hard',
 		playerCount: number | null,
 		startDate: number | null,
-		finishDate: number | null,
-		draft = false
+		finishDate: number | null
 	): ProfileCampaign => ({
 		id: `${difficulty}${startDate}`,
 		title: '',
@@ -119,14 +118,12 @@ describe('overviewSummary', () => {
 		playerCount,
 		startDate,
 		finishDate,
-		draft,
 		players: []
 	});
 	const campaigns = [
 		campaign('standard', 4, 100, 200),
 		campaign('standard', 2, null, 300),
-		campaign('hard', 4, 50, null),
-		campaign('hard', 1, 10, 20, true)
+		campaign('hard', 4, 50, null)
 	];
 
 	it('counts started campaigns, their span, difficulties, ending levels and player counts', () => {
