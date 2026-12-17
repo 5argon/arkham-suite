@@ -7,12 +7,13 @@
 	// caller's modal listing what is looked for. `manual` ones are checked by hand.
 	let {
 		scope,
-		partlyInferred = false,
+		implied,
 		onClick
 	}: {
 		scope: 'log' | 'extra' | 'manual';
-		/** A manual one the log proves earned in some plays. */
-		partlyInferred?: boolean;
+		/** A manual one that some plays prove earned: from the campaign log, or from other things
+		 *  such as the decks. */
+		implied?: 'log' | 'other';
 		onClick?: () => void;
 	} = $props();
 
@@ -26,9 +27,11 @@
 			? m.campaign_achievement_tip_log()
 			: scope === 'extra'
 				? m.campaign_achievement_tip_extra()
-				: partlyInferred
-					? m.campaign_achievement_tip_manual_partly()
-					: m.campaign_achievement_tip_manual()
+				: implied === 'log'
+					? m.campaign_achievement_tip_manual_partly_log()
+					: implied === 'other'
+						? m.campaign_achievement_tip_manual_partly()
+						: m.campaign_achievement_tip_manual()
 	);
 </script>
 
