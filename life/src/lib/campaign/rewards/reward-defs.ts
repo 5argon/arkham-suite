@@ -33,6 +33,8 @@ export const STANDALONE_CATALOGUE = 'side';
 export const COLLECTOR_CODE = '12181';
 export const CHOSEN_OF_ZBURAMOARTE_CODE = '13093a';
 export const AZIZA_STEER_REWARD_CODE = '73059';
+/** The Blood Blight, Children of Blood's story weakness. */
+const BLOOD_BLIGHT_CODE = '13118';
 
 /** In release order. */
 export const REWARDS: readonly RewardDef[] = [
@@ -44,13 +46,16 @@ export const REWARDS: readonly RewardDef[] = [
 		earned: (p) => QUEEN_OF_ASH_REWARDED.some((note) => p.has(note))
 	},
 	{
-		// Blood Money: an investigator has The Blood Blight in their deck at the end. The same answer
-		// earns "And All I Got Were These Bloody Fangs", so a ticked achievement counts too.
+		// Blood Money: an investigator has The Blood Blight in their deck at the end. The Extra answer
+		// says so, or R1 or R2 with The Blood Blight in an Earned Story Assets/Weaknesses box. The
+		// same earns "And All I Got Were These Bloody Fangs", so a ticked achievement counts too.
 		code: CHOSEN_OF_ZBURAMOARTE_CODE,
 		catalogue: 'cob',
 		scenario: 'blood_money',
 		earned: (p) =>
 			p.choice('blood_money', 'check_chosen_of_zburamoarte') === 'yes' ||
+			(/^R[12]$/.test(p.resolution('blood_money') ?? '') &&
+				!!p.rec.recorded.storyCards?.has(BLOOD_BLIGHT_CODE)) ||
 			p.rec.manual.has('and_all_i_got')
 	},
 	{
@@ -61,7 +66,8 @@ export const REWARDS: readonly RewardDef[] = [
 		scenario: 'traces_to_nowhere',
 		earned: (p) =>
 			p.choice('traces_to_nowhere', 'ask_control_aziza') === 'yes' &&
-			(TTN_ENDINGS.some((note) => p.has(note)) || /^R[1-4]$/.test(p.resolution('traces_to_nowhere') ?? ''))
+			(TTN_ENDINGS.some((note) => p.has(note)) ||
+				/^R[1-4]$/.test(p.resolution('traces_to_nowhere') ?? ''))
 	}
 ];
 

@@ -49,6 +49,10 @@ a few campaigns it also explains how their widgets count.
 
 - **Lita sacrificed** at The Devourer Below (R3) counts as a win, in Return to The Night of the
   Zealot too.
+- **I Don't Trust Her** is ticked by hand. It counts without a tick when the log has "Lita was
+  forced to find others to help her cause." and no Earned Story Assets/Weaknesses box or deck holds
+  Lita Chantler. That note doesn't prove it alone, since The Gathering's R3 still lets an investigator
+  take Lita. Refusing her at its other endings writes nothing, so tick it.
 
 ## The Dunwich Legacy
 
@@ -620,7 +624,9 @@ was halted or the nightmare left unconfronted.
 - **Blood Money** R2 records "failed to stop the children of blood", the same entry a defeat records.
   From the log alone it counts as a loss. Enter Blood Money's resolution as R2 to count it as the
   win. The two show as separate endings with the same text.
-- Whether an investigator had The Blood Blight is an Extra answer.
+- **Whether an investigator had The Blood Blight** at the end of Blood Money is an Extra answer, or
+  read from The Blood Blight in an Earned Story Assets/Weaknesses box after R1 or R2. Either one earns
+  "And All I Got Were These Bloody Fangs" and the Chosen of Zburamoarte reward.
 - **New Horizons** asks whether the investigators searched during the day or after dark, the choice
   its setup makes. River of Blood, New Horizons and Blood Money are each split by difficulty, since
   each difficulty has its own cards, and by the number of investigators, since 3 or 4 bring more

@@ -24,8 +24,9 @@ the Extra tab. This page lists what each campaign's log tells on its own.
 - **Side-stories** played inside a campaign still count as played, but their resolution, victory
   display and choices are not read. **Standalone Usage** shows no resolutions.
 - **Rewards.** An Extra answer earns no reward card: Chosen of Zburamoarte from Blood Money's
-  question and Aziza Steer from Traces to Nowhere's. A ticked achievement still does, so "And All I
-  Got Were These Bloody Fangs" still unlocks Chosen of Zburamoarte.
+  question and Aziza Steer from Traces to Nowhere's. The Earned Story Assets/Weaknesses box still
+  counts, so The Blood Blight in a box after Blood Money's R1 unlocks Chosen of Zburamoarte. A ticked
+  achievement does too, so "And All I Got Were These Bloody Fangs" still unlocks it.
 - **Achievements** still read Extra answers.
 - **Campaign wins** that hang on an Extra answer still count as wins, though their endings are
   hidden. See [Campaign Quirks](/guides/campaign-quirks#every-campaign).

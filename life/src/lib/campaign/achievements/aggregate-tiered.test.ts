@@ -13,17 +13,21 @@ describe('aggregateOfficialTiered', () => {
 		const map = aggregateOfficialTiered([
 			rec('notz', {
 				difficulty: 'standard',
-				recordedLogs: new Set(['campaign_notes.lita_finds_others'])
+				recordedLogs: new Set(['campaign_notes.lita_finds_others']),
+				storyCards: new Set(),
+				deckCards: new Set()
 			}),
 			rec('notz', {
 				difficulty: 'hard',
-				recordedLogs: new Set(['campaign_notes.lita_finds_others'])
+				recordedLogs: new Set(['campaign_notes.lita_finds_others']),
+				storyCards: new Set(),
+				deckCards: new Set()
 			})
 		]);
 		const notz = map.get('notz');
 		expect(notz).toBeDefined();
 		const earned = notz!.filter((a) => a.earned);
-		expect(earned.length).toBeGreaterThan(0); // at least dont_trust_her (infer log lita_finds_others)
+		expect(earned.length).toBeGreaterThan(0); // at least dont_trust_her (implied by lita_finds_others)
 		for (const a of earned) {
 			expect(a.earnCount).toBe(2);
 			expect(a.earnedDifficulties).toEqual(['standard', 'hard']); // easiest first, deduped
@@ -265,6 +269,20 @@ describe('a manual achievement the log proves', () => {
 		expect(earned(['campaign_notes.investigators_saved_serpents'])).toEqual([false, true]);
 		expect(earned(['campaign_notes.mended_tear_in_time'])).toEqual([false, false]);
 	});
+
+	it("counts Don't Trust Her from Lita finding others only when no box or deck holds her", () => {
+		const dontTrustHer = (state: RecordedCampaignState) =>
+			aggregateOfficialTiered([
+				rec('notz', { recordedLogs: new Set(['campaign_notes.lita_finds_others']), ...state })
+			])
+				.get('notz')!
+				.find((a) => a.def.id === 'dont_trust_her')!.earned;
+		expect(dontTrustHer({ storyCards: new Set(), deckCards: new Set() })).toBe(true);
+		expect(dontTrustHer({ storyCards: new Set(['01117']), deckCards: new Set() })).toBe(false);
+		expect(dontTrustHer({ storyCards: new Set(), deckCards: new Set(['01117']) })).toBe(false);
+		// Without the boxes known, the note alone proves nothing.
+		expect(dontTrustHer({})).toBe(false);
+	});
 });
 
 describe('achievements a deck or the log proves', () => {
@@ -278,6 +296,21 @@ describe('achievements a deck or the log proves', () => {
 		expect(earnedIn('cob', 'trophy_collector', { storyCards: new Set() })).toBe(false);
 		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set(['13030']) })).toBe(false);
 		expect(earnedIn('cob', 'filing_paperwork', { storyCards: new Set(['13067']) })).toBe(true);
+	});
+
+	it('counts And All I Got Were These Bloody Fangs from the Extra answer or the box', () => {
+		const fangs = (state: RecordedCampaignState) => earnedIn('cob', 'and_all_i_got', state);
+		const blight = new Set(['13118']);
+		expect(
+			fangs({ scenarioChoiceValues: { 'blood_money.check_chosen_of_zburamoarte': 'yes' } })
+		).toBe(true);
+		expect(fangs({ scenarioResolutions: { blood_money: 'R2' }, storyCards: blight })).toBe(true);
+		expect(
+			fangs({ scenarioResolutions: { blood_money: 'no_resolution' }, storyCards: blight })
+		).toBe(false);
+		expect(fangs({ scenarioResolutions: { blood_money: 'R1' }, storyCards: new Set() })).toBe(
+			false
+		);
 	});
 
 	it('counts an upgrade held by a deck, and nothing without the decks', () => {

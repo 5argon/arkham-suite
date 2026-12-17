@@ -71,6 +71,17 @@ describe('buildRewards', () => {
 		expect(r.earned.total).toBe(2);
 	});
 
+	it('earns Chosen of Zburamoarte from The Blood Blight in a box after Blood Money R1 or R2', () => {
+		const withBlight = (resolution: string) => {
+			const r = rec('cob', 'standard', [], { scenarioResolutions: { blood_money: resolution } });
+			return { ...r, recorded: { ...r.recorded, storyCards: new Set(['13118']) } };
+		};
+		expect(
+			unlocked([withBlight('R1'), withBlight('no_resolution')], CHOSEN_OF_ZBURAMOARTE_CODE).earned
+				.total
+		).toBe(1);
+	});
+
 	it('earns Aziza Steer only with her under control after Resolutions 1–4', () => {
 		const yes = { scenarioChoices: { 'traces_to_nowhere.ask_control_aziza': 'yes' } };
 		const r = unlocked(
