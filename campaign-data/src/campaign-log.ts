@@ -520,6 +520,45 @@ export function achievementInferScope(def: AchievementDef): 'log' | 'extra' | 'm
   return 'log';
 }
 
+/**
+ * Which part of the log an inference reads: its notes and sections, the investigators' Earned Story
+ * Assets/Weaknesses boxes, both, or neither (only decks, the difficulty, the party or Extra answers).
+ * A consumer tells the player where an automatic check looks.
+ */
+export type InferenceLogSource = 'notes' | 'storyBox' | 'both' | 'none';
+
+/** Rules that read something kept outside the log. */
+const OUTSIDE_LOG: ReadonlySet<AchievementInference['type']> = new Set<AchievementInference['type']>([
+  'deckHas',
+  'difficulty',
+  'partySize',
+  'investigatorCampaigns',
+  'ultimatums',
+  'scenarioChoice'
+]);
+
+function logParts(rule: AchievementInference | undefined, into: { notes: boolean; storyBox: boolean }): void {
+  if (!rule) return;
+  if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf') {
+    for (const r of rule.of) logParts(r, into);
+  } else if (rule.type === 'storyCard') into.storyBox = true;
+  else if (!OUTSIDE_LOG.has(rule.type)) into.notes = true;
+}
+
+/** {@link InferenceLogSource} of rules read together. */
+export function inferenceLogSource(...rules: (AchievementInference | undefined)[]): InferenceLogSource {
+  const parts = { notes: false, storyBox: false };
+  for (const r of rules) logParts(r, parts);
+  return parts.notes ? (parts.storyBox ? 'both' : 'notes') : parts.storyBox ? 'storyBox' : 'none';
+}
+
+/** Where an achievement's automatic check reads the log: its `infer` and `itemInfer` rules, or for a
+ *  manual one, the `impliedBy` rule that proves some plays. A `lifeInfer` one has no rule here. */
+export function achievementLogSource(def: AchievementDef): InferenceLogSource {
+  if (def.infer || def.itemInfer) return inferenceLogSource(def.infer, ...Object.values(def.itemInfer ?? {}));
+  return inferenceLogSource(def.impliedBy);
+}
+
 const numRange = (min?: number, max?: number): string =>
   min !== undefined && max !== undefined ? (min === max ? `${min}` : `${min}–${max}`) : min !== undefined ? `${min}+` : max === 0 ? '0' : max !== undefined ? `≤${max}` : 'any';
 
@@ -578,7 +617,7 @@ function describeRule(
       return `${itemName(rule.section, rule.partner)} ${rule.absent ? 'is not' : 'is'} ${status} in ${sectionName(rule.section)}`;
     }
     case 'deckHas':
-      return `A deck holds one of ${rule.cards.map(cardName).join(', ')}`;
+      return `A deck holds ${rule.cards.map(cardName).join(' or ')}`;
     case 'storyCard':
       return `Earned Story Assets/Weaknesses holds ${rule.cards.map(cardName).join(' or ')}`;
     case 'partySize':
@@ -609,6 +648,99 @@ export function describeAchievementInference(
   if (def.infer) return def.infer.type === 'allOf' ? def.infer.of.map((r) => describeRule(r, log, extraMark, cardName)) : [describeRule(def.infer, log, extraMark, cardName)];
   if (def.itemInfer) return Object.values(def.itemInfer).map((r) => describeRule(r, log, extraMark, cardName));
   return [];
+}
+
+/** One line of an achievement's rule drawn as a tree: a group of conditions, or one condition. */
+export interface InferenceNode {
+  /** `all`: every child must hold. `any`: one is enough. `count`: between `min` and `max` of them.
+   *  `leaf`: one condition, worded in `text`. */
+  kind: 'all' | 'any' | 'count' | 'leaf';
+  text?: string;
+  min?: number;
+  max?: number;
+  /** This play's result, when a play was given: met, not met, or not recorded. */
+  result?: 'met' | 'unmet' | 'unknown';
+  /** What the play recorded for this condition, when that says more than the result: the
+   *  resolution reached, the Extra answer given, the number counted. */
+  recorded?: string;
+  children?: InferenceNode[];
+}
+
+export interface TraceOptions {
+  /** The play to check; without it the tree has no results. */
+  state?: RecordedCampaignState;
+  extraMark?: boolean;
+  cardName?: (code: string) => string;
+}
+
+const resolutionName = (id: string): string =>
+  id === 'no_resolution' ? 'no resolution' : /^R\d+$/.test(id) ? `Resolution ${id.slice(1)}` : id.replace(/_/g, ' ');
+
+/** What a play recorded for one condition, worded for the reader. */
+function recordedFor(rule: AchievementInference, state: RecordedCampaignState, log: CampaignLog): string | undefined {
+  switch (rule.type) {
+    case 'resolution': {
+      const r = state.scenarioResolutions?.[rule.scenario] ?? state.scenarioResolutions?.[`return_to_${rule.scenario}`];
+      return r ? resolutionName(r) : undefined;
+    }
+    case 'scenarioChoice': {
+      const key = `${rule.scenario}.${rule.choice}`;
+      const v = state.scenarioChoiceValues?.[key];
+      return v ? (log.en.scenarioChoices?.[key]?.options?.[v] ?? v) : undefined;
+    }
+    case 'logCount': {
+      const n = state.logCounts?.[rule.key];
+      return n === undefined ? undefined : String(n);
+    }
+    default:
+      return undefined;
+  }
+}
+
+/** A rule as a tree: each group with its conditions under it, each condition worded as
+ *  `describeAchievementInference` words it, and with `state`, whether this play met it. */
+export function traceInference(rule: AchievementInference, log: CampaignLog, options: TraceOptions = {}): InferenceNode {
+  const { state, extraMark = true, cardName = (code: string) => code } = options;
+  const value = state ? evaluateInference(rule, state) : null;
+  const result = value === null ? {} : { result: value === true ? ('met' as const) : value === false ? ('unmet' as const) : ('unknown' as const) };
+  if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf') {
+    return {
+      kind: rule.type === 'allOf' ? 'all' : rule.type === 'anyOf' ? 'any' : 'count',
+      ...(rule.type === 'countOf' ? { ...(rule.min !== undefined ? { min: rule.min } : {}), ...(rule.max !== undefined ? { max: rule.max } : {}) } : {}),
+      ...result,
+      children: rule.of.map((r) => traceInference(r, log, options))
+    };
+  }
+  const recorded = state ? recordedFor(rule, state, log) : undefined;
+  return { kind: 'leaf', text: describeRule(rule, log, extraMark, cardName), ...result, ...(recorded ? { recorded } : {}) };
+}
+
+/** Every rule an achievement has, each as a tree. */
+export interface AchievementTrace {
+  /** What earns it without a tick (`infer`). */
+  earnedWhen?: InferenceNode;
+  /** For a hand-ticked one, what counts it without a tick anyway (`impliedBy`). */
+  impliedWhen?: InferenceNode;
+  /** A list achievement's items that have a rule of their own (`itemInfer`), in order. */
+  items?: { id: string; label: string; node: InferenceNode }[];
+  /** What it needs before it can be earned (`requires`); the editor warns when it fails. */
+  needs?: InferenceNode;
+}
+
+/** An achievement's rules as trees, with `state`, checked against one play. A `lifeInfer` one has
+ *  no rule here: its consumer words its own. */
+export function traceAchievement(def: AchievementDef, log: CampaignLog, options: TraceOptions = {}): AchievementTrace {
+  const out: AchievementTrace = {};
+  if (def.infer) out.earnedWhen = traceInference(def.infer, log, options);
+  if (def.impliedBy) out.impliedWhen = traceInference(def.impliedBy, log, options);
+  if (def.itemInfer) {
+    const labels = log.en.achievements?.[def.id]?.items ?? {};
+    out.items = (def.items ?? Object.keys(def.itemInfer))
+      .filter((id) => def.itemInfer![id])
+      .map((id) => ({ id, label: labels[id] ?? id.replace(/_/g, ' '), node: traceInference(def.itemInfer![id]!, log, options) }));
+  }
+  if (def.requires) out.needs = traceInference(def.requires, log, options);
+  return out;
 }
 
 /**
