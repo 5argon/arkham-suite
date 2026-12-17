@@ -75,7 +75,7 @@
 	"settings_separate_true_solo_description": "Inside Solo Play View, also add a toggle switch to eligible widgets to further filter for True Solo play only, as opposed to both True Solo and Multi-Handed Solo.",
 	"settings_solo_view_preview": "Solo Play View",
 	"settings_log_only_title": "Log-only Mode",
-	"settings_log_only_description": "For pen-and-paper players who think they will never have the data the Extra tab needs (which is easy to obtain with the ArkhamCards app). Enabling this shows only widgets that can work out their info purely from campaign logs.",
+	"settings_log_only_description": "For pen-and-paper players who think they will never have the data the Extra tab needs (which is easy to obtain with the ArkhamCards app). Enabling this shows only widgets that can work out their info purely from campaign logs. Each investigator's Earned Story Assets/Weaknesses box counts as part of the log. It is the only place a paper log shows what is in a deck.",
 	"settings_log_only_toggle": "Hide widgets and sections that need the Extra tab data",
 	"settings_shows_title": "Main Profile Sections",
 	"settings_shows_description": "You can make your profile showcase only your player card usage and nothing about the campaigns, or vice versa. Archiving a campaign can include decks and will contribute to both the campaign and player card profiles at once. Decks can also be imported separately as detached decks that only contribute to player card stats.",

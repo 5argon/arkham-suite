@@ -196,11 +196,11 @@ describe('editor helpers', () => {
 describe('deckCards', () => {
 	const decks = [
 		{ versions: [{ ahdbJson: JSON.stringify({ slots: { '01021': 2 } }) }] },
-		{ versions: [{ ahdbJson: JSON.stringify({ slots: { '13030': 1, '01021': 1 } }) }] }
+		{ versions: [{ ahdbJson: JSON.stringify({ slots: { '02263': 1, '01021': 1 } }) }] }
 	];
 	it("holds only the cards the log's achievements look for", () => {
-		expect(toRecordedState(getCampaignLog('cob')!, [], { decks }).deckCards).toEqual(
-			new Set(['13030'])
+		expect(toRecordedState(getCampaignLog('dwl')!, [], { decks }).deckCards).toEqual(
+			new Set(['02263'])
 		);
 	});
 	it('is left out for a log that looks for none', () => {

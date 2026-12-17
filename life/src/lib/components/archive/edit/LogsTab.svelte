@@ -25,6 +25,7 @@ bag is in the General tab.
 	import type { DeckRecord } from '$lib/database/document';
 	import SectionDispatch from './sections/SectionDispatch.svelte';
 	import CampaignQuirksLink, { quirksSection } from './CampaignQuirksLink.svelte';
+	import EarnedStoryCards from './EarnedStoryCards.svelte';
 
 	interface Props {
 		log: CampaignLog;
@@ -33,8 +34,11 @@ bag is in the General tab.
 		localLogs: LocalLog[];
 		/** Standalone archive: only the sections holding this scenario's entries. */
 		onlyScenario?: string;
-		/** The record's decks, for what they tell (TDC's tasks). */
+		/** The record's decks, for what they tell (TDC's tasks) and their Earned Story
+		 *  Assets/Weaknesses boxes. */
 		decks?: DeckRecord[];
+		/** The record's kohaku campaign code, for the story cards its boxes offer. */
+		campaignCode?: string;
 		onLogsChange: (next: LocalLog[]) => void;
 	}
 
@@ -45,6 +49,7 @@ bag is in the General tab.
 		localLogs,
 		onlyScenario,
 		decks = [],
+		campaignCode,
 		onLogsChange
 	}: Props = $props();
 
@@ -151,5 +156,8 @@ bag is in the General tab.
 				{/each}
 			</div>
 		{/each}
+	{/if}
+	{#if !onlyScenario && campaignCode && decks.length}
+		<EarnedStoryCards {campaignCode} {decks} {cards} {localLogs} {onLogsChange} />
 	{/if}
 </div>

@@ -147,6 +147,7 @@ import {
 import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
 import { recordClearState } from './record-clear-state';
 import { logOnlyRecord, logResolutionsOf, namedByLog } from '$lib/campaign/records/log-resolutions';
+import { playStoryCards } from '$lib/campaign/records/story-cards';
 import { familyName } from './record-names';
 import { fillSheet } from '$lib/campaign/log-sheet/fill';
 import { hasLogSheet } from '$lib/campaign/log-sheet/sheets';
@@ -313,6 +314,7 @@ function recordFor(
 	const recorded = toRecordedState(log, localLogs, {
 		difficulty: c.difficulty,
 		decks: c.decks,
+		storyCards: playStoryCards(c.decks, localLogs),
 		partySize:
 			numberedHands(c.multiHanded, c.decks) ??
 			resolvePlayerCount(c.playerCount, c.participants.length),

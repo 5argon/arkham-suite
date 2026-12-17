@@ -19,6 +19,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	} from '@5argon/arkham-campaign-data';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { cardByCode } from '$lib/card-data';
 	import { tskTrustAchievements } from '$lib/campaign/campaigns/tsk/rules';
 	import { tskTrustAchievementConditions } from '$lib/campaign/campaigns/tsk/achievement-conditions';
 	import AchievementRow from './AchievementRow.svelte';
@@ -57,7 +58,9 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 
 	/** The gear modal's condition lines. */
 	function conditionsFor(def: AchievementDef): string[] {
-		const fromRule = describeAchievementInference(def, log);
+		const fromRule = describeAchievementInference(def, log, {
+			cardName: (code) => cardByCode(code)?.name ?? code
+		});
 		if (fromRule.length) return fromRule;
 		return def.lifeInfer ? tskTrustAchievementConditions(def.id) : [];
 	}

@@ -41,7 +41,10 @@ export const RESERVED = {
 	standaloneScore: '__standalone_score',
 	/** Standalone archives: scenario id, present = played without its Standalone Mode Instructions
 	 *  (set up some other way, like playing the campaign up to it). */
-	standaloneWithoutInstructions: '__standalone_without_instructions'
+	standaloneWithoutInstructions: '__standalone_without_instructions',
+	/** Logs: deck id → hand edits to that investigator's Earned Story Assets/Weaknesses box, each a
+	 *  `+code` (added) or `-code` (taken out of what the deck fills in). See `story-cards.ts`. */
+	storyCards: '__story_cards'
 } as const;
 
 function isReservedSection(section: string): boolean {
@@ -218,6 +221,8 @@ export interface ToRecordedOptions {
 	investigatorCampaigns?: ReadonlySet<string>;
 	/** The Ultimatums active, the campaign's own included. */
 	ultimatums?: readonly string[];
+	/** Every card in the investigators' Earned Story Assets/Weaknesses boxes (`playStoryCards`). */
+	storyCards?: ReadonlySet<string>;
 }
 
 /** The cards the log's achievement rules look for in decks. */
@@ -347,6 +352,7 @@ export function toRecordedState(
 		const asked = deckCardsAsked(log);
 		if (asked.size) state.deckCards = deckCardsOf(asked, options.decks);
 	}
+	if (options.storyCards) state.storyCards = options.storyCards;
 	return state;
 }
 

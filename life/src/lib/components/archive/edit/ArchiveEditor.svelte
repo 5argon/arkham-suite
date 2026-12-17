@@ -48,6 +48,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		withInterconnected,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
+	import { playStoryCards } from '$lib/campaign/records/story-cards';
 	import { investigatorCodesFromDecks } from '$lib/campaign/utils/investigators';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
@@ -109,6 +110,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		const state = toRecordedState(campaignLog, localLogs, {
 			difficulty: record.difficulty,
 			decks: record.decks,
+			storyCards: playStoryCards(record.decks, localLogs),
 			partySize:
 				numberedHands(record.multiHanded, record.decks) ??
 				resolvePlayerCount(record.playerCount, record.participants.length),
@@ -322,6 +324,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 				{localLogs}
 				onlyScenario={standalone?.scenario}
 				decks={record.decks}
+				campaignCode={record.campaignCode}
 				onLogsChange={setLogs}
 			/>
 			{#if (tdeFamily === 'tdea' || tdeFamily === 'tdeb') && !standalone}

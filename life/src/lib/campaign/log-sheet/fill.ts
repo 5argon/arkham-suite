@@ -4,7 +4,6 @@
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { cardByCode } from '$lib/card-data';
-import { REWARDS } from '$lib/campaign/rewards/reward-defs';
 import { chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
 import {
 	campaignInvestigatorOf,
@@ -17,7 +16,11 @@ import { TIME_TRACK_MARKS, timeLettersBySpot } from '$lib/campaign/campaigns/tsk
 import { resolveTasks } from '$lib/campaign/campaigns/tdc-task';
 import { DECK_END_LABEL } from '$lib/campaign/decks/deck-end-label';
 import { effectiveTrauma } from '$lib/campaign/decks/deck-trauma-card';
-import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
+import {
+	earnedStoryBox,
+	storyCardEdits,
+	type StoryCardEdits
+} from '$lib/campaign/records/story-cards';
 import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 import { itemLabel } from '$lib/campaign/records/campaign-log-source';
 import {
@@ -60,43 +63,13 @@ export function unspentXp(deck: DeckRecord): number | null {
 	}
 }
 
-/** The card standing for a basic weakness not drawn yet. */
-const RANDOM_BASIC_WEAKNESS = '01000';
-/** Reward cards a scenario grants (Collector): earned, but not story assets or weaknesses. */
-const REWARD_CODES = new Set(REWARDS.map((r) => r.code));
-
-/** Story assets and weaknesses the campaign put in the deck: campaign cards in its last version, and
- *  weaknesses its first version didn't have. Reward cards are left out. A deck starts with one basic
- *  weakness (or more, as its first version holds), so a basic weakness drawn for that start, where
- *  the first version had the random one or none, isn't counted as added. */
-export function earnedStoryCards(deck: DeckRecord): string[] {
-	const versions = parseDeckVersions(deck);
-	const firstEntries = versions[0]?.entries ?? [];
-	const first = new Set(firstEntries.map(([code]) => code));
-	const isBasic = (code: string) => cardByCode(code)?.subtypeCode === 'basicweakness';
-	const lastEntries = versions.at(-1)?.entries ?? [];
-	// The basic weaknesses the deck started with, and how many of them are still the same card.
-	const started = Math.max(
-		1,
-		firstEntries.filter(([code]) => isBasic(code)).reduce((n, [, count]) => n + count, 0)
-	);
-	const kept = lastEntries
-		.filter(([code]) => code !== RANDOM_BASIC_WEAKNESS && isBasic(code) && first.has(code))
-		.reduce((n, [, count]) => n + count, 0);
-	let drawnForStart = Math.max(0, started - kept);
+/** The names in an investigator's Earned Story Assets/Weaknesses box: what the deck fills in, with
+ *  the player's edits on top (`story-cards.ts`). */
+export function earnedStoryCards(deck: DeckRecord, edits?: StoryCardEdits): string[] {
 	const names: string[] = [];
-	for (const [code, count] of lastEntries) {
-		const card = cardByCode(code);
-		if (!card || REWARD_CODES.has(code) || code === RANDOM_BASIC_WEAKNESS) continue;
-		const basic = card.subtypeCode === 'basicweakness';
-		const weakness = card.subtypeCode === 'weakness' || basic;
-		if (card.encounterSet === undefined && !(weakness && !first.has(code))) continue;
-		if (basic && !first.has(code)) {
-			const skip = Math.min(drawnForStart, count);
-			drawnForStart -= skip;
-			if (skip === count) continue;
-		}
-		if (!names.includes(card.name)) names.push(card.name);
+	for (const code of earnedStoryBox(deck, edits)) {
+		const name = cardByCode(code)?.name;
+		if (name && !names.includes(name)) names.push(name);
 	}
 	return names;
 }
@@ -216,6 +189,7 @@ export function fillSheet(
 	};
 
 	// ─── Investigators ─────────────────────────────────────────────────────────
+	const storyEdits = storyCardEdits(logs);
 	const killed: SheetLine[] = [];
 	const fallen: SheetPhoto[] = [];
 	record.decks.forEach((deck, i) => {
@@ -234,7 +208,7 @@ export function fillSheet(
 		text(`inv.${i}.mental`, trauma?.mental || null);
 		lines(
 			`inv.${i}.assets`,
-			earnedStoryCards(deck).map((t) => ({ text: t }))
+			earnedStoryCards(deck, storyEdits.get(deck.id)).map((t) => ({ text: t }))
 		);
 	});
 	if (options.killedAndInsanePhotos) {

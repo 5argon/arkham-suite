@@ -273,11 +273,16 @@ describe('achievements a deck or the log proves', () => {
 			.get(code)!
 			.find((a) => a.def.id === id)!.earned;
 
-	it('counts a reward card held by a deck, and nothing without the decks', () => {
-		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set(['13030']) })).toBe(true);
-		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set() })).toBe(false);
-		expect(earnedIn('cob', 'trophy_collector', {})).toBe(false);
+	it('counts a story card in an Earned Story Assets/Weaknesses box, and nothing without the boxes', () => {
+		expect(earnedIn('cob', 'trophy_collector', { storyCards: new Set(['13030']) })).toBe(true);
+		expect(earnedIn('cob', 'trophy_collector', { storyCards: new Set() })).toBe(false);
+		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set(['13030']) })).toBe(false);
+		expect(earnedIn('cob', 'filing_paperwork', { storyCards: new Set(['13067']) })).toBe(true);
+	});
+
+	it('counts an upgrade held by a deck, and nothing without the decks', () => {
 		expect(earnedIn('dwl', 'eureka', { deckCards: new Set(['02263']) })).toBe(true);
+		expect(earnedIn('dwl', 'eureka', {})).toBe(false);
 	});
 
 	it('counts Watch Them Unravel from the four act decks of Threads of Fate', () => {
