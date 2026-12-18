@@ -37,6 +37,11 @@ class Viewer {
 	/** Hydrated payloads of each file, by sub-profile player code (`''` for the file's own). */
 	#hydrated = new WeakMap<CompiledProfileFile, Map<string, ProfilePayload | null>>();
 
+	/** A hosted file is on its way. */
+	get downloading(): boolean {
+		return Object.values(this.hosted).some((state) => state.status === 'downloading');
+	}
+
 	/** Open a picked `.ahlifepro`, replacing the one opened before. Throws a message for the
 	 *  visitor. */
 	async openFile(picked: File): Promise<CompiledProfileFile> {

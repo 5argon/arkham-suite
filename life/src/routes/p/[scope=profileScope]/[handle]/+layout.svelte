@@ -39,15 +39,15 @@
 	const { children }: { children: Snippet } = $props();
 
 	// Bring in the profile someone else's pages show: the opened file from this browser, or the
-	// hosted file, downloaded once per page load. Then warm the whole subtree so moving between its
-	// pages is instant.
+	// hosted file, downloaded once per page load. Then make its sub-profiles ready too, so switching
+	// to one is instant.
 	afterNavigate(() => {
 		const { scope, handle } = page.params as { scope: ProfileScope; handle: string };
 		const { main } = parseProfileHandle(handle);
-		const warm = () => preloader.warmProfile(main, `/p/${scope}/${handle}`, scope);
+		const warm = () => preloader.warmViewed(scope, main);
 		if (isHostedService(scope))
 			viewer.downloadHosted({ service: scope, id: main }).then(warm, () => {});
-		else warm();
+		else if (scope !== 'private') warm();
 	});
 
 	// `private`: a roster member or play group, built from the database. Any other scope: someone

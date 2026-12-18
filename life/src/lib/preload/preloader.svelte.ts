@@ -1,126 +1,162 @@
 /**
- * Warms the route code of the section just entered (`preloadCode`), so later navigation within it
- * is instant for this session. The database is already in memory; this does not make a reload work
- * offline. Runs only from explicit `warm*` calls, once storage has been read and only with a
- * database open; every preload swallows its errors.
+ * Fetches the code and icons of pages not open yet, so going to them later in this session is instant
+ * and works without a connection. The database is already in memory; this does not make a reload
+ * work offline, and pictures still load as they are shown.
+ *
+ * The open page always comes first: fetching starts once it has finished loading, and stops while
+ * another page opens, a profile downloads or pictures arrive.
  */
 
-import { playerCardsOnly } from '$lib/features';
 import { browser } from '$app/env';
 import { preloadCode } from '$app/navigation';
-import { match } from '$app/paths';
+import { navigating } from '$app/state';
+import type { RouteId } from '$app/types';
+import { playerCardsOnly } from '$lib/features';
 import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 import { databaseStore } from '$lib/database/database.svelte';
 import type { ProfileScope } from '$lib/profile/profile-scope';
 import { viewer } from '$lib/viewer/viewer.svelte';
+import { ahead } from './ahead';
+import { isCampaignRoute, PROFILE_ROUTES } from './profile-routes';
 
-/** Any class slug warms the investigators `[class]` chunk, and the one `cards/[section]` chunk that
- *  serves every card sub-page and class. */
-const REPRESENTATIVE_CLASS = 'guardian';
-/** Any stat slug warms the investigators `[stat]` chunk. */
-const REPRESENTATIVE_STAT = 'willpower';
-/** Any investigator slug warms the shared `[investigator]` chunk. */
-const REPRESENTATIVE_INVESTIGATOR = '01001';
+/** How long nothing has arrived before the open page counts as loaded. */
+const QUIET_MS = 1000;
+/** A picture on screen that brings nothing in this long isn't waited for. */
+const STALLED_MS = 10_000;
+/** How often a busy page is looked at again. */
+const CHECK_MS = 250;
+/** Icons are a few kilobytes each. */
+const ICONS_AT_ONCE = 6;
+/** What a page shows, as opposed to code and icons, which this fetches itself. */
+const CONTENT = new Set(['img', 'image', 'css', 'fetch', 'xmlhttprequest']);
+
+const HOME_ROUTES: readonly RouteId[] = [
+	'/archive',
+	'/decks',
+	'/players',
+	'/settings',
+	'/database',
+	'/guides',
+	'/guides/[...path]',
+	'/about'
+];
+const ARCHIVE_ROUTES: readonly RouteId[] = ['/archive/edit', '/archive/new', '/archive/import'];
+
+type Task = () => unknown;
+
+const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+/** The browser has nothing else to do. */
+const idle = () =>
+	new Promise<void>((done) => {
+		if (typeof requestIdleCallback === 'function') requestIdleCallback(() => done());
+		else setTimeout(done, 50);
+	});
+
+/** A picture on screen is still on its way. One further down may not have been asked for. */
+function pictureLoading(): boolean {
+	return [...document.images].some((img) => {
+		if (img.complete) return false;
+		const { top, bottom, left, right, width } = img.getBoundingClientRect();
+		return width > 0 && bottom > 0 && right > 0 && top < innerHeight && left < innerWidth;
+	});
+}
+
 class Preloader {
-	/** Sections already warmed this session. */
-	#warmed = new Set<string>();
-	warmSection(section: 'home' | 'archive'): void {
-		void this.#withDatabase(() => {
-			if (section === 'home') {
-				this.#warm('home', [
-					...(playerCardsOnly ? [] : ['/archive']),
-					'/decks',
-					'/p',
-					'/p/compile',
-					'/p/view',
-					'/players',
-					'/settings',
-					'/database',
-					'/guides',
-					'/guides/concepts/database',
-					'/about'
-				]);
-			} else {
-				this.#warm('archive', ['/archive/edit', '/archive/new', '/archive/import']);
-			}
-		});
-	}
+	/** What was already asked for this session. */
+	#asked = new Set<string>();
+	#tasks: Task[] = [];
+	#running = false;
+	/** When something the open page needs last arrived. */
+	#lastArrival = 0;
+	/** The first page has finished loading. */
+	#settled = false;
 
-	/** Runs `warm` after storage has been read, unless there is no database. */
-	async #withDatabase(warm: () => void): Promise<void> {
+	/** The pages reached from the home page or the archive, with a database open. */
+	async warmSection(section: 'home' | 'archive'): Promise<void> {
 		await ensureDatabaseLoaded();
-		if (databaseStore.hasDatabase) warm();
+		if (!databaseStore.hasDatabase) return;
+		const routes =
+			section === 'home'
+				? HOME_ROUTES.filter((id) => !playerCardsOnly || id !== '/archive')
+				: ARCHIVE_ROUTES;
+		this.#add(section, () => routes.map((id) => () => preloadCode(id)));
 	}
 
-	/** Warm a profile's subtree under `base` (`/p/<scope>/<handle>`). Someone else's profile and its
-	 *  sub-profiles are also hydrated, which the viewer keeps, and need no database; a private one is
-	 *  assembled by its page from the store's cache. */
-	warmProfile(main: string, base: string, scope: ProfileScope = 'private'): void {
-		if (scope === 'private') void this.#withDatabase(() => this.#warmProfile(main, base, scope));
-		else this.#warmProfile(main, base, scope);
+	/** Every profile's pages, then the icons they draw. */
+	warmProfiles(): void {
+		this.#add('profiles', () => [
+			...PROFILE_ROUTES.filter((id) => !playerCardsOnly || !isCampaignRoute(id)).map(
+				(id) => () => preloadCode(id)
+			),
+			async () => {
+				const { profileIcons } = await import('./profile-icons');
+				const icons = profileIcons(!playerCardsOnly);
+				while (icons.length) {
+					const next = icons.splice(0, ICONS_AT_ONCE);
+					this.#tasks.push(() => Promise.allSettled(next.map((load) => load())));
+				}
+			}
+		]);
 	}
 
-	#warmProfile(main: string, base: string, scope: ProfileScope): void {
-		const hrefs = [
-			base,
-			...(playerCardsOnly ? [] : [`${base}/campaigns`]),
-			`${base}/cards`,
-			`${base}/cards/${REPRESENTATIVE_CLASS}`,
-			`${base}/investigators`,
-			`${base}/investigators/${REPRESENTATIVE_CLASS}`,
-			`${base}/investigators/${REPRESENTATIVE_STAT}`,
-			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`
-		];
-		// One campaign warms the shared `[campaign]` chunk.
-		const firstCampaign = playerCardsOnly
-			? undefined
-			: databaseStore.doc?.campaigns[0]?.campaignCode;
-		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
-
-		const hydrate =
-			scope === 'private'
-				? undefined
-				: () => {
-						const file = viewer.fileOf(scope, main);
-						if (!file) return;
-						const [, ...subs] = viewer.subjects(file);
-						viewer.payload(file, null);
-						for (const sub of subs) viewer.payload(file, sub.playerCode);
-					};
-		this.#warm(`profile:${scope}:${main}`, hrefs, hydrate);
+	/** Someone else's profile and its sub-profiles made ready to show; the viewer keeps them. */
+	warmViewed(scope: ProfileScope, main: string): void {
+		this.#add(`viewed:${scope}:${main}`, () => [
+			() => {
+				const file = viewer.fileOf(scope, main);
+				if (!file) return;
+				const [, ...subs] = viewer.subjects(file);
+				viewer.payload(file, null);
+				for (const sub of subs) viewer.payload(file, sub.playerCode);
+			}
+		]);
 	}
 
-	#warm(key: string, hrefs: string[], finalStep?: () => void): void {
-		if (!browser || this.#warmed.has(key)) return;
-		this.#warmed.add(key);
-		this.#idle(() => void this.#run(hrefs, finalStep));
+	#add(key: string, tasks: () => Task[]): void {
+		if (!browser || this.#asked.has(key)) return;
+		this.#asked.add(key);
+		this.#tasks.push(...tasks());
+		void this.#run();
 	}
 
-	async #run(hrefs: string[], finalStep?: () => void): Promise<void> {
-		for (const href of hrefs) {
+	async #run(): Promise<void> {
+		if (this.#running) return;
+		this.#running = true;
+		this.#watchArrivals();
+		for (let task = this.#tasks.shift(); task; task = this.#tasks.shift()) {
+			while (this.#busy()) await sleep(CHECK_MS);
+			this.#settled = true;
+			await idle();
+			ahead.fetching = true;
 			try {
-				const route = await match(href);
-				if (route) await preloadCode(route.id);
+				await task();
 			} catch {
-				// A failed preload only means that page loads on demand.
+				// What failed loads when its page opens.
+			} finally {
+				ahead.fetching = false;
 			}
 		}
-		if (finalStep) {
-			try {
-				finalStep();
-			} catch {
-				// The page hydrates the profile itself.
-			}
-		}
+		this.#running = false;
 	}
 
-	/** Low priority, so warming never competes with paint or input. */
-	#idle(fn: () => void): void {
-		if (typeof requestIdleCallback === 'function') {
-			requestIdleCallback(() => fn(), { timeout: 2000 });
-		} else {
-			setTimeout(fn, 200);
-		}
+	/** Notes when the open page's files arrive: any file until it has loaded, then only content. */
+	#watchArrivals(): void {
+		if (this.#lastArrival) return;
+		this.#lastArrival = performance.now();
+		new PerformanceObserver((list) => {
+			const arrived = list
+				.getEntries()
+				.some((e) => !this.#settled || CONTENT.has((e as PerformanceResourceTiming).initiatorType));
+			if (arrived) this.#lastArrival = performance.now();
+		}).observe({ type: 'resource' });
+	}
+
+	#busy(): boolean {
+		if (!navigator.onLine || document.readyState !== 'complete') return true;
+		if (navigating.to || viewer.downloading) return true;
+		const quiet = performance.now() - this.#lastArrival;
+		return quiet < QUIET_MS || (quiet < STALLED_MS && pictureLoading());
 	}
 }
 

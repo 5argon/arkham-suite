@@ -4,6 +4,7 @@
  *  then, once. */
 import type { ClientInit } from '@sveltejs/kit/hooks';
 import { updated } from '$app/state';
+import { ahead } from '$lib/preload/ahead';
 
 const RELOADED = 'arkham-life-reloaded-for-version';
 
@@ -17,5 +18,7 @@ async function reloadIfNewVersion(): Promise<void> {
 }
 
 export const init: ClientInit = () => {
-	window.addEventListener('vite:preloadError', () => void reloadIfNewVersion());
+	window.addEventListener('vite:preloadError', () => {
+		if (!ahead.fetching) void reloadIfNewVersion();
+	});
 };

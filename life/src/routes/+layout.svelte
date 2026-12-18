@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/env';
-	import { goto } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
 		Body,
@@ -27,6 +27,7 @@
 	import { saveStatus } from '$lib/database/save-status.svelte';
 	import { pageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { isPublicView } from '$lib/profile/public-view';
+	import { preloader } from '$lib/preload/preloader.svelte';
 	import { parseProfileHandle } from '$lib/profile/profile-handle';
 	import { isHostedService, type HostedSource } from '$lib/viewer/hosted-source';
 	import { isViewerPath } from '$lib/viewer/viewer-paths';
@@ -44,6 +45,13 @@
 		// Without a database, a page that needs one shows the welcome in its place (below).
 		await ensureDatabaseLoaded();
 		if (databaseStore.hasDatabase) void requestPersistentStorage();
+	});
+
+	// Profiles open without a connection once any page has: those of a database, or the one being
+	// viewed.
+	afterNavigate(async () => {
+		await ensureDatabaseLoaded();
+		if (databaseStore.hasDatabase || isViewerPath(page.url.pathname)) preloader.warmProfiles();
 	});
 
 	function handleThemeChange(newTheme: 'light' | 'dark') {
