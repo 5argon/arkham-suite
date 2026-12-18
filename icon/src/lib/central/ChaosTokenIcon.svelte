@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ChaosToken } from "@5argon/arkham-kohaku";
   import type { Component } from "svelte";
+  import { chaosTokenIcons, sealedOutlineIcons } from "./icon-loaders.js";
 
   interface Prop {
     chaosToken: ChaosToken;
@@ -158,189 +159,6 @@
     }
   }
 
-  function getFillComponent(token: ChaosToken) {
-    switch (token) {
-      // Number tokens use the SYMBOL fill shape.
-      case ChaosToken.TokenP1:
-      case ChaosToken.Token0:
-      case ChaosToken.TokenM1:
-      case ChaosToken.TokenM2:
-      case ChaosToken.TokenM3:
-      case ChaosToken.TokenM4:
-      case ChaosToken.TokenM5:
-      case ChaosToken.TokenM6:
-      case ChaosToken.TokenM7:
-      case ChaosToken.TokenM8:
-        return import("../individual/svelte/TokenSymbolFill.svelte");
-
-      // Frost is the only token that uses the NUMBER fill shape (token_number_fill).
-      case ChaosToken.TokenFrost:
-        return import("../individual/svelte/TokenNumberFill.svelte");
-
-      // Symbol tokens use specific fill components
-      case ChaosToken.TokenSkull:
-        return import("../individual/svelte/TokenSymbolFill.svelte");
-      case ChaosToken.TokenCultist:
-        return import("../individual/svelte/TokenCultistFill.svelte");
-      case ChaosToken.TokenTablet:
-        return import("../individual/svelte/TokenTabletFill.svelte");
-      case ChaosToken.TokenElderThing:
-        return import("../individual/svelte/TokenElderThingFill.svelte");
-      // Auto-fail has NO fill layer (only overlay + highlight).
-      case ChaosToken.TokenAutofail:
-        return null;
-      case ChaosToken.TokenElderSign:
-        return import("../individual/svelte/TokenElderSignFill.svelte");
-      case ChaosToken.TokenBless:
-        return import("../individual/svelte/TokenBlessFill.svelte");
-      case ChaosToken.TokenCurse:
-        return import("../individual/svelte/TokenCurseFill.svelte");
-      case ChaosToken.TokenBlood:
-        return import("../individual/svelte/TokenBloodFill.svelte");
-      default:
-        const _exhaustive: never = token;
-        throw new Error(`Unhandled chaos token: ${_exhaustive}`);
-    }
-  }
-
-  function getOverlayComponent(token: ChaosToken) {
-    switch (token) {
-      // Number tokens use TokenNumberOverlay
-      case ChaosToken.TokenP1:
-      case ChaosToken.Token0:
-      case ChaosToken.TokenM1:
-      case ChaosToken.TokenM2:
-      case ChaosToken.TokenM3:
-      case ChaosToken.TokenM4:
-      case ChaosToken.TokenM5:
-      case ChaosToken.TokenM6:
-      case ChaosToken.TokenM7:
-      case ChaosToken.TokenM8:
-        return import("../individual/svelte/TokenNumberOverlay.svelte");
-
-      // Symbol tokens use specific overlay components
-      case ChaosToken.TokenSkull:
-        return import("../individual/svelte/TokenSkullOverlay.svelte");
-      case ChaosToken.TokenCultist:
-        return import("../individual/svelte/TokenCultistOverlay.svelte");
-      case ChaosToken.TokenTablet:
-        return import("../individual/svelte/TokenTabletOverlay.svelte");
-      case ChaosToken.TokenElderThing:
-        return import("../individual/svelte/TokenElderThingOverlay.svelte");
-      case ChaosToken.TokenAutofail:
-        return import("../individual/svelte/TokenAutoFailOverlay.svelte");
-      case ChaosToken.TokenElderSign:
-        return import("../individual/svelte/TokenElderSignOverlay.svelte");
-      case ChaosToken.TokenBless:
-        return import("../individual/svelte/TokenBlessOverlay.svelte");
-      case ChaosToken.TokenCurse:
-        return import("../individual/svelte/TokenCurseOverlay.svelte");
-      case ChaosToken.TokenFrost:
-        return import("../individual/svelte/TokenFrostOverlay.svelte");
-      case ChaosToken.TokenBlood:
-        return import("../individual/svelte/TokenBloodOverlay.svelte");
-      default:
-        const _exhaustive: never = token;
-        throw new Error(`Unhandled chaos token: ${_exhaustive}`);
-    }
-  }
-
-  function getHighlightComponent(token: ChaosToken) {
-    switch (token) {
-      case ChaosToken.TokenP1:
-        return import("../individual/svelte/Token1Highlight.svelte");
-      case ChaosToken.Token0:
-        return import("../individual/svelte/Token0Highlight.svelte");
-      case ChaosToken.TokenM1:
-        return import("../individual/svelte/TokenMinus1Highlight.svelte");
-      case ChaosToken.TokenM2:
-        return import("../individual/svelte/TokenMinus2Highlight.svelte");
-      case ChaosToken.TokenM3:
-        return import("../individual/svelte/TokenMinus3Highlight.svelte");
-      case ChaosToken.TokenM4:
-        return import("../individual/svelte/TokenMinus4Highlight.svelte");
-      case ChaosToken.TokenM5:
-        return import("../individual/svelte/TokenMinus5Highlight.svelte");
-      case ChaosToken.TokenM6:
-        return import("../individual/svelte/TokenMinus6Highlight.svelte");
-      case ChaosToken.TokenM7:
-        return import("../individual/svelte/TokenMinus7Highlight.svelte");
-      case ChaosToken.TokenM8:
-        return import("../individual/svelte/TokenMinus8Highlight.svelte");
-      case ChaosToken.TokenSkull:
-        return import("../individual/svelte/TokenSkullHighlight.svelte");
-      case ChaosToken.TokenCultist:
-        return import("../individual/svelte/TokenCultistHighlight.svelte");
-      case ChaosToken.TokenTablet:
-        return import("../individual/svelte/TokenTabletHighlight.svelte");
-      case ChaosToken.TokenElderThing:
-        return import("../individual/svelte/TokenElderThingHighlight.svelte");
-      case ChaosToken.TokenAutofail:
-        return import("../individual/svelte/TokenAutoFailHighlight.svelte");
-      case ChaosToken.TokenElderSign:
-        return import("../individual/svelte/TokenElderSignHighlight.svelte");
-      case ChaosToken.TokenFrost:
-        return import("../individual/svelte/TokenFrostHighlight.svelte");
-      case ChaosToken.TokenBlood:
-        return import("../individual/svelte/TokenBloodHighlight.svelte");
-      // Bless and Curse have NO highlight layer (only fill + overlay).
-      case ChaosToken.TokenBless:
-      case ChaosToken.TokenCurse:
-        return null;
-      default:
-        const _exhaustive: never = token;
-        throw new Error(`Unhandled chaos token: ${_exhaustive}`);
-    }
-  }
-
-  function getSealedComponent(token: ChaosToken) {
-    switch (token) {
-      case ChaosToken.TokenP1:
-        return import("../individual/svelte/Token1Sealed.svelte");
-      case ChaosToken.Token0:
-        return import("../individual/svelte/Token0Sealed.svelte");
-      case ChaosToken.TokenM1:
-        return import("../individual/svelte/TokenMinus1Sealed.svelte");
-      case ChaosToken.TokenM2:
-        return import("../individual/svelte/TokenMinus2Sealed.svelte");
-      case ChaosToken.TokenM3:
-        return import("../individual/svelte/TokenMinus3Sealed.svelte");
-      case ChaosToken.TokenM4:
-        return import("../individual/svelte/TokenMinus4Sealed.svelte");
-      case ChaosToken.TokenM5:
-        return import("../individual/svelte/TokenMinus5Sealed.svelte");
-      case ChaosToken.TokenM6:
-        return import("../individual/svelte/TokenMinus6Sealed.svelte");
-      case ChaosToken.TokenM7:
-        return import("../individual/svelte/TokenMinus7Sealed.svelte");
-      case ChaosToken.TokenM8:
-        return import("../individual/svelte/TokenMinus8Sealed.svelte");
-      case ChaosToken.TokenSkull:
-        return import("../individual/svelte/TokenSkullSealed.svelte");
-      case ChaosToken.TokenCultist:
-        return import("../individual/svelte/TokenCultistSealed.svelte");
-      case ChaosToken.TokenTablet:
-        return import("../individual/svelte/TokenTabletSealed.svelte");
-      case ChaosToken.TokenElderThing:
-        return import("../individual/svelte/TokenElderThingSealed.svelte");
-      case ChaosToken.TokenAutofail:
-        return import("../individual/svelte/TokenAutoFailSealed.svelte");
-      case ChaosToken.TokenElderSign:
-        return import("../individual/svelte/TokenElderSignSealed.svelte");
-      case ChaosToken.TokenFrost:
-        return import("../individual/svelte/TokenFrostSealed.svelte");
-      case ChaosToken.TokenBlood:
-        return import("../individual/svelte/TokenBloodSealed.svelte");
-      case ChaosToken.TokenBless:
-        return import("../individual/svelte/TokenBlessSealed.svelte");
-      case ChaosToken.TokenCurse:
-        return import("../individual/svelte/TokenCurseSealed.svelte");
-      default:
-        const _exhaustive: never = token;
-        throw new Error(`Unhandled chaos token: ${_exhaustive}`);
-    }
-  }
-
   // Each token assembles a different set of layers, in a token-specific paint order.
   // We build an ordered list (bottom -> top) so missing layers are simply absent and
   // unusual orderings (e.g. Elder Sign paints its fill ON TOP of the overlay) are data.
@@ -351,9 +169,10 @@
   };
 
   const layers = $derived.by((): Layer[] => {
-    const fill = getFillComponent(chaosToken);
-    const overlay = getOverlayComponent(chaosToken);
-    const highlight = getHighlightComponent(chaosToken);
+    const icons = chaosTokenIcons[chaosToken];
+    const fill = icons.fill?.();
+    const overlay = icons.overlay();
+    const highlight = icons.highlight?.();
     const colors = getColors(chaosToken);
 
     // Elder Sign is the exception: its symbol fill paints above the overlay.
@@ -363,16 +182,18 @@
     const fillLayer: Layer | null = fill
       ? { kind: "fill", component: fill, color: colors.fill }
       : null;
-    const overlayLayer: Layer | null = overlay
-      ? { kind: "overlay", component: overlay, color: colors.overlay }
-      : null;
+    const overlayLayer: Layer = {
+      kind: "overlay",
+      component: overlay,
+      color: colors.overlay,
+    };
 
     if (fillAboveOverlay) {
-      if (overlayLayer) result.push(overlayLayer);
+      result.push(overlayLayer);
       if (fillLayer) result.push(fillLayer);
     } else {
       if (fillLayer) result.push(fillLayer);
-      if (overlayLayer) result.push(overlayLayer);
+      result.push(overlayLayer);
     }
     if (highlight) {
       result.push({
@@ -425,14 +246,10 @@
   const sealedColor = $derived(border ? D20 : getColors(chaosToken).sealed);
 
   const sealedOutlineComponent = $derived(
-    sealed
-      ? border
-        ? import("../individual/svelte/TokenSealedOutlineNoBorder.svelte")
-        : import("../individual/svelte/TokenSealedOutline.svelte")
-      : null,
+    sealed ? sealedOutlineIcons[border ? "noBorder" : "border"]() : null,
   );
   const sealedComponent = $derived(
-    sealed ? getSealedComponent(chaosToken) : null,
+    sealed ? chaosTokenIcons[chaosToken].sealed() : null,
   );
 
   // Build the inline style for a layer, honoring the noColor escape hatch.
