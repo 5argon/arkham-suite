@@ -3,39 +3,31 @@ title: 'Viewing and Sharing Your Profile'
 order: 3
 ---
 
-## Viewing is compiling
+## Compiling and viewing the profile
 
-Choose **Profile > View** in the menu bar, then press **Compile and View** beside a player or play group. What you
-see is their profile, compiled as it would be into an `.ahlifepro` and shown to you. No file is made, and
-nothing leaves this browser. If [Compile Settings](/guides/compile-settings#names-and-dates-stripping) strip names and dates
-only when compiling to a file, the view still shows them.
+Choose **Profile > View** in the menu bar, or **View Profile** on the home page.
 
-Each time you view a profile, arkham.life checks whether anything in the database changed since it last
-compiled it. If something did, it compiles the changed parts again first, so the profile always matches your database.
-It also does this in the background after each change, so little is usually left to do. Either way, a short
-wait shows before the profile opens.
+Press **Compile and View** beside a player or play group. I use this wording instead of just "view" so it's clear what it is really doing.
 
 ![Viewing a profile compiles the database as it would for an .ahlifepro and shows it, all in the browser, with no file made](./diagrams/viewing-is-compiling.svg)
 
-## Sharing it with a friend
+And by extension, you now know you can also **Compile to File**. This saves the compiled profile `.ahlifepro` to your device. You can then view that file using the site's viewer.
 
-To show your profile to a friend, compile it into a real `.ahlifepro` file with **Profile > Compile to File**
-(see [Compile to File](/guides/profiles/compile)). You can send them the file in a chat app, such as
-Discord or Messenger. They open it with **Open .ahlifepro...** on
-[View Shared Profile](/guides/profiles/external) and see the same profile, without a database of their
-own.
+If that's all you want to do, **Compile and View** would be faster and won't create any file on your device. But saving a compiled `.ahlifepro` is of course useful for sharing so others can view it, or for other purposes such as keeping multiple snapshots of your past profiles.
 
-You can also put the file on Google Drive or Dropbox. On its own, that is no different from sending it
-in a chat: your friend would still download the file and open it. The difference is that View Shared
-Profile turns the Google Drive or Dropbox link into an arkham.life share link. Whoever opens the share
-link sees your profile at once, without getting the file. You can share it anywhere.
+Your profile is organized in several sections. You should be able to see the "Player Cards" and "Investigators" sections that are now filled up based on your imported decks.
 
-To update your profile later, replace the file behind the same Google Drive or Dropbox link. The same
-share link then shows the newer profile.
+Later when you archive campaigns, two more main sections, "Campaigns" and "Standalones", become relevant and complete the story of your profile.
 
-![Send the .ahlifepro in a chat app and your friend opens it on arkham.life. Or upload it to Google Drive or Dropbox and create a share link: it opens the profile on arkham.life at once, for anyone](./diagrams/sharing-a-profile.svg)
+## Sharing the compiled profile
+
+Compile it into an `.ahlifepro` file with **Profile > Compile to File** (see [Compile to File](/guides/profiles/compile)). You can share the file as normal in a chat app such as Discord or Messenger. Others can open it with **Open .ahlifepro...** on
+[View Shared Profile](/guides/profiles/external) and see the same profile.
+
+You can upload the `.ahlifepro` to Google Drive or Dropbox and share the download link with others. That's not really different from sending the file in a chat app, but there's a special tool on this site that can turn the download link of either storage provider into a special **Share Link** that both downloads the `.ahlifepro` from the original link and immediately shows it. This has the added benefit of the owner being able to hot-replace the uploaded file in a way that retains the same link. A viewer who saved the previous link will be able to download the updated profile on their next visit.
+
+![](./diagrams/sharing-a-profile.svg)
 
 ## Next: record your campaigns
 
-Your profile now has your decks and cards. [Recording Campaigns](/guides/getting-started/campaigns)
-shows how to add the campaigns you played.
+The missing Campaigns and Standalones sections in your profile can be populated by [Recording Campaigns](/guides/getting-started/campaigns).

@@ -19,7 +19,7 @@ Unlike Photoshop, if you close the browser and open it later, your work is someh
 
   ![Save writes the in-browser database to an .ahlifedb file on your device, and Load reads it back](./diagrams/save-and-open.svg)
 
-When you are finished with your work in Photoshop, you render or export it into a `.png` and share the image for viewing. Here, we record campaigns and decks into the database (`.ahlifedb`) and hope to create a good-looking profile page with computed numbers and fun stats. I call this "compiling" the profile, and what you get is an `.ahlifepro` file. Inside this file, the individual campaigns and decks that made up the profile might no longer be there. Instead it is filled with interesting numbers computed from them. Unlike a `.png`, you can't just double-click it to view the compiled profile. It needs this arkham.life site to view it as well.
+When you are finished with your work in Photoshop, you render or export it into a `.png` and share the image for viewing. Here, we record campaigns and decks into the database (`.ahlifedb`) and hope to create a good-looking profile page with computed numbers and fun stats. I call this "compiling" the profile, and what you get is an `.ahlifepro` file. Inside this file, the individual campaigns and decks that made up the profile might no longer be there. (A deck still remembers which cards it used, but it's no longer a decklist you can load back.) Instead it is filled with interesting numbers computed from them. Unlike a `.png`, you can't just double-click it to view the compiled profile. It needs this arkham.life site to view it as well.
 
   ![Compile turns the database into an .ahlifepro file, Share sends it, and Open shows the profile page on arkham.life](./diagrams/compile-and-share.svg)
 
@@ -36,7 +36,7 @@ Whatever your playstyle, I want arkham.life to let you record as few or as many 
 
 No matter how you kept your past plays, you first need a database to store the campaigns and decks.
 
-Recording campaigns properly can be tedious. The fastest way to see a lot of data instantly, then, is importing **just the decks that have been used in campaigns before** from [arkham.build](https://arkham.build)'s mass export feature. It can be connected to [arkhamdb.com](https://arkhamdb.com) if you used that before too. You will get every deck you ever created, which you can then filter down to the ones really used in a campaign that you want to count towards your profile. (Not just theorycrafted decks which was never played.)
+Recording campaigns properly can be tedious. The fastest way to see a lot of data instantly, then, is importing **just the decks that have been used in campaigns before** from [arkham.build](https://arkham.build)'s mass export feature. It can be connected to [arkhamdb.com](https://arkhamdb.com) if you used that before too. You will get every deck you ever created, which you can then filter down to the ones really used in a campaign that you want to count towards your profile. (Not the theorycrafted decks which were never played.)
 
-- **[Setup](/guides/getting-started/setup)**
-- **[Importing decks from arkham.build](/guides/getting-started/arkham-build)**
+- **[Database & Players](/guides/getting-started/setup)**
+- **[Importing Decks from arkham.build](/guides/getting-started/arkham-build)**
