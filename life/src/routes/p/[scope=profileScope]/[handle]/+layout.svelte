@@ -265,7 +265,7 @@
 		{#snippet footer()}
 			<div class="flex flex-wrap justify-end gap-2">
 				<Button label={m.framework_spoiler_leave()} onClick={list.href} />
-				{#if payload?.settings.showPlayerCards}
+				{#if payload?.settings.showPlayerCards || payload?.settings.showInvestigators}
 					<Button label={m.framework_spoiler_hide()} onClick={() => hideCampaignsAt(base)} />
 				{/if}
 				<Button

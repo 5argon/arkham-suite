@@ -159,7 +159,7 @@ export function homeNav(
 			}
 		},
 		{
-			needs: 'playerCards',
+			needs: 'investigators',
 			link: {
 				label: m.home_nav_investigators_label(),
 				href: `${base}/investigators`

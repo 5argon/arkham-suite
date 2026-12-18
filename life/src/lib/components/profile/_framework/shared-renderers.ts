@@ -1264,7 +1264,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			filter: null,
 			careers: c.payload.standaloneModeInvestigatorCareers
 		})),
-		skip: (c) => !c.payload.settings.showPlayerCards
+		skip: (c) => !c.payload.settings.showInvestigators
 	},
 	standaloneModePlayerCardUsage: {
 		...widget(PlayerCardUsageView, (c) => ({

@@ -52,6 +52,7 @@
 		everything: [m.framework_everything_hidden, m.framework_everything_hidden_visitor],
 		standalones: [m.framework_standalones_untracked, m.framework_standalones_untracked_visitor],
 		playerCards: [m.framework_player_cards_hidden, m.framework_player_cards_hidden_visitor],
+		investigators: [m.framework_investigators_hidden, m.framework_investigators_hidden_visitor],
 		campaigns: [m.framework_campaigns_hidden, m.framework_campaigns_hidden_visitor]
 	} as const;
 	/** Why the page is hidden and what shows it, or null while it shows. */
@@ -66,14 +67,18 @@
 		// This build shows player cards always and has no campaigns yet: no setting turns them on.
 		if (playerCardsOnly) return { text: m.framework_campaigns_coming_soon() };
 		const missing =
-			needs === 'either'
+			needs === 'any'
 				? 'everything'
 				: (needs === 'standalones' || needs === 'standaloneMode') &&
 					  (settings.showCampaigns || ctx.campaignsHiddenByViewer)
 					? 'standalones'
-					: !settings.showPlayerCards && (needs === 'playerCards' || needs === 'both')
+					: !settings.showPlayerCards &&
+						  (needs === 'playerCards' || needs === 'campaignsAndPlayerCards')
 						? 'playerCards'
-						: 'campaigns';
+						: !settings.showInvestigators &&
+							  (needs === 'investigators' || needs === 'campaignsAndInvestigators')
+							? 'investigators'
+							: 'campaigns';
 		const [owner, visitor] = MISSING[missing];
 		return readOnly
 			? { text: visitor() }

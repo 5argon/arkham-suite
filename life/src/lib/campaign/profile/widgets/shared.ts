@@ -1119,7 +1119,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'deadlyWeaknesses',
 		'doomed-and-offer-you-cannot-refuse',
 		m.widget_deadly_weaknesses,
-		'both',
+		'campaignsAndPlayerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
 		wide
@@ -1788,7 +1788,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorCareer',
 		'investigator-career',
 		m.widget_investigator_career,
-		'playerCards',
+		'investigators',
 		[...INVESTIGATOR_PAGES, 'home'],
 		'investigatorsHome',
 		{
@@ -1800,7 +1800,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorUsage',
 		'investigator-usage',
 		m.widget_investigator_usage,
-		'playerCards',
+		'investigators',
 		['home', ...INVESTIGATOR_PAGES],
 		'investigatorsHome',
 		{
@@ -1812,7 +1812,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorDeathInsanity',
 		'death-and-insanity',
 		m.widget_investigator_death_insanity,
-		'both',
+		'campaignsAndInvestigators',
 		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
 		'investigatorsHome'
 	),
@@ -1820,7 +1820,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorTrauma',
 		'trauma',
 		m.widget_investigator_trauma,
-		'both',
+		'campaignsAndInvestigators',
 		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
 		'investigatorsHome'
 	),
@@ -1828,7 +1828,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorEpicCampaignMode',
 		'epic-campaign-mode',
 		m.widget_investigator_epic_campaign_mode,
-		'both',
+		'campaignsAndInvestigators',
 		['investigatorDetail'],
 		'investigatorDetail',
 		wide
@@ -1872,7 +1872,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorVersions',
 		'versions-played',
 		m.widget_investigator_versions,
-		'playerCards',
+		'investigators',
 		['investigatorDetail'],
 		'investigatorDetail'
 	),
@@ -1880,7 +1880,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorHeader',
 		'investigator',
 		m.widget_investigator_header,
-		'playerCards',
+		'investigators',
 		['investigatorDetail'],
 		'investigatorDetail',
 		wide
@@ -1889,7 +1889,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorDecks',
 		'decks-played',
 		m.widget_investigator_decks,
-		'playerCards',
+		'investigators',
 		['investigatorDetail'],
 		'investigatorDetail',
 		wide

@@ -6,11 +6,13 @@ import { Product } from '@5argon/arkham-kohaku';
 import { chapterOf } from '$lib/campaign/decks/product-groups';
 import type { DateDetail, Difficulty, ProfileSettings } from './profile-settings';
 
-export type ProfileShows = 'cards' | 'campaigns' | 'both';
 export type TrackedChapters = 'one' | 'two' | 'both';
 
 export interface NewDatabaseAnswers {
-	shows: ProfileShows;
+	/** The Main Profile Sections it shows, at least one. */
+	showCampaigns: boolean;
+	showPlayerCards: boolean;
+	showInvestigators: boolean;
 	/** Shown in the compiled profile (not stripped). */
 	campaignNames: boolean;
 	deckNames: boolean;
@@ -32,7 +34,9 @@ export interface NewDatabaseAnswers {
 }
 
 export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
-	shows: 'both',
+	showCampaigns: true,
+	showPlayerCards: true,
+	showInvestigators: true,
 	campaignNames: true,
 	deckNames: true,
 	dates: 'day',
@@ -49,33 +53,40 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 export type NewDatabaseStep =
 	'spoilers' | 'shows' | 'privacy' | 'products' | 'coverage' | 'standalones' | 'difficulty';
 
+/** Whether the answers show any Main Profile Section, which the wizard needs to go on. */
+export function showsAnySection(a: NewDatabaseAnswers): boolean {
+	return a.showCampaigns || a.showPlayerCards || a.showInvestigators;
+}
+
 /** What the Coverage Settings step asks, given what the profile shows: Return-to campaigns with the
- *  campaigns, and which chapter's player cards each chapter's investigators count with the cards. */
+ *  campaigns, and which chapter's player cards each chapter's investigators count with both the
+ *  player cards and the investigators, as those widgets sit on an investigator's page. */
 export function coverageQuestions(a: NewDatabaseAnswers): {
 	returnTo: boolean;
 	chapterCards: boolean;
 } {
 	return {
-		returnTo: a.shows !== 'cards',
-		chapterCards: a.shows !== 'campaigns'
+		returnTo: a.showCampaigns,
+		chapterCards: a.showPlayerCards && a.showInvestigators
 	};
 }
 
 /** The steps the answers so far lead through, in order. The spoiler warning comes first whatever
  *  the profile shows: the campaign archive shows every log entry and ending a campaign can have.
  *  The tracked difficulty levels follow it, asked before what the profile shows. Coverage Settings
- *  always has something to ask, whatever products are tracked. A player-cards-only build asks the
- *  same: a database made there is the one its owner keeps once campaigns open. */
+ *  comes only when it has something to ask for the sections shown, whatever products are tracked.
+ *  A player-cards-only build asks the same: a database made there is the one its owner keeps once
+ *  campaigns open. */
 export function newDatabaseSteps(a: NewDatabaseAnswers): NewDatabaseStep[] {
-	const campaigns = a.shows !== 'cards';
+	const q = coverageQuestions(a);
 	return [
 		'spoilers',
 		'difficulty',
 		'shows',
 		'privacy',
 		'products',
-		'coverage',
-		...(campaigns ? (['standalones'] as const) : [])
+		...(q.returnTo || q.chapterCards ? (['coverage'] as const) : []),
+		...(a.showCampaigns ? (['standalones'] as const) : [])
 	];
 }
 
@@ -87,8 +98,9 @@ function chapterProducts(chapter: 1 | 2): Product[] {
 /** The profile settings a new database starts with. */
 export function newDatabaseSettings(a: NewDatabaseAnswers): Partial<ProfileSettings> {
 	return {
-		showCampaigns: a.shows !== 'cards',
-		showPlayerCards: a.shows !== 'campaigns',
+		showCampaigns: a.showCampaigns,
+		showPlayerCards: a.showPlayerCards,
+		showInvestigators: a.showInvestigators,
 		stripCampaignNames: !a.campaignNames,
 		stripDeckNames: !a.deckNames,
 		dateDetail: a.dates,

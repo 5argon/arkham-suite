@@ -48,6 +48,6 @@ Someone else's profile shows what its owner compiled. It can't be recompiled her
 
 A profile's campaign pages show campaign logs and endings. They can spoil campaigns you haven't played. A profile with campaigns asks before showing any of its pages, until you press **Show Campaigns** once in this browser. The warning offers **Leave**, **Hide Campaigns** and **Show Campaigns**. The profiles of your own players ask too.
 
-Press **Hide Campaigns** to see every profile as if it was compiled without campaigns. It is offered only on a profile that shows Player Cards and Investigators, and those pages still show. **Campaigns hidden** stays in the title bar on those profiles, and **Show** beside it brings the campaigns back. To hide them again later, choose **Hide All Campaign Profiles** in the **Profile** menu. It is there while a profile page that shows campaigns is open.
+Press **Hide Campaigns** to see every profile as if it was compiled without campaigns. It is offered only on a profile that shows Player Cards or Investigators, and those pages still show. **Campaigns hidden** stays in the title bar on those profiles, and **Show** beside it brings the campaigns back. To hide them again later, choose **Hide All Campaign Profiles** in the **Profile** menu. It is there while a profile page that shows campaigns is open.
 
 A profile compiled without campaigns never asks.

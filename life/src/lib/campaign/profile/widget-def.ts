@@ -46,7 +46,7 @@ export interface WidgetDef {
 	nonLog?: 'full' | 'partial';
 	/** What it is read from; the profile's settings hide it when that is hidden. A widget of the
 	 *  deck pages that also shows a few things from campaign records (wins, endings) needs
-	 *  `playerCards`, and its view takes a `campaigns` prop to drop them. */
+	 *  `playerCards` or `investigators`, and its view takes a `campaigns` prop to drop them. */
 	needs: Needs;
 	config?: WidgetConfigOption[];
 }
@@ -170,7 +170,7 @@ export function investigatorWidgets(
 			panes: ['investigatorDetail'],
 			primaryPane: 'investigatorDetail',
 			investigators,
-			// An investigator's page is its decks.
+			// They read the cards in its decks. Its page itself needs the investigators.
 			needs: 'playerCards' as const
 		}))
 	};

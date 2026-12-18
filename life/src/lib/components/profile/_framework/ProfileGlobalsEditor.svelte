@@ -207,6 +207,7 @@
 	let logOnly = $state(untrack(() => initialSettings.logOnly));
 	let showCampaigns = $state(untrack(() => initialSettings.showCampaigns));
 	let showPlayerCards = $state(untrack(() => initialSettings.showPlayerCards));
+	let showInvestigators = $state(untrack(() => initialSettings.showInvestigators));
 	let showCountedDecks = $state(untrack(() => initialSettings.showCountedDecks));
 	let showCountedPlays = $state(untrack(() => initialSettings.showCountedPlays));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames));
@@ -267,7 +268,9 @@
 	const onOff = (on: boolean) => (on ? 'on' : 'off');
 	const BOTH = [false, true];
 
-	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
+	const SHOWS_SHOTS = BOTH.flatMap((c) =>
+		BOTH.flatMap((p) => BOTH.map((i) => shot(`shows-c${bit(c)}p${bit(p)}i${bit(i)}`)))
+	);
 	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-decks-${onOff(on)}`));
 	const COUNTED_PLAYS_SHOTS = BOTH.map((on) => shot(`counted-plays-${onOff(on)}`));
 	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
@@ -448,6 +451,7 @@
 			logOnly,
 			showCampaigns,
 			showPlayerCards,
+			showInvestigators,
 			showCountedDecks,
 			showCountedPlays,
 			checkboxes: {
@@ -482,7 +486,9 @@
 			<HelpParagraph>{m.settings_shows_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
-					src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
+					src={shot(
+						`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}i${bit(showInvestigators)}`
+					)}
 					variants={SHOWS_SHOTS}
 				/>
 			</SettingPreviews>
@@ -497,6 +503,12 @@
 					small
 					label={m.settings_shows_player_cards()}
 					bind:checked={showPlayerCards}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.settings_shows_investigators()}
+					bind:checked={showInvestigators}
 					onChange={changed}
 				/>
 			</div>

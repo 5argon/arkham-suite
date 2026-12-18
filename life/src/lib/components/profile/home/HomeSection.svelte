@@ -6,7 +6,7 @@
 	import { ProfilePane } from '$lib/components/profile/_primitives';
 </script>
 
-<ProfilePane title={m.home_page_title()} needs="either" nav={homeNav}>
+<ProfilePane title={m.home_page_title()} needs="any" nav={homeNav}>
 	{#snippet children(data)}
 		<ProfileWidgets rows={data.settings.pageLayouts.home} payload={data} soloSwitch />
 	{/snippet}

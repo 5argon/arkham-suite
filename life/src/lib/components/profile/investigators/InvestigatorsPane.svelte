@@ -27,7 +27,7 @@
 
 <ProfilePane
 	{title}
-	needs="playerCards"
+	needs="investigators"
 	{unknown}
 	nav={(_, base) => investigatorsNav(base, investigator)}
 	{children}

@@ -11,7 +11,7 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { SlotValue } from '$lib/campaign/log-sheet/types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 7;
+export const COMPILED_PROFILE_VERSION = 8;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 4;

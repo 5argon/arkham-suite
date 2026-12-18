@@ -21,10 +21,10 @@
 		coverageQuestions,
 		newDatabaseSettings,
 		newDatabaseSteps,
+		showsAnySection,
 		type NewDatabaseAnswers,
 		type NewDatabaseStep,
-		type TrackedChapters,
-		type ProfileShows
+		type TrackedChapters
 	} from '$lib/campaign/profile/new-database-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
@@ -63,11 +63,6 @@
 		difficulty: m.database_new_tracked_difficulty_level
 	};
 
-	const SHOWS: { value: ProfileShows; label: string }[] = [
-		{ value: 'cards', label: m.database_new_player_cards_and_investigators() },
-		{ value: 'campaigns', label: m.database_new_campaigns() },
-		{ value: 'both', label: m.database_new_shows_both() }
-	];
 	const TRACKED: { value: TrackedChapters; label: string }[] = [
 		{ value: 'one', label: m.database_new_products_one() },
 		{ value: 'two', label: m.database_new_products_two() },
@@ -95,8 +90,14 @@
 			: ALL_DIFFICULTIES.filter((x) => x === t || answers.tiers.includes(x));
 	}
 
-	/** The difficulty step needs at least one level ticked to move on. */
-	const canLeaveStep = $derived(step !== 'difficulty' || answers.tiers.length > 0);
+	/** The difficulty step needs at least one level ticked to move on, the sections step one section. */
+	const canLeaveStep = $derived(
+		step === 'difficulty'
+			? answers.tiers.length > 0
+			: step === 'shows'
+				? showsAnySection(answers)
+				: true
+	);
 	const canCreate = $derived(!busy && canLeaveStep);
 
 	function handleCreate() {
@@ -169,7 +170,23 @@
 					</div>
 				{:else if step === 'shows'}
 					{@render note(m.database_new_shows_help())}
-					<RadioButtons vertical label="" choices={SHOWS} bind:selectedValue={answers.shows} />
+					<div class="flex flex-col items-start gap-2">
+						<Checkbox
+							small
+							label={m.database_new_campaigns()}
+							bind:checked={answers.showCampaigns}
+						/>
+						<Checkbox
+							small
+							label={m.database_new_player_cards()}
+							bind:checked={answers.showPlayerCards}
+						/>
+						<Checkbox
+							small
+							label={m.database_new_investigators()}
+							bind:checked={answers.showInvestigators}
+						/>
+					</div>
 				{:else if step === 'privacy'}
 					{@render note(m.database_new_privacy_question())}
 					{@render note(m.database_new_names_description())}

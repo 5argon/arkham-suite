@@ -15,7 +15,7 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 ### Main Profile Sections
 
-**Campaigns and Standalones** and **Player Cards and Investigators** turn whole parts of the profile on or off. Turning off Campaigns and Standalones hides the campaign and standalone pages and widgets. Campaign-tied decks still count toward Player Cards and Investigators, and the compiled `.ahlifepro` still carries the campaign data. Turn off Player Cards and Investigators for a profile without decks. Both are on to start.
+**Campaigns and Standalones**, **Player Cards** and **Investigators** turn whole parts of the profile on or off. Turning off Campaigns and Standalones hides the campaign and standalone pages and widgets. Campaign-tied decks still count toward Player Cards and Investigators, and the compiled `.ahlifepro` still carries the campaign data. Player Cards also covers the card widgets on an investigator's page. If you record investigator-only decks, turn it off and keep Investigators. Turn both off for a profile without decks. All three are on to start.
 
 ![A play group's profile with Campaigns and Standalones on shows the Player Cards, Investigators, Campaigns and Standalones pages. With it off it shows only Player Cards and Investigators](./shows.webp)
 

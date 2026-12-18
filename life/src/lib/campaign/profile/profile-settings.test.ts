@@ -325,11 +325,22 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 });
 
 describe('what the profile shows', () => {
-	it('shows the campaigns and the player cards by default', () => {
+	it('shows the campaigns, the player cards and the investigators by default', () => {
 		expect(resolveProfileSettings(null)).toMatchObject({
 			showPlayerCards: true,
+			showInvestigators: true,
 			showCampaigns: true
 		});
+	});
+
+	it('keeps the investigators with the player cards in settings saved without them', () => {
+		expect(resolveProfileSettings({ showPlayerCards: false } as never).showInvestigators).toBe(
+			false
+		);
+		expect(resolveProfileSettings({ showPlayerCards: true } as never).showInvestigators).toBe(true);
+		expect(
+			resolveProfileSettings({ showPlayerCards: false, showInvestigators: true } as never)
+		).toMatchObject({ showPlayerCards: false, showInvestigators: true });
 	});
 
 	it('shows a page or widget only while what it needs shows', () => {
@@ -337,45 +348,70 @@ describe('what the profile shows', () => {
 			hideCampaigns: boolean,
 			hidePlayerCards: boolean,
 			showStandalones = true,
-			separateStandaloneMode = false
+			separateStandaloneMode = false,
+			hideInvestigators = hidePlayerCards
 		) => ({
 			showCampaigns: !hideCampaigns,
 			showPlayerCards: !hidePlayerCards,
+			showInvestigators: !hideInvestigators,
 			showStandalones,
 			separateStandaloneMode
 		});
-		const needs = ['campaigns', 'standalones', 'playerCards', 'both', 'either'] as const;
-		const row = (hc: boolean, hp: boolean, ts = true) =>
-			needs.map((n) => shows(n, set(hc, hp, ts)));
-		expect(row(false, false)).toEqual([true, true, true, true, true]);
-		expect(row(true, false)).toEqual([false, false, true, false, true]);
-		expect(row(false, true)).toEqual([true, true, false, false, true]);
-		expect(row(true, true)).toEqual([false, false, false, false, false]);
-		expect(row(false, false, false)).toEqual([true, false, true, true, true]);
+		const needs = [
+			'campaigns',
+			'standalones',
+			'playerCards',
+			'campaignsAndPlayerCards',
+			'investigators',
+			'campaignsAndInvestigators',
+			'any'
+		] as const;
+		const row = (hc: boolean, hp: boolean, ts = true, hi = hp) =>
+			needs.map((n) => shows(n, set(hc, hp, ts, false, hi)));
+		expect(row(false, false)).toEqual([true, true, true, true, true, true, true]);
+		expect(row(true, false)).toEqual([false, false, true, false, true, false, true]);
+		expect(row(false, true)).toEqual([true, true, false, false, false, false, true]);
+		expect(row(true, true)).toEqual([false, false, false, false, false, false, false]);
+		expect(row(false, false, false)).toEqual([true, false, true, true, true, true, true]);
+		// The player cards off, the investigators on: investigator-only decks.
+		expect(row(false, true, true, false)).toEqual([true, true, false, false, true, true, true]);
+		expect(row(true, true, true, false)).toEqual([false, false, false, false, true, false, true]);
+		expect(row(false, false, true, true)).toEqual([true, true, true, true, false, false, true]);
 		expect(isHiddenWidget('rewardsUnlocked', set(true, false))).toBe(true);
 		expect(isHiddenWidget('rewardsUnlocked', set(false, false, false))).toBe(false);
 		expect(isHiddenWidget('standaloneUsage', set(false, false, false))).toBe(true);
 		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
 		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
+		const investigatorsOnly = set(false, true, true, false, false);
+		for (const id of ['investigatorUsage', 'investigatorCareer', 'investigatorDecks'])
+			expect(isHiddenWidget(id, investigatorsOnly), id).toBe(false);
+		for (const id of ['playerCardUsage', 'investigatorFavoriteCards', 'deadlyWeaknesses'])
+			expect(isHiddenWidget(id, investigatorsOnly), id).toBe(true);
+		expect(isHiddenWidget('investigatorTrauma', investigatorsOnly)).toBe(false);
+		expect(isHiddenWidget('investigatorTrauma', set(true, true, true, false, false))).toBe(true);
 		// Standalone Mode plays apart show only when asked for, and only with the section.
 		expect(shows('standaloneMode', set(false, false))).toBe(false);
 		expect(shows('standaloneMode', set(false, false, true, true))).toBe(true);
 		expect(shows('standaloneMode', set(false, false, false, true))).toBe(false);
 	});
 
-	it("each widget's needs match its page: campaigns off the deck pages, player cards on them", () => {
+	it("each widget's needs match its page: campaigns off the deck pages, player cards or investigators on them", () => {
 		for (const w of WIDGET_CATALOGUE) {
 			const deck = DECK_PANES.some((p) => p === w.primaryPane);
+			const investigator = w.primaryPane.startsWith('investigator');
 			const standalone =
 				w.primaryPane === 'standaloneDetail' ||
 				w.primaryPane === 'standalonesHome' ||
 				w.id === 'standaloneUsage';
 			expect(
-				deck
-					? ['playerCards', 'both']
-					: standalone
-						? ['standalones', 'standaloneMode']
-						: ['campaigns'],
+				investigator
+					? // An investigator's page also shows the cards in its decks.
+						['investigators', 'campaignsAndInvestigators', 'playerCards']
+					: deck
+						? ['playerCards', 'campaignsAndPlayerCards']
+						: standalone
+							? ['standalones', 'standaloneMode']
+							: ['campaigns'],
 				w.id
 			).toContain(w.needs);
 		}

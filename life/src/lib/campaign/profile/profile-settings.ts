@@ -64,24 +64,37 @@ export const TABOO_VERSIONS: readonly TabooVersions[] = ['regular', 'taboo', 'bo
 
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 
-/** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
+/** What a widget or page is read from, for the settings that hide it: `campaigns` (campaign
  *  records), `standalones` (Standalone Mode plays, hidden with the campaigns or on their own),
  *  `standaloneMode` (Standalone Mode plays counted apart from side stories, only when asked for),
- *  `playerCards` (decks), or `both`, hidden when either is. A page can also need `either`, hidden
- *  only when both are. */
-export type Needs = 'campaigns' | 'standalones' | 'standaloneMode' | 'playerCards' | 'both';
-export type PageNeeds = Needs | 'either';
+ *  `playerCards` (the cards in decks), `investigators` (the investigators of decks), or
+ *  `campaignsAndPlayerCards` / `campaignsAndInvestigators`, hidden when either is. A page can also
+ *  need `any`, hidden only when all three Main Profile Sections are. */
+export type Needs =
+	| 'campaigns'
+	| 'standalones'
+	| 'standaloneMode'
+	| 'playerCards'
+	| 'investigators'
+	| 'campaignsAndPlayerCards'
+	| 'campaignsAndInvestigators';
+export type PageNeeds = Needs | 'any';
+
+/** The settings {@link shows} reads. */
+export type ShownSections = Pick<
+	ProfileSettings,
+	| 'showCampaigns'
+	| 'showPlayerCards'
+	| 'showInvestigators'
+	| 'showStandalones'
+	| 'separateStandaloneMode'
+>;
 
 /** Whether the profile's settings show what a widget or page needs. */
-export function shows(
-	needs: PageNeeds,
-	settings: Pick<
-		ProfileSettings,
-		'showCampaigns' | 'showPlayerCards' | 'showStandalones' | 'separateStandaloneMode'
-	>
-): boolean {
+export function shows(needs: PageNeeds, settings: ShownSections): boolean {
 	const campaigns = settings.showCampaigns;
 	const playerCards = settings.showPlayerCards;
+	const investigators = settings.showInvestigators;
 	switch (needs) {
 		case 'campaigns':
 			return campaigns;
@@ -91,10 +104,14 @@ export function shows(
 			return campaigns && settings.showStandalones && settings.separateStandaloneMode;
 		case 'playerCards':
 			return playerCards;
-		case 'both':
+		case 'investigators':
+			return investigators;
+		case 'campaignsAndPlayerCards':
 			return campaigns && playerCards;
-		case 'either':
-			return campaigns || playerCards;
+		case 'campaignsAndInvestigators':
+			return campaigns && investigators;
+		case 'any':
+			return campaigns || playerCards || investigators;
 	}
 }
 export const ALL_CAMPAIGN_GROUPS: readonly CampaignGroup[] = [
@@ -283,8 +300,12 @@ export interface ProfileSettings {
 	/** Show the campaigns: the Campaigns and Standalones pages, every widget read from campaign
 	 *  records, and the records on the Player Cards and Investigators pages. */
 	showCampaigns: boolean;
-	/** Show the Player Cards and Investigators pages and their widgets, which are read from decks. */
+	/** Show the Player Cards pages and every widget read from the cards in decks, those on an
+	 *  investigator's page included. */
 	showPlayerCards: boolean;
+	/** Show the Investigators pages and their widgets read from which investigators the decks are
+	 *  for. Off with the player cards on, an investigator's cards show only on the card pages. */
+	showInvestigators: boolean;
 	/** Let a count be clicked to list the decks behind it. */
 	showCountedDecks: boolean;
 	/** Let a count on a campaign or standalone widget be clicked to list the campaigns behind it. */
@@ -664,6 +685,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	campaignLogOnly: {},
 	showCampaigns: true,
 	showPlayerCards: true,
+	showInvestigators: true,
 	showCountedDecks: true,
 	showCountedPlays: true,
 	checkboxes: {
@@ -849,6 +871,9 @@ export function resolveProfileSettings(
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		showCampaigns: p.showCampaigns !== false,
 		showPlayerCards: p.showPlayerCards !== false,
+		// Settings saved without it keep the investigators with the player cards.
+		showInvestigators:
+			typeof p.showInvestigators === 'boolean' ? p.showInvestigators : p.showPlayerCards !== false,
 		showCountedDecks: p.showCountedDecks !== false,
 		showCountedPlays: p.showCountedPlays !== false,
 		checkboxes: {
@@ -932,12 +957,11 @@ export interface BuildFeatures {
 /**
  * What a profile page shows under this build's switches. A player-cards-only build hides the
  * campaigns, and log-only mode with them, which only means something for campaign logs; player
- * cards always show, being all it has. A build
- * without widget editing holds every page to its default layout, dropping what the layout editor
+ * cards and investigators always show, being all it has. A build without widget editing holds every page to its default layout, dropping what the layout editor
  * sets (per-campaign log-only, widget options).
  *
  * A viewer who hides campaigns (`spoiler-mode`) sees the profile as if it was compiled without them:
- * the player cards show only if the profile shows them.
+ * the player cards and investigators show only if the profile shows them.
  *
  * For showing only: the stored settings stay as they are, so a build's choice is never saved, and a
  * compiled `.ahlifepro` carries the owner's own settings for the build that opens it.
@@ -955,6 +979,7 @@ export function shownSettings(
 			...shown,
 			showCampaigns: false,
 			showPlayerCards: true,
+			showInvestigators: true,
 			logOnly: false,
 			campaignLogOnly: {}
 		};

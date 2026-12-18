@@ -17,6 +17,7 @@ function stored(): ProfileSettings {
 		logOnly: true,
 		campaignLogOnly: { tsk: true },
 		showPlayerCards: false,
+		showInvestigators: false,
 		pageLayouts: { ...freshDefaultPanes(), home: [full('playerCardUsage')] }
 	};
 }
@@ -34,6 +35,7 @@ describe('shownSettings', () => {
 		const shown = shownSettings(stored(), { playerCardsOnly: true, widgetEditing: true });
 		expect(shown.showCampaigns).toBe(false);
 		expect(shown.showPlayerCards).toBe(true);
+		expect(shown.showInvestigators).toBe(true);
 		expect(shown.logOnly).toBe(false);
 		expect(shown.campaignLogOnly).toEqual({});
 	});
@@ -49,6 +51,7 @@ describe('shownSettings', () => {
 		const shown = shownSettings(stored(), FULL, { hideCampaigns: true });
 		expect(shown.showCampaigns).toBe(false);
 		expect(shown.showPlayerCards).toBe(false);
+		expect(shown.showInvestigators).toBe(false);
 		expect(shown.logOnly).toBe(false);
 		expect(shown.campaignLogOnly).toEqual({});
 		const cards = shownSettings({ ...stored(), showPlayerCards: true }, FULL, {
@@ -81,7 +84,7 @@ describe('profile sections in a player-cards-only build', () => {
 	});
 
 	it('shows a full build the sections its settings allow', () => {
-		const settings = { ...stored(), showPlayerCards: true };
+		const settings = { ...stored(), showPlayerCards: true, showInvestigators: true };
 		const [group] = homeNav(payload(settings), '/p/private/X', false);
 		expect(group.links.map((l) => l.href)).toEqual([
 			'/p/private/X/cards',
@@ -89,5 +92,10 @@ describe('profile sections in a player-cards-only build', () => {
 			'/p/private/X/campaigns'
 		]);
 		expect(group.links.some((l) => l.comingSoon)).toBe(false);
+		// Investigators without the player cards, as for investigator-only decks.
+		const investigators = { ...stored(), showInvestigators: true };
+		expect(
+			homeNav(payload(investigators), '/p/private/X', false)[0].links.map((l) => l.href)
+		).toEqual(['/p/private/X/investigators', '/p/private/X/campaigns']);
 	});
 });

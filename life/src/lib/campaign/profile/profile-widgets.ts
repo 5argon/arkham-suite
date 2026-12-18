@@ -8,7 +8,7 @@ import {
 	shows,
 	type PaneId,
 	type ProfileRow,
-	type ProfileSettings,
+	type ShownSections,
 	type SharedPaneId
 } from './profile-settings';
 import {
@@ -82,13 +82,7 @@ export function isFullWidth(id: string): boolean {
 }
 
 /** Whether the profile's settings hide a widget wherever it is placed: what it needs is hidden. */
-export function isHiddenWidget(
-	id: string,
-	settings: Pick<
-		ProfileSettings,
-		'showCampaigns' | 'showPlayerCards' | 'showStandalones' | 'separateStandaloneMode'
-	>
-): boolean {
+export function isHiddenWidget(id: string, settings: ShownSections): boolean {
 	const def = WIDGET_BY_ID[id];
 	return !!def && !shows(def.needs, settings);
 }
