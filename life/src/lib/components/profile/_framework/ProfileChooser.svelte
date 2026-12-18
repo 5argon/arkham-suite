@@ -51,7 +51,7 @@
 	{#if list.length}
 		<section>
 			<SectionLabel variant="heading">{title}</SectionLabel>
-			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+			<div class="grid grid-cols-1 gap-3 {list.length > 1 ? 'sm:grid-cols-2' : ''}">
 				{#each list as p (p.subject.playerCode)}
 					{@render choice(p)}
 				{/each}

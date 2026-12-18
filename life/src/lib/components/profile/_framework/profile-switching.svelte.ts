@@ -4,9 +4,6 @@ import { tick } from 'svelte';
 import type { SwitchableProfile } from './profile-context';
 import { markPlace } from './widget-anchor';
 
-/** How many profiles fit as a button each. */
-export const PROFILE_BUTTONS = 3;
-
 /** A square button beside or in place of the switch, as high as it. */
 export const SWITCH_SQUARE =
 	'min-h-9 w-9 rounded-xl border border-primary-300 bg-white/70 hover:border-secondary-500 dark:border-primary-600 dark:bg-primary-950/40 dark:hover:border-secondary-400';

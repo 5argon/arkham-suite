@@ -18,7 +18,6 @@
 	import ProfileChooser from './ProfileChooser.svelte';
 	import ProfileSwitch from './ProfileSwitch.svelte';
 	import {
-		PROFILE_BUTTONS,
 		ProfileSwitching,
 		SWITCH_SQUARE,
 		SWITCH_SQUARE_COMPACT
@@ -87,8 +86,6 @@
 	/** The title of the chooser while it is open. */
 	let choosing = $state<string | null>(null);
 	const switching = new ProfileSwitching(() => bar);
-	/** The switch is a button per profile, which needs a line of its own on a phone. */
-	const wideSwitch = $derived(profiles.length > 0 && profiles.length <= PROFILE_BUTTONS);
 	/** Something sits beside the crumbs to switch with: the profiles, or the solo play view. */
 	const switches = $derived(profiles.length > 0 || !!solo);
 	/** The same page in the other view. */
@@ -136,12 +133,11 @@
 		? 'bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 rounded-b-xl border-t-transparent shadow-md'
 		: `bg-primary-200/50 dark:bg-primary-800/50 border-primary-300/70 dark:border-primary-700/70 ${groups.length ? 'rounded-t-xl' : 'rounded-xl'}`}"
 >
-	<!-- One line, with whose sub-profile it is in front. On a phone a wide switch takes a line of its
-	     own above it. -->
+	<!-- One line, with whose sub-profile it is in front. -->
 	<ol
-		class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-sm {stuck
+		class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-0.5 text-sm {stuck
 			? 'min-h-7'
-			: 'min-h-10'} {wideSwitch ? 'order-last basis-full sm:order-none sm:flex-1' : 'flex-1'}"
+			: 'min-h-10'}"
 	>
 		{#if host}
 			<li class="flex items-center gap-1 pl-1.5 text-xs {hiddenStuck}">
@@ -201,13 +197,9 @@
 		{/each}
 	</ol>
 	{#if switches || scrolled}
-		<div
-			class="flex max-w-full items-stretch gap-2 {wideSwitch
-				? 'basis-full justify-between sm:basis-auto'
-				: 'shrink-0'}"
-		>
+		<div class="flex max-w-full shrink-0 items-stretch gap-2">
 			{#if profiles.length}
-				<ProfileSwitch {profiles} {base} {switching} compact={stuck} />
+				<ProfileSwitch {profiles} {switching} compact={stuck} />
 			{/if}
 			{#if solo}
 				<a
