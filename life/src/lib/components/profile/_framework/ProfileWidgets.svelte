@@ -1,7 +1,7 @@
-<!-- @component Renders a pane's widget rows; a split row sits side by side when there is room. -->
+<!-- @component Renders a pane's widget rows, those on screen first; a split row sits side by side when there is room. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, snapshot } from '$app/navigation';
 	import { navigating } from '$app/state';
 	import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
 	import type { ProfileRow, WidgetSlot } from '$lib/campaign/profile/profile-settings';
@@ -12,7 +12,8 @@
 	import { unplayedStandaloneStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { parseStandaloneKey } from '$lib/campaign/profile/widgets/standalone/layout';
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
-	import { jumpToHash } from './widget-anchor';
+	import { hold, widgetOf, widgetOnScreen, type WidgetPlace } from './widget-anchor';
+	import { WidgetFill } from './widget-fill.svelte';
 	import type { RenderContext } from './widget-renderer';
 	import { chapterSearch } from './tracked-chapter';
 	import { WIDGET_RENDERERS, defaultWidgetTitle } from './widget-renderers';
@@ -124,24 +125,53 @@
 		});
 	});
 
-	let rowsElement: HTMLElement;
-	let stopJump = () => {};
-	function jump() {
-		stopJump();
-		stopJump = jumpToHash(location.hash, rowsElement);
-	}
-	onMount(() => {
-		// The first page shows its widgets after the navigation is over, once the profile is read.
-		if (!navigating.to) jump();
-		return () => stopJump();
-	});
-	afterNavigate(({ type }) => {
-		// Going back returns to where the page was scrolled.
-		if (type !== 'popstate') jump();
-	});
-
 	const rowKey = (row: ProfileRow): string =>
 		row.kind === 'full' ? `full:${row.slot?.id}` : `split:${row.left?.id}|${row.right?.id}`;
+
+	let rowsElement: HTMLElement;
+	const fill = new WidgetFill(
+		() => rowsElement,
+		() => visibleRows.map(rowKey)
+	);
+	let stopHold = () => {};
+	/** Draws the page starting from a widget `place` scrolls to, or from where it is scrolled. */
+	async function draw(target: HTMLElement | null, place: () => void = () => {}) {
+		stopHold();
+		if (!(await fill.screen(target, place))) return;
+		if (target) stopHold = hold(place, rowsElement);
+		void fill.rest();
+	}
+	function drawFromHash() {
+		const target = widgetOf(decodeURIComponent(location.hash.slice(1)), rowsElement);
+		void draw(target, () => target?.scrollIntoView());
+	}
+
+	/** Going back returns to the widget that was on screen. */
+	let returned = false;
+	let notReturned: number | undefined;
+	snapshot<WidgetPlace | null>({
+		capture: () => (window.scrollY > 0 ? widgetOnScreen(0) : null),
+		restore: (was) => {
+			const target = was && widgetOf(was.id, rowsElement);
+			if (!target) return;
+			returned = true;
+			cancelAnimationFrame(notReturned!);
+			void draw(target, () => window.scrollBy(0, target.getBoundingClientRect().top - was.at));
+		}
+	});
+	onMount(() => {
+		// The first page shows its widgets after the navigation is over, once the profile is read.
+		if (!navigating.to && !returned) drawFromHash();
+		return () => {
+			fill.stop();
+			stopHold();
+		};
+	});
+	afterNavigate(({ type }) => {
+		// Its place is restored right after this, unless nothing was kept.
+		if (type === 'popstate') notReturned = requestAnimationFrame(() => void draw(null));
+		else drawFromHash();
+	});
 
 	function context(slot: WidgetSlot, def: WidgetDef): RenderContext {
 		const modeOnly = scopable(def) && standaloneScope.modeOnly;
@@ -176,7 +206,7 @@
 	}
 </script>
 
-{#snippet widgetBody(slot: WidgetSlot)}
+{#snippet widgetBody(slot: WidgetSlot, shown: boolean)}
 	{@const def = WIDGET_BY_ID[slot.id]}
 	{@const renderer = WIDGET_RENDERERS[slot.id]}
 	{#if def && renderer}
@@ -189,31 +219,36 @@
 			scenario={def.scenario ?? null}
 			search={chapterSearch(renderer.search?.(c) ?? null, c)}
 		>
-			{#if scopable(def) || soloScopable}
-				<!-- Both switches stack close together, apart from the widget. -->
-				<div class="mb-3 space-y-1.5">
-					{#if scopable(def)}<StandaloneScopeSwitch />{/if}
-					{#if soloScopable}<SoloScopeSwitch />{/if}
-				</div>
+			{#if shown}
+				{#if scopable(def) || soloScopable}
+					<!-- Both switches stack close together, apart from the widget. -->
+					<div class="mb-3 space-y-1.5">
+						{#if scopable(def)}<StandaloneScopeSwitch />{/if}
+						{#if soloScopable}<SoloScopeSwitch />{/if}
+					</div>
+				{/if}
+				<Body {...renderer.props(c)} />
+			{:else}
+				<div class="widget-blank"></div>
 			{/if}
-			<Body {...renderer.props(c)} />
 		</WidgetFrame>
 	{/if}
 {/snippet}
 
 <div bind:this={rowsElement} class="widget-rows mt-6 space-y-6">
 	{#each visibleRows as row (rowKey(row))}
+		{@const shown = fill.shows(rowKey(row))}
 		{#if row.kind === 'full'}
 			{#if row.slot}
-				<div>{@render widgetBody(row.slot)}</div>
+				<div>{@render widgetBody(row.slot, shown)}</div>
 			{/if}
 		{:else}
 			<div class="widget-split">
 				<div>
-					{#if row.left}{@render widgetBody(row.left)}{/if}
+					{#if row.left}{@render widgetBody(row.left, shown)}{/if}
 				</div>
 				<div>
-					{#if row.right}{@render widgetBody(row.right)}{/if}
+					{#if row.right}{@render widgetBody(row.right, shown)}{/if}
 				</div>
 			</div>
 		{/if}
@@ -224,6 +259,10 @@
 	.widget-rows {
 		/* Break on the content width, not the viewport. */
 		container-type: inline-size;
+	}
+	/* Near a widget's usual height, so the page is about as long before they are drawn. */
+	.widget-blank {
+		height: 20rem;
 	}
 	.widget-split {
 		/* One half-width slot: 34rem leaves ~512px of body, a 4-wide card row. The container floor

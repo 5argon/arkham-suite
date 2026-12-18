@@ -54,6 +54,8 @@ function measureWidgets(): { pageOverflow: number; problems: Problem[] } {
 
 async function settle(page: Page, url: string) {
 	await page.goto(url, { waitUntil: 'networkidle' });
+	// Widgets further down are drawn after the page shows.
+	await page.waitForFunction(() => !document.querySelector('.widget-blank'));
 	await page.waitForTimeout(500);
 }
 
@@ -67,9 +69,11 @@ test('profile pages fit an iPhone screen', async ({ page }) => {
 	page.on('dialog', (d) => d.accept());
 	// Past the spoiler warning, which holds every page back.
 	await page.addInitScript(() => localStorage.setItem('arkham-life-spoilers-agreed', 'true'));
-	await page.goto('/', { waitUntil: 'networkidle' });
+	// The browser's own Open dialog can't be answered here, the file input it replaces can.
+	await page.addInitScript(() => Reflect.deleteProperty(window, 'showOpenFilePicker'));
+	await page.goto('/new', { waitUntil: 'networkidle' });
 	await page.locator('input[type=file]').first().setInputFiles(DB!);
-	await page.waitForURL(/\/archive/, { timeout: 60_000 });
+	await page.waitForURL((url) => url.pathname === '/', { timeout: 60_000 });
 
 	const urls = [profile, `${profile}/cards`, `${profile}/investigators`, `${profile}/standalones`];
 	for (const c of CLASSES) urls.push(`${profile}/cards/${c}`, `${profile}/investigators/${c}`);
