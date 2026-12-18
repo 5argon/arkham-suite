@@ -1,14 +1,16 @@
 /**
  * Adds `className` to the node whenever its content is wider than its box, measured without the
- * class on every width change and row change, so content that fits again goes back. With
- * `labels`, each body cell is also tagged `data-label` with its column's label.
+ * class on every width change and row change, so content that fits again goes back. Measuring lays
+ * the page out, so changes are measured once a frame: every icon that arrives is one. With `labels`,
+ * each body cell is also tagged `data-label` with its column's label.
  */
 export function stackWhenTooWide(
 	node: HTMLElement,
 	{ className, labels }: { className: string; labels?: string[] }
 ) {
 	let current = labels;
-	let width = -1;
+	let width = node.clientWidth;
+	let frame = 0;
 	const fit = () => {
 		if (current) {
 			for (const tr of node.querySelectorAll(':scope > table > tbody > tr')) {
@@ -28,7 +30,10 @@ export function stackWhenTooWide(
 		fit();
 	});
 	resize.observe(node);
-	const rows = new MutationObserver(fit);
+	const rows = new MutationObserver(() => {
+		cancelAnimationFrame(frame);
+		frame = requestAnimationFrame(fit);
+	});
 	rows.observe(node, { childList: true, subtree: true });
 	fit();
 	return {
@@ -39,6 +44,7 @@ export function stackWhenTooWide(
 		destroy() {
 			resize.disconnect();
 			rows.disconnect();
+			cancelAnimationFrame(frame);
 		}
 	};
 }
