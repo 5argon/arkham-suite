@@ -20,7 +20,7 @@ export interface ArkhamBuildExportResult {
 	repeated: number;
 }
 
-type RawDeck = Record<string, unknown> & { id: number | string };
+export type RawDeck = Record<string, unknown> & { id: number | string };
 
 function readVersion(v: DeckVersion): RawDeck | null {
 	try {
@@ -32,6 +32,14 @@ function readVersion(v: DeckVersion): RawDeck | null {
 	} catch {
 		return null;
 	}
+}
+
+/** A chain's readable versions, oldest first. */
+export function readChain(chain: DeckVersion[]): RawDeck[] {
+	return [...chain]
+		.sort((a, b) => a.sequenceIndex - b.sequenceIndex)
+		.map(readVersion)
+		.filter((d): d is RawDeck => d !== null);
 }
 
 function sourceOf(d: RawDeck): string {
@@ -50,10 +58,7 @@ export function arkhamBuildExport(chains: DeckVersion[][]): ArkhamBuildExportRes
 	let written = 0;
 	let repeated = 0;
 	for (const chain of chains) {
-		const versions = [...chain]
-			.sort((a, b) => a.sequenceIndex - b.sequenceIndex)
-			.map(readVersion)
-			.filter((d): d is RawDeck => d !== null);
+		const versions = readChain(chain);
 		if (!versions.length) continue;
 		const ids = versions.map((d) => String(d.id));
 		if (new Set(ids).size !== ids.length || ids.some((id) => id in decks)) {

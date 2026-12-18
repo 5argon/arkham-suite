@@ -1,7 +1,7 @@
 <!--
 @component
 One player's decks, the decks no player has, or the guests' decks: import decks or add investigators
-without a campaign (not for guests), then search, sort, filter and page through them. Selected decks export as an arkham.build data
+without a campaign (not for guests), then search, sort, filter and page through them. Selected decks
 export, and the detached ones among them can move to another player or be removed (a player's to No
 Player or deleted, No Player's deleted). Search, sort, page and filters live in the URL.
 -->
@@ -36,9 +36,6 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 	import { DECK_PAGE_SIZE, listParam, pageOf } from '$lib/components/archive/list-url';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { sortFreeImport } from '$lib/database/deck-identity';
-	import { arkhamBuildExport } from '$lib/database/arkham-build-export';
-	import { fileStem } from '$lib/database/file-format';
-	import { saveBinaryFile } from '$lib/save-file';
 	import {
 		DECK_SORTS,
 		GUESTS,
@@ -56,11 +53,13 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		allPlayers,
 		findFreeDeck,
 		type DatabaseDocument,
+		type DeckVersion,
 		type LocalPlayer
 	} from '$lib/database/document';
 	import { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
 	import DeckListControls from './DeckListControls.svelte';
 	import DeckTable from './DeckTable.svelte';
+	import ExportDecksModal from './ExportDecksModal.svelte';
 	import FreeDeckEditModal from './FreeDeckEditModal.svelte';
 	import MoveDecksModal from './MoveDecksModal.svelte';
 	import RemoveDecksModal from './RemoveDecksModal.svelte';
@@ -197,7 +196,7 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		if (added.length) toast.success(m.decks_page_added({ count: added.length }));
 	}
 
-	// ─── Select and export, as arkham.build's data export (by id; survives sort, filter and paging) ──
+	// ─── Select and export (by id; survives sort, filter and paging) ─────────────
 	let selectionMode = $state(false);
 	let selected = $state(new Set<string>());
 	const visibleIds = $derived(data.items.map((d) => d.id));
@@ -217,25 +216,13 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		}
 		selected = next;
 	}
-	/** While selecting, a click anywhere on a deck but its title (which opens it) or its tick flips it. */
-	async function exportDecks(ids: Iterable<string>) {
+	/** The decks to export while the modal asks in which format. */
+	let exporting = $state.raw<DeckVersion[][] | null>(null);
+	function exportDecks(ids: Iterable<string>) {
 		const wanted = new Set(ids);
-		const decks = decksOf(doc, scope).filter((d) => wanted.has(d.id));
-		const out = arkhamBuildExport(decks.map((d) => d.versions));
-		if (!out.written) return;
-		const saved = await saveBinaryFile({
-			suggestedName: `${fileStem('arkham-life', player?.name ?? (guests ? GUESTS_SLUG : NO_PLAYER_SLUG), '-decks')}.json`,
-			data: new Blob([out.json], { type: 'application/json' }),
-			mime: 'application/json',
-			extension: '.json',
-			description: m.decks_page_export_file()
-		});
-		if (!saved) return;
-		const parts = [
-			m.decks_page_exported({ count: out.written }),
-			out.repeated ? m.decks_page_export_repeated({ count: out.repeated }) : ''
-		];
-		toast.success(parts.filter(Boolean).join(' '));
+		exporting = decksOf(doc, scope)
+			.filter((d) => wanted.has(d.id))
+			.map((d) => d.versions);
 	}
 
 	// ─── One deck ───────────────────────────────────────────────────────────────
@@ -416,6 +403,12 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 />
 
 <FreeDeckEditModal deck={editing} players={allPlayers(doc)} onClose={() => (editingId = null)} />
+
+<ExportDecksModal
+	chains={exporting}
+	owner={player?.name ?? (guests ? GUESTS_SLUG : NO_PLAYER_SLUG)}
+	onClose={() => (exporting = null)}
+/>
 
 <MoveDecksModal
 	isOpen={moveAsk}

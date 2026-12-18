@@ -27,6 +27,9 @@ On No Player the button is **Delete**, and **Delete N detached decks** for ticke
 
 ## Exporting decks
 
-**Export All N** saves every deck the list shows as one arkham.build Data Export JSON, campaign-tied decks included. After a search or a filter, or with a kind picked under **Show**, it is **Export All Filtered (N)**. To pick decks yourself, tick them and press **Export selected decks**. It is the same format arkham.build exports, with each deck's whole upgrade chain. **Import from arkham.build** on a player's Decks page or on No Player reads it back.
+**Export All N** exports every deck the list shows, campaign-tied decks included. After a search or a filter, or with a kind picked under **Show**, it is **Export All Filtered (N)**. To pick decks yourself, tick them and press **Export selected decks**. Then choose the format:
 
-Decks recorded without their cards, such as investigator-only decks, are not exported. The Data Export JSON doesn't say who played a deck or the date you gave it. On import the decks go to the page you import on, dated by their last update.
+- **.zip with a .json for each deck** has each deck in ArkhamDB's deck format, the same as arkham.build's **Export JSON**. An upgraded deck is a folder with a `.json` for each version, numbered from the oldest, and the versions are not linked to each other.
+- **One .json with every deck** is the same format as arkham.build's **Data export**, with each deck's whole upgrade chain. **Import from arkham.build** on a player's Decks page or on **No Player** reads it back.
+
+Decks recorded without their cards, such as investigator-only decks, are not exported. Neither format says who played a deck or the date you gave it. On import the decks go to the page you import on, dated by their last update.

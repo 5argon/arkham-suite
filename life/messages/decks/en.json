@@ -19,6 +19,21 @@
 	"decks_page_select_deck": "Select",
 	"decks_page_export_selected": "Export selected decks",
 	"decks_page_export_file": "arkham.build Data Export JSON",
+	"decks_export_title": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Export {count} deck",
+				"countPlural=other": "Export {count} decks"
+			}
+		}
+	],
+	"decks_export_zip": ".zip with a .json for each deck",
+	"decks_export_zip_help": "Each .json is in ArkhamDB's deck format, the same as arkham.build's Export JSON, for any tool that reads a single deck. An upgraded deck is a folder with a .json for each version, and the versions are not linked to each other.",
+	"decks_export_zip_file": "Deck JSON files",
+	"decks_export_single": "One .json with every deck",
+	"decks_export_single_help": "The same format as arkham.build's Data Export. Each deck keeps its whole upgrade chain, and you can bring the file back in with Import from arkham.build.",
 	"decks_page_exported": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
