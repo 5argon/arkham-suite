@@ -7,45 +7,59 @@ order: 3
 
 ## Players and player codes
 
-Inside `.ahlifedb` is a list of **players**: everyone you record, such as the people at your table. Each player has a **player code**, a short code like `ABC-2DE-FGH` that is easy to read aloud.
+Players are the base unit of what a profile can be compiled for. You can assign each player a readable name, an avatar using any player card's image for easier identification, and a player code.
 
-A player code is how two databases recognise the same person. A new one is made up when a player is added, and you can type in one instead, or change it later. Within one database no two players, guests or play groups can have the same code.
+When you archive a campaign, inside is a list of participating players so it knows who to add the +1 play count of that campaign to. If you add decks within that campaign, those decks need to be paired with the players to know who to add investigator and player card usage to.
 
-For example, say you (A and B, maintained in the same `.ahlifedb`) just played with someone (C) you met for the first time, who keeps their own `.ahlifedb` that only contains C themself. After the campaign ended, both sides would like it in their database, without both doing the data input. With `.ahlifecam` exporting, only one side has to do the work, and the other side just imports.
+When you import decks as detached, you also need to specify which player the decks will go to, because those decks will all contribute to that player's profile.
 
-A and B would be guests in C's `.ahlifedb`. If you tell C the player codes of A and B, C adds them as guests with those codes. When you import the campaign C shared, A and B come in as your players without any fix-ups, and C becomes a guest from your viewpoint. (You can still pick who each person becomes when importing. Matching codes just do it for you.)
+The player code is a randomized string in this format: `XXX-YYY-ZZZ`. You can edit this code at any time, and there is no guarantee of uniqueness among players in the world or something like that. It is there to identify the player where the natural name might be difficult to make compatible (like as a part of the URL). It is also useful in exporting and importing, where the system can look at the matching player code (and not the player name) to offer additional features.
 
-![You keep A and B as players and C as a guest. C's own database keeps C as a player and A and B as guests. Each person has the same player code in both, so a campaign exported as .ahlifecam comes in matched](./diagrams/player-codes.svg)
+You can "star" players in order to give them priority in most UIs on the site. The unstarred players might require clicking the **Show all players** button, or not, but they are sorted lower. There's still a level under unstarred players that you can use, that is, guests.
 
 ## Guests
 
-A **guest** is someone who played in one of your campaigns or standalones without being a player in your `.ahlifedb`. You add them while editing a campaign, with **Add guest**. If they use arkham.life too, type in their player code. Otherwise leave it blank and they get a new code of their own. Next time, **Add guest** lists the guests you had before, so the same person keeps one code across all your campaigns.
+![Guests](./diagrams/players-and-guests.svg)
 
-Guests have no profile, and you can't create one on the Players & Play Groups page. They are listed at the bottom of it instead. When you remove a player who played in a campaign, they move to the guests. They also leave every play group and sub-profile they were in. **Make them a player** turns a guest into a player again with the same code, so every campaign they played in counts for them. Play groups and sub-profiles have to be set up again.
+When archiving a campaign, if you are playing with someone new or an infrequently returning player, you can quickly conjure up a new player name on the spot to represent them, without going to **Players & Play Groups**. Every time you do this, they are gathered at the bottom of the **Players & Play Groups** page in the **Guests** section.
 
-![Players and guests both live in the database. Each player compiles to their own .ahlifepro, and starred players show first. Guests get no profile. Remove makes a player a guest, and Make them a player turns a guest into a player](./diagrams/players-and-guests.svg)
+It might look like they are no different from real players, even having their own player code. But since they are not explicitly created players, if you go into each campaign archive that uses that guest and remove all instances of them, that guest will automatically disappear from the **Players & Play Groups** page. (As opposed to real players, where you can create one and they stay there even without any usage.)
 
-## Changing a player code
+Guests are considered the same instance by matching the player code. It is possible to reuse guests in each campaign archive with the same player code but a different display name each time. The entry that appears in **Players & Play Groups** will simply use the most recent name used.
 
-People often meet before they know each other's codes. A guest might start their own `.ahlifedb` long after you recorded them, and get a new code there. Change their code on your side to the one in their database:
+Their importance in the UI design differs, and some per-player features are not prepared for guests.
 
-- For a guest, press **Change player code** on their row on the Players & Play Groups page.
-- For a player, press **Edit** and change **Player code**.
+- Most UIs that list all players in the database won't show you guests.
+- You cannot compile a profile for guests. They are not shown in the list of profiles you can view.
+- Guests aren't given their own personal detached deck storage. You cannot import detached decks to guests.
+- On the **Decks** page, real players get their own personal page to manage all their campaign-tied decks and detached decks. Guests get one single page containing the campaign-tied decks attached to any guest ever created. You cannot import detached decks on this page.
 
-Every campaign, deck, play group and sub-profile follows the new code. Export the campaigns they played in as `.ahlifecam`, and they come in as that person on their side without picking.
+You can promote any guest to a player at any time, and they will be given dedicated detached deck storage, starting from empty. For example, you might realize that someone who was a guest has played with you unexpectedly often, enough for you to maintain records for them.
 
-![C got a new player code when you added them. Change player code to the one C has in their own database, and everything C played follows](./diagrams/change-code.svg)
+Deleting a player that is already used in any campaign archive will demote them to a guest, because I don't want deleting a player to affect anything in the already archived campaigns.
 
-A code someone else in your database already has is refused. When you add a player who already has a code in another database, type it in **Player code** so files that recorded them still match.
+However, if you delete a player that has any detached decks, they lose the detached deck storage as well. Before all those decks are gone along with the demotion to a guest, you are offered the option to move all the decks to **No Player**, which is a box of detached decks belonging to no one, or decks imported to a campaign but not assigned to any player.
 
 ## Play Groups
 
-Once you have a few players in your `.ahlifedb`, you can bundle some of them into a **play group**. A play group is just a name (like "The Usual Group") and a list of members picked from your players. A player can be in as many groups as you want.
+![Play Groups](./diagrams/group-references.svg)
 
-The point of a play group is the combined profile. Every player already compiles into their own profile, but a play group compiles into one shared profile that aggregates across all of its members at once. It counts every campaign and standalone that any member played, even one played without the rest of the group, and every deck any member owns, detached decks included. You get the group's collective card usage, investigators played, campaign clears, endings, and everything else, as if the whole table were a single subject. It is handy for seeing how your regular group is doing together, on top of how each person is doing alone.
+One of the core designs of this system is that a profile is additive. With this being a cooperative game, you often feel like you've "played with" certain player cards or investigators already, even though it was your friends who piloted them.
 
-This is purely a viewing convenience, and it changes nothing about your data. A play group does not touch your campaigns or alter who participated in them. Members are stored as references to your players, so the group always reflects whoever is currently in it. Add or remove a member and the shared profile just recompiles around the new lineup. Delete the group and none of your campaigns or players are affected at all.
+This feature allows grouping up any number of players to create a new unit of profile compilation. You might want to see if any player cards or investigators are completely unused even with everyone's profile combined, for example.
 
-Overlapping players between play groups is possible, and I believe is quite a common pattern. For example, A and B live in the same home and could play 2P games together often, but every once in a while A, B, and C meet up to play 3P campaigns. You can have a Play Group for both [A, B] and [A, B, C].
+## Sub-profiles
 
-![Play groups point at players. A and B are in both Home and The Usual Group, and C only in the second. Each group compiles to its own .ahlifepro, and campaigns don't change](./diagrams/group-references.svg)
+![Sub-profile feature](./diagrams/sub-profiles.svg)
+
+You normally need to specify which single player or single play group to make an `.ahlifepro` out of.
+
+But a common desire is to be able to swap between several `.ahlifepro` quickly when viewing, preferably maintaining what you are currently viewing. (e.g. a section about investigators played so far for me alone, and in the eyes of me plus all others in my play group.) If I'm sharing "my profile", surely I also want to show off my most frequent table and how much we've been through together, as if it is also a part of my profile.
+
+The **sub-profile** feature lets you assign, for any player or play group, any number of **other** players and play groups to also have their own profiles compiled, then nests those all under yours as one `.ahlifepro` file. A **Switch Profile** button then appears when you are viewing your profile, for swapping between them.
+
+A visitor to your profile normally starts on the main profile you compiled the `.ahlifepro` for, and it requires some clicks to swap to a sub-profile. So you can design it depending on what you consider more important. For example, I could compile the `.ahlifepro` of my usual 4P play group instead of the profile of the player that represents me, where this play group uses the sub-profile feature to include the individual profiles of me and the other 3 members. The visitor seeing the profile will then, from the start, see the impressive player card coverage of an entire play group.
+
+![A play group with its members as sub-profiles](./diagrams/group-sub-profiles.svg)
+
+This adds size additively to your compiled profile, as you might be expecting.

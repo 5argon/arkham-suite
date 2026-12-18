@@ -16,7 +16,7 @@
 <ProfilesPage
 	title={m.profiles_compile_title()}
 	description={m.profiles_compile_description()}
-	guide="/guides/profiles/compile"
+	guide="/guides/concepts/file-types"
 	back={fromViewProfile ? { label: m.profiles_view_title(), href: '/p' } : undefined}
 >
 	{#snippet children(doc)}

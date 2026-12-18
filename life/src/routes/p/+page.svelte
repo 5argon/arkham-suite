@@ -34,7 +34,7 @@
 <ProfilesPage
 	title={m.profiles_view_title()}
 	description={m.profiles_view_description()}
-	guide="/guides/profiles/view"
+	guide="/guides/profiles/viewing"
 >
 	{#snippet children(doc)}
 		<div class="mb-6 flex flex-wrap justify-center gap-3">

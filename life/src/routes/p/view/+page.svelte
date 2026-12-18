@@ -23,7 +23,7 @@
 	<PageLead
 		title={m.viewer_page_title()}
 		description={m.viewer_page_description()}
-		guide={{ href: '/guides/profiles/external', label: m.common_read_guide() }}
+		guide={{ href: '/guides/profiles/viewing', label: m.common_read_guide() }}
 	/>
 	<ViewSharedProfile />
 </MarginFull>

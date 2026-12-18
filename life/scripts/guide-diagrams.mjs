@@ -877,14 +877,39 @@ ${subProfileRow(300, 'B', [
 	['C', 'player']
 ])}`;
 
-/** What one player's profile compiles with: Compile Settings and the sub-profiles set on them. */
-const compileInputs = () => `${databaseBox(16, 16, 268, 296)}
-${subProfileRow(64, 'A', [
-	['Home', 'group'],
-	['B', 'player']
-])}
-${sliders(56, 238)}
-${wrapped(56, 280, 'Compile Settings', 70, { size: 15 })}`;
+/** A play group compiling with its members as sub-profiles: whoever opens the .ahlifepro sees the
+ *  group first, and the switch leads to each member. */
+function groupSubProfiles() {
+	const name = 'The Usual Group';
+	const members = ['A', 'B', 'C', 'D'];
+	return `${databaseBox(16, 16, 288, 284)}
+${groupIcon(70, 156)}
+${wrapped(70, 198, name, 90, { size: 15 })}
+<path d="M98 156 H122" ${stroke(C.faint, 1.5)}/>
+${section(122, 64, 168, 220, 'Sub-profiles')}
+${members.map((m, i) => person(168 + (i % 2) * 76, 130 + Math.floor(i / 2) * 92, m)).join('')}
+${action(312, 158, 440, 158, 'Compile')}
+${bigFile(448, 16, 176, 284)}
+${text(464, 44, '.ahlifepro', { size: 15 })}
+${[name, ...members]
+	.map((m, i) => {
+		const y = 82 + i * 44;
+		return `${miniProfile(482, y, 0.5)}${text(506, y + 5, m, { size: i ? 15 : 13 })}`;
+	})
+	.join('')}
+${action(536, 308, 536, 370, 'Open')}
+${browser(16, 378, 608, 206, 'arkham.life/p/opened/...')}
+${groupIcon(124, 438, 30)}
+${centred(124, 474, name, { size: 15 })}
+${profilePage(124, 530)}
+${action(208, 490, 388, 490, 'Switch')}
+${members
+	.map((m, i) => {
+		const x = 426 + i * 50;
+		return `${person(x, 440, m, { size: 26 })}${scaled(x, 530, 0.5, profilePage(x, 530))}`;
+	})
+	.join('')}`;
+}
 
 const conceptsIndexDiagrams = { 'database-map': map(null) };
 
@@ -974,48 +999,6 @@ ${action(314, 110, 444, 110, 'Compile')}
 ${file(470, 78, 'chart')}
 ${caption(496, 172, '.ahlifepro')}
 ${blockedArrow(444, 142, 314)}`
-	),
-
-	'sub-profiles': svg(
-		640,
-		560,
-		"Sub-profiles are a setting on each player and each play group. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them.",
-		subProfiles()
-	),
-
-	'private-and-opened': svg(
-		640,
-		330,
-		'Your own profiles open at /p/private/..., compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/..., read-only, and never joins your database.',
-		`${browser(24, 24, 292, 282, 'arkham.life/p/private/...')}
-${database(148, 84, 44, 50)}
-${action(170, 142, 170, 206, 'Compile')}
-${profilePage(170, 246)}
-${file(444, 24, 'chart')}
-${text(506, 64, '.ahlifepro')}
-${action(470, 96, 470, 150, 'Open')}
-${browser(324, 156, 292, 150, 'arkham.life/p/opened/...')}
-${profilePage(470, 248)}`
-	),
-
-	'hosted-profile': svg(
-		640,
-		500,
-		'Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/... or /p/dr/..., which downloads the file again on every visit, so a replaced file shows to everyone.',
-		`${device(24, 24, 200, 176, 'Your device')}
-${file(98, 74, 'chart')}
-${caption(124, 166, '.ahlifepro')}
-${action(232, 106, 370, 106, 'Upload')}
-${faIcon('fa-cloud', 440, 92, 48, C.line)}
-${caption(440, 152, 'Google Drive, Dropbox')}
-${action(440, 166, 440, 232, 'Create')}
-${linkChip(440, 256, 'Share link')}
-${thinArrow(396, 276, 180, 328)}
-${thinArrow(484, 276, 476, 328)}
-${browser(24, 336, 280, 140, 'arkham.life/p/gd/...')}
-${profilePage(164, 422)}
-${browser(336, 336, 280, 140, 'arkham.life/p/gd/...')}
-${profilePage(476, 422)}`
 	)
 };
 
@@ -1082,6 +1065,20 @@ ${arrowLine(cx, 352, cx, 374)}
 ${miniProfile(cx, 396)}`
 	)
 	.join('\n')}`
+	),
+
+	'sub-profiles': svg(
+		640,
+		560,
+		"Sub-profiles are a setting on each player and each play group. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them.",
+		subProfiles()
+	),
+
+	'group-sub-profiles': svg(
+		640,
+		600,
+		"The play group The Usual Group has its members A, B, C and D as sub-profiles. Compiled, they are one .ahlifepro. Whoever opens it sees the group's profile first, and can switch to each member's.",
+		groupSubProfiles()
 	)
 };
 
@@ -1324,39 +1321,41 @@ const profileSectionDiagrams = {
 	'database-map-profiles': map('profiles', 'This page is about the profiles.')
 };
 
-const viewDiagrams = {
-	'viewing-is-compiling': profileDiagrams['viewing-is-compiling'],
-	'sub-profiles': conceptFileDiagrams['sub-profiles']
-};
-
-const compileDiagrams = {
-	'compile-one-way': conceptFileDiagrams['compile-one-way'],
-	'compile-inputs': svg(
+const viewingDiagrams = {
+	'private-and-opened': svg(
 		640,
-		328,
-		"Player A's profile compiles with Compile Settings and the sub-profiles set on A, here the play group Home and player B, into one .ahlifepro.",
-		compileInputs()
-	)
-};
-
-const externalDiagrams = {
-	'hosted-profile': conceptFileDiagrams['hosted-profile'],
-	'link-bookmarks': svg(
-		640,
-		420,
-		'A link bookmark keeps only the link, in your database. Opening it downloads the profile from Google Drive or Dropbox again.',
-		`${databaseBox(16, 16, 290, 250, 'Your database')}
-${section(40, 64, 242, 186, 'Link bookmarks')}
-${linkChip(161, 130, 'D')}
-${linkChip(161, 196, 'E')}
-${action(310, 130, 404, 130, 'Open')}
-${faIcon('fa-cloud', 480, 126, 48, C.line)}
-${caption(480, 186, 'Google Drive, Dropbox')}
-${thinArrow(480, 200, 480, 250)}
-${browser(330, 258, 286, 140, 'arkham.life/p/gd/...')}
-${profilePage(473, 344)}`
+		330,
+		'Your own profiles open at /p/private/..., compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/..., read-only, and never joins your database.',
+		`${browser(24, 24, 292, 282, 'arkham.life/p/private/...')}
+${database(148, 84, 44, 50)}
+${action(170, 142, 170, 206, 'Compile')}
+${profilePage(170, 246)}
+${file(444, 24, 'chart')}
+${text(506, 64, '.ahlifepro')}
+${action(470, 96, 470, 150, 'Open')}
+${browser(324, 156, 292, 150, 'arkham.life/p/opened/...')}
+${profilePage(470, 248)}`
 	),
-	'private-and-opened': conceptFileDiagrams['private-and-opened']
+
+	'hosted-profile': svg(
+		640,
+		500,
+		'Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/... or /p/dr/..., which downloads the file again on every visit, so a replaced file shows to everyone.',
+		`${device(24, 24, 200, 176, 'Your device')}
+${file(98, 74, 'chart')}
+${caption(124, 166, '.ahlifepro')}
+${action(232, 106, 370, 106, 'Upload')}
+${faIcon('fa-cloud', 440, 92, 48, C.line)}
+${caption(440, 152, 'Google Drive, Dropbox')}
+${action(440, 166, 440, 232, 'Create')}
+${linkChip(440, 256, 'Share link')}
+${thinArrow(396, 276, 180, 328)}
+${thinArrow(484, 276, 476, 328)}
+${browser(24, 336, 280, 140, 'arkham.life/p/gd/...')}
+${profilePage(164, 422)}
+${browser(336, 336, 280, 140, 'arkham.life/p/gd/...')}
+${profilePage(476, 422)}`
+	)
 };
 
 const settingsDiagrams = {
@@ -1477,9 +1476,7 @@ const OUT = {
 	'decks/no-player/diagrams': noPlayerDiagrams,
 	'profiles/diagrams': profileSectionDiagrams,
 	'profiles/player-cards/diagrams': playerCardDiagrams,
-	'profiles/view/diagrams': viewDiagrams,
-	'profiles/compile/diagrams': compileDiagrams,
-	'profiles/external/diagrams': externalDiagrams,
+	'profiles/viewing/diagrams': viewingDiagrams,
 	'compile-settings/diagrams': settingsDiagrams
 };
 let count = 0;

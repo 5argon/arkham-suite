@@ -11,4 +11,4 @@ A profile is what your decks and your Campaign Archive turn into: the stats, wid
 - **Compile to File** saves a profile as a file you can keep or hand to someone.
 - **View Shared Profile** opens a profile other people compiled, from a file or a share link, without a database. It also creates the share link of an `.ahlifepro` on Google Drive or Dropbox.
 
-[Player Cards and Investigators](/guides/profiles/player-cards) explains the two sections of a profile that are read from decks.
+[Viewing](/guides/profiles/viewing) explains how a profile opens and how to share it. [Player Cards and Investigators](/guides/profiles/player-cards) explains the two sections of a profile that are read from decks.

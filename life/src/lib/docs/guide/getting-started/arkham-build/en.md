@@ -5,11 +5,11 @@ order: 2
 
 [arkham.build](https://arkham.build) is a modern online deck builder and storage. It also offers a connection to [arkhamdb.com](https://arkhamdb.com) which has existed since the early era of this game. You might have gone through both services and have decks in both.
 
-A very relevant feature of arkham.build in relation to arkham.life is the **Data export** feature ([`Settings > Support > Data export`](https://arkham.build/settings?tab=support)) which is not possible in arkhamdb.com. This exports all the decks you ever created as one `.json` file.
+A very relevant feature of arkham.build in relation to arkham.life is the **Data export** feature ([**Settings > Support > Data export**](https://arkham.build/settings?tab=support)) which is not possible in arkhamdb.com. This exports all the decks you ever created as one `.json` file.
 
 ![Data export at the bottom of the Support tab in arkham.build's settings, with its Export data button](./data-export.webp)
 
-And it's not just those made and hosted in arkham.build. If you use the **Connections** feature ([`Settings > Account > Connections`](https://arkham.build/settings?tab=account)) to connect your arkham.build ID to arkhamdb.com, you get all the decks you made there as well in one click!
+And it's not just those made and hosted in arkham.build. If you use the **Connections** feature ([**Settings > Account > Connections**](https://arkham.build/settings?tab=account)) to connect your arkham.build ID to arkhamdb.com, you get all the decks you made there as well in one click!
 
 ![ArkhamDB connected in the Connections section of arkham.build's settings](./connections.webp)
 
@@ -25,7 +25,7 @@ However, it's trickier if you played Standalone Mode as well, as those would als
 
 Importing the Data Export JSON is the fastest way to fill a profile with the cards and investigators you played.
 
-First, go get that **Data export `.json`** from [arkham.build](https://arkham.build), that is, [`Settings > Support > Data export`](https://arkham.build/settings?tab=support). (Do this after connecting to arkhamdb.com in [`Settings > Account > Connections`](https://arkham.build/settings?tab=account) if you want the decks you created there as well.)
+First, go get that **Data export `.json`** from [arkham.build](https://arkham.build), that is, [**Settings > Support > Data export**](https://arkham.build/settings?tab=support). (Do this after connecting to arkhamdb.com in [**Settings > Account > Connections**](https://arkham.build/settings?tab=account) if you want the decks you created there as well.)
 
 1. In arkham.life, go to the **Decks** page and select a player to **import all decks into**.
 2. Press **Import from arkham.build** and follow the steps there.
@@ -39,7 +39,7 @@ More detailed explanations are in [Import from arkham.build](/guides/decks/arkha
 
 After the wizard has hopefully helped you filter out the decks you did not actually play, the remaining decks go into the space called **detached decks**. Your profile compiles decks from both these detached decks (adds to player card and investigator usage) and the decks you stored within each campaign archive (adds to campaign statistics, as well as player card and investigator usage).
 
-Later, when you decide to record campaigns and those campaigns use the decks you have already imported into the detached decks storage, you'll have an option to move the decks out of the detached decks storage into the campaign archive storage, so each deck still counts towards your profile only once. The tool will try its best so you don't mistakenly import the same deck 2-3 times and unknowingly triple your stats. (Some slip-ups might still be possible, but you can fix the dupes anytime on the Decks page.)
+Later, when you decide to record campaigns and those campaigns use the decks you have already imported into the detached decks storage, you'll have an option to move the decks out of the detached decks storage into the campaign archive storage, so each deck still counts towards your profile only once. The tool will try its best so you don't mistakenly import the same deck 2-3 times and unknowingly triple your stats. (Some slip-ups might still be possible, but you can fix the dupes anytime on the **Decks** page.)
 
 Repeat the import for other players you maintain in the database, perhaps with their own arkham.build ID. If you host everyone's decks in your own arkham.build / arkhamdb.com ID, you'd have to be more selective on import about which are really yours and which are your friends'. The Play Group feature will still allow you to later combine the profiles of you and your friends together, so it's better to keep ownership as separate as possible here.
 
