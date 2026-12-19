@@ -1,19 +1,14 @@
 <!--
 @component
-The player count a record counts as (Auto = participants, capped at 4) and, for one player, True
-Solo vs Multi-Handed, which the decks alone cannot tell apart.
+The player count a record counts as (Auto = participants, capped at 4) and, for a count of 1, True
+Solo vs Multi-Handed, which the decks alone cannot tell apart. A record with one participant is always
+1, so it has no count to pick.
 -->
 <script lang="ts">
 	import { RadioButtons } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import {
-		distinctHands,
-		resolveSoloType,
-		type CampaignRecord,
-		type PlayerCount
-	} from '$lib/database/document';
-	import { soloLabel } from '../solo-label';
+	import { type CampaignRecord, type PlayerCount } from '$lib/database/document';
 
 	interface Props {
 		record: CampaignRecord;
@@ -24,12 +19,6 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 
 	const setting = $derived<PlayerCount>(record.playerCount);
 	const multiHanded = $derived(record.multiHanded ?? false);
-	const soloTag = $derived(
-		soloLabel(
-			resolveSoloType(record.playerCount, record.participants.length, record.multiHanded),
-			distinctHands(record.decks)
-		)
-	);
 	const choices: { value: PlayerCount; label: string }[] = [
 		{ value: 'auto', label: m.archive_player_count_auto() },
 		{ value: 1, label: '1' },
@@ -40,25 +29,28 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 	];
 </script>
 
-<div class="mt-4 max-w-xl">
-	<RadioButtons
-		label={m.archive_player_count()}
-		helpHref="/guides/archive/players-and-decks#player-count"
-		selectedValue={setting}
-		onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
-		{choices}
-	/>
-	{#if setting === 'auto' && playerCount !== null}
-		<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-			{m.archive_player_count_auto_note({ count: playerCount })}
-		</p>
-	{/if}
-</div>
+{#if record.participants.length !== 1}
+	<div class="mt-4 max-w-xl">
+		<RadioButtons
+			label={m.archive_player_count()}
+			helpHref="/guides/archive/players-and-decks#player-count"
+			selectedValue={setting}
+			onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
+			{choices}
+		/>
+		{#if setting === 'auto' && playerCount !== null}
+			<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
+				{m.archive_player_count_auto_note({ count: playerCount })}
+			</p>
+		{/if}
+	</div>
+{/if}
 
 {#if playerCount === 1}
-	<div class="mt-4 flex max-w-xl flex-wrap items-center gap-3">
+	<div class="mt-4 max-w-xl">
 		<RadioButtons
 			label={m.archive_solo_style()}
+			helpHref="/guides/archive/players-and-decks#solo-play"
 			selectedValue={multiHanded ? 'multi' : 'true'}
 			onChange={(v) => databaseStore.updateRecordGeneral(record.id, { multiHanded: v === 'multi' })}
 			choices={[
@@ -66,12 +58,5 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 				{ value: 'multi', label: m.archive_solo_multi_handed() }
 			]}
 		/>
-		{#if soloTag}
-			<span
-				class="bg-secondary-200 dark:bg-secondary-700 text-secondary-800 dark:text-secondary-200 mt-5 rounded px-2 py-0.5 text-xs font-semibold"
-			>
-				{soloTag}
-			</span>
-		{/if}
 	</div>
 {/if}

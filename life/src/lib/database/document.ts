@@ -26,12 +26,14 @@ export type Difficulty = 'easy' | 'standard' | 'hard' | 'expert';
 
 /**
  * The head count a campaign is considered to have: `'auto'` = participants clamped to 4, a number
- * overrides it, `'unspecified'` = none.
+ * overrides it, `'unspecified'` = none. With one participant it is a solo play, always 1; the setting
+ * is kept for when another one joins.
  */
 export type PlayerCount = 'auto' | 'unspecified' | 1 | 2 | 3 | 4;
 
 /** The concrete head count, or `null` when there is none to show. */
 export function resolvePlayerCount(setting: PlayerCount, participantCount: number): number | null {
+	if (participantCount === 1) return 1;
 	if (setting === 'unspecified') return null;
 	if (typeof setting === 'number') return setting;
 	const n = Math.min(participantCount, 4);

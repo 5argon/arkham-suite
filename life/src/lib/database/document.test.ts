@@ -44,7 +44,9 @@ import {
 	updateParticipant,
 	updatePlayer,
 	updatePlayGroup,
-	type DatabaseDocument
+	type DatabaseDocument,
+	resolvePlayerCount,
+	resolveSoloType
 } from './document';
 import { listData } from './archive-list';
 import { DatabaseError } from './errors';
@@ -224,6 +226,23 @@ describe('campaigns', () => {
 		expect(findCampaign(doc, c.id)).toMatchObject({ title: 'New', draft: true, finishDate: 123 });
 		removeRecord(doc, c.id);
 		expect(doc.campaigns).toHaveLength(0);
+	});
+});
+
+describe('the player count a record counts as', () => {
+	it('is always 1 with one participant, whatever was picked for more', () => {
+		for (const setting of ['auto', 'unspecified', 1, 3] as const)
+			expect(resolvePlayerCount(setting, 1), String(setting)).toBe(1);
+		expect(resolveSoloType(3, 1, false)).toBe('true-solo');
+		expect(resolveSoloType('unspecified', 1, true)).toBe('multi-handed');
+	});
+
+	it('is the participants up to 4, or what was picked, with any other number of them', () => {
+		expect(resolvePlayerCount('auto', 3)).toBe(3);
+		expect(resolvePlayerCount('auto', 5)).toBe(4);
+		expect(resolvePlayerCount('auto', 0)).toBeNull();
+		expect(resolvePlayerCount(3, 4)).toBe(3);
+		expect(resolvePlayerCount('unspecified', 2)).toBeNull();
 	});
 });
 
