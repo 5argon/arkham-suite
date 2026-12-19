@@ -28,6 +28,7 @@ resolutions reached go, and a Refraction keeps its own.
 	import { resolutionShort } from '$lib/campaign/utils/resolutions';
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 	import {
+		highscoreOf,
 		isVictoryDisplay,
 		rewardBreakdownEntry,
 		rewardHighscoreLabel,
@@ -129,8 +130,8 @@ resolutions reached go, and a Refraction keeps its own.
 	const vd = $derived(isVictoryDisplay(family, scenarioId));
 	/** A curated 0 means the scenario keeps no highscore. */
 	const scenarioMax = $derived(scenarioMeta(family, scenarioId)?.maxXp);
-	const vpBest = $derived(stat?.best ?? 0);
-	const showVp = $derived(!logOnly && !hideVp && vpBest > 0 && scenarioMax !== 0);
+	const vpBest = $derived(highscoreOf(stat));
+	const showVp = $derived(!logOnly && !hideVp && vpBest !== null && scenarioMax !== 0);
 	const vpBreakdown = $derived.by(() => {
 		const b = stat?.bestByDifficulty ?? {};
 		return orderedDifficulties(b)
@@ -196,7 +197,7 @@ resolutions reached go, and a Refraction keeps its own.
 				/>
 			</div>
 		{/if}
-		{#if showVp}
+		{#if showVp && vpBest !== null}
 			{@const label = `${rewardHighscoreLabel(vd)} ${rewardUnit(vd, vpBest)}`}
 			<div
 				role="img"

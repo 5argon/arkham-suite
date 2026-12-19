@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { highscoreOf } from '../utils/scenario-reward';
 import { buildScenarioStats } from './scenario-stats';
 
 function rec(
@@ -76,5 +77,15 @@ describe('the campaign that holds a highscore', () => {
 		])!;
 		expect([s.best, s.bestCampaignId]).toEqual([5, 'late-hard']);
 		expect(s.versions?.find((v) => v.value === 'I')?.bestCampaignId).toBe('late-hard');
+	});
+
+	it('is the one that recorded 0 when none did better, unlike a box left empty', () => {
+		const zero = union([play('zero', 'standard', 0, 10)])!;
+		expect([highscoreOf(zero), zero.bestCampaignId]).toEqual([0, 'zero']);
+		expect(
+			highscoreOf(union([play('zero', 'standard', 0, 10), play('two', 'standard', 2, 20)]))
+		).toBe(2);
+		const { scenarioXp: _, ...empty } = play('empty', 'standard', 0, 10);
+		expect(highscoreOf(union([empty]))).toBeNull();
 	});
 });

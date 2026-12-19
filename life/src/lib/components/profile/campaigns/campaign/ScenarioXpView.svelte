@@ -4,6 +4,7 @@
 	import { difficultyLabel, orderedDifficulties } from '$lib/campaign/utils/difficulty';
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 	import {
+		highscoreOf,
 		isVictoryDisplay,
 		rewardBreakdownEntry,
 		rewardUnit
@@ -59,23 +60,24 @@
 					{#snippet row(s)}
 						{@const max = maxReward(camp.family, s.scenario)}
 						{@const vd = isVictoryDisplay(camp.family, s.scenario)}
+						{@const best = highscoreOf(s)}
 						<ScenarioNameCell scenarioId={s.scenario} name={s.name} faded={s.plays.total === 0} />
 						<td class="{widgetTableCell} tabular-nums">
-							<!-- A best of 0 is a reward box never filled, not a score of 0. -->
-							{#if max === 0 || s.plays.total === 0 || !s.best}
+							<!-- A dash is a reward box never filled; a recorded 0 is a score of 0. -->
+							{#if max === 0 || s.plays.total === 0 || best === null}
 								<span class="text-primary-400">—</span>
 							{:else}
 								<Highscore
 									campaignId={s.bestCampaignId}
-									label="{s.name}: {rewardUnit(vd, s.best)}"
+									label="{s.name}: {rewardUnit(vd, best)}"
 									class="{COUNT_ACCENT} font-semibold"
 								>
 									<span
 										role="img"
 										aria-label="{s.name}: {tierBreakdown(vd, s.bestByDifficulty) ||
-											rewardUnit(vd, s.best)}"
+											rewardUnit(vd, best)}"
 										onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByDifficulty), e)}
-										onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span
+										onmouseleave={tip.hide}>{rewardUnit(vd, best)}</span
 									>
 								</Highscore>
 							{/if}

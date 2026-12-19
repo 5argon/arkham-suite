@@ -18,6 +18,7 @@ export interface ScenarioXpStat {
 	scenario: string;
 	/** The campaign-data scenario name; the de-slugged id when it has none. */
 	name: string;
+	/** 0 too when no play recorded a reward; `highscoreOf` tells that from a recorded 0. */
 	best: number;
 	total: number;
 	/** Best reward recorded per difficulty tier, e.g. `{ standard: 12, hard: 8 }`. */
@@ -114,7 +115,8 @@ export function buildScenarioXp(
 						{ difficulty: tier, date },
 						{ difficulty: s.bestDifficulty, date: s.bestDate }
 					) < 0;
-				if (val > 0 && (val > s.best || (val === s.best && holds))) {
+				const first = !Object.keys(s.byDifficulty).length;
+				if (first || val > s.best || (val === s.best && holds)) {
 					s.bestCampaignId = rec.campaignId ?? null;
 					s.bestDate = date;
 					s.bestDifficulty = tier;

@@ -5,6 +5,7 @@ import {
 	type VersionRow
 } from '$lib/campaign/stats/version-stats';
 import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
+import { highscoreOf } from '$lib/campaign/utils/scenario-reward';
 import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';
 
 /** The passport's version table has rows to show in this mode. */
@@ -63,7 +64,7 @@ export function partRows(
 			reached: new Set(Object.keys(stat?.tallies ?? {})),
 			tallies: stat?.tallies ?? null,
 			verdicts: stat?.verdicts ?? null,
-			vpBest: stat?.best || null,
+			vpBest: highscoreOf(stat),
 			vpByDifficulty: stat?.bestByDifficulty,
 			vpCampaignId: stat?.bestCampaignId ?? null
 		};

@@ -11,6 +11,11 @@ export function isVictoryDisplay(family: string | null | undefined, scenarioId: 
 	return scenarioMeta(family, scenarioId)?.victoryDisplay ?? true;
 }
 
+/** A scenario's highscore; null when no play recorded its reward. A recorded 0 is a score of 0. */
+export const highscoreOf = (
+	s: { best: number; bestByDifficulty: Record<string, number> } | null | undefined
+): number | null => (s && Object.keys(s.bestByDifficulty).length ? s.best : null);
+
 /** "{n} VP" / "{n} XP" depending on the reward kind. */
 export const rewardUnit = (victoryDisplay: boolean, n: number): string =>
 	victoryDisplay ? m.campaign_vp_unit({ vp: n }) : m.campaign_xp_unit({ xp: n });
