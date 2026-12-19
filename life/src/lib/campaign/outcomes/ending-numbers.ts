@@ -6,7 +6,13 @@
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { RT_PAIRS } from '../records/campaign-family';
-import { ENDING_KIND_ORDER, endingKinds, type CampaignEndings, type Ending } from './clear-status';
+import {
+	ENDING_KIND_ORDER,
+	endingKinds,
+	type CampaignEndings,
+	type Ending,
+	type EndingKind
+} from './clear-status';
 
 const numbersByFamily = new Map<string, ReadonlyMap<string, number>>();
 
@@ -45,20 +51,41 @@ export function endingNumbers(campaignCode: string): ReadonlyMap<string, number>
 export const endingNumber = (campaignCode: string, key: string): number | null =>
 	endingNumbers(campaignCode).get(key) ?? null;
 
-/** A campaign's endings as the profile lists them: best kind first while it shows campaign outcomes,
- *  else in book order. Under log-only, an ending only the Extra tab can establish (DWL's Act-4 R2)
- *  is left out, as it would look unreachable. */
+/** What a profile shows of campaign endings (`profileOutcomes`): which are wins and losses, and which
+ *  wins are the best. */
+export interface EndingView {
+	campaign: boolean;
+	best: boolean;
+}
+
+/** The kind an ending shows as: a best one is a win like any other when the profile ranks no wins. */
+export const shownKind = (kind: EndingKind, { best }: Pick<EndingView, 'best'>): EndingKind =>
+	kind === 'best' && !best ? 'win' : kind;
+
+/** The order a profile lists a campaign's endings in: best kind first, or in book order when it hides
+ *  campaign outcomes. With best endings hidden, the wins are in book order among themselves, so a best
+ *  one doesn't stand out by coming first. */
+export function compareEndings(
+	campaignCode: string,
+	view: EndingView
+): (a: { key?: string; kind: EndingKind }, b: { key?: string; kind: EndingKind }) => number {
+	const numberOf = (e: { key?: string }) =>
+		(e.key && endingNumber(campaignCode, e.key)) || Number.MAX_SAFE_INTEGER;
+	const rank = (e: { kind: EndingKind }) => ENDING_KIND_ORDER.indexOf(shownKind(e.kind, view));
+	return (a, b) =>
+		(view.campaign ? rank(a) - rank(b) : 0) ||
+		(view.campaign && view.best ? 0 : numberOf(a) - numberOf(b));
+}
+
+/** A campaign's endings in the order the profile lists them. Under log-only, an ending only the Extra
+ *  tab can establish (DWL's Act-4 R2) is left out, as it would look unreachable. */
 export function endingsInOrder(
 	endings: CampaignEndings | null,
-	{ byKind, logOnly }: { byKind: boolean; logOnly: boolean }
+	view: EndingView,
+	{ logOnly }: { logOnly: boolean }
 ): Ending[] {
 	if (!endings) return [];
-	const numberOf = (key: string) => endingNumber(endings.family, key) ?? Number.MAX_SAFE_INTEGER;
 	return endings.endings
 		.filter((e) => !(logOnly && e.nonLog))
-		.sort((a, b) =>
-			byKind
-				? ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
-				: numberOf(a.key) - numberOf(b.key)
-		);
+		.sort(compareEndings(endings.family, view));
 }

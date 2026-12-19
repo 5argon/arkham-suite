@@ -197,6 +197,7 @@
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
+	let showBestEndings = $state(untrack(() => initialSettings.showBestEndings));
 	/** A product not out yet shows ticked: it is tracked from its release unless unticked. */
 	let tracked = $state<Set<Product>>(
 		untrack(
@@ -448,6 +449,7 @@
 			killedAndInsanePhotos,
 			showScenarioOutcomes,
 			showCampaignOutcomes,
+			showBestEndings,
 			logOnly,
 			showCampaigns,
 			showPlayerCards,
@@ -846,7 +848,6 @@
 			<SectionSeparator title={m.settings_outcomes_title()} />
 			<HelpParagraph>{m.settings_outcomes_description()}</HelpParagraph>
 			<HelpParagraph>{m.settings_outcomes_fail_forward()}</HelpParagraph>
-			<HelpParagraph>{m.settings_outcomes_turning_off()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`scenario-outcomes-${onOff(showScenarioOutcomes)}`)}
@@ -859,19 +860,38 @@
 					caption={m.settings_campaign_outcomes_caption()}
 				/>
 			</SettingPreviews>
-			<div class="flex flex-col items-start gap-2">
-				<Checkbox
-					small
-					label={m.settings_scenario_outcomes_toggle()}
-					bind:checked={showScenarioOutcomes}
-					onChange={changed}
-				/>
-				<Checkbox
-					small
-					label={m.settings_campaign_outcomes_toggle()}
-					bind:checked={showCampaignOutcomes}
-					onChange={changed}
-				/>
+			<div class="flex flex-col gap-2">
+				<div>
+					<Checkbox
+						small
+						label={m.settings_scenario_outcomes_toggle()}
+						bind:checked={showScenarioOutcomes}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_scenario_outcomes_description()}</p>
+				</div>
+				<div>
+					<Checkbox
+						small
+						label={m.settings_campaign_outcomes_toggle()}
+						bind:checked={showCampaignOutcomes}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_campaign_outcomes_description()}</p>
+				</div>
+				<div>
+					<Checkbox
+						small
+						label={m.settings_best_endings_toggle()}
+						checked={showCampaignOutcomes && showBestEndings}
+						disabled={!showCampaignOutcomes}
+						onChange={() => {
+							showBestEndings = !showBestEndings;
+							changed();
+						}}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_best_endings_description()}</p>
+				</div>
 			</div>
 		</section>
 		<section>

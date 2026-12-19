@@ -2,10 +2,9 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
-	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { compareEndings } from '$lib/campaign/outcomes/ending-numbers';
 	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import {
-		ENDING_KIND_ORDER,
 		type CampaignEndings,
 		type ClearGridRow,
 		type EndingKind
@@ -45,20 +44,10 @@
 	const outcomes = profileOutcomes();
 
 	const tiers = $derived(trackedTierList(trackedDifficulties));
-	/** Each campaign's endings, best kind first, or in book order when outcomes are hidden. */
+	/** Each campaign's endings in the order the profile lists them. */
 	const endingsByFamily = $derived(
 		Object.fromEntries(
-			endings.map((e) => {
-				const n = (key: string) => endingNumber(e.family, key) ?? Number.MAX_SAFE_INTEGER;
-				return [
-					e.family,
-					[...e.endings].sort((a, b) =>
-						outcomes.campaign
-							? ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
-							: n(a.key) - n(b.key)
-					)
-				];
-			})
+			endings.map((e) => [e.family, [...e.endings].sort(compareEndings(e.family, outcomes))])
 		)
 	);
 

@@ -287,6 +287,9 @@ export interface ProfileSettings {
 	/** Show which ending of a campaign is a win, a loss or special: the ending faces and every count
 	 *  of wins and clears. Off, endings are numbered in book order instead. */
 	showCampaignOutcomes: boolean;
+	/** Show which wins campaign-data counts as a campaign's best, with a face and a ring of their own.
+	 *  Off, each is a win like any other. */
+	showBestEndings: boolean;
 	/** The shared pages' layouts, by page. */
 	pageLayouts: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
@@ -678,6 +681,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	killedAndInsanePhotos: false,
 	showScenarioOutcomes: true,
 	showCampaignOutcomes: true,
+	showBestEndings: true,
 	pageLayouts: freshDefaultPanes(),
 	campaignLayouts: {},
 	standaloneLayouts: {},
@@ -867,6 +871,7 @@ export function resolveProfileSettings(
 		killedAndInsanePhotos: p.killedAndInsanePhotos === true,
 		showScenarioOutcomes: p.showScenarioOutcomes !== false,
 		showCampaignOutcomes: p.showCampaignOutcomes !== false,
+		showBestEndings: p.showBestEndings !== false,
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		showCampaigns: p.showCampaigns !== false,

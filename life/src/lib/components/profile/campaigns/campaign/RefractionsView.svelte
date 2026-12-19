@@ -38,7 +38,7 @@
 	const profile = getProfileContext();
 	const outcomes = profileOutcomes();
 	const tip = new HoverTipState();
-	const ordered = $derived(endingsInOrder(endings, { byKind: outcomes.campaign, logOnly }));
+	const ordered = $derived(endingsInOrder(endings, outcomes, { logOnly }));
 	/** Some used Refraction has its endings tracked (only a whole-campaign one can). */
 	const tracksEndings = $derived(
 		ordered.length > 0 && uses.some((u) => u.endings && u.tally.total > 0)

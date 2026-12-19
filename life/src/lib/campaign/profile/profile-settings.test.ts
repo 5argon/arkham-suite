@@ -421,7 +421,11 @@ describe('what the profile shows', () => {
 		expect(resolveProfileSettings(null).showStandalones).toBe(true);
 		expect(resolveProfileSettings(null).showTrauma).toBe(true);
 		expect(resolveProfileSettings({ showTrauma: false } as never).showTrauma).toBe(false);
-		for (const key of ['showScenarioOutcomes', 'showCampaignOutcomes'] as const) {
+		for (const key of [
+			'showScenarioOutcomes',
+			'showCampaignOutcomes',
+			'showBestEndings'
+		] as const) {
 			expect(resolveProfileSettings(null)[key], key).toBe(true);
 			expect(resolveProfileSettings({ [key]: false } as never)[key], key).toBe(false);
 		}

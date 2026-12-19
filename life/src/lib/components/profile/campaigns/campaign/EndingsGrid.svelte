@@ -1,4 +1,4 @@
-<!-- @component A scenario's endings in one column, one line each: its face, its card when it has one, its name, the resolution it is and how many plays reached it. Unreached endings are dimmed. When the profile hides campaign outcomes, the faces become each ending's number and the lines go in book order; a standalone's endings (`scenarioVerdicts`) lose their faces when it hides scenario outcomes. -->
+<!-- @component A scenario's endings in one column, one line each: its face, its card when it has one, its name, the resolution it is and how many plays reached it. Unreached endings are dimmed. When the profile hides campaign outcomes, the faces become each ending's number and the lines go in book order; when it hides best endings, the wins do; a standalone's endings (`scenarioVerdicts`) lose their faces when it hides scenario outcomes. -->
 <script lang="ts" module>
 	import type { EndingKind } from '$lib/campaign/outcomes/clear-status';
 	import type { Tally } from '$lib/campaign/utils/tally';
@@ -25,7 +25,7 @@
 		SectionLabel,
 		UNREACHED
 	} from '$lib/components/profile/_primitives';
-	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { compareEndings } from '$lib/campaign/outcomes/ending-numbers';
 	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import ResolutionChips from './ResolutionChips.svelte';
 
@@ -45,12 +45,10 @@
 
 	const outcomes = profileOutcomes();
 	const showFaces = $derived(scenarioVerdicts ? outcomes.scenario : true);
-	const numberOf = (e: Ending) =>
-		(campaignCode && e.key && endingNumber(campaignCode, e.key)) || Number.MAX_SAFE_INTEGER;
 	const shown = $derived(
-		scenarioVerdicts || outcomes.campaign
+		scenarioVerdicts || !campaignCode || (outcomes.campaign && outcomes.best)
 			? endings
-			: [...endings].sort((a, b) => numberOf(a) - numberOf(b))
+			: [...endings].sort(compareEndings(campaignCode, outcomes))
 	);
 </script>
 

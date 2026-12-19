@@ -84,12 +84,13 @@
 	const atTier = (label: string, t: string) => `${difficultyLabel(t)}: ${label}`;
 
 	const outcomes = profileOutcomes();
-	const sortedEndings = $derived(endingsInOrder(endings, { byKind: outcomes.campaign, logOnly }));
+	const sortedEndings = $derived(endingsInOrder(endings, outcomes, { logOnly }));
 	const reachDetail = (n: number): string =>
 		n > 0 ? m.campaign_summary_reached_times({ count: n }) : m.campaign_summary_not_reached();
 
 	// The clear-state badge wears the best ending face reached at that tier.
 	const reachedBestAtTier = (t: string): boolean =>
+		outcomes.best &&
 		sortedEndings.some((e) => e.kind === 'best' && (e.tally.byDifficulty[t] ?? 0) > 0);
 	function clearIcon(st: string, t: string): FaIconType | null {
 		if (st === 'cleared')

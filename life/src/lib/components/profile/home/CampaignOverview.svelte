@@ -1,4 +1,4 @@
-<!-- @component Every tracked campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached. A difficulty picker narrows it all to one tracked difficulty. When the profile hides campaign outcomes, a square lights once played and its endings go by number. -->
+<!-- @component Every tracked campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached, unless the profile hides best endings. A difficulty picker narrows it all to one tracked difficulty. When the profile hides campaign outcomes, a square lights once played and its endings go by number. -->
 <script lang="ts">
 	import { Dropdown, HoverTooltip } from '@5argon/arkham-life-ui';
 	import {
@@ -39,7 +39,7 @@
 	import type { ProfileCampaign } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
-	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { compareEndings } from '$lib/campaign/outcomes/ending-numbers';
 	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	let {
@@ -121,16 +121,19 @@
 				m.home_overview_cleared({ times })
 			),
 			share(tile, tile.wins, tile.returnTo?.wins ?? 0),
-			tile.bestReached ? m.home_overview_best_reached() : ''
+			outcomes.best && tile.bestReached ? m.home_overview_best_reached() : ''
 		].filter(Boolean);
 	}
-	/** A tile's endings to list: best kind first, or in book order when outcomes are hidden. */
-	function tileEndings(tile: OverviewTile) {
-		const shown = tile.endings.filter((x) => !(logOnly && x.nonLog));
-		if (outcomes.campaign) return shown;
-		const n = (key: string) => endingNumber(tile.family, key) ?? Number.MAX_SAFE_INTEGER;
-		return [...shown].sort((a, b) => n(a.key) - n(b.key));
-	}
+	/** A tile's endings in the order the profile lists them. */
+	const tileEndings = (tile: OverviewTile) =>
+		tile.endings.filter((x) => !(logOnly && x.nonLog)).sort(compareEndings(tile.family, outcomes));
+	/** Plays by the kind of ending they reached, the best ones among the wins when they are hidden. */
+	const levels = $derived(
+		ENDING_KIND_ORDER.filter((kind) => outcomes.best || kind !== 'best').map((kind) => ({
+			kind,
+			count: summary.levels[kind] + (kind === 'win' && !outcomes.best ? summary.levels.best : 0)
+		}))
+	);
 
 	const dates = profileDates();
 	/** One date when both ends read the same, as they can with only months or years kept. */
@@ -175,15 +178,10 @@
 			{#if outcomes.campaign}
 				<dt class="text-primary-500 dark:text-primary-400 text-xs">{m.shared_outcomes()}</dt>
 				<dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
-					{#each ENDING_KIND_ORDER as kind (kind)}
-						<span class="flex items-center gap-1 {summary.levels[kind] ? '' : UNREACHED}">
-							<OutcomeFace
-								{kind}
-								label={outcomeLabel(kind)}
-								reached={summary.levels[kind] > 0}
-								size="text-base"
-							/>
-							<span class="tabular-nums">×{summary.levels[kind]}</span>
+					{#each levels as { kind, count } (kind)}
+						<span class="flex items-center gap-1 {count ? '' : UNREACHED}">
+							<OutcomeFace {kind} label={outcomeLabel(kind)} reached={count > 0} size="text-base" />
+							<span class="tabular-nums">×{count}</span>
 						</span>
 					{/each}
 				</dd>
@@ -228,7 +226,9 @@
 								{href}
 								role={href ? undefined : 'img'}
 								aria-label={tile.name}
-								class="block overflow-hidden rounded {outcomes.campaign && tile.bestReached
+								class="block overflow-hidden rounded {outcomes.campaign &&
+								outcomes.best &&
+								tile.bestReached
 									? 'ring-offset-primary-50 dark:ring-offset-primary-900 shadow-[0_0_10px] ring-2 shadow-amber-400/60 ring-amber-400 ring-offset-2'
 									: 'ring-primary-500/70 dark:ring-primary-600 ring-1'}"
 								onmouseenter={(e: MouseEvent) =>

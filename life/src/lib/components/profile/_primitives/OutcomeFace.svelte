@@ -1,8 +1,8 @@
-<!-- @component An ending-kind icon (better win / win / special / loss) with its name on hover; null shows a dash as wide as a face. When the profile hides campaign outcomes, it shows the ending's number in book order instead (given `ending`), saying nothing of which is better. -->
+<!-- @component An ending-kind icon (better win / win / special / loss) with its name on hover; null shows a dash as wide as a face. When the profile hides best endings, a better win shows as a win. When it hides campaign outcomes, the face is the ending's number in book order instead (given `ending`), saying nothing of which is better. -->
 <script lang="ts">
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import type { EndingKind } from '$lib/campaign/outcomes/clear-status';
-	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { endingNumber, shownKind } from '$lib/campaign/outcomes/ending-numbers';
 	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
@@ -52,11 +52,12 @@
 		<span class="{size} {tone} inline-flex w-[1.25em] shrink-0 items-center justify-center">
 			<span
 				class="inline-flex size-[0.95em] items-center justify-center rounded-full border-[0.09em] border-current"
-				><span class="number text-[0.55em] leading-none font-bold tabular-nums">{number}</span></span
+				><span class="number text-[0.55em] leading-none font-bold tabular-nums">{number}</span
+				></span
 			>
 		</span>
 	{:else if kind && outcomes.campaign}
-		<FaIcon icon={ICON[kind]} class="{size} shrink-0 {tone}" />
+		<FaIcon icon={ICON[shownKind(kind, outcomes)]} class="{size} shrink-0 {tone}" />
 	{:else}
 		<!-- As wide as a face, so faces and dashes line up in a column. -->
 		<span class="{size} text-primary-300 dark:text-primary-600 w-[1.25em] text-center leading-none"
