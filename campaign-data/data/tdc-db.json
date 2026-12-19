@@ -599,7 +599,8 @@
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution": "neutral"
-      }
+      },
+      "maxXp": 9
     },
     {
       "id": "the_awakening",
