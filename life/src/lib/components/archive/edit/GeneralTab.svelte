@@ -151,7 +151,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 		value={toDateInput(record.startDate)}
 		onchange={(v) => update({ startDate: fromDateInput(v) })}
 		name="startDate"
-		helpHref="/guides/archive/general#start-date"
+		helpHref="/guides/archive/general#start-and-finish-date"
 		clearable
 	/>
 
@@ -160,7 +160,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 		value={toDateInput(record.finishDate)}
 		onchange={(v) => update({ finishDate: fromDateInput(v) })}
 		name="finishDate"
-		helpHref="/guides/archive/general#finish-date"
+		helpHref="/guides/archive/general#start-and-finish-date"
 		clearable
 	/>
 

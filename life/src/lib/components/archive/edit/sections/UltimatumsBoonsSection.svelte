@@ -61,7 +61,7 @@
 	const picked = $derived([...ultimatums, ...boons]);
 
 	type KindKey = 'ultimatums' | 'boons' | 'refractions';
-	const GUIDE = '/guides/archive/general';
+	const GUIDE = '/guides/archive/general#ultimatums-boons-and-refractions';
 
 	/** A picked id the record's campaigns no longer offer still shows, by its id. */
 	const unknown = (id: string, kind: 'ultimatum' | 'boon'): UltimatumBoonOption => ({
@@ -97,7 +97,7 @@
 			key: 'ultimatums',
 			label: m.archive_ultimatums(),
 			browse: m.archive_browse_ultimatums(),
-			help: `${GUIDE}#ultimatums-and-boons`,
+			help: GUIDE,
 			all: options.ultimatums,
 			picked: general(ultimatums, options.ultimatums, 'ultimatum')
 		},
@@ -105,7 +105,7 @@
 			key: 'boons',
 			label: m.archive_boons(),
 			browse: m.archive_browse_boons(),
-			help: `${GUIDE}#ultimatums-and-boons`,
+			help: GUIDE,
 			all: options.boons,
 			picked: general(boons, options.boons, 'boon')
 		},
@@ -115,7 +115,7 @@
 						key: 'refractions' as const,
 						label: m.archive_refractions(),
 						browse: m.archive_browse_refractions(),
-						help: `${GUIDE}#refractions`,
+						help: GUIDE,
 						all: options.refractions,
 						picked: options.refractions.filter((o) => picked.includes(o.id))
 					}
