@@ -73,7 +73,27 @@ players you manage, guests, or a whole play group.
 
 <SectionSeparator title={isStandalone ? m.archive_players_standalone() : m.archive_players()} />
 
-<div class="mb-4 flex flex-col gap-2">
+<div class="mt-4 flex flex-wrap gap-2">
+	<Button
+		label={m.archive_add_participant()}
+		icon={FaIconType.Add}
+		onClick={() => (addPlayerOpen = true)}
+	/>
+	{#if playGroups.length > 0}
+		<Button
+			label={m.archive_add_play_group()}
+			icon={FaIconType.PlayGroup}
+			onClick={() => (addPlayGroupOpen = true)}
+		/>
+	{/if}
+	<Button
+		label={m.archive_add_guest()}
+		icon={FaIconType.Add}
+		onClick={() => (addGuestOpen = true)}
+	/>
+</div>
+
+<div class="mt-3 mb-4 flex flex-col gap-2">
 	{#each players as player (player.playerCode)}
 		<ListRow>
 			<UserDisplay
@@ -115,26 +135,6 @@ players you manage, guests, or a whole play group.
 			</div>
 		</ListRow>
 	{/each}
-</div>
-
-<div class="flex flex-wrap gap-2">
-	<Button
-		label={m.archive_add_participant()}
-		icon={FaIconType.Add}
-		onClick={() => (addPlayerOpen = true)}
-	/>
-	{#if playGroups.length > 0}
-		<Button
-			label={m.archive_add_play_group()}
-			icon={FaIconType.PlayGroup}
-			onClick={() => (addPlayGroupOpen = true)}
-		/>
-	{/if}
-	<Button
-		label={m.archive_add_guest()}
-		icon={FaIconType.Add}
-		onClick={() => (addGuestOpen = true)}
-	/>
 </div>
 
 <Modal

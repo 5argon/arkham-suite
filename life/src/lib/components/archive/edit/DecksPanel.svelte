@@ -38,6 +38,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
 	import DeckTraumaModal from './DeckTraumaModal.svelte';
 	import EpicDeckModal from './EpicDeckModal.svelte';
+	import HandPicker from './HandPicker.svelte';
 	import { epicOf } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
 	import { carriedExperience, deckExperience, takenOutBefore } from '$lib/campaign/epic/epic';
@@ -150,15 +151,6 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	const assignLabel = (deck: ResolvedDeck) =>
 		deck.versions.length ? m.archive_assign_owner() : m.archive_assign_player();
 
-	function setHand(deckId: string, raw: string) {
-		const n = Math.floor(Number(raw));
-		databaseStore.assignDeckHand(
-			recordId,
-			deckId,
-			Number.isFinite(n) && n >= 1 ? Math.min(n, 4) : null
-		);
-	}
-
 	/** The deck whose trauma, death and insanity are being recorded. */
 	let traumaDeckId = $state<string | null>(null);
 	const traumaDeck = $derived(decks.find((d) => d.id === traumaDeckId) ?? null);
@@ -234,8 +226,26 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 <SectionSeparator title={m.archive_tab_decks()} />
 
 <div class="mt-4">
+	<div class="flex flex-wrap gap-2">
+		<Button
+			label={m.archive_import_decks()}
+			icon={FaIconType.Import}
+			onClick={() => (showImportModal = true)}
+		/>
+		<Button
+			label={m.archive_attach_detached()}
+			icon={FaIconType.Import}
+			onClick={() => (attachOpen = true)}
+		/>
+		<Button
+			label={m.archive_add_investigator()}
+			icon={FaIconType.Investigator}
+			onClick={() => (addInvestigatorOpen = true)}
+		/>
+	</div>
+
 	<!-- Top-aligned: a deck whose player's line is shorter keeps its own height. -->
-	<div class="mb-4 flex flex-wrap items-start gap-3">
+	<div class="mt-4 flex flex-wrap items-start gap-3">
 		{#each decks as deckRow (deckRow.id)}
 			{@const deck = previews.get(deckRow.id)}
 			{@const deckLess = deckRow.versions.length === 0}
@@ -267,136 +277,127 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 					</div>
 				{/if}
 
-				{#if singleDeck && !deckLess}
-					{@const xp = standaloneDeckXp(deckRow.versions)}
-					{#if xp?.tier}
-						<span
-							class="bg-secondary-100 text-secondary-800 dark:bg-secondary-900/40 dark:text-secondary-200 inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold"
-							role="note"
-							onmouseenter={(e) => tip.showText(m.archive_deck_xp_title({ xp: xp.total }), e)}
-							onmouseleave={tip.hide}
-						>
-							{xp.tier.label}
-						</span>
-					{:else if xp}
-						<span
-							class="inline-flex items-center rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800 dark:bg-red-900/40 dark:text-red-200"
-							role="note"
-							onmouseenter={(e) => tip.showText(m.archive_deck_xp_over_title(), e)}
-							onmouseleave={tip.hide}
-						>
-							⚠ {m.archive_deck_xp_over({ xp: xp.total })}
-						</span>
-					{/if}
-				{/if}
-
-				{#if deckRow.owner}
-					<UserDisplay
-						username={deckRow.owner.name}
-						card={cardByCode(deckRow.owner.iconCardCode) ?? null}
-						size="sm"
-					/>
-				{:else}
-					<span
-						class="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
-					>
-						⚠ {m.archive_deck_no_owner()}
-					</span>
-				{/if}
-
-				{#if showHands}
-					<label
-						class="text-primary-700 dark:text-primary-300 flex items-center gap-1 text-xs font-semibold"
-					>
-						{m.archive_deck_hand()}
-						<input
-							type="number"
-							min="1"
-							max="4"
-							value={deckRow.hand ?? ''}
-							onchange={(e) => setHand(deckRow.id, e.currentTarget.value)}
-							class="border-primary-300 dark:border-primary-600 bg-primary-50 dark:bg-primary-800 w-12 rounded border px-1.5 py-0.5 text-center text-black dark:text-white"
-						/>
-					</label>
-				{/if}
-
-				{#if trauma}
-					<span class="text-primary-700 dark:text-primary-300 text-xs font-semibold">
-						<TraumaLine {trauma} />
-					</span>
-				{/if}
-
-				{#if inEpic}
-					{@const status = epicStatus(deckRow)}
-					{#if status}
-						<!-- Opens the deck's experience to edit, and the rarely needed "a new one" switch. -->
-						<button
-							type="button"
-							class="text-primary-700 dark:text-primary-300 flex cursor-pointer flex-wrap items-center justify-center gap-x-1 text-center text-xs font-semibold hover:underline"
-							onclick={() => (epicDeckId = deckRow.id)}
-						>
-							<span class="shrink-0"><FaIcon icon={FaIconType.EpicCampaignMode} /></span>
-							<span>{m.archive_epic_xp({ xp: status.xp })}</span>
-							{#if status.total !== null}
-								<span>· {m.archive_epic_continued_total({ xp: status.total })}</span>
-							{/if}
-							<span class="shrink-0"><FaIcon icon={FaIconType.Edit} /></span>
-						</button>
-						{#if status.takenOut}
+				<!-- As wide as the deck and no wider: the player and what acts on them on the left, what is
+				     recorded about the deck on the right, on lines of their own when they don't fit on one. An
+				     epic campaign's experience is a line below. -->
+				<div
+					class={[
+						'flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-between',
+						deck && 'w-0 min-w-full'
+					]}
+				>
+					<div class="flex min-w-0 items-center gap-2">
+						{#if deckRow.owner}
+							<UserDisplay
+								username={deckRow.owner.name}
+								card={cardByCode(deckRow.owner.iconCardCode) ?? null}
+								size="sm"
+							/>
+						{:else}
 							<span
 								class="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
 							>
-								⚠ {m.archive_epic_taken_out({
-									campaign: campaignName(status.takenOut.campaignCode)
-								})}
+								⚠ {m.archive_deck_no_owner()}
 							</span>
 						{/if}
-					{/if}
-				{/if}
+						<div class="flex shrink-0 gap-1">
+							<Button
+								label={assignLabel(deckRow)}
+								icon={FaIconType.Investigator}
+								hideLabel={!!deckRow.owner}
+								onClick={() => (assignOwnerDeck = deckRow)}
+							/>
+							{#if deckRow.owner}
+								<Button
+									label={m.archive_remove_player()}
+									icon={FaIconType.Clear}
+									hideLabel
+									onClick={() => databaseStore.assignDeckOwner(recordId, deckRow.id, null)}
+								/>
+							{/if}
+						</div>
+					</div>
 
-				<div class="flex gap-1">
-					<Button
-						label={assignLabel(deckRow)}
-						icon={FaIconType.Investigator}
-						onClick={() => (assignOwnerDeck = deckRow)}
-					/>
-					{#if !singleDeck}
-						<Button
-							label={m.archive_deck_trauma()}
-							icon={FaIconType.Health}
-							hideLabel
-							onClick={() => (traumaDeckId = deckRow.id)}
-						/>
-					{/if}
-					{#if deckRow.owner}
-						<Button
-							label={m.archive_remove_player()}
-							icon={FaIconType.Clear}
-							hideLabel
-							onClick={() => databaseStore.assignDeckOwner(recordId, deckRow.id, null)}
-						/>
+					<div class="flex items-center gap-3">
+						{#if singleDeck && !deckLess}
+							{@const xp = standaloneDeckXp(deckRow.versions)}
+							{#if xp?.tier}
+								<span
+									class="bg-secondary-100 text-secondary-800 dark:bg-secondary-900/40 dark:text-secondary-200 inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold"
+									role="note"
+									onmouseenter={(e) => tip.showText(m.archive_deck_xp_title({ xp: xp.total }), e)}
+									onmouseleave={tip.hide}
+								>
+									{xp.tier.label}
+								</span>
+							{:else if xp}
+								<span
+									class="inline-flex items-center rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800 dark:bg-red-900/40 dark:text-red-200"
+									role="note"
+									onmouseenter={(e) => tip.showText(m.archive_deck_xp_over_title(), e)}
+									onmouseleave={tip.hide}
+								>
+									⚠ {m.archive_deck_xp_over({ xp: xp.total })}
+								</span>
+							{/if}
+						{/if}
+						{#if showHands}
+							<HandPicker
+								hand={deckRow.hand}
+								onChange={(hand) => databaseStore.assignDeckHand(recordId, deckRow.id, hand)}
+							/>
+						{/if}
+						{#if !singleDeck}
+							<div class="flex items-center gap-2">
+								{#if trauma}
+									<span class="text-primary-700 dark:text-primary-300 text-xs font-semibold">
+										<TraumaLine {trauma} />
+									</span>
+								{/if}
+								<Button
+									label={m.archive_deck_trauma()}
+									icon={FaIconType.Health}
+									hideLabel
+									onClick={() => (traumaDeckId = deckRow.id)}
+								/>
+							</div>
+						{/if}
+					</div>
+
+					{#if inEpic}
+						{@const status = epicStatus(deckRow)}
+						{#if status}
+							<div
+								class="flex basis-full flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-end"
+							>
+								<!-- Opens the deck's experience to edit, and the rarely needed "a new one" switch. -->
+								<button
+									type="button"
+									class="text-primary-700 dark:text-primary-300 flex cursor-pointer flex-wrap items-center justify-center gap-x-1 text-center text-xs font-semibold hover:underline"
+									onclick={() => (epicDeckId = deckRow.id)}
+								>
+									<span class="shrink-0"><FaIcon icon={FaIconType.EpicCampaignMode} /></span>
+									<span>{m.archive_epic_xp({ xp: status.xp })}</span>
+									{#if status.total !== null}
+										<span>· {m.archive_epic_continued_total({ xp: status.total })}</span>
+									{/if}
+									<span class="shrink-0"><FaIcon icon={FaIconType.Edit} /></span>
+								</button>
+								{#if status.takenOut}
+									<span
+										class="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+									>
+										⚠ {m.archive_epic_taken_out({
+											campaign: campaignName(status.takenOut.campaignCode)
+										})}
+									</span>
+								{/if}
+							</div>
+						{/if}
 					{/if}
 				</div>
 			</div>
 		{/each}
-	</div>
-
-	<div class="flex flex-wrap gap-2">
-		<Button
-			label={m.archive_import_decks()}
-			icon={FaIconType.Import}
-			onClick={() => (showImportModal = true)}
-		/>
-		<Button
-			label={m.archive_attach_detached()}
-			icon={FaIconType.Import}
-			onClick={() => (attachOpen = true)}
-		/>
-		<Button
-			label={m.archive_add_investigator()}
-			icon={FaIconType.Investigator}
-			onClick={() => (addInvestigatorOpen = true)}
-		/>
 	</div>
 </div>
 
