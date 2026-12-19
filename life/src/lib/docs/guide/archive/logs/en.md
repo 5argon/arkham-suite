@@ -19,7 +19,7 @@ A very cool feature that writes the data you've input back into the official log
 
 ![Simulate Physical Log at the side of the Logs tab, under a small picture of The Scarlet Keys campaign log](./simulate-button-small.webp)
 
-This simulated physical log is viewable in your profile too, if you allow it in [Compile Settings](/guides/compile-settings#physical-log-simulation). In my opinion it's the best way to recall at a glance when you are curious when the hell was that one time you used a player card you thought was really bad.
+This simulated physical log is viewable in your profile too, if you allow it in [Compile Settings](/guides/compile-settings/campaigns#physical-log-simulation). In my opinion it's the best way to recall at a glance when you are curious when the hell was that one time you used a player card you thought was really bad.
 
 ![The Physical Log Simulation of a The Feast of Hemlock Vale campaign, opened from the Calendar of a profile](./physical-log-simulation.webp)
 

@@ -3,7 +3,7 @@ title: 'Solo Play'
 order: 7.5
 ---
 
-Some players keep their solo campaigns apart from the ones they play with friends. A player's profile can have a **Solo Play View** for that: the same pages, counting only their solo plays. Turn it on with **Enable entering Solo Play View** in [Compile Settings](/guides/compile-settings#solo-play-view).
+Some players keep their solo campaigns apart from the ones they play with friends. A player's profile can have a **Solo Play View** for that: the same pages, counting only their solo plays. Turn it on with **Enable entering Solo Play View** in [Compile Settings](/guides/compile-settings/profile#solo-play-view).
 
 ## What is solo
 

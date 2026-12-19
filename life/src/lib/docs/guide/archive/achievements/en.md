@@ -3,7 +3,7 @@ title: 'The Achievements Tab'
 order: 4
 ---
 
-One of the top goals of this site is that one can mark achievements per campaign, and then the profile summarizes them all. **Achievements** in [Compile Settings](/guides/compile-settings#achievements) can control whether you care about achievements enough to show them in your profile or not.
+One of the top goals of this site is that one can mark achievements per campaign, and then the profile summarizes them all. **Achievements** in [Compile Settings](/guides/compile-settings/campaigns#achievements) can control whether you care about achievements enough to show them in your profile or not.
 
 ## Automatic inference categorization
 

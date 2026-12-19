@@ -18,7 +18,7 @@ You can manually specify the representative player count in that case.
 
 ### Solo play
 
-Solo play is detected from having exactly 1 participating player. There are some settings in [Compile Settings](/guides/compile-settings#solo-play-view) to allow showcasing your solo play progress in your profile more prominently.
+Solo play is detected from having exactly 1 participating player. There are some settings in [Compile Settings](/guides/compile-settings/profile#solo-play-view) to allow showcasing your solo play progress in your profile more prominently.
 
 When archiving a solo play, the player count control disappears and is replaced with a toggle where you can specify whether it's a true solo play or a multi-handed solo play.
 
@@ -58,7 +58,7 @@ You can copy the exact trauma numbers from the physical log. Also in the physica
 
 The investigator is considered killed or driven insane for you implicitly if you assign the maximum allowed trauma of that kind. It can make some difference in the profile widgets whether they were killed or driven insane implicitly or explicitly by a game effect (one-shotted).
 
-**Trauma, Death, and Insanity** in [Compile Settings](/guides/compile-settings#trauma-death-and-insanity) can keep them out of the profile if you are not particularly proud of your cumulative death count, so you can always record these accurately.
+**Trauma, Death, and Insanity** in [Compile Settings](/guides/compile-settings/player-cards#trauma-death-and-insanity) can keep them out of the profile if you are not particularly proud of your cumulative death count, so you can always record these accurately.
 
 ## Earned Story Assets/Weaknesses
 

@@ -13,7 +13,7 @@ Your profile is compiled from each campaign's log. Most campaigns record everyth
 ## Every campaign
 
 - **One ending per play.** A play's result is the one ending its log reaches. When the log records more than one ending, the strongest counts: best, then win, then special, then loss. The finales of The Circle Undone, The Dream-Quest and The Innsmouth Conspiracy have their own order, given in their sections. The endings lists and the finale widgets count the same way.
-- **Wins and losses** of a campaign follow what its campaign guide says, and an ending it calls neither is special. Best endings and **Succeeded / Failed** are our own reading. Compile Settings can hide them all: see [Outcomes](/guides/compile-settings#outcomes).
+- **Wins and losses** of a campaign follow what its campaign guide says, and an ending it calls neither is special. Best endings and **Succeeded / Failed** are our own reading. Compile Settings can hide them all: see [Outcomes](/guides/compile-settings/campaigns#outcomes).
 - **Drafts count for nothing.** A campaign with **Draft Mode** ticked is left out of the profile until you untick it.
 - **Resolutions and Victory Display** are Extra inputs. A blank box means "not recorded", which is not the same as 0. A blank resolution is read from the log where its notes name one.
 - **Log-only Mode** (in Compile Settings) hides what needs an Extra answer. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells, and what still reads Extra answers.

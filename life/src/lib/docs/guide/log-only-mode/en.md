@@ -7,7 +7,7 @@ order: 9
      fails until they match it, so after a campaign-data change paste the table the test prints.
      The versions and Extra questions lines are kept by hand. -->
 
-**Log-only Mode** is in [Compile Settings](/guides/compile-settings#log-only-mode). It shows your profile as a player who keeps only the campaign log would see it, on paper or in ArkhamCards without the Extra tab. This page lists what each campaign's log tells on its own.
+**Log-only Mode** is in [Compile Settings](/guides/compile-settings/campaigns#log-only-mode). It shows your profile as a player who keeps only the campaign log would see it, on paper or in ArkhamCards without the Extra tab. This page lists what each campaign's log tells on its own.
 
 ## Every campaign
 

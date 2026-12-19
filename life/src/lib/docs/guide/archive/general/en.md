@@ -9,7 +9,7 @@ Perhaps the most wanted visualization in the profile is whether you've already w
 
 Interestingly, difficulty is not directly written on the physical log. But one can still look at the content of the Chaos Bag, which is on the physical log since Edge of the Earth, to guess the difficulty that was played.
 
-This field goes together with the **Outcomes** settings in [Compile Settings](/guides/compile-settings#outcomes). Scenario win / loss, campaign win / loss, or the list of resolutions and endings reached can often be subdivided per difficulty for further insight.
+This field goes together with the **Outcomes** settings in [Compile Settings](/guides/compile-settings/campaigns#outcomes). Scenario win / loss, campaign win / loss, or the list of resolutions and endings reached can often be subdivided per difficulty for further insight.
 
 ## Start and finish date
 
@@ -17,7 +17,7 @@ Either date is fine. If you can remember one date and aren't sure which, input i
 
 The most important function of dates is to be the default ordering of the archived campaigns in the list when you manage the database.
 
-There are also calendar-type widgets for the profile viewer that take these dates and show what you've played over all those years. [Compile Settings](/guides/compile-settings#names-and-dates-stripping) gives you stripping options so you can control how much you want to expose the dates. (e.g. You can expose just the year you played a particular campaign but not the exact month and date.)
+There are also calendar-type widgets for the profile viewer that take these dates and show what you've played over all those years. [Compile Settings](/guides/compile-settings/profile#names-and-dates-stripping) gives you stripping options so you can control how much you want to expose the dates. (e.g. You can expose just the year you played a particular campaign but not the exact month and date.)
 
 ### Getting the dates from ArkhamCards
 
@@ -47,7 +47,7 @@ By turning on this **Ending only** mode, the **Logs** and **Extra** tabs will bo
 
 The profile widgets can showcase individual archived campaigns in some cases, such as when one is curious about which campaigns contributed to a particular number. Turning off **Display in Profile** prevents the campaign from showing up in those kinds of lists, but still lets it contribute to the numbers and stats.
 
-You can still display campaigns in the profile but with less exposure of data with **Names and Dates Stripping** in [Compile Settings](/guides/compile-settings#names-and-dates-stripping).
+You can still display campaigns in the profile but with less exposure of data with **Names and Dates Stripping** in [Compile Settings](/guides/compile-settings/profile#names-and-dates-stripping).
 
 ## Photo (Private)
 
@@ -75,11 +75,11 @@ The first scenario of most campaigns often comes without standalone mode instruc
 
 Record Ultimatums and Boons used within the campaign so you know whether it was cleared with any easier / harder modifications or not.
 
-The profile does have some widgets that showcase your feat of using these Ultimatums (or Boons). You can customize how much of these to display in [Compile Settings](/guides/compile-settings#ultimatums-and-boons).
+The profile does have some widgets that showcase your feat of using these Ultimatums (or Boons). You can customize how much of these to display in [Compile Settings](/guides/compile-settings/campaigns#ultimatums-and-boons).
 
-They are also relevant for earning the achievement "Line in the Sand" which exists in most Chapter 1 campaigns, requiring you to use at least 3 Ultimatums. It can be automatically earned for you when you input Ultimatums here. In addition, [Compile Settings](/guides/compile-settings#achievements) has a setting that completely hides every "Line in the Sand" achievement game-wide in case you really do not want to care.
+They are also relevant for earning the achievement "Line in the Sand" which exists in most Chapter 1 campaigns, requiring you to use at least 3 Ultimatums. It can be automatically earned for you when you input Ultimatums here. In addition, [Compile Settings](/guides/compile-settings/campaigns#achievements) has a setting that completely hides every "Line in the Sand" achievement game-wide in case you really do not want to care.
 
-A special setting **Automatic Ultimatum of Orthodoxy Usage** in [Compile Settings](/guides/compile-settings#automatic-ultimatum-of-orthodoxy-usage) can automatically include the Ultimatum of Orthodoxy (the entire table must use the Taboo List) in this list under your desired conditions.
+A special setting **Automatic Ultimatum of Orthodoxy Usage** in [Compile Settings](/guides/compile-settings/campaigns#automatic-ultimatum-of-orthodoxy-usage) can automatically include the Ultimatum of Orthodoxy (the entire table must use the Taboo List) in this list under your desired conditions.
 
 Refractions are per-campaign / per-scenario so you will only find those applicable to what you are archiving.
 
@@ -97,6 +97,6 @@ Some achievements and widgets read the final bag directly, such as finishing Edg
 
 When you are archiving an epic campaign, since all the campaigns you play in sequence now count as one single campaign, some settings that were per-campaign in this tab will be shared and stay the same even after you switch between campaigns played within an epic campaign. They are marked with an asterisk near the form.
 
-Epic Campaign Mode plays campaigns one after another as one epic campaign, carrying the investigators who survive one into the next. Profiles show it with **Show Epic Campaign Mode widgets** in [Compile Settings](/guides/compile-settings#epic-campaign-mode-ecm).
+Epic Campaign Mode plays campaigns one after another as one epic campaign, carrying the investigators who survive one into the next. Profiles show it with **Show Epic Campaign Mode widgets** in [Compile Settings](/guides/compile-settings/campaigns#epic-campaign-mode-ecm).
 
 Its decks also show who carries on (see [The Players & Decks Tab](/guides/archive/players-and-decks#epic-campaign-mode)), and its log has a line of its own (see [The Logs Tab](/guides/archive/logs#epic-campaign-mode)).
