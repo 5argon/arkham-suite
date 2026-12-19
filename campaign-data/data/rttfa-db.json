@@ -2072,7 +2072,19 @@
       "type": "binary",
       "family": "tfa",
       "shared": true,
-      "acrossScenarios": "rule"
+      "acrossScenarios": "rule",
+      "requires": {
+        "type": "countOf",
+        "max": 0,
+        "of": [
+          {
+            "type": "storyCard",
+            "cards": [
+              "04102"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "we_have_an_understanding",

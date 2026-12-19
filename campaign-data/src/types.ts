@@ -74,8 +74,10 @@ export interface StoryCardDef {
   codes: string[];
   /** The scenarios or interludes that give it, by scenario id. */
   scenarios?: string[];
-  /** A later effect can take it out of the deck, or swap it for another card. */
-  canLeave?: true;
+  /** The campaign can later take it out of the deck, move it to another investigator's or swap it for
+   *  another card, so its line in the box can be crossed off. A side story's names the campaigns that
+   *  can (The Feast of Hemlock Vale takes an Item story asset as a gift). */
+  canLeave?: true | string[];
   /** Log keys (`"section.id"`) that go with having it, for consistency checks. */
   log?: string[];
 }

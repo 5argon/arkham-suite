@@ -115,6 +115,7 @@ function validate(code) {
     }
     for (const s of sc.scenarios || []) if (!scenarioIds.has(s)) errs.push(`storyCards ${sc.codes}: unknown scenario "${s}"`);
     for (const k of sc.log || []) if (!(k in en.entries)) errs.push(`storyCards ${sc.codes}: unknown log key "${k}"`);
+    for (const c of Array.isArray(sc.canLeave) ? sc.canLeave : []) if (!exists(path.join(DATA_DIR, `${c}-db.json`))) errs.push(`storyCards ${sc.codes}: canLeave names unknown campaign "${c}"`);
   }
   const dbAch = new Set(db.achievements.map((a) => a.id));
   for (const a of db.achievements) {
