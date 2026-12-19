@@ -1789,7 +1789,6 @@
       "scenarios": [
         "the_syzygy"
       ],
-      "canLeave": true,
       "log": [
         "campaign_notes.mission_succeeded"
       ]

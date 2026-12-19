@@ -1632,6 +1632,7 @@
       "scenarios": [
         "curtain_call"
       ],
+      "canLeave": true,
       "log": [
         "campaign_notes.stranger_is_on_to_you"
       ]
@@ -1643,6 +1644,7 @@
       "scenarios": [
         "echoes_of_the_past"
       ],
+      "canLeave": true,
       "log": [
         "campaign_notes.took_onyx_clasp"
       ]

@@ -5365,8 +5365,7 @@
       ],
       "scenarios": [
         "curse_of_the_rougarou"
-      ],
-      "canLeave": true
+      ]
     },
     {
       "codes": [
@@ -5394,7 +5393,9 @@
       "scenarios": [
         "carnevale_of_horrors"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5403,7 +5404,9 @@
       "scenarios": [
         "carnevale_of_horrors"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5412,7 +5415,9 @@
       "scenarios": [
         "carnevale_of_horrors"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5421,7 +5426,9 @@
       "scenarios": [
         "carnevale_of_horrors"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5438,7 +5445,9 @@
       "scenarios": [
         "the_eternal_slumber"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5447,7 +5456,9 @@
       "scenarios": [
         "the_nights_usurper"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5455,8 +5466,7 @@
       ],
       "scenarios": [
         "the_nights_usurper"
-      ],
-      "canLeave": true
+      ]
     },
     {
       "codes": [
@@ -5465,7 +5475,9 @@
       "scenarios": [
         "murder_at_the_excelsior_hotel"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5491,7 +5503,9 @@
         "blob_that_ate_everything",
         "blob_that_ate_everything_else"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5543,7 +5557,9 @@
       "scenarios": [
         "blob_that_ate_everything_else"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5552,7 +5568,9 @@
       "scenarios": [
         "war_of_the_outer_gods"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5577,7 +5595,9 @@
       "scenarios": [
         "war_of_the_outer_gods"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5586,7 +5606,9 @@
       "scenarios": [
         "war_of_the_outer_gods"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5611,7 +5633,9 @@
       "scenarios": [
         "machinations_through_time"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [
@@ -5628,7 +5652,9 @@
       "scenarios": [
         "fortune_and_folly_part_1"
       ],
-      "canLeave": true
+      "canLeave": [
+        "fhv"
+      ]
     },
     {
       "codes": [

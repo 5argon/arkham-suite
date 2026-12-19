@@ -52,6 +52,15 @@ export function campaignStoryCards(campaign: Campaign | string): StoryCardDef[] 
   return [...(original?.db.storyCards ?? []), ...(log.db.storyCards ?? [])];
 }
 
+/** The story cards that can leave a deck during a campaign (`canLeave`), by card code: its own and its
+ *  original's, and the side stories' that it can take. */
+export function leavableStoryCards(campaign: Campaign | string): Set<string> {
+  const log = getCampaignLog(campaign);
+  if (!log) return new Set();
+  const side = (DB['side']?.storyCards ?? []).filter((s) => Array.isArray(s.canLeave) && s.canLeave.includes(log.db.code));
+  return new Set([...campaignStoryCards(campaign).filter((s) => s.canLeave === true), ...side].flatMap((s) => s.codes));
+}
+
 /** Every campaign's story cards, side stories included, by card code. */
 export function allStoryCardCodes(): Set<string> {
   const codes = new Set<string>();
