@@ -338,6 +338,9 @@ export interface RecordedCampaignState {
   /** The earlier campaigns the play's investigators come from, each counted once, for
    *  `investigatorCampaigns` rules. Only a consumer that keeps the decks fills this in. */
   investigatorCampaigns?: ReadonlySet<string>;
+  /** The play's investigators neither killed nor driven insane in it, by their original printing, for
+   *  `investigator` rules. Only a consumer that keeps the decks fills this in. */
+  investigators?: ReadonlySet<string>;
 }
 
 /**
@@ -436,6 +439,8 @@ export function evaluateInference(
       );
     case 'investigatorCampaigns':
       return state.investigatorCampaigns ? state.investigatorCampaigns.size >= infer.min : undefined;
+    case 'investigator':
+      return state.investigators ? infer.cards.some((c) => state.investigators!.has(c)) : undefined;
     case 'allOf': {
       const rs = infer.of.map((s) => evaluateInference(s, state));
       if (rs.some((r) => r === false)) return false;
@@ -486,7 +491,8 @@ export function evaluateAchievement(
     const items: Record<string, boolean | undefined> = {};
     for (const id of def.items ?? []) {
       const rule = def.itemInfer?.[id];
-      items[id] = rule ? evaluateInference(rule, state) : undefined; // no link => manual
+      const ticked = rule ? evaluateInference(rule, state) : undefined; // no link => manual
+      items[id] = def.itemsByHand && !ticked ? undefined : ticked;
     }
     const states = Object.values(items);
     const earned = states.length && states.every((s) => s === true)
@@ -502,13 +508,13 @@ export function evaluateAchievement(
 
 /**
  * Does an inference rule (recursively) depend on recorded data that ISN'T in the campaign log —
- * a per-scenario `scenarioChoice` Extra, the active `ultimatums`, or the `difficulty` played (none of
- * which the log records; arkham.life knows them from the rest of the campaign record). Such rules are
- * undecidable from the log alone → "extra" scope.
+ * a per-scenario `scenarioChoice` Extra, the active `ultimatums`, the `difficulty` played, or an
+ * `investigator` of the decks (none of which the log's notes record; arkham.life knows them from the
+ * rest of the campaign record). Such rules are undecidable from the log alone → "extra" scope.
  */
 function inferUsesExtras(rule: AchievementInference | undefined): boolean {
   if (!rule) return false;
-  if (rule.type === 'scenarioChoice' || rule.type === 'ultimatums' || rule.type === 'difficulty') return true;
+  if (['scenarioChoice', 'ultimatums', 'difficulty', 'investigator'].includes(rule.type)) return true;
   if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf') return rule.of.some(inferUsesExtras);
   return false;
 }
@@ -542,6 +548,7 @@ const OUTSIDE_LOG: ReadonlySet<AchievementInference['type']> = new Set<Achieveme
   'difficulty',
   'partySize',
   'investigatorCampaigns',
+  'investigator',
   'ultimatums',
   'scenarioChoice'
 ]);
@@ -633,6 +640,8 @@ function describeRule(
       return `${numRange(rule.min, rule.max)} investigators`;
     case 'investigatorCampaigns':
       return `Investigators from ${rule.min} different earlier campaigns`;
+    case 'investigator':
+      return `${[...new Set(rule.cards.map(cardName))].join(' or ')} was one of the investigators, and wasn't killed or driven insane`;
     case 'allOf':
       return `All of: ${rule.of.map((r) => describeRule(r, log, extraMark, cardName)).join(', ')}`;
     case 'anyOf':

@@ -4441,7 +4441,20 @@
       "id": "captivating_scream",
       "type": "binary",
       "family": "fhv",
-      "lifeInfer": "log",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "investigator",
+            "cards": [
+              "06005"
+            ]
+          }
+        ]
+      },
       "needsCards": [
         "06005"
       ]

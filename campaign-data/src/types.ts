@@ -560,6 +560,12 @@ export interface AchievementDef {
    */
   itemInfer?: Record<string, AchievementInference>;
   /**
+   * Its `itemInfer` rules can tick an item but never rule it out, so one they don't tick can be ticked
+   * by hand (It's Part of My Backstory: an investigator killed in the last scenario may have completed
+   * the campaign, one killed and replaced before it didn't).
+   */
+  itemsByHand?: true;
+  /**
    * Tracked across campaigns: its progress carries from one playthrough to the next. Every `list` is
    * (a box per item only helps when the boxes stay ticked over plays): it is earned once every item
    * has been ticked in some play, not when one play ticks them all.
@@ -617,8 +623,7 @@ export interface AchievementDef {
    * the campaign log alone (see {@link achievementInferScope}). Example: TSK's "Trust Nobody /
    * Everybody" — the "never removing a token" half needs the Extra-recorded acts of trust/secrecy.
    * `'log'` marks one the consumer works out from the campaign record alone, with a rule this
-   * format can't express (across plays, or by the investigators played): FHV's Unshattered and
-   * Captivating Scream.
+   * format can't express (across plays): FHV's Unshattered.
    */
   lifeInfer?: boolean | 'log';
   /**
@@ -719,6 +724,13 @@ export type AchievementInference =
    * Only a consumer that keeps the decks can tell; see `RecordedCampaignState.investigatorCampaigns`.
    */
   | { type: 'investigatorCampaigns'; min: number }
+  /**
+   * One of these was an investigator of the play, neither killed nor driven insane in it. `cards`
+   * lists each by their original printing; an investigator remade as another card of the same name has
+   * a code of their own. Only a consumer that keeps the decks can tell; see
+   * `RecordedCampaignState.investigators`.
+   */
+  | { type: 'investigator'; cards: string[] }
   /** All sub-rules hold. */
   | { type: 'allOf'; of: AchievementInference[] }
   /** Any sub-rule holds. */

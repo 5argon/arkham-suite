@@ -96,7 +96,7 @@ function validate(code) {
       if (inf.min === undefined && inf.max === undefined) bucket.push(`infer ${aid}: partySize without a range`);
     } else if (inf.type === 'investigatorCampaigns') {
       if (!(inf.min > 0)) bucket.push(`infer ${aid}: investigatorCampaigns without min`);
-    } else if (inf.type === 'deckHas' || inf.type === 'storyCard') {
+    } else if (inf.type === 'deckHas' || inf.type === 'storyCard' || inf.type === 'investigator') {
       if (!Array.isArray(inf.cards) || !inf.cards.length) bucket.push(`infer ${aid}: ${inf.type} without cards`);
     } else if (inf.type === 'allOf' || inf.type === 'anyOf' || inf.type === 'countOf') {
       (inf.of || []).forEach((s) => checkInfer(s, aid, bucket));
@@ -131,6 +131,7 @@ function validate(code) {
         if (a.items && !a.items.includes(itemId)) errs.push(`itemInfer ${a.id}.${itemId} not in items[]`);
       }
     }
+    if (a.itemsByHand && !a.itemInfer) errs.push(`achievement ${a.id}: itemsByHand without itemInfer`);
     if (a.requires) checkInfer(a.requires, `${a.id} (requires)`, warns);
     if (a.impliedBy) {
       checkInfer(a.impliedBy, `${a.id} (impliedBy)`);
