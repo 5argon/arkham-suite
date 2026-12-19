@@ -58,6 +58,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type CampaignRecord,
 		type Difficulty
 	} from '$lib/database/document';
+	import { playInvestigators } from '$lib/campaign/decks/card-identity';
 	import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
 	import { activeUltimatums, orthodoxyRule } from '$lib/campaign/records/ultimatums-boons';
 	import { recordUltimatumsBoons } from '$lib/campaign/epic/epic';
@@ -344,6 +345,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 	<AchievementsTab
 		log={campaignLog}
 		{recorded}
+		investigators={playInvestigators(record.decks)}
 		{manual}
 		trackers={record.achievementTrackers ?? {}}
 		onToggle={toggleAchievement}

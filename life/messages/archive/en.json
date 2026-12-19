@@ -201,6 +201,8 @@
 	"archive_partner_restore_mia": "Restore MIA",
 	"archive_seal": "Seal",
 	"archive_ach_not_scenario_specific": "Not tied to a scenario",
+	"archive_ach_none": "There are no official achievements provided in the campaign guide book.",
+	"archive_ach_cond_investigator": "{name} was one of the investigators",
 	"archive_campaign_quirks": "Campaign Quirks",
 	"archive_extra_intro": "Extra per-scenario data that will enrich certain widgets in the profile. These can't be known from the campaign log. If you use an ArkhamCards guided campaign, you can go into each scenario and copy them over.",
 	"archive_extra_clear_scenario": "Clear this scenario's Extra fields",

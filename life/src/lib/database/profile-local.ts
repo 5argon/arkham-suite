@@ -73,7 +73,8 @@ import {
 	campaignInvestigatorOf,
 	canonInvestigator,
 	cardClasses,
-	deckFrontCode
+	deckFrontCode,
+	playInvestigators
 } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
 import {
@@ -298,11 +299,6 @@ function subjectInvestigators(c: DocCampaign, playerCodes: Set<string> | null): 
 	return [...codes];
 }
 
-/** The investigators of every deck of a play, whoever played them, by canonical printing. */
-function playInvestigators(c: DocCampaign): CardCode[] {
-	return [...new Set(c.decks.map((d) => canonInvestigator(deckFrontCode(d.investigator))))];
-}
-
 function recordFor(
 	doc: DatabaseDocument,
 	c: DocCampaign,
@@ -374,7 +370,7 @@ function recordFor(
 		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
 		subjectInvestigators: subjectInvestigators(c, playerCodes),
 		cardTrails: cardTrails(c, log, playerCodes),
-		investigators: playInvestigators(c),
+		investigators: playInvestigators(c.decks),
 		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerCode, playerCodes))),
 		finishDate: c.finishDate ?? null,
 		playerCount: resolvePlayerCount(c.playerCount, c.participants.length),
@@ -943,7 +939,7 @@ function buildCardsSegment(doc: DatabaseDocument, who: Who): CardsScan {
 		if (c.draft || !campaignInSubject(c, who)) continue;
 		const campaignInvs = subjectInvestigators(c, playerCodes);
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
-		const team = playInvestigators(c);
+		const team = playInvestigators(c.decks);
 		for (const deck of c.decks) {
 			if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
 			const own = canonInvestigator(deckFrontCode(deck.investigator));
@@ -1184,7 +1180,7 @@ function cardsSig(doc: DatabaseDocument, who: Who): string {
 			parts.push([c.id, deckToken(d)].join('§'));
 		}
 		// Its decks' teammates are anyone's.
-		if (own) parts.push(['T', c.id, playInvestigators(c).join(',')].join('§'));
+		if (own) parts.push(['T', c.id, playInvestigators(c.decks).join(',')].join('§'));
 	}
 	for (const d of soloMode(who) ? [] : doc.freeDecks) {
 		if (!deckInSubject(d.ownerCode, playerCodes)) continue;

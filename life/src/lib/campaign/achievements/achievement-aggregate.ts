@@ -19,6 +19,7 @@ import {
 import type { CampaignRecord } from '../records/campaign-record';
 import { difficultyOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
+import { winAsInvestigator, wonAs } from './win-as';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf, baseFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
@@ -132,10 +133,6 @@ export function impliedEarned(def: AchievementDef, recorded: RecordedCampaignSta
 	return def.impliedBy ? evaluateInference(def.impliedBy, recorded) === true : false;
 }
 
-/** Achievements for winning the campaign with one investigator among the play's (`lifeInfer`), by
- *  that investigator's canonical code: FHV's Captivating Scream is Patrice Hathaway. */
-const WIN_AS: Record<string, string> = { captivating_scream: '06005' };
-
 /** Whether one play earned the achievement, inferred or ticked. TSK's two "Trust …" achievements
  *  and the win-as-an-investigator ones (`lifeInfer`) need a rule campaign-data can't express, so they
  *  are computed here. */
@@ -149,8 +146,7 @@ export function playEarned(
 		? (progress ?? evaluateAchievement(def, rec.recorded)).earned === true || rec.manual.has(def.id)
 		: rec.manual.has(def.id) || impliedEarned(def, rec.recorded);
 	if (base) return true;
-	if (def.lifeInfer && WIN_AS[def.id])
-		return isCleared(log, rec.recorded) === true && !!rec.investigators?.includes(WIN_AS[def.id]);
+	if (winAsInvestigator(def)) return wonAs(def, log, rec.recorded, rec.investigators);
 	if (def.lifeInfer && (def.id === 'trust_nobody' || def.id === 'trust_everybody')) {
 		return tskTrustAchievements({
 			recordedLogs: rec.recorded.recordedLogs ?? new Set<string>(),

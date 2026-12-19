@@ -242,6 +242,13 @@ export function deckFrontCode(inv: {
 	return front && !isParallelCode(front) ? front : inv.investigatorCode;
 }
 
+/** The investigators of a play's decks, whoever played them, by canonical printing. */
+export function playInvestigators(
+	decks: readonly { investigator: Parameters<typeof deckFrontCode>[0] }[]
+): CardCode[] {
+	return [...new Set(decks.map((d) => canonInvestigator(deckFrontCode(d.investigator))))];
+}
+
 /** Which side of a deck's investigator is the parallel printing. */
 export function parallelSides(
 	front: CardCode | null | undefined,
