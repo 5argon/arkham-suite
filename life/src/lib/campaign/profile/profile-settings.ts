@@ -282,8 +282,12 @@ export interface ProfileSettings {
 	 *  writing their name. */
 	killedAndInsanePhotos: boolean;
 	/** Show Succeed and Failed: which of a scenario's resolutions campaign-data counts as a success or
-	 *  a failure. The resolutions reached always show. */
+	 *  a failure. */
 	showScenarioOutcomes: boolean;
+	/** Show the resolution coverage: each scenario's resolutions, lit when reached, in its widget and
+	 *  version tables, and the Resolution Coverage widget. A finale's endings and a standalone's result
+	 *  keep theirs, and the ones under a Refraction have their own settings. */
+	showScenarioResolutions: boolean;
 	/** Show which ending of a campaign is a win, a loss or special: the ending faces and every count
 	 *  of wins and clears. Off, endings are numbered in book order instead. */
 	showCampaignOutcomes: boolean;
@@ -680,6 +684,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showLogSheets: true,
 	killedAndInsanePhotos: false,
 	showScenarioOutcomes: true,
+	showScenarioResolutions: true,
 	showCampaignOutcomes: true,
 	showBestEndings: true,
 	pageLayouts: freshDefaultPanes(),
@@ -870,6 +875,7 @@ export function resolveProfileSettings(
 		showLogSheets: p.showLogSheets !== false,
 		killedAndInsanePhotos: p.killedAndInsanePhotos === true,
 		showScenarioOutcomes: p.showScenarioOutcomes !== false,
+		showScenarioResolutions: p.showScenarioResolutions !== false,
 		showCampaignOutcomes: p.showCampaignOutcomes !== false,
 		showBestEndings: p.showBestEndings !== false,
 		logOnly: p.logOnly === true,

@@ -618,7 +618,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		trackedDifficulties: c.payload.settings.trackedDifficulties,
 		logOnly: c.ctx.logOnly
 	})),
-	resolutionCoverage: widget(ResolutionCoverage, (c) => ({ scenarios: c.ctx.scenarios })),
+	resolutionCoverage: {
+		...widget(ResolutionCoverage, (c) => ({ scenarios: c.ctx.scenarios })),
+		skip: (c) => !c.payload.settings.showScenarioResolutions
+	},
 	// The widgets listing campaigns one by one are left out when Archived Campaign Visibility hides
 	// every campaign they would list.
 	campaignsPlayed: {

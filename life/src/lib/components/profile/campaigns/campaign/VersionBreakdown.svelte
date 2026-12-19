@@ -4,7 +4,8 @@ A per-version table: Succeed / Failed / Plays / Resolutions / reward highscore c
 optional `extra` column. In log-only mode its rows are the campaign log's copy of the scenario
 records (`ctx.scenarios`), so only the reward column hides, and the whole table hides when the
 version itself needs Extra data (`versionFromLog` false). When the profile hides scenario outcomes,
-plays stand in for Succeed / Failed and the resolution chips say nothing of success.
+plays stand in for Succeed / Failed and the resolution chips say nothing of success. When it hides
+the resolution coverage, the Resolutions column goes.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -66,7 +67,7 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 			cols.push({ label: m.campaign_scenario_succeed() }, { label: m.campaign_scenario_failed() });
 		if (plays) cols.push({ label: playsLabel ?? m.campaign_version_plays() });
 		if (extra) cols.push({ label: extraLabel ?? '' });
-		cols.push({ label: m.campaign_scenario_resolutions() });
+		if (outcomes.resolutions) cols.push({ label: m.campaign_scenario_resolutions() });
 		if (xp) cols.push({ label: rewardVersionColumn(victoryDisplay) });
 		return cols;
 	});
@@ -108,17 +109,19 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 				{#if extra}
 					<td class={widgetTableCell}>{@render extra(r)}</td>
 				{/if}
-				<td class={widgetTableCell}>
-					{#if r.resolutionIds?.length}
-						<ResolutionChips
-							ids={r.resolutionIds}
-							visited={r.reached ?? new Set()}
-							tallies={r.tallies ?? null}
-							verdicts={r.verdicts ?? null}
-							nowrap
-						/>
-					{:else}<span class="text-primary-400">—</span>{/if}
-				</td>
+				{#if outcomes.resolutions}
+					<td class={widgetTableCell}>
+						{#if r.resolutionIds?.length}
+							<ResolutionChips
+								ids={r.resolutionIds}
+								visited={r.reached ?? new Set()}
+								tallies={r.tallies ?? null}
+								verdicts={r.verdicts ?? null}
+								nowrap
+							/>
+						{:else}<span class="text-primary-400">—</span>{/if}
+					</td>
+				{/if}
 				{#if xp}
 					<td class="{widgetTableCell} tabular-nums">
 						{#if r.vpBest != null}

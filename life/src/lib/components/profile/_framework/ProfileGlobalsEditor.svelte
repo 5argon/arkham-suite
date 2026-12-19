@@ -196,6 +196,7 @@
 	}
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
+	let showScenarioResolutions = $state(untrack(() => initialSettings.showScenarioResolutions));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
 	let showBestEndings = $state(untrack(() => initialSettings.showBestEndings));
 	/** A product not out yet shows ticked: it is tracked from its release unless unticked. */
@@ -331,6 +332,10 @@
 	const ACHIEVEMENT_SHOTS = BOTH.map((on) => shot(`achievements-${onOff(on)}`));
 	/** A scenario widget with Succeed and Failed, then with plays in their place. */
 	const SCENARIO_OUTCOME_SHOTS = BOTH.map((on) => shot(`scenario-outcomes-${onOff(on)}`));
+	/** Scenario widgets with each scenario's resolutions, then without; and the Resolution Coverage
+	 *  widget, then its row without it. */
+	const SCENARIO_RESOLUTION_SHOTS = BOTH.map((on) => shot(`scenario-resolutions-${onOff(on)}`));
+	const RESOLUTION_COVERAGE_SHOTS = BOTH.map((on) => shot(`resolution-coverage-${onOff(on)}`));
 	/** Campaign Overview and the Calendar with ending faces, then with ending numbers. */
 	const CAMPAIGN_OUTCOME_SHOTS = BOTH.map((on) => shot(`campaign-outcomes-${onOff(on)}`));
 	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
@@ -448,6 +453,7 @@
 			showLogSheets,
 			killedAndInsanePhotos,
 			showScenarioOutcomes,
+			showScenarioResolutions,
 			showCampaignOutcomes,
 			showBestEndings,
 			logOnly,
@@ -855,6 +861,16 @@
 					caption={m.settings_scenario_outcomes_caption()}
 				/>
 				<SettingPreview
+					src={shot(`scenario-resolutions-${onOff(showScenarioResolutions)}`)}
+					variants={SCENARIO_RESOLUTION_SHOTS}
+					caption={m.settings_scenario_resolutions_caption()}
+				/>
+				<SettingPreview
+					src={shot(`resolution-coverage-${onOff(showScenarioResolutions)}`)}
+					variants={RESOLUTION_COVERAGE_SHOTS}
+					caption={m.settings_resolution_coverage_caption()}
+				/>
+				<SettingPreview
 					src={shot(`campaign-outcomes-${onOff(showCampaignOutcomes)}`)}
 					variants={CAMPAIGN_OUTCOME_SHOTS}
 					caption={m.settings_campaign_outcomes_caption()}
@@ -869,6 +885,17 @@
 						onChange={changed}
 					/>
 					<p class="text-primary-500 mt-1 text-xs">{m.settings_scenario_outcomes_description()}</p>
+				</div>
+				<div>
+					<Checkbox
+						small
+						label={m.settings_scenario_resolutions_toggle()}
+						bind:checked={showScenarioResolutions}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_scenario_resolutions_description()}
+					</p>
 				</div>
 				<div>
 					<Checkbox

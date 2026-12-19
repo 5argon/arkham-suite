@@ -6,7 +6,8 @@ each when the profile tracks them), the caller's `stats`, the scenario's achieve
 `achievements`), then `children`. The scenario's name
 and icon are on the widget frame. Under log-only the plays, results and resolutions are what the
 campaign log alone tells, and the highscore hides. When the profile hides scenario outcomes, the
-corner shows plays in place of Succeed and Failed.
+corner shows plays in place of Succeed and Failed. When it hides the resolution coverage, the
+resolutions reached go, and a Refraction keeps its own.
 -->
 <script lang="ts" module>
 	export interface HeaderCard {
@@ -91,6 +92,9 @@ corner shows plays in place of Succeed and Failed.
 	const family = $derived(ctx.family);
 	const logOnly = $derived(ctx.logOnly);
 
+	/** With scenario outcomes off, Succeed and Failed are left out and the plays count stands in. */
+	const outcomes = profileOutcomes();
+
 	const stat = $derived(ctx.scenarios?.scenarios.find((s) => s.scenario === scenarioId) ?? null);
 	/** The Refractions made for this scenario; a Return To scenario has its original's. */
 	const refractions = $derived(
@@ -113,7 +117,9 @@ corner shows plays in place of Succeed and Failed.
 	const resolutionIds = $derived(stat?.resolutions ?? []);
 	const verdicts = $derived(stat?.verdicts ?? {});
 	// Under log-only, `ctx.scenarios` holds what the campaign log alone tells.
-	const showResolutions = $derived(!hideResolutions && resolutionIds.length > 0);
+	const showResolutions = $derived(
+		outcomes.resolutions && !hideResolutions && resolutionIds.length > 0
+	);
 	const resolutionsWith = (verdict: string) =>
 		Object.keys(verdicts)
 			.filter((r) => verdicts[r] === verdict)
@@ -133,8 +139,6 @@ corner shows plays in place of Succeed and Failed.
 			.join(' · ');
 	});
 
-	/** Off, Succeed and Failed are left out and the plays count stands in for them. */
-	const outcomes = profileOutcomes();
 	const playsStat = $derived<Tally | null>(
 		plays ??
 			(showPlays || !outcomes.scenario ? (stat?.plays ?? { total: 0, byDifficulty: {} }) : null)

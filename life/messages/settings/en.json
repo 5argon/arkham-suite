@@ -115,6 +115,7 @@
 	"settings_killed_insane_photos_caption": "Killed and Insane Investigators",
 	"settings_killed_insane_photos_toggle": "Use photos instead of names",
 	"settings_scenario_outcomes_toggle": "Use interpreted scenario success and failure",
+	"settings_scenario_resolutions_toggle": "Show scenario resolutions",
 	"settings_campaign_outcomes_toggle": "Show campaign wins and losses",
 	"settings_best_endings_toggle": "Use interpreted best endings",
 	"settings_track_challenges": "Track challenge scenarios",
@@ -173,9 +174,12 @@
 	"settings_outcomes_description": "In an attempt to make the widgets more useful, each scenario's resolution and each campaign's outcome-determining final log have been classified into various levels of satisfaction. Campaign wins and losses follow what the campaign guide states right after the final log. (For scenarios, it mostly requires Extra tab input, as campaign logs often cannot infer the exact scenario resolution you got.)",
 	"settings_outcomes_fail_forward": "Most of the time, one can clearly see which of the resolutions is a good or bad one. But this being a fail-forward game, sometimes you might be in it only for the story and not want to care about how good or bad it is, or simply not agree with my classification.",
 	"settings_scenario_outcomes_description": "Turning this off removes the per-scenario success and failure tally, leaving only the resolution coverage.",
+	"settings_scenario_resolutions_description": "Turning this off removes the resolution coverage, which lists every resolution of a scenario and lights up those you have reached. The Resolution Coverage widget goes too.",
 	"settings_campaign_outcomes_description": "Turning this off replaces the campaign outcome smiley faces with number indexing for each outcome, which is completely opinion-neutral.",
 	"settings_best_endings_description": "Turning this off counts the best endings the same as a normal win.",
 	"settings_scenario_outcomes_caption": "Use interpreted scenario success and failure",
+	"settings_scenario_resolutions_caption": "Show scenario resolutions, scenario widget",
+	"settings_resolution_coverage_caption": "Show scenario resolutions, coverage widget",
 	"settings_campaign_outcomes_caption": "Show campaign wins and losses",
 	"settings_campaigns_coming_soon": "Campaigns are coming soon. These settings are kept in your database and apply once they open."
 }
