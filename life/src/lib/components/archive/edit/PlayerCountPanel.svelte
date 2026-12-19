@@ -43,7 +43,7 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 <div class="mt-4 max-w-xl">
 	<RadioButtons
 		label={m.archive_player_count()}
-		helpHref="/guides/archive/editing#player-count"
+		helpHref="/guides/archive/players-and-decks#player-count"
 		selectedValue={setting}
 		onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
 		{choices}

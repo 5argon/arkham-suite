@@ -135,7 +135,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 				update({ difficulty: next });
 				onDifficultyChange(next, previous);
 			}}
-			helpHref="/guides/archive/editing#difficulty"
+			helpHref="/guides/archive/general#difficulty"
 			choices={difficultyChoices}
 		/>
 	{/if}
@@ -151,7 +151,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 		value={toDateInput(record.startDate)}
 		onchange={(v) => update({ startDate: fromDateInput(v) })}
 		name="startDate"
-		helpHref="/guides/archive/editing#start-date"
+		helpHref="/guides/archive/general#start-date"
 		clearable
 	/>
 
@@ -160,7 +160,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 		value={toDateInput(record.finishDate)}
 		onchange={(v) => update({ finishDate: fromDateInput(v) })}
 		name="finishDate"
-		helpHref="/guides/archive/editing#finish-date"
+		helpHref="/guides/archive/general#finish-date"
 		clearable
 	/>
 
@@ -168,7 +168,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 		label={m.archive_draft()}
 		checked={record.draft}
 		onChange={() => update({ draft: !record.draft })}
-		helpHref="/guides/archive/editing#draft-mode"
+		helpHref="/guides/archive/general#draft-mode"
 	/>
 
 	{#if onEndingOnlyChange}
@@ -176,7 +176,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 			label={m.archive_ending_only()}
 			checked={record.endingOnly === true}
 			onChange={() => onEndingOnlyChange(record.endingOnly !== true)}
-			helpHref="/guides/archive/editing#ending-only"
+			helpHref="/guides/archive/general#ending-only"
 		/>
 	{/if}
 
@@ -185,7 +185,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 			label={m.archive_display_in_profile()}
 			selectedValue={record.displayInProfile}
 			onChange={(displayInProfile) => update({ displayInProfile })}
-			helpHref="/guides/archive/editing#display-in-profile"
+			helpHref="/guides/archive/general#display-in-profile"
 			choices={displayChoices}
 		/>
 	{/if}
@@ -198,7 +198,7 @@ Standalone Mode Instructions, the side stories played, the Ultimatums and Boons 
 					label={m.archive_standalone_instructions_played()}
 					checked={instructions.played}
 					onChange={() => instructions.onChange(!instructions.played)}
-					helpHref="/guides/archive/editing#standalone-mode-instructions"
+					helpHref="/guides/archive/general#standalone-mode-instructions"
 				/>
 			{/if}
 			{#if standaloneChoices.length && onPick}

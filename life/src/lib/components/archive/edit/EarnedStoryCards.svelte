@@ -79,7 +79,7 @@ stories, and every basic weakness, or every campaign's once unlocked (cards carr
 	<div class="flex flex-wrap items-start justify-between gap-2">
 		<p class="text-primary-500 text-sm">{m.archive_story_cards_help()}</p>
 		<GuideLink
-			href="/guides/archive/editing#earned-story-assets-weaknesses"
+			href="/guides/archive/logs#earned-story-assets-weaknesses"
 			label={m.common_read_guide()}
 		/>
 	</div>

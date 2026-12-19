@@ -16,7 +16,7 @@
 	<PageLead
 		title={m.archive_photos_title()}
 		description={m.archive_photos_description()}
-		guide={{ href: '/guides/archive/editing#photo', label: m.common_read_guide() }}
+		guide={{ href: '/guides/archive/general#photo', label: m.common_read_guide() }}
 	/>
 	<DatabaseGate>
 		{#snippet children(doc)}<PhotoWall {doc} />{/snippet}

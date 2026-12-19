@@ -48,7 +48,7 @@
 					label={m.archive_epic_start()}
 					checked={startEpic}
 					onChange={() => (startEpic = !startEpic)}
-					helpHref="/guides/archive/editing#epic-campaign-mode"
+					helpHref="/guides/archive/general#epic-campaign-mode"
 				/>
 				<p class="text-primary-500 mt-1 text-xs">{m.archive_epic_start_help()}</p>
 			</div>

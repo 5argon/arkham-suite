@@ -61,7 +61,7 @@
 	const picked = $derived([...ultimatums, ...boons]);
 
 	type KindKey = 'ultimatums' | 'boons' | 'refractions';
-	const GUIDE = '/guides/archive/editing';
+	const GUIDE = '/guides/archive/general';
 
 	/** A picked id the record's campaigns no longer offer still shows, by its id. */
 	const unknown = (id: string, kind: 'ultimatum' | 'boon'): UltimatumBoonOption => ({

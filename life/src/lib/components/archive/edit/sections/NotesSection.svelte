@@ -379,6 +379,7 @@ lines, worded by the player and marked with an icon.
 				<TextInput
 					label={m.archive_logs_custom_label()}
 					bind:value={draft.text}
+					helpHref="/guides/archive/logs#custom-lines"
 					feedback={{
 						type: draftLength > CUSTOM_LINE_MAX ? 'error' : 'info',
 						message: m.archive_logs_custom_length({ count: draftLength, max: CUSTOM_LINE_MAX })

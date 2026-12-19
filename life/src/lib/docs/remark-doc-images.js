@@ -30,9 +30,9 @@ export function remarkDocImages() {
 		const abs = filePathOf(file).replace(/\\/g, '/');
 		const at = abs.lastIndexOf(DOCS_SEGMENT);
 		if (at < 0) return; // not a docs file — leave it alone
-		// e.g. ".../src/lib/docs/guide/archive/editing/en.md" → "guide/archive/editing"
-		const relFromDocs = abs.slice(at + DOCS_SEGMENT.length); // "guide/archive/editing/en.md"
-		const docDir = relFromDocs.slice(0, relFromDocs.lastIndexOf('/')); // "guide/archive/editing"
+		// e.g. ".../src/lib/docs/guide/archive/general/en.md" → "guide/archive/general"
+		const relFromDocs = abs.slice(at + DOCS_SEGMENT.length); // "guide/archive/general/en.md"
+		const docDir = relFromDocs.slice(0, relFromDocs.lastIndexOf('/')); // "guide/archive/general"
 
 		/** @param {any} node */
 		const visit = (node) => {
