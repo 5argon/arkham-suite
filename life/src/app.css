@@ -229,6 +229,13 @@
 }
 .doc-body img {
 	@apply border-primary-200 dark:border-primary-700 mx-auto my-4 block max-w-full rounded-lg border;
+	/* A tall picture shrinks instead of filling the screen. */
+	max-height: 36rem;
+}
+/* A phone's screen (`*-phone.webp`) or a small piece of the app (`*-small.webp`) is drawn near its own
+   size, not as wide as the column. */
+.doc-body img:is([src*='-phone.'], [src*='-small.']) {
+	max-width: min(100%, 375px);
 }
 
 /* Coverage awards on a gauge and on the border around them (profile settings). A plain gauge turns
