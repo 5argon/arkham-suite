@@ -1,10 +1,10 @@
 <!--
 @component
 The guide's pages as a tree of links. The open page lists its headings under it, each a link to its
-anchor.
+anchor. A page under another page is a level down already, so it lists only its main headings.
 -->
 <script lang="ts">
-	import type { GuidePage } from '$lib/docs/guide-tree';
+	import { guideParentPath, type GuidePage } from '$lib/docs/guide-tree';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
@@ -18,12 +18,16 @@ anchor.
 		/** After a link is followed (closes the phone menu). */
 		onNavigate?: () => void;
 	} = $props();
+
+	const listedHeadings = (p: GuidePage) =>
+		guideParentPath(p.path) === null ? p.headings : p.headings.filter((h) => h.depth === 2);
 </script>
 
 {#snippet list(items: GuidePage[])}
 	<ul class="space-y-0.5">
 		{#each items as p (p.path)}
 			{@const open = p.path === current}
+			{@const headings = open ? listedHeadings(p) : []}
 			<li>
 				<a
 					href={p.href}
@@ -35,9 +39,9 @@ anchor.
 				>
 					{p.title}
 				</a>
-				{#if open && p.headings.length}
+				{#if headings.length}
 					<ul class="border-secondary-400/50 dark:border-secondary-600/50 my-1 ml-3 border-l">
-						{#each p.headings as h (h.id)}
+						{#each headings as h (h.id)}
 							<li>
 								<a
 									href="{p.href}#{h.id}"
