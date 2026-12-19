@@ -123,6 +123,36 @@ export function manualTickKey(achievementId: string, itemId?: string | null): st
 	return itemId ? `${achievementId}::${itemId}` : achievementId;
 }
 
+// ─── Custom lines ────────────────────────────────────────────────────────────
+
+/** The longest a line the player words themselves can be. */
+export const CUSTOM_LINE_MAX = 150;
+
+/** Entry id of a custom line: one the player words themselves, such as what a Researched card has
+ *  them record. It sits among its section's entries in the order recorded, its words in a string
+ *  arg. Only the Physical Log Simulation writes it: no rule, statistic or check reads it. */
+const CUSTOM_LINE_ID = '__custom';
+
+export function isCustomLine(l: CampaignLogEntry): boolean {
+	return l.key === `${l.section}.${CUSTOM_LINE_ID}`;
+}
+
+/** A custom line's words as they are kept: one line, single spaces. */
+export function cleanCustomLine(text: string): string {
+	return text.replace(/\s+/g, ' ').trim();
+}
+
+export function makeCustomLine(section: string, text: string): LocalLog {
+	return makeEntry(section, `${section}.${CUSTOM_LINE_ID}`, [
+		{ type: 'string', value: cleanCustomLine(text) }
+	]);
+}
+
+/** The words of a custom line, cut to the limit when a file brought in a longer one. */
+export function customLineText(l: CampaignLogEntry): string {
+	return cleanCustomLine(firstString(l.args) ?? '').slice(0, CUSTOM_LINE_MAX);
+}
+
 // ─── Partner roster (EotE Expedition Team) ───────────────────────────────────
 
 /** A partner's marks, stored as string flags followed by [damage, horror]. */
@@ -291,7 +321,7 @@ export function toRecordedState(
 			finalChaosBag[l.key] = firstNumber(l.args) ?? 0;
 			continue;
 		}
-		if (isReservedSection(l.section)) continue;
+		if (isReservedSection(l.section) || isCustomLine(l)) continue;
 
 		const type = types.get(l.section)?.type;
 
@@ -356,10 +386,10 @@ export function toRecordedState(
 	return state;
 }
 
-/** The real (non-reserved) keys recorded, for the validation gate. */
+/** The real keys recorded (no reserved section, no custom line), for the validation gate. */
 export function recordedLogKeys(localLogs: readonly CampaignLogEntry[]): Set<string> {
 	const set = new Set<string>();
-	for (const l of localLogs) if (!isReservedSection(l.section)) set.add(l.key);
+	for (const l of localLogs) if (!isReservedSection(l.section) && !isCustomLine(l)) set.add(l.key);
 	return set;
 }
 

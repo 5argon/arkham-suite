@@ -2,11 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import {
 	CROSSED_MARK,
+	CUSTOM_LINE_MAX,
 	RESERVED,
 	entriesInSection,
 	chaosBagEntries,
+	customLineText,
 	hydrate,
+	isCustomLine,
 	isInterconnected,
+	makeCustomLine,
 	makeEntry,
 	manualTickKey,
 	partnerArgs,
@@ -205,5 +209,27 @@ describe('deckCards', () => {
 	});
 	it('is left out for a log that looks for none', () => {
 		expect(toRecordedState(getCampaignLog('tic')!, [], { decks }).deckCards).toBeUndefined();
+	});
+});
+
+describe('custom lines', () => {
+	const line = makeCustomLine('campaign_notes', '  you have identified   the solution (4).\n');
+
+	it('keeps the words on one line, in its section', () => {
+		expect(isCustomLine(line)).toBe(true);
+		expect(line.section).toBe('campaign_notes');
+		expect(customLineText(line)).toBe('you have identified the solution (4).');
+		expect(isCustomLine(makeEntry('campaign_notes', 'campaign_notes.accepted_fate'))).toBe(false);
+	});
+
+	it('cuts one a file brought in longer than the limit', () => {
+		expect(customLineText(makeCustomLine('campaign_notes', 'a'.repeat(400)))).toHaveLength(
+			CUSTOM_LINE_MAX
+		);
+	});
+
+	it('is in nothing the rules and checks read', () => {
+		expect(toRecordedState(LOG, [line])).toEqual(toRecordedState(LOG, []));
+		expect(recordedLogKeys([line]).size).toBe(0);
 	});
 });

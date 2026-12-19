@@ -26,11 +26,13 @@ import { itemLabel } from '$lib/campaign/records/campaign-log-source';
 import {
 	CROSSED_MARK,
 	RESERVED,
+	customLineText,
 	entriesInSection,
 	firstNumber,
 	firstString,
 	readPartner,
 	hasCrossedMark,
+	isCustomLine,
 	scenarioResolutionsFromLogs,
 	scenarioSequence,
 	scenarioSkippedFromLogs,
@@ -75,8 +77,13 @@ export function earnedStoryCards(deck: DeckRecord, edits?: StoryCardEdits): stri
 }
 
 /** A recorded entry as written in the log: its count and picked name filled in; null when no log
- *  knows it. A side story played in the campaign writes its own notes here too. */
+ *  knows it. A side story played in the campaign writes its own notes here too, and a custom line is
+ *  written as the player worded it. */
 function entryLine(log: CampaignLog, entry: CampaignLogEntry): SheetLine | null {
+	if (isCustomLine(entry)) {
+		const custom = customLineText(entry);
+		return custom ? { text: custom } : null;
+	}
 	const crossed = hasCrossedMark(entry.args);
 	const text =
 		log.en.entries[entry.key]?.text ?? getCampaignLog(SIDE_STORIES)?.en.entries[entry.key]?.text;
@@ -274,7 +281,7 @@ export function fillSheet(
 			written.map((e) => entryLine(log, e)).filter((l): l is SheetLine => l !== null)
 		);
 		// A name printed on the sheet with a box beside it is ticked once recorded.
-		for (const e of written) out.set(`item.${e.key}`, { kind: 'tick' });
+		for (const e of written) if (!isCustomLine(e)) out.set(`item.${e.key}`, { kind: 'tick' });
 	}
 	if (options.epicLines?.length) {
 		const notes = out.get(CAMPAIGN_NOTES);

@@ -90,6 +90,12 @@ One campaign-data log section under its sheet title, recorded by the component f
 		<DayTimeSection {...props} />
 	{:else}
 		<!-- notes, and any other type as notes -->
-		<NotesSection {...props} {extraEntries} {extraSource} />
+		<!-- A standalone has no Physical Log Simulation, the one place a custom line shows. -->
+		<NotesSection
+			{...props}
+			{extraEntries}
+			{extraSource}
+			customLines={!standalone && props.section.id === 'campaign_notes'}
+		/>
 	{/if}
 </div>

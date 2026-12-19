@@ -1,9 +1,11 @@
 <!--
 @component
 A `notes` section (Campaign Notes, Missing Persons, Memories, …): search this section's entries to
-add them; an entry with a count, text or `#name#` asks for it first.
+add them; an entry with a count, text or `#name#` asks for it first. Campaign Notes also take custom
+lines, worded by the player and marked with an icon.
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import type { ResolvedLogEntry } from '@5argon/arkham-campaign-data';
 	import {
@@ -12,6 +14,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		Dropdown,
 		FaIcon,
 		FaIconType,
+		Modal,
 		SearchableDropdown,
 		TextInput
 	} from '@5argon/arkham-life-ui';
@@ -22,8 +25,13 @@ add them; an entry with a count, text or `#name#` asks for it first.
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import {
 		CROSSED_MARK,
+		CUSTOM_LINE_MAX,
+		cleanCustomLine,
+		customLineText,
 		firstNumber,
 		hasCrossedMark,
+		isCustomLine,
+		makeCustomLine,
 		makeEntry,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
@@ -38,6 +46,8 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		extraEntries?: ResolvedLogEntry[];
 		/** Side-story name per extra entry key. */
 		extraSource?: Map<string, string>;
+		/** The player can add lines of their own words. */
+		customLines?: boolean;
 	}
 	let {
 		log,
@@ -46,7 +56,8 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		investigators,
 		onChange,
 		extraEntries = [],
-		extraSource
+		extraSource,
+		customLines = false
 	}: Props = $props();
 
 	const available = $derived([...visibleEntries(log, section.id), ...extraEntries]);
@@ -117,6 +128,28 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		pending = null;
 	}
 
+	// ─── A custom line being written ────────────────────────────────────────────
+	/** `target` is the `clientId` of the recorded line being reworded, or null for a new one. */
+	let draft = $state<{ target: string | null; text: string } | null>(null);
+	const draftLength = $derived(cleanCustomLine(draft?.text ?? '').length);
+
+	function saveDraft() {
+		if (!draft || !draftLength || draftLength > CUSTOM_LINE_MAX) return;
+		const { target, text } = draft;
+		const line = makeCustomLine(section.id, text);
+		onChange(
+			target
+				? entries.map((e) => (e.clientId === target ? { ...e, args: line.args } : e))
+				: [...entries, line]
+		);
+		draft = null;
+	}
+
+	/** Puts the cursor in the text box, after the modal has taken the focus for itself. */
+	const focusInput = (form: HTMLFormElement) => {
+		void tick().then(() => form.querySelector('input')?.focus());
+	};
+
 	/** Entries keep their recorded order (the play order); the player can reorder them. */
 	function move(index: number, dir: -1 | 1) {
 		const j = index + dir;
@@ -171,6 +204,16 @@ add them; an entry with a count, text or `#name#` asks for it first.
 			{#snippet renderItem(item)}
 				<EntryText class="text-sm text-black dark:text-white" en={item.en} />
 			{/snippet}
+			{#snippet trailing()}
+				{#if customLines}
+					<Button
+						label={m.archive_logs_custom_add()}
+						icon={FaIconType.Written}
+						hideLabel
+						onClick={() => (draft = { target: null, text: '' })}
+					/>
+				{/if}
+			{/snippet}
 		</SearchableDropdown>
 
 		{#if pending}
@@ -219,6 +262,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 					{@const resolved = byKey.get(entry.key)}
 					{@const crossed = hasCrossedMark(entry.args)}
 					{@const source = extraSource?.get(entry.key)}
+					{@const custom = isCustomLine(entry)}
 					<tr class={TABLE_ROW}>
 						{#if crossable}
 							<td class="w-0 py-1 pl-2 align-middle">
@@ -247,7 +291,21 @@ add them; an entry with a count, text or `#name#` asks for it first.
 										<FaIcon icon={FaIconType.StandaloneSource} />
 									</span>
 								{/if}
-								{#if resolved}
+								{#if custom}
+									<span
+										class="text-secondary-600 dark:text-secondary-400 shrink-0"
+										role="img"
+										aria-label={m.archive_logs_custom_note()}
+										onmouseenter={(e) => tip.showText(m.archive_logs_custom_note(), e)}
+										onmouseleave={tip.hide}
+									>
+										<FaIcon icon={FaIconType.Written} />
+									</span>
+									<span
+										class="min-w-0 text-sm font-semibold wrap-anywhere text-black dark:text-white"
+										>{customLineText(entry)}</span
+									>
+								{:else if resolved}
 									<EntryText
 										class={`text-sm font-semibold text-black dark:text-white${crossed ? ' line-through opacity-60' : ''}`}
 										en={resolved.en}
@@ -263,7 +321,16 @@ add them; an entry with a count, text or `#name#` asks for it first.
 							</div>
 						</td>
 						<td class="w-0 py-1 pr-2 align-middle">
-							<span class="flex gap-1">
+							<span class="flex justify-end gap-1">
+								{#if custom}
+									<Button
+										label={m.archive_logs_custom_edit()}
+										icon={FaIconType.Edit}
+										hideLabel
+										onClick={() =>
+											(draft = { target: entry.clientId, text: customLineText(entry) })}
+									/>
+								{/if}
 								<Button
 									label={m.archive_logs_move_up()}
 									icon={FaIconType.ArrowUp}
@@ -292,6 +359,44 @@ add them; an entry with a count, text or `#name#` asks for it first.
 			</ListTable>
 		{/if}
 	</div>
+
+	<!-- Inside this row, not after it: as a later child of the parent's spaced list it would shift the
+	     page when it opens. -->
+	<Modal
+		isOpen={draft !== null}
+		onClose={() => (draft = null)}
+		title={draft?.target ? m.archive_logs_custom_edit() : m.archive_logs_custom_add()}
+		maxWidth="md"
+	>
+		{#if draft}
+			<form
+				{@attach focusInput}
+				onsubmit={(e) => {
+					e.preventDefault();
+					saveDraft();
+				}}
+			>
+				<TextInput
+					label={m.archive_logs_custom_label()}
+					bind:value={draft.text}
+					feedback={{
+						type: draftLength > CUSTOM_LINE_MAX ? 'error' : 'info',
+						message: m.archive_logs_custom_length({ count: draftLength, max: CUSTOM_LINE_MAX })
+					}}
+				/>
+			</form>
+		{/if}
+		{#snippet footer()}
+			<div class="flex justify-end">
+				<Button
+					highlighted
+					label={draft?.target ? m.common_save() : m.archive_logs_add()}
+					disabled={!draftLength || draftLength > CUSTOM_LINE_MAX}
+					onClick={saveDraft}
+				/>
+			</div>
+		{/snippet}
+	</Modal>
 </div>
 
 <HoverTip {tip} />

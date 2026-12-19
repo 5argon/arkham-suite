@@ -888,6 +888,23 @@ describe('campaign log sheets', () => {
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showLogSheets: false });
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).logSheets).toEqual({});
 	});
+
+	it('are the only place in a profile a custom line shows', () => {
+		const { doc, c1 } = build();
+		const { logSheets: before, ...without } = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		setRecordLogs(doc, c1.id, [
+			...c1.logs,
+			{
+				key: 'campaign_notes.__custom',
+				section: 'campaign_notes',
+				args: [{ type: 'string', value: 'you have identified the solution.' }]
+			}
+		]);
+		const { logSheets: after, ...withLine } = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(JSON.stringify(before)).not.toContain('identified the solution');
+		expect(JSON.stringify(after)).toContain('identified the solution');
+		expect(withLine).toEqual(without);
+	});
 });
 
 describe('cards a standalone can win', () => {

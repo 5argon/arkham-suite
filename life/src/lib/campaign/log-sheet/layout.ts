@@ -70,17 +70,29 @@ export function measure(text: string, size: number): number {
 	return ctx.measureText(text).width;
 }
 
+/** A word too wide for `width` as the pieces it can break into (a custom line in Thai or Japanese
+ *  has no spaces): its words, and a word still too wide as its letters. */
+function pieces(word: string, width: number, size: number): string[] {
+	if (measure(word, size) <= width) return [word];
+	const split = (text: string, granularity: 'word' | 'grapheme') =>
+		[...new Intl.Segmenter(undefined, { granularity }).segment(text)].map((s) => s.segment);
+	return split(word, 'word').flatMap((w) =>
+		measure(w, size) <= width ? [w] : split(w, 'grapheme')
+	);
+}
+
 /** One list line broken into rows that fit `width`. */
-function wrap(line: SheetLine, width: number, size: number): SheetLine[] {
+export function wrap(line: SheetLine, width: number, size: number): SheetLine[] {
 	const rows: SheetLine[] = [];
 	let row = '';
-	for (const word of line.text.split(/\s+/)) {
-		const next = row ? `${row} ${word}` : word;
-		if (row && measure(next, size) > width) {
-			rows.push({ text: row, crossed: line.crossed });
-			row = word;
-		} else row = next;
-	}
+	for (const word of line.text.split(/\s+/))
+		for (const [i, piece] of pieces(word, width, size).entries()) {
+			const next = row && i === 0 ? `${row} ${piece}` : row + piece;
+			if (row && measure(next, size) > width) {
+				rows.push({ text: row, crossed: line.crossed });
+				row = piece;
+			} else row = next;
+		}
 	if (row) rows.push({ text: row, crossed: line.crossed });
 	// The tally follows the words on their last row.
 	if (line.tally && rows.length) rows[rows.length - 1].tally = line.tally;
