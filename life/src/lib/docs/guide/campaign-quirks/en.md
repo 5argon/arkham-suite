@@ -35,7 +35,7 @@ a few campaigns it also explains how their widgets count.
 - **Earned Story Assets/Weaknesses** counts as part of the log. A deck with its cards fills each
   investigator's box, and you can edit it in the Logs tab. arkham.life takes the box as filled in
   correctly, though the Grimoire and the campaign guides often only say to add a card to a deck. See
-  [Earned Story Assets/Weaknesses](/guides/archive/editing#earned-story-assets-weaknesses).
+  [Earned Story Assets/Weaknesses](/guides/archive/players-and-decks#earned-story-assets-weaknesses).
 - **Return to.** With **Combine recorded Return-to campaigns with their original campaign** on, a Return-to play counts as a play of its original
   campaign, in the original's scenarios. A resolution only the Return-to version has joins the
   original's list. With it off, the Return-to campaign keeps its own pages.

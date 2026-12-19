@@ -7,7 +7,7 @@ Some players keep their solo campaigns apart from the ones they play with friend
 
 ## What is solo
 
-A campaign or standalone is solo when its player count is 1. The player count is on its **Players & Decks** tab, see [Player count](/guides/archive/editing#player-count).
+A campaign or standalone is solo when its player count is 1. The player count is on its **Players & Decks** tab, see [Player count](/guides/archive/players-and-decks#player-count).
 
 - **True solo** is one player with **Solo style** at **True Solo**, the default. It stays true solo whatever the number of decks, such as when an investigator was replaced.
 - **Multi-handed solo** is one player with more decks. Pick **Multi-Handed** in **Solo style** and give each deck a **Hand** number, and the play shows as 2-Handed Solo, 3-Handed Solo and so on.

@@ -160,7 +160,7 @@ Showcases the Ultimatums and Boons recorded on each campaign archive. A campaign
 
 ### Epic Campaign Mode (ECM)
 
-Epic Campaign Mode plays campaigns one after another as one, carrying the investigators who survive one into the next. **Show Epic Campaign Mode widgets** adds the [Epic Campaign Mode](/guides/profiles/player-cards#epic-campaign-mode) widget to each investigator's own page. It is on to start. Archiving an epic campaign doesn't need it: see [Epic Campaign Mode](/guides/archive/editing#epic-campaign-mode).
+Epic Campaign Mode plays campaigns one after another as one, carrying the investigators who survive one into the next. **Show Epic Campaign Mode widgets** adds the [Epic Campaign Mode](/guides/profiles/player-cards#epic-campaign-mode) widget to each investigator's own page. It is on to start. Archiving an epic campaign doesn't need it: see [Epic Campaign Mode](/guides/archive/general#epic-campaign-mode).
 
 ## Player Cards tab
 
@@ -223,7 +223,7 @@ How they show:
 
 ### Trauma, Death, and Insanity
 
-**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. It also shows the **Deaths & Insanities** widget of the Campaigns page and the Killed after drawing and Driven insane after drawing rows of **Doomed and Offer You Cannot Refuse**. Off, the profile's decks carry no trauma. [Editing a Campaign](/guides/archive/editing#trauma-death-and-insanity) shows how to record them. It is on to start.
+**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. It also shows the **Deaths & Insanities** widget of the Campaigns page and the Killed after drawing and Driven insane after drawing rows of **Doomed and Offer You Cannot Refuse**. Off, the profile's decks carry no trauma. [Editing a Campaign](/guides/archive/players-and-decks#trauma-death-and-insanity) shows how to record them. It is on to start.
 
 ![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
 

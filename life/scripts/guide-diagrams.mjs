@@ -54,7 +54,8 @@ const FA_ICONS = {
 	'fa-link': 0xf0c1,
 	'fa-heart': 0xf004,
 	'fa-trophy': 0xf091,
-	'fa-list-check': 0xf0ae
+	'fa-list-check': 0xf0ae,
+	'fa-skull': 0xf54c
 };
 const ICON_PATHS = new Map();
 /** Each icon's centre and height in its own path, to place it by. */
@@ -1126,6 +1127,84 @@ const archiveDiagrams = {
 		campaignStructure()
 	)
 };
+// ─── Players & Decks ──────────────────────────────────────────────────────────
+
+/** A deck site's page with an upgrade chain: each version linked to the next and the previous one, and
+ *  the last one circled, whose link is used. */
+function chainPage(x, y) {
+	const xs = [34, 92, 158].map((dx) => x + dx);
+	const links = xs
+		.slice(1)
+		.map((cx, i) => {
+			const a = xs[i] + 19;
+			const b = cx - (i ? 27 : 19);
+			return thinArrow(a, y + 66, b, y + 66) + thinArrow(b, y + 78, a, y + 78);
+		})
+		.join('\n');
+	return `${browser(x, y, 200, 150, 'arkham.build')}
+${xs.map((cx) => deck(cx, y + 72, 28)).join('')}
+${links}
+<circle cx="${xs[2]}" cy="${y + 72}" r="25" ${stroke(C.accent, 2.5)}/>
+${faIcon('fa-link', x + 94, y + 123, 15, C.accent)}${text(x + 188, y + 129, 'URL / ID', { size: 17, anchor: 'end', fill: C.accent })}`;
+}
+
+/** Where a deck lands, with the versions that came along lit and the rest faint. */
+const landed = (x, y, kept) => `${section(x, y, 200, 150, 'Campaign')}
+${kept.map((on, i) => deck(x + 52 + i * 48, y + 88, 30, on ? C.line : 'rgba(245,245,240,0.18)')).join('')}`;
+
+function importingDecks() {
+	return `${chainPage(24, 24)}
+${action(232, 99, 408, 99, 'Import Decks')}
+${landed(416, 24, [true, true, true])}
+${bigFile(74, 208, 100, 150)}
+${text(88, 236, '{ }  .json', { size: 15 })}
+${deck(124, 296, 34)}
+${action(232, 283, 408, 283, 'Import Decks')}
+${landed(416, 208, [false, false, true])}`;
+}
+
+/** Two campaigns of an epic campaign, in the words of the Players & Decks and Logs tabs: an
+ *  investigator killed stays behind, one carried on brings the experience earned so far. */
+function epicCarryOver() {
+	const campaign = (
+		y,
+		h,
+		n
+	) => `<rect x="16" y="${y}" width="608" height="${h}" rx="14" ${stroke(C.faint, 1.5)}/>
+${campaignIcon(38, y + 24, 22)}
+${text(58, y + 31, `Campaign ${n} of 2`, { size: 19 })}`;
+	const row = (y, versions, name, ecm, more = '') => `${unit(44, y, versions, C.line, 26)}
+${text(176, y + 7, name, { size: 19 })}
+${text(600, y + 7, `ECM: ${ecm} XP`, { size: 18, anchor: 'end' })}${more}`;
+	return `${campaign(16, 176, 1)}
+${row(90, 2, 'Daisy Walker', 18, faIcon('fa-skull', 334, 90, 22, C.line))}
+${row(146, 3, 'Roland Banks', 23)}
+${campaign(246, 268, 2)}
+<rect x="40" y="298" width="560" height="44" rx="8" ${stroke(C.faint, 1.5)}/>
+${scaled(62, 320, 0.8, GLYPHS.log(62, 320))}
+${text(84, 326, "Roland Banks's total experience earned: 23.", { size: 17 })}
+${thinArrow(552, 162, 552, 296)}
+${thinArrow(552, 342, 552, 372)}
+${row(392, 3, 'Roland Banks', 31)}
+${text(600, 426, 'Continued (Total: 54 XP)', { size: 18, anchor: 'end', fill: HL })}
+${row(476, 2, 'Agnes Baker', 12)}`;
+}
+
+const playersAndDecksDiagrams = {
+	'importing-decks': svg(
+		640,
+		382,
+		'Import Decks with the URL or ID of the last deck in an upgrade chain brings every version of it, as each one knows the next and the previous. A .json file brings the one version in it.',
+		importingDecks()
+	),
+	'epic-carry-over': svg(
+		640,
+		530,
+		'Daisy Walker is killed in the first campaign and ends with 18 XP. Roland Banks earns 23 XP and is carried over. The log of the second campaign starts with his total, and the 31 XP earned there make it 54. Agnes Baker is new in the second campaign and starts from nothing.',
+		epicCarryOver()
+	)
+};
+
 // ─── Decks ────────────────────────────────────────────────────────────────────
 
 /** A detached deck's colour, apart from a campaign's white deck. */
@@ -1470,6 +1549,7 @@ const OUT = {
 	'concepts/file-types/diagrams': conceptFileDiagrams,
 	'concepts/players/diagrams': conceptPlayerDiagrams,
 	'archive/diagrams': archiveDiagrams,
+	'archive/players-and-decks/diagrams': playersAndDecksDiagrams,
 	'decks/diagrams': deckDiagrams,
 	'decks/detached/diagrams': detachedDeckDiagrams,
 	'decks/managing/diagrams': manageDeckDiagrams,

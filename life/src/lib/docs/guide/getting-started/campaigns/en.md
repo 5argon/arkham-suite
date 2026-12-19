@@ -5,7 +5,7 @@ order: 4
 
 ## The Campaign Archive
 
-You can dig out your previous physical campaign logs, or take a look at your past campaigns in the [ArkhamCards](https://arkhamcards.com) app if you used it, in order to copy them into your database. (ArkhamCards doesn't have a complete data export yet, so you need to copy by eye one by one.) [Editing a Campaign](/guides/archive/editing) contains more details about this step.
+You can dig out your previous physical campaign logs, or take a look at your past campaigns in the [ArkhamCards](https://arkhamcards.com) app if you used it, in order to copy them into your database. (ArkhamCards doesn't have a complete data export yet, so you need to copy by eye one by one.) [Campaign Archive](/guides/archive) contains more details about this step.
 
 ## Decks you already imported as detached
 

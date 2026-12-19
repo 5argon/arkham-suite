@@ -3,28 +3,30 @@ title: 'Campaign Archive'
 order: 4
 ---
 
-The Campaign Archive is everything you record: each campaign, and each standalone as a
-**Standalone Archive**, with who played and their decks. Your profiles are compiled from it.
+![Overview of where campaigns sit in the database](./diagrams/database-map-archive.svg)
 
-![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about the Campaign Archive](./diagrams/database-map-archive.svg)
+**Campaign Archive** is the data input point, along with detached decks imported in the **Decks** page. Decks are also stored within each campaign, tied to a player. If you rigorously archive all the campaigns you play, you'll have no need to also import detached decks to populate the profile.
 
-- **[Editing a Campaign](/guides/archive/editing)** — the fields of a campaign or standalone and what
-  each one changes.
-- **[The Extra Tab](/guides/archive/extra)** — details the campaign log can't record on its own.
-- **[Campaign Quirks](/guides/campaign-quirks)** — what each campaign's log can't settle, and how
-  the profile decides.
+The "Campaign" Archive includes a specific page to record Standalone Mode play. You will be able to select from a list of Scenario Pack products, or pick a scenario within a campaign product.
 
-## What a campaign holds
+You can export archived campaigns / standalones as `.ahlifecam` which could be imported into another `.ahlifedb`. In this process, player ownership of the decks inside could be remapped for the destination database.
 
-A campaign is in parts, each a tab when you edit it.
+## Data structure of the archive
 
-- **General**: its name, difficulty, start and finish dates, switches such as **Draft Mode**, **Ending only** and **Display in Profile**, the side-story scenarios played in it, the chaos bag, a photo, and the Ultimatums and Boons it was played with. A standalone has no Ending only, Display in Profile or side-stories, and shows its scenario's **Standalone Mode Instructions** there when it has some.
-- **Players & Decks**: who played, each paired with their deck and its upgrades. A deck also keeps the trauma its investigator ended with, and whether they were killed, driven insane or devoured.
-- **Logs**: the campaign log, section by section, and each investigator's Earned Story
-  Assets/Weaknesses box.
-- **Achievements**: the campaign's achievements, earned from the log and the Extra tab or ticked by hand. An icon marks one tracked across campaigns, one tallied across scenarios, and one that is a rule for the whole campaign. While the campaign is played, a tally has a count to keep and a rule can be marked Attempting or Failed, until the achievement is earned.
-- **Extra**: what the campaign log doesn't keep, scenario by scenario, such as resolutions and the victory display, and the same for each side-story picked on the General tab.
+![Data structure of the archive](./diagrams/campaign-structure.svg)
 
-![A campaign holds its General settings, its Players & Decks, where each player is paired with their deck, its upgrades and the trauma, death or insanity it ended with, its Logs, its Extra facts and its Achievements](./diagrams/campaign-structure.svg)
+There are five tabs within each archive asking for the data. You'll get a more detailed profile the more you fill in. It is good to know the effect of each one, so you know what would happen when you are not able to fill something in.
 
-An Ending only campaign has an **Ending** tab in place of Logs and no Extra. A standalone has no Achievements. A campaign left **Unspecified** has only General and Players & Decks.
+- **[General](/guides/archive/general)**: Difficulty level, start and finish dates, compile settings for this specific campaign (e.g. mark as draft so it doesn't compile this one yet), list of side-stories added within, Ultimatums and Boons used, and so on. You can custom-name each archive so you can recall it from the title. I'm making an exception for the Chaos Bag (the bag's content at the time of the campaign's end) to be in this tab instead of **Logs**. (There's a space to record "Chaos Bag" in the physical log since Edge of the Earth.)
+- **[Players & Decks](/guides/archive/players-and-decks)**: Select participating players for this campaign. Then you can import decks from a deck hosting service such as arkhamdb.com or arkham.build (there is no deck builder / deck input from scratch on this site) and assign the players to them, ultimately counting the investigator and player card usage towards their profiles. Players who play physical only can create an "investigator-only deck" to simply add a play count for that investigator. Trauma, death, and insanity can be specified here. Note that this tab corresponds to the table at the top of the physical log, so it is another tab split off from the actual **Logs** tab.
+- **[Logs](/guides/archive/logs)**: Look at the actual campaign log provided at the back of the campaign guide book. This tab is designed so you can copy everything there. (Except players and their investigators, which already go in the **Players & Decks** tab.) Logs are input via a fuzzy search text box that makes sure you use a valid log that the profile compiler understands. Campaign-specific collectibles are given dedicated input forms here just like on the real log.
+- **[Achievements](/guides/archive/achievements)**: The list of officially provided achievements. Many achievements need manual tracking and checking when earned. One huge feature of this site is that it can infer you've earned some achievements from already inputted data! So even if you weren't diligent in checking the achievement lists before, you might see some light up in your profile already after some archiving.
+- **[Extra](/guides/archive/extra)**: The most detailed thing the archive could ask for. This is data such as the resolution or victory points obtained in each scenario. It's here because I think interesting widgets could be made out of this data, and the popularity of the ArkhamCards app makes it possible to retroactively fill in these forms.
+
+![The physical campaign log of Night of the Zealot](./physical-log.webp)
+
+Campaign logs since Chapter 2 also have a box to mark the XP obtained in each scenario. This corresponds to some of what the **Extra** tab asks for.
+
+![The physical campaign log of Children of Blood, with its XP boxes](./physical-log-xp.webp)
+
+There is a lot of per-campaign logic that attempts to interpret the input data into your profile, often trying so that you have to input as little as possible in the archive to get good looking widgets. It is all listed in the [Campaign Quirks](/guides/campaign-quirks) page.
