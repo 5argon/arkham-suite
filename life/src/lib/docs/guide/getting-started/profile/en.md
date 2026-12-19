@@ -21,8 +21,7 @@ Later when you archive campaigns, two more main sections, **Campaigns** and **St
 
 ## Sharing the compiled profile
 
-Compile it into an `.ahlifepro` file with **Profile > Compile to File** (see [Exporting File Types](/guides/concepts/file-types)). You can share the file as normal in a chat app such as Discord or Messenger. Others can open it with **Open .ahlifepro...** on
-[View Shared Profile](/guides/profiles/viewing) and see the same profile.
+Compile it into an `.ahlifepro` file with **Profile > Compile to File** (see [Exporting File Types](/guides/concepts/file-types)). You can share the file as normal in a chat app such as Discord or Messenger. Others can open it with **Open .ahlifepro...** on [View Shared Profile](/guides/profiles/viewing) and see the same profile.
 
 You can upload the `.ahlifepro` to Google Drive or Dropbox and share the download link with others. That's not really different from sending the file in a chat app, but there's a special tool on this site that can turn the download link of either storage provider into a special **Share Link** that both downloads the `.ahlifepro` from the original link and immediately shows it. This has the added benefit of the owner being able to hot-replace the uploaded file in a way that retains the same link. A viewer who saved the previous link will be able to download the updated profile on their next visit.
 

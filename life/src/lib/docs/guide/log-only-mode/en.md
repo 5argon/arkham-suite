@@ -7,45 +7,26 @@ order: 9
      fails until they match it, so after a campaign-data change paste the table the test prints.
      The versions and Extra questions lines are kept by hand. -->
 
-**Log-only Mode** is in [Compile Settings](/guides/compile-settings#log-only-mode). It shows your
-profile as a player who keeps only the campaign log would see it, on paper or in ArkhamCards without
-the Extra tab. This page lists what each campaign's log tells on its own.
+**Log-only Mode** is in [Compile Settings](/guides/compile-settings#log-only-mode). It shows your profile as a player who keeps only the campaign log would see it, on paper or in ArkhamCards without the Extra tab. This page lists what each campaign's log tells on its own.
 
 ## Every campaign
 
-- **Resolutions.** The log has no line for the resolution you reached, but most resolutions write
-  notes of their own. When a play's notes fit one resolution only, that resolution counts as reached.
-  When they fit a few that all succeed or all fail, the play counts as succeeded or failed and no
-  resolution lights up.
-- **Outside Log-only Mode** the Extra tab's resolution counts first. The log's fills in only where
-  the Extra tab is blank. The Extra tab itself is never filled in for you.
-- **Never from the log:** the victory display, the Extra questions and scenarios marked as skipped.
-  A widget made only of these leaves the page, and one that mixes both keeps only its log parts.
-- **Side-stories** played inside a campaign still count as played, but their resolution, victory
-  display and choices are not read. **Standalone Usage** shows no resolutions.
-- **Rewards.** An Extra answer earns no reward card: Chosen of Zburamoarte from Blood Money's
-  question and Aziza Steer from Traces to Nowhere's. The Earned Story Assets/Weaknesses box still
-  counts, so The Blood Blight in a box after Blood Money's R1 unlocks Chosen of Zburamoarte. A ticked
-  achievement does too, so "And All I Got Were These Bloody Fangs" still unlocks it.
+- **Resolutions.** The log has no line for the resolution you reached, but most resolutions write notes of their own. When a play's notes fit one resolution only, that resolution counts as reached. When they fit a few that all succeed or all fail, the play counts as succeeded or failed and no resolution lights up.
+- **Outside Log-only Mode** the Extra tab's resolution counts first. The log's fills in only where the Extra tab is blank. The Extra tab itself is never filled in for you.
+- **Never from the log:** the victory display, the Extra questions and scenarios marked as skipped. A widget made only of these leaves the page, and one that mixes both keeps only its log parts.
+- **Side-stories** played inside a campaign still count as played, but their resolution, victory display and choices are not read. **Standalone Usage** shows no resolutions.
+- **Rewards.** An Extra answer earns no reward card: Chosen of Zburamoarte from Blood Money's question and Aziza Steer from Traces to Nowhere's. The Earned Story Assets/Weaknesses box still counts, so The Blood Blight in a box after Blood Money's R1 unlocks Chosen of Zburamoarte. A ticked achievement does too, so "And All I Got Were These Bloody Fangs" still unlocks it.
 - **Achievements** still read Extra answers.
-- **Campaign wins** that hang on an Extra answer still count as wins, though their endings are
-  hidden. See [Campaign Quirks](/guides/campaign-quirks#every-campaign).
+- **Campaign wins** that hang on an Extra answer still count as wins, though their endings are hidden. See [Campaign Quirks](/guides/campaign-quirks#every-campaign).
 - **The Standalones pages** don't follow Log-only Mode, except for reward cards.
 - **Decks** always show.
-- **Earned Story Assets/Weaknesses** counts as part of the log. It is the only place a paper log
-  shows what is in a deck.
-- **Return-to campaigns** ask the same Extra questions as their original campaign, and Return to
-  Threads of Fate also asks about its fourth act deck. Their logs name the same resolutions as the
-  original's, plus two that only Return to The Circle Undone has: Return to The Witching Hour's R5
-  and Return to The Wages of Sin's R3.
+- **Earned Story Assets/Weaknesses** counts as part of the log. It is the only place a paper log shows what is in a deck.
+- **Return-to campaigns** ask the same Extra questions as their original campaign, and Return to Threads of Fate also asks about its fourth act deck. Their logs name the same resolutions as the original's, plus two that only Return to The Circle Undone has: Return to The Witching Hour's R5 and Return to The Wages of Sin's R3.
 
 Each campaign has a table of its scenarios with more than one resolution.
 
-- **Resolutions it names** are the ones the log tells apart when you reach them. A resolution that
-  writes no note of its own is never named, because the log may not even show you played the
-  scenario.
-- **Succeed or failed** is _Always_ when the log tells every play's result, _Sometimes_ when it tells
-  some. A dash means it can't, or that the campaign doesn't say which resolutions succeed.
+- **Resolutions it names** are the ones the log tells apart when you reach them. A resolution that writes no note of its own is never named, because the log may not even show you played the scenario.
+- **Succeed or failed** is _Always_ when the log tells every play's result, _Sometimes_ when it tells some. A dash means it can't, or that the campaign doesn't say which resolutions succeed.
 
 ## The Night of the Zealot
 

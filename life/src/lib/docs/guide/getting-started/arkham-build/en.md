@@ -45,5 +45,4 @@ Repeat the import for other players you maintain in the database, perhaps with t
 
 ## Now you can view your profile!
 
-[Viewing and Sharing Your Profile](/guides/getting-started/profile) shows how to see
-the profile made from the imported decks.
+[Viewing and Sharing Your Profile](/guides/getting-started/profile) shows how to see the profile made from the imported decks.

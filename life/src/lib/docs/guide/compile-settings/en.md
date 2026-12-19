@@ -113,17 +113,23 @@ For pen-and-paper players who skip the Extra tab. **Hide widgets and sections th
 
 ![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
 
-### Interpreted Outcome
+### Outcomes
 
-Which resolutions of a scenario count as a success or a failure, and which ending of a campaign is a win, a loss or special, are our own reading of each. Two options show them, and you can untick either if you read them differently.
+Campaign wins and losses follow what the campaign guide says, and an ending it calls neither is special. Which win is the best one, and which resolutions of a scenario or a standalone count as a success or a failure, are our own reading. Three options show them, and a fourth shows the resolutions themselves. You can untick any.
 
 **Use interpreted scenario success and failure** shows which resolutions of a scenario count as a success or a failure, in the scenario widgets and the version tables. Untick it and plays take their place, and the resolutions you reached still show. It is on to start.
 
 ![The Dancing Mad widget with Succeeded and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
 
-**Use interpreted campaign outcome** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Campaign Outcomes stays, with each ending numbered, so you can still see which campaigns you played and which endings you reached. Everything counted from wins goes: the Win/Loss Record, the clear marks on Campaign Overview and **Core Set Only Runs** of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
+**Show scenario resolutions** lists every resolution of a scenario and lights up those you reached, in the scenario widgets, their version tables and the **Resolution Coverage** widget. Untick it and the lists go, and that widget with them. The endings in a finale's widget keep their resolutions, and so does a standalone's result. The ones under a Refraction have [options of their own](#ultimatums-and-boons). It is on to start.
+
+![A Phantom of Truth's widget with its resolutions at the top and in its version table, then without them](./scenario-resolutions.webp)
+
+**Show campaign wins and losses** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Campaign Outcomes stays, with each ending numbered, so you can still see which campaigns you played and which endings you reached. Everything counted from wins goes: the Win/Loss Record, the clear marks on Campaign Overview and **Core Set Only Runs** of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
 
 ![Campaign Overview and Campaign Outcomes with ending faces and clear marks, then with every played campaign lit and each ending numbered](./campaign-outcomes.webp)
+
+**Use interpreted best endings** gives the wins we count as a campaign's best a face of their own, lists them first, and rings the campaign in gold on Campaign Overview once one is reached. Untick it and they count the same as a normal win. It needs **Show campaign wins and losses**. It is on to start.
 
 ### Achievements
 
@@ -223,7 +229,7 @@ How they show:
 
 ### Trauma, Death, and Insanity
 
-**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. It also shows the **Deaths & Insanities** widget of the Campaigns page and the Killed after drawing and Driven insane after drawing rows of **Doomed and Offer You Cannot Refuse**. Off, the profile's decks carry no trauma. [Editing a Campaign](/guides/archive/players-and-decks#trauma-death-and-insanity) shows how to record them. It is on to start.
+**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. It also shows the **Deaths & Insanities** widget of the Campaigns page and the Killed after drawing and Driven insane after drawing rows of **Doomed and Offer You Cannot Refuse**. Off, the profile's decks carry no trauma. [The Players & Decks Tab](/guides/archive/players-and-decks#trauma-death-and-insanity) shows how to record them. It is on to start.
 
 ![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
 
