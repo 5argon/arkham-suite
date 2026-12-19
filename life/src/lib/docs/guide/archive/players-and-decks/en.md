@@ -38,7 +38,7 @@ You can choose from several ways of assigning decks played to participating play
 
 Importing **is a copy**. After it finishes downloading the deck from the URL / ID you specified, this copy is now in the database, no longer depending on the copy hosted by the deckbuilder.
 
-![Import Decks with the URL or ID of the last deck in a chain brings every version of it, and a JSON file brings only its own](./diagrams/importing-decks.svg)
+![Importing a deck by URL / ID or JSON](./diagrams/importing-decks.svg)
 
 Decks played in a campaign will likely have upgrades. The import from URL / ID technically only points to one deck in such an upgrade chain. However, it then reads the "next" and "previous" fields of it to get to all the other decks. The player card usage widgets benefit greatly from having an entire upgrade chain because it could add a play count to all Lv. 0 cards in the initial deck, and any other cards purchased / upgraded along the way.
 
@@ -78,7 +78,7 @@ There are cases where added weaknesses are also Basic Weaknesses and are not dis
 
 In an [epic campaign](/guides/archive/general#epic-campaign-mode) this tab gets complex real fast! As a recap, some investigators could be carried over to the next campaign with their current XP noted in the next campaign's log as a cumulative score.
 
-![Roland Banks survives Campaign 1 with 23 XP and is continued in Campaign 2 with a total of 54 XP, Daisy Walker is killed in Campaign 1, and Agnes Baker is new in Campaign 2](./diagrams/epic-carry-over.svg)
+![Carrying an investigator over to the next campaign](./diagrams/epic-carry-over.svg)
 
 - It will display this campaign's ECM score equal to the earned experience points in the deck. You can override this number.
 - It will display whether this investigator is possibly the same investigator from the previous campaign or not (you can deny this). If it is, it will display "Continued" with the total ECM score made from the carried-over score plus the current campaign's ECM score.

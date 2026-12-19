@@ -21,7 +21,7 @@ There are also calendar-type widgets for the profile viewer that take these date
 
 ### Getting the dates from ArkhamCards
 
-![Where the finish date appears in the ArkhamCards campaign screen](./finish-date.webp)
+![The finish date in ArkhamCards](./finish-date.webp)
 
 When you look at an older archived campaign, this "last modified date" here is your Finish Date. **Make sure to not accidentally modify anything in this campaign, or you will permanently replace this date with today's date!**
 
@@ -67,7 +67,7 @@ You can use this feature to store a photograph of your physical campaign log as 
 
 When you archive a single scenario of a campaign played in Standalone Mode, you can specify whether you played with the "standalone mode instructions" box in the guide book or not. If that instruction box lets you customize the game, this form will ask the same questions.
 
-![The Standalone Mode Instructions of The Depths of Yoth, which let the investigators choose the tally marks under Yig's Fury](./standalone-mode-instructions.webp)
+![Standalone Mode Instructions in the campaign guide](./standalone-mode-instructions.webp)
 
 The first scenario of most campaigns often comes without standalone mode instructions, as it implies you can play it as a standalone like you just started the campaign.
 
@@ -87,9 +87,9 @@ Refractions are per-campaign / per-scenario so you will only find those applicab
 
 Input the **final state** of the Chaos Bag. When you change the difficulty, a modal will appear to help you reset the bag to that campaign's starting bag for that difficulty. After doing so, don't forget to further change the bag's content to how it ended up at the end of the campaign.
 
-![The Chaos Bag box on the physical campaign log of Edge of the Earth](./physical-log-chaos-bag.webp)
+![The Chaos Bag on the physical campaign log](./physical-log-chaos-bag.webp)
 
-![The Chaos Bag of a The Forgotten Age campaign in ArkhamCards, opened from the campaign's screen](./arkhamcards-chaos-bag-phone.webp)
+![The Chaos Bag in ArkhamCards](./arkhamcards-chaos-bag-phone.webp)
 
 Some achievements and widgets read the final bag directly, such as finishing Edge of the Earth with 8 Frost tokens. The bag isn't checked against your logs, so make sure it is correct.
 

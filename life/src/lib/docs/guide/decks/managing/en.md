@@ -17,7 +17,7 @@ Tick **Enable selection** to put a tick in front of each deck. **Select all on t
 
 **Move to Another Player**, shown when there is another player, lists the other players. Press one and the deck is theirs. To move several at once, tick them and press **Move N detached decks**.
 
-![A detached deck of player A can move to player B. Removed, it goes to No Player, and can move from there to a player again. Delete takes it out of the database](./diagrams/move-and-remove.svg)
+![Moving and removing a detached deck](./diagrams/move-and-remove.svg)
 
 ## Removing decks
 

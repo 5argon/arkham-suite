@@ -9,7 +9,7 @@ Choose **Profile > View** in the menu bar, or **View Profile** on the home page.
 
 Press **Compile and View** beside a player or play group. I use this wording instead of just "view" so it's clear what it is really doing.
 
-![Viewing a profile compiles the database as it would for an .ahlifepro and shows it, all in the browser, with no file made](./diagrams/viewing-is-compiling.svg)
+![Viewing a profile in the browser](./diagrams/viewing-is-compiling.svg)
 
 And by extension, you now know you can also **Compile to File**. This saves the compiled profile `.ahlifepro` to your device. You can then view that file using the site's viewer.
 

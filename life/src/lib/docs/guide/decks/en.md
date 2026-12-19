@@ -5,7 +5,7 @@ order: 5
 
 The Decks page lists every deck in the database by whose it is. Open a player to see their decks. **No Player** has the decks nobody has, and **Guests** has the decks of guests, who have no profile.
 
-![Every deck in the database is on one Decks page. A campaign's deck and a detached deck of player A are on A's Decks, and count toward A's profile. Decks nobody was given are on No Player. A campaign's deck of a guest F is on Guests](./diagrams/decks-pages.svg)
+![The Decks page of each player](./diagrams/decks-pages.svg)
 
 - **[Detached Decks](/guides/decks/detached)** — decks recorded without a campaign, and what they count toward.
 - **[Import from arkham.build](/guides/decks/arkham-build)** — every deck you keep on arkham.build, filtered down to the ones you played.

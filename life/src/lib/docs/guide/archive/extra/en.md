@@ -11,11 +11,11 @@ Unless you have a really good memory, this tab is only possible to fill up with 
 
 The ArkhamCards app almost always asks for how many Victory Points are on the Victory Display at the end of each scenario. It is easy to go over each scenario and copy over this value.
 
-![ArkhamCards asking for the Victory display at the end of Dark Side of the Moon, answered with 10](./arkhamcards-victory-display-phone.webp)
+![Victory display in ArkhamCards](./arkhamcards-victory-display-phone.webp)
 
 It's important to note that this is not equal to the eventual XP that players will get, since the scenario's resolution can still award more. The "XP" boxes introduced in Chapter 2's campaign logs therefore imply a different thing than this. (Use your game knowledge to judge whether it is interchangeable or not.)
 
-![The physical campaign log of Children of Blood, with its XP boxes](../physical-log-xp.webp)
+![The XP boxes on the physical campaign log](../physical-log-xp.webp)
 
 In each campaign's profile page, there's a widget per scenario in the campaign. If you input your VP often enough you will start seeing your VP highscores there, or sometimes broken down depending on the version of the scenario played.
 
@@ -25,7 +25,7 @@ The official rule book even states that the earned experience equals how well yo
 
 The ArkhamCards app also consistently asks for which resolution you got, because the app can't see the physical game table. This of course tells an extra accurate story in addition to your campaign logs, if you take the time to bring them into your database.
 
-![ArkhamCards asking for the resolution of Return to The Depths of Yoth, answered with Resolution 1](./arkhamcards-resolution-phone.webp)
+![Resolution in ArkhamCards](./arkhamcards-resolution-phone.webp)
 
 The game gets better at having you log accordingly for each different resolution later on, but I still see "gaps" even these days where logs still can't tell whether you fumbled hard or got to a very hard-to-get resolution.
 
@@ -37,7 +37,7 @@ In some rare cases, automatic achievement earning might need one final clue in t
 
 This is often the score tally at the end of the scenario that the campaign text then conditions on, throwing away the numbers without bothering you to log them into the campaign. Those lost numbers are coincidentally often what the achievements want. (e.g. You get punished depending on how many civilians aren't saved, but the achievement is about 100% of the civilians saved, so there is no way to trace back from the punishments you got.)
 
-![ArkhamCards asking for the civilians at the end of Dead Heat, 12 rescued and 13 slain](./arkhamcards-dead-heat-phone.webp)
+![Rescued and slain civilians in ArkhamCards](./arkhamcards-dead-heat-phone.webp)
 
 ## Side-story inputs
 

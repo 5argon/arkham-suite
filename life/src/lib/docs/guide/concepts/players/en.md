@@ -3,7 +3,7 @@ title: 'Players & Play Groups'
 order: 3
 ---
 
-![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about the players and play groups](./diagrams/database-map-players.svg)
+![Players and play groups in the database](./diagrams/database-map-players.svg)
 
 ## Players and player codes
 

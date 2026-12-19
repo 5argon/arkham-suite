@@ -27,4 +27,4 @@ Removing a player on the Players page keeps their campaigns, where they become a
 
 When the player has detached decks, the removal asks about them too. **Remove Player and Move Decks to No Player** keeps the decks for no one. **Remove Player and Delete Decks** takes them out of the database.
 
-![Removing player B: B's campaign deck stays in its campaign as a guest's and is on Guests. B's detached deck moves to No Player, or is deleted](./diagrams/remove-player.svg)
+![The decks of a removed player](./diagrams/remove-player.svg)

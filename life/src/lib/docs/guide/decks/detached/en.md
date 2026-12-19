@@ -5,7 +5,7 @@ order: 1
 
 A detached deck is a deck recorded without a campaign or standalone. Use them for decks you played whose campaign you didn't record, so their cards and investigators still count.
 
-![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about the detached decks](./diagrams/database-map-decks.svg)
+![Detached decks in the database](./diagrams/database-map-decks.svg)
 
 ## Recording detached decks
 
@@ -23,7 +23,7 @@ The same window also takes **deck JSON files**, such as arkham.build's Export JS
 
 Detached decks count toward the player's deck and card stats on the Player Cards and Investigators pages of their profile, and of the play groups they are in. They count toward nothing a campaign log decides, such as clears, wins and losses, achievements or trauma. An investigator-only deck only counts as a play of its investigator.
 
-![What each kind of deck counts toward. A campaign-tied deck counts as a play of its investigator, toward card stats when it has its cards, and toward what its campaign decides, such as wins, achievements and trauma. A detached deck counts as a play and toward card stats. An investigator-only deck counts only as a play](./diagrams/deck-kinds.svg)
+![What each kind of deck counts toward](./diagrams/deck-kinds.svg)
 
 ## Attaching a deck to a campaign later
 

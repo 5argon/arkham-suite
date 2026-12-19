@@ -18,7 +18,7 @@ Which player cards an investigator's pages count.
 
 Both are on to start.
 
-![Daniela Reyes counting every player card, then only Chapter 2 player cards](./chapters.webp)
+![Player Card Usage without and with the chapter limit](./chapters.webp)
 
 ## Player Card Tile Grid Widgets Default View
 
@@ -45,7 +45,7 @@ The same for the investigator widgets.
 - **Count parallel investigators apart** counts a parallel investigator as their own investigator. It can be ticked when you track Parallel Investigators, and starts unticked.
 - **Group by** starts the investigators grouped by product or by class. It is Product to start.
 
-![Investigator Usage grouped by class, counting parallel investigators together, then apart](./parallel.webp)
+![Parallel investigators together, then apart](./parallel.webp)
 
 ## Coverage Awards
 
@@ -58,10 +58,10 @@ How they show:
 - **Border**: the border turns gold around the box it covers, half of it from 75%.
 - **Text**: the text turns yellow at 100%.
 
-![The first boxes of Player Card Usage with levels split, showing awards in no way, then by stars, bar, border and text one at a time](./awards.webp)
+![The ways to show coverage awards](./awards.webp)
 
 ## Trauma, Death, and Insanity
 
 **Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. It also shows the **Deaths & Insanities** widget of the Campaigns page and the Killed after drawing and Driven insane after drawing rows of **Doomed and Offer You Cannot Refuse**. Off, the profile's decks carry no trauma. [The Players & Decks Tab](/guides/archive/players-and-decks#trauma-death-and-insanity) shows how to record them. It is on to start.
 
-![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
+![Death and Insanity, and Trauma](./death-insanity.webp)

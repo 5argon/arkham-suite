@@ -51,7 +51,7 @@ At each tracked difficulty, **Used / Can use** counts the decks that used the ca
 
 How many decks replaced the card at an upgrade. The chart sorts them by how much XP the deck had earned by the version that left the card out: 0–9, 10–19, 20–29, or 30 and more. Each deck that replaced it says when. How many kept it to the end is in **Decks that used it by difficulty**.
 
-![A deck's versions, each with the XP earned by then: 0, 5, 14 and 22. The card is in the first two and missing from the third, so it was replaced at 14 XP earned and counts in the 10–19 XP column](./diagrams/card-timing.svg)
+![When a card was replaced](./diagrams/card-timing.svg)
 
 A card that left and came back later counts as replaced, at the version it first went missing.
 

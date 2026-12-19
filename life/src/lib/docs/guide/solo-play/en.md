@@ -22,7 +22,7 @@ The **Solo** button, a 1 with the investigator icon, sits beside the player's pr
 
 Everything in the Solo Play View counts solo plays only: Campaigns, Standalones, Player Cards and Investigators. A campaign, card or investigator lights up only when a solo play reached it.
 
-![Campaign Overview of 5argon, with every play, then in the Solo Play View: 6 campaigns, 4 true solo and 2 two-handed](./solo-view.webp)
+![Campaign Overview without and with Solo Play View](./solo-view.webp)
 
 Play groups have no Solo Play View. A solo play has one player, so a group never played it together.
 
@@ -40,4 +40,4 @@ At first, solo plays also count in the player's own profile and in their play gr
 
 The pages under them, such as a campaign's or a card's own page, count every solo play.
 
-![Campaign Outcomes in the Solo Play View. With True Solo + Multi-Handed Solo, The Path to Carcosa has a two-handed play. With True Solo Only it is gone](./true-solo.webp)
+![Solo Play View without and with True Solo Only](./true-solo.webp)

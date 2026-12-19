@@ -7,11 +7,11 @@ order: 2
 
 A very relevant feature of arkham.build in relation to arkham.life is the **Data export** feature ([**Settings > Support > Data export**](https://arkham.build/settings?tab=support)) which is not possible in arkhamdb.com. This exports all the decks you ever created as one `.json` file.
 
-![Data export at the bottom of the Support tab in arkham.build's settings, with its Export data button](./data-export.webp)
+![Data export in arkham.build's settings](./data-export.webp)
 
 And it's not just those made and hosted in arkham.build. If you use the **Connections** feature ([**Settings > Account > Connections**](https://arkham.build/settings?tab=account)) to connect your arkham.build ID to arkhamdb.com, you get all the decks you made there as well in one click!
 
-![ArkhamDB connected in the Connections section of arkham.build's settings](./connections.webp)
+![Connections in arkham.build's settings](./connections.webp)
 
 "Decks" in this game can have upgrades. (You can go to the previous / next version of the deck with the buttons offered in those deckbuilder services.) These are the best evidence that you really played them and want them to count in the profile you are making here. After importing them all as **detached decks**, you will already be able to see interesting profile pages of player card and investigator usage even before any campaign is involved.
 

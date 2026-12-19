@@ -23,10 +23,10 @@ There are five tabs within each archive asking for the data. You'll get a more d
 - **[Achievements](/guides/archive/achievements)**: The list of officially provided achievements. Many achievements need manual tracking and checking when earned. One huge feature of this site is that it can infer you've earned some achievements from already inputted data! So even if you weren't diligent in checking the achievement lists before, you might see some light up in your profile already after some archiving.
 - **[Extra](/guides/archive/extra)**: The most detailed thing the archive could ask for. This is data such as the resolution or victory points obtained in each scenario. It's here because I think interesting widgets could be made out of this data, and the popularity of the ArkhamCards app makes it possible to retroactively fill in these forms.
 
-![The physical campaign log of Night of the Zealot](./physical-log.webp)
+![The physical campaign log](./physical-log.webp)
 
 Campaign logs since Chapter 2 also have a box to mark the XP obtained in each scenario. This corresponds to some of what the **Extra** tab asks for.
 
-![The physical campaign log of Children of Blood, with its XP boxes](./physical-log-xp.webp)
+![The XP boxes on the physical campaign log](./physical-log-xp.webp)
 
 There is a lot of per-campaign logic that attempts to interpret the input data into your profile, often trying so that you have to input as little as possible in the archive to get good looking widgets. It is all listed in the [Campaign Quirks](/guides/campaign-quirks) page.

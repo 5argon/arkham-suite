@@ -9,7 +9,7 @@ Tick the difficulties you play: Easy, Standard, Hard and Expert. Standard and Ha
 
 A campaign played on a difficulty you don't track counts toward nothing its campaign log decides, such as clears, endings and achievements. Its decks still count toward the cards and investigators.
 
-![Campaign Outcomes tracking Standard and Hard, then all four difficulties](./tiers.webp)
+![Campaign Outcomes with two and four difficulties](./tiers.webp)
 
 ## Tracked Player Counts
 
@@ -19,13 +19,13 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 **Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is on to start.
 
-![Campaign Overview with Return-to plays apart in their own row, then combined with their original campaigns](./return-to.webp)
+![Return-to campaigns apart, then combined](./return-to.webp)
 
 ## Standalones
 
 **Show the Standalones section** gives each standalone scenario a page, with a Standalones page listing them, as the campaigns have. Turn it off if you'd rather not show your standalones. Their reward cards still unlock, and their decks still count toward the cards and investigators. It is on to start.
 
-![The profile's pages without the Standalones section, then with it](./standalones.webp)
+![A profile without and with Standalones](./standalones.webp)
 
 A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Track Standalone Mode / Side-story separately** puts a switch on every standalone widget between Standalone Mode + Side-story and Standalone Mode Only. One switch moves them all, on every Standalones page. The Standalones page also gets **Investigator Usage in Standalone Mode** and **Player Card Usage in Standalone Mode**. It is off to start.
 
@@ -48,13 +48,13 @@ A challenge scenario not played yet shows only when the product it remixes is tr
 
 **Use photos instead of names** changes how the Physical Log Simulation shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open it with **Simulate Physical Log** in the Logs tab or the Campaign Archive table, or from the Calendar. It is off to start.
 
-![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
+![Killed and insane investigators as names, then photos](./killed-insane.webp)
 
 ## Log-only Mode
 
 For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab data** leaves the campaign pages with what the campaign log holds. A resolution still counts where the log's notes name it. Decks still show, in a campaign or detached. Each investigator's Earned Story Assets/Weaknesses box counts as part of the log: it is the only place a paper log shows what is in a deck. It is off to start. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
 
-![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
+![A scenario without and with Log-only Mode](./log-only.webp)
 
 ## Outcomes
 
@@ -62,15 +62,15 @@ Campaign wins and losses follow what the campaign guide says, and an ending it c
 
 **Use interpreted scenario success and failure** shows which resolutions of a scenario count as a success or a failure, in the scenario widgets and the version tables. Untick it and plays take their place, and the resolutions you reached still show. It is on to start.
 
-![The Dancing Mad widget with Succeeded and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
+![A scenario with and without success and failure](./scenario-outcomes.webp)
 
 **Show scenario resolutions** lists every resolution of a scenario and lights up those you reached, in the scenario widgets, their version tables and the **Resolution Coverage** widget. Untick it and the lists go, and that widget with them. The endings in a finale's widget keep their resolutions, and so does a standalone's result. The ones under a Refraction have [options of their own](#ultimatums-and-boons). It is on to start.
 
-![A Phantom of Truth's widget with its resolutions at the top and in its version table, then without them](./scenario-resolutions.webp)
+![A scenario with and without resolutions](./scenario-resolutions.webp)
 
 **Show campaign wins and losses** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Campaign Outcomes stays, with each ending numbered, so you can still see which campaigns you played and which endings you reached. Everything counted from wins goes: the Win/Loss Record, the clear marks on Campaign Overview and **Core Set Only Runs** of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
 
-![Campaign Overview and Campaign Outcomes with ending faces and clear marks, then with every played campaign lit and each ending numbered](./campaign-outcomes.webp)
+![Campaigns with and without wins and losses](./campaign-outcomes.webp)
 
 **Use interpreted best endings** gives the wins we count as a campaign's best a face of their own, lists them first, and rings the campaign in gold on Campaign Overview once one is reached. Untick it and they count the same as a normal win. It needs **Show campaign wins and losses**. It is on to start.
 
@@ -84,7 +84,7 @@ Campaign wins and losses follow what the campaign guide says, and an ending it c
 
 **Ignore the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It is off to start.
 
-![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
+![A scenario with and without achievements](./achievements.webp)
 
 ## Automatic Ultimatum of Orthodoxy Usage
 

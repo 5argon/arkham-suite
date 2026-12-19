@@ -5,9 +5,9 @@ order: 7
 
 Compile Settings is one set of choices kept in your database. Every profile compiles with it, each player's and each play group's alike, so a change shows on all of them at once. Changes apply as you make them. The questions of a new database give the first answers.
 
-![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about Compile Settings](./diagrams/database-map-settings.svg)
+![Compile Settings in the database](./diagrams/database-map-settings.svg)
 
-![One Compile Settings in the database is used for every profile: each player and each play group compiles with it into their own .ahlifepro](./diagrams/settings-for-all.svg)
+![One Compile Settings for every profile](./diagrams/settings-for-all.svg)
 
 The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlifepro` keeps what they made, so whoever opens it sees the profile as you set it.
 
