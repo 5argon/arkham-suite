@@ -250,6 +250,8 @@ export interface ToRecordedOptions {
 	partySize?: number | null;
 	/** The earlier campaigns the investigators come from (`investigatorCampaignsOf`). */
 	investigatorCampaigns?: ReadonlySet<string>;
+	/** The investigators neither killed nor driven insane (`investigatorsLeft`). */
+	investigators?: ReadonlySet<string>;
 	/** The Ultimatums active, the campaign's own included. */
 	ultimatums?: readonly string[];
 	/** Every card in the investigators' Earned Story Assets/Weaknesses boxes (`playStoryCards`). */
@@ -378,6 +380,7 @@ export function toRecordedState(
 	if (Object.keys(scenarioChoiceValues).length) state.scenarioChoiceValues = scenarioChoiceValues;
 	if (options.partySize) state.partySize = options.partySize;
 	if (options.investigatorCampaigns) state.investigatorCampaigns = options.investigatorCampaigns;
+	if (options.investigators) state.investigators = options.investigators;
 	if (options.ultimatums) state.ultimatums = options.ultimatums;
 	if (options.decks) {
 		const asked = deckCardsAsked(log);

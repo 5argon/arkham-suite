@@ -42,4 +42,16 @@ describe('an achievement rule drawn as a tree', () => {
 		expect(gang.items?.length).toBeGreaterThan(0);
 		expect(gang.items!.every((i) => i.label && i.node)).toBe(true);
 	});
+
+	it('names an investigator once, however many cards they have', () => {
+		const trace = traceAchievement(
+			defOf('cob', 'its_part_of_my_backstory'),
+			getCampaignLog('cob')!,
+			{ cardName: (code) => (code === '60551' ? 'Miguel de la Cruz' : 'Daniela Reyes') }
+		);
+		expect(trace.items!.map((i) => i.node.children![0].text)).toEqual([
+			"Daniela Reyes was one of the investigators, and wasn't killed or driven insane",
+			"Miguel de la Cruz was one of the investigators, and wasn't killed or driven insane"
+		]);
+	});
 });

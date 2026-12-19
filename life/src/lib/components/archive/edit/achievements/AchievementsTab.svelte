@@ -26,14 +26,11 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	import AchievementRow from './AchievementRow.svelte';
 	import type { AchievementTracker } from '$lib/database/document';
 	import { impliedEarned } from '$lib/campaign/achievements/achievement-aggregate';
-	import { winAsInvestigator, winAsTrace, wonAs } from '$lib/campaign/achievements/win-as';
 	import { scenarioTitle } from '$lib/database/record-names';
 
 	interface Props {
 		log: CampaignLog;
 		recorded: RecordedCampaignState;
-		/** The play's investigators, by canonical code. */
-		investigators: readonly string[];
 		/** Manual tick keys (see `manualTickKey`). */
 		manual: Set<string>;
 		onToggle: (def: AchievementDef, itemId: string | undefined, earned: boolean) => void;
@@ -42,7 +39,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		onTracker: (achievementId: string, value: AchievementTracker | null) => void;
 	}
 
-	let { log, recorded, investigators, manual, onToggle, trackers, onTracker }: Props = $props();
+	let { log, recorded, manual, onToggle, trackers, onTracker }: Props = $props();
 
 	// TSK's `lifeInfer` Trust achievements need Extra inputs campaign-data's rules can't express.
 	function progressFor(def: AchievementDef): AchievementProgress {
@@ -57,7 +54,6 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 				})[def.id]
 			};
 		}
-		if (winAsInvestigator(def)) return { earned: wonAs(def, log, recorded, investigators) };
 		return evaluateAchievement(def, recorded);
 	}
 
@@ -72,8 +68,6 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 					children: conditions.map((text) => ({ kind: 'leaf' as const, text }))
 				}
 			};
-		const winAs = winAsTrace(def, log, recorded, investigators);
-		if (winAs) return winAs;
 		return traceAchievement(def, log, {
 			state: recorded,
 			cardName: (code) => cardByCode(code)?.name ?? code

@@ -2,9 +2,10 @@
 @component
 One achievement in the editor. A log-inferred one shows its state (the gear opens what it checks);
 a manual one, or an Extra-inferred one without its data, gets a tick box, warning when its
-prerequisite is missing. A `list` achievement has a row per item. Icons beside the title say how it
-is checked and how it is tracked. A tally or a campaign-wide rule not earned yet has a note to keep
-while the campaign is played: a count, or whether the rule is being attempted or failed.
+prerequisite is missing. A `list` achievement has a row per item, ticked by its own rule, by hand, or
+by hand where its rule doesn't. Icons beside the title say how it is checked and how it is tracked. A
+tally or a campaign-wide rule not earned yet has a note to keep while the campaign is played: a count,
+or whether the rule is being attempted or failed.
 -->
 <script lang="ts">
 	import AutoCheck from './AutoCheck.svelte';
@@ -166,20 +167,17 @@ while the campaign is played: a count, or whether the rule is being attempted or
 		{#if isList}
 			<ul class="mt-1.5 space-y-1">
 				{#each listItems as it (it.id)}
-					{@const itemInferred = Boolean(def.itemInfer?.[it.id])}
-					{@const itemEarned = itemInferred
-						? progress.items?.[it.id] === true
-						: manual.has(key(it.id))}
+					{@const itemAuto = progress.items?.[it.id] === true}
 					<li class="flex items-center gap-2 text-sm">
-						{#if !itemInferred}
+						{#if !itemAuto && (def.itemsByHand || !def.itemInfer?.[it.id])}
 							<Checkbox
 								label={it.label}
 								checked={manual.has(key(it.id))}
 								onChange={() => onToggle(it.id, !manual.has(key(it.id)))}
 							/>
 						{:else}
-							<AutoCheck checked={itemEarned} />
-							<span class="text-primary-700 dark:text-primary-300" class:opacity-50={!itemEarned}
+							<AutoCheck checked={itemAuto} />
+							<span class="text-primary-700 dark:text-primary-300" class:opacity-50={!itemAuto}
 								>{it.label}</span
 							>
 						{/if}

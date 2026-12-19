@@ -14,6 +14,7 @@ import {
 	createPlayGroup,
 	createStandalone,
 	setDeckTrauma,
+	setManualAchievement,
 	setRecordLogs,
 	updateFreeDeck,
 	updateRecordGeneral
@@ -403,7 +404,8 @@ describe('stripping names and dates', () => {
 
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
-		const file = makeCompiledProfileFile({ payload: real }, '').profile as unknown as ProfilePayload;
+		const file = makeCompiledProfileFile({ payload: real }, '')
+			.profile as unknown as ProfilePayload;
 		const screen = payloadWith({ dateDetail: 'none' });
 		for (const p of [file, screen]) {
 			expect(p.dateDetail).toBe('none');
@@ -934,6 +936,36 @@ describe('cards a standalone can win', () => {
 			'side.the_eternal_slumber'
 		];
 		expect(both?.cards['83055'].total).toBe(2);
+	});
+});
+
+describe('an achievement for winning as one investigator', () => {
+	it('is earned with them left in the play, and by hand once they were killed', () => {
+		const { doc, aCode } = build();
+		const fhv = createCampaign(doc, { campaignCode: 'fhv', title: 'Vale' });
+		addParticipant(doc, fhv.id, doc.players[0]);
+		addDeck(doc, fhv.id, { ownerCode: aCode, investigator: '06005', versions: [] });
+		fhv.logs.push({
+			key: 'campaign_notes.the_vale_burned',
+			section: 'campaign_notes',
+			args: []
+		});
+		const scream = () =>
+			buildSubjectPayload(doc, aCode)
+				.achievements.families.find((f) => f.family === 'fhv')!
+				.achievements.find((a) => a.id === 'captivating_scream')!;
+		expect(scream()).toMatchObject({ earned: true, scope: 'extra' });
+
+		setDeckTrauma(doc, fhv.id, fhv.decks[0].id, { end: 'killed' });
+		expect(scream().earned).toBe(false);
+
+		setManualAchievement(
+			doc,
+			fhv.id,
+			{ family: 'fhv', achievementId: 'captivating_scream', itemId: null },
+			true
+		);
+		expect(scream().earned).toBe(true);
 	});
 });
 

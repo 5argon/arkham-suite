@@ -19,7 +19,6 @@ import {
 import type { CampaignRecord } from '../records/campaign-record';
 import { difficultyOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
-import { winAsInvestigator, wonAs } from './win-as';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf, baseFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
@@ -134,8 +133,7 @@ export function impliedEarned(def: AchievementDef, recorded: RecordedCampaignSta
 }
 
 /** Whether one play earned the achievement, inferred or ticked. TSK's two "Trust …" achievements
- *  and the win-as-an-investigator ones (`lifeInfer`) need a rule campaign-data can't express, so they
- *  are computed here. */
+ *  (`lifeInfer`) need a rule campaign-data can't express, so they are computed here. */
 export function playEarned(
 	def: AchievementDef,
 	rec: CampaignRecord,
@@ -146,7 +144,6 @@ export function playEarned(
 		? (progress ?? evaluateAchievement(def, rec.recorded)).earned === true || rec.manual.has(def.id)
 		: rec.manual.has(def.id) || impliedEarned(def, rec.recorded);
 	if (base) return true;
-	if (winAsInvestigator(def)) return wonAs(def, log, rec.recorded, rec.investigators);
 	if (def.lifeInfer && (def.id === 'trust_nobody' || def.id === 'trust_everybody')) {
 		return tskTrustAchievements({
 			recordedLogs: rec.recorded.recordedLogs ?? new Set<string>(),

@@ -92,7 +92,7 @@ import {
 	eligibilityAccumulator,
 	spotlightAccumulator
 } from '$lib/campaign/decks/insight-scan';
-import { effectiveTrauma } from '$lib/campaign/decks/deck-trauma-card';
+import { effectiveTrauma, investigatorsLeft } from '$lib/campaign/decks/deck-trauma-card';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
@@ -318,6 +318,7 @@ function recordFor(
 			log,
 			c.decks.map((d) => d.investigator.investigatorCode)
 		),
+		investigators: investigatorsLeft(c.decks),
 		ultimatums: activeUltimatums(
 			{ ultimatums: recordUltimatumsBoons(doc, c).ultimatums, decks: c.decks },
 			orthodoxy

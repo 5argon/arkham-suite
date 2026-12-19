@@ -3,6 +3,7 @@ import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
 import { aggregateOfficialTiered, needsUntrackedTier, trackedItems } from './achievement-aggregate';
 import { achievementsFor, getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { manualTickKey } from '../records/recorded-state';
 
 function rec(campaignCode: string, recorded: RecordedCampaignState): CampaignRecord {
 	return { campaignCode, recorded, manual: new Set() };
@@ -114,20 +115,21 @@ describe('aggregateOfficialTiered', () => {
 			aggregateOfficialTiered(records)
 				.get('fhv')!
 				.find((a) => a.def.id === id)!.earned;
-		const play = (notes: string[], investigators: string[] = []): CampaignRecord => ({
-			...rec('fhv', {
+		const play = (notes: string[]): CampaignRecord =>
+			rec('fhv', {
 				difficulty: 'standard',
 				recordedLogs: new Set(notes.map((n) => (n.includes('.') ? n : `campaign_notes.${n}`)))
-			}),
-			investigators
-		});
+			});
 
-		it('Captivating Scream: a won campaign with Patrice Hathaway', () => {
-			expect(earned('captivating_scream', [play(['the_vale_burned'], ['06005'])])).toBe(true);
-			expect(earned('captivating_scream', [play(['the_vale_burned'], ['01001'])])).toBe(false);
-			expect(
-				earned('captivating_scream', [play(['became_the_true_feast_of_hemlock_vale'], ['06005'])])
-			).toBe(false);
+		it('Captivating Scream: a won campaign with Patrice Hathaway left in it, or a tick', () => {
+			const scream = (won: boolean, investigators: string[], manual: string[] = []) =>
+				earned('captivating_scream', [
+					{ ...rec('fhv', { won, investigators: new Set(investigators) }), manual: new Set(manual) }
+				]);
+			expect(scream(true, ['06005', '01001'])).toBe(true);
+			expect(scream(true, ['01001'])).toBe(false);
+			expect(scream(false, ['06005'])).toBe(false);
+			expect(scream(true, ['01001'], ['captivating_scream'])).toBe(true);
 		});
 
 		it('Dancing Queen: a dance shared with 4 different residents, Helen included', () => {
@@ -311,6 +313,39 @@ describe('achievements a deck or the log proves', () => {
 		expect(fangs({ scenarioResolutions: { blood_money: 'R1' }, storyCards: new Set() })).toBe(
 			false
 		);
+	});
+
+	it("ticks It's Part of My Backstory for each investigator who completed the campaign", () => {
+		const STOPPED = 'campaign_notes.stopped_the_children_of_blood';
+		const FAILED = 'campaign_notes.failed_to_stop_the_children_of_blood';
+		const play = (investigators: string[], note?: string, manual: string[] = []) => ({
+			...rec('cob', {
+				recordedLogs: new Set(note ? [note] : []),
+				investigators: new Set(investigators)
+			}),
+			manual: new Set(manual)
+		});
+		const backstory = (...plays: CampaignRecord[]) => {
+			const a = aggregateOfficialTiered(plays)
+				.get('cob')!
+				.find((x) => x.def.id === 'its_part_of_my_backstory')!;
+			return [a.items!.daniela, a.items!.Miguel, a.earned];
+		};
+		// Either Daniela counts, and losing the finale still completes the campaign.
+		expect(backstory(play(['12001'], STOPPED))).toEqual([true, false, false]);
+		expect(backstory(play(['08001'], FAILED))).toEqual([true, false, false]);
+		expect(backstory(play(['12001', '60551'], STOPPED))).toEqual([true, true, true]);
+		expect(backstory(play(['12001'], STOPPED), play(['60551'], FAILED))).toEqual([
+			true,
+			true,
+			true
+		]);
+		// Not completed, or nobody left of the two; a tick by hand still counts.
+		expect(backstory(play(['12001', '60551']))).toEqual([false, false, false]);
+		expect(backstory(play(['01001'], STOPPED))).toEqual([false, false, false]);
+		expect(
+			backstory(play(['12001'], STOPPED, [manualTickKey('its_part_of_my_backstory', 'Miguel')]))
+		).toEqual([true, true, true]);
 	});
 
 	it('counts an upgrade held by a deck, and nothing without the decks', () => {
