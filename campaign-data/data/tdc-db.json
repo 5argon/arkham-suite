@@ -1673,7 +1673,8 @@
     },
     {
       "id": "stay_dead",
-      "type": "binary",
+      "type": "count",
+      "max": 20,
       "family": "tdc",
       "acrossScenarios": "tally"
     },

@@ -573,7 +573,8 @@ export interface AchievementDef {
   acrossCampaigns?: boolean;
   /**
    * Tracked across scenarios of one playthrough, beyond what the campaign log keeps:
-   *   `tally` → a count built up over the campaign (twenty Deep Ones defeated);
+   *   `tally` → a count built up over the campaign (twenty Deep Ones defeated), earned at `max` when
+   *             it is a `count`;
    *   `rule`  → something to do, or never do, through the campaign (never become poisoned).
    */
   acrossScenarios?: 'tally' | 'rule';
