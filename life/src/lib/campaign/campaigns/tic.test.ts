@@ -36,8 +36,8 @@ describe('Into the Maelstrom', () => {
 		expect(result('harperComplete')).toEqual(['cleared', true]);
 		expect(result('richesLost')).toEqual(['cleared', true]);
 		expect(result('thwartedNeither')).toEqual(['cleared', false]);
-		expect(result('harperCost')).toEqual(['special', false]);
-		expect(result('richesDestroyed')).toEqual(['special', false]);
+		expect(result('harperCost')).toEqual(['cleared', false]);
+		expect(result('richesDestroyed')).toEqual(['cleared', false]);
 		expect(result('flooded')).toEqual(['attempted', false]);
 		expect(playClearState(tic, recorded([ESCAPED]))).toBeNull();
 	});
@@ -53,8 +53,8 @@ describe('Into the Maelstrom', () => {
 			['harper_complete', 'best', 1],
 			['riches_lost', 'best', 1],
 			['thwarted', 'win', 1],
-			['harper_cost', 'special', 1],
-			['riches_destroyed', 'special', 1],
+			['harper_cost', 'win', 1],
+			['riches_destroyed', 'win', 1],
 			['flooded', 'loss', 1]
 		]);
 	});

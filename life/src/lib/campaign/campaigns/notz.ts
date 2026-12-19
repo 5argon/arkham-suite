@@ -38,7 +38,7 @@ export interface NotzCultist {
 }
 
 export interface CampaignNotz extends CampaignBlobBase {
-	/** Finale won: Umôrdhoth repelled, the ritual broken, or Lita sacrificed. */
+	/** Finale won: Umôrdhoth repelled or the ritual broken. */
 	wins: number;
 	gathering: {
 		houseStanding: Tally;
@@ -114,8 +114,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		totalEscaped += gotAway.size;
 		if (reachedDevourer(p)) devourerCultists.push(gotAway.size);
 
-		if (!(p.has('umordhoth_repelled') || p.has('ritual_broken') || p.has('lita_sacrificed')))
-			continue;
+		if (!(p.has('umordhoth_repelled') || p.has('ritual_broken'))) continue;
 		wins += 1;
 		if (!p.rec.coreOnly) continue;
 		bumpTally(coreOnlyClears, p);

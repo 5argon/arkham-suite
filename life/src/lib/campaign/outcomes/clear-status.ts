@@ -114,7 +114,7 @@ export const ENDING_PRECEDENCE: Record<string, readonly string[]> = {
 	// lead investigator joining the pipers outranks a slumbering Azathoth recorded before it.
 	tcu: ['signed_the_black_book', 'lead_investigator_joins_pipers'],
 	// Where the Gods Dwell R2 records Nyarlathotep banished, then the dreamers' fate: banishing him
-	// and waking is the best ending, staying or going beneath the monastery stays bittersweet.
+	// and waking is the best ending, but staying or going beneath the monastery counts over it.
 	tdea: [
 		'dreamers_stayed_in_dreamlands_forever',
 		'dreamers_traveled_beneath_the_monastery',
