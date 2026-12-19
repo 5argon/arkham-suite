@@ -35,13 +35,13 @@
     }
   },
   "outcomes": {
-    "_notes": "where_the_gods_dwell resolutions (verified against the step graph): R3 dreamers_awoke = win (four-part 'win the campaign'); R1 escaped-the-grasp + R2 banished-Nyarlathotep = wins (banished = the superior win, you beat the villain); R4 stayed-in-the-Dreamlands-forever + R5 traveled-beneath-the-monastery = special (bittersweet, did not wake); no_resolution_defeated nyarlathoteps_invasion_has_begun = loss. (Single-sided reading; the interconnected verdict is the epilogue matrix.) Every R1/R2 path records escaped-the-grasp or banished first and then exactly one of awoke / stayed forever / traveled beneath, so escaped-the-grasp is not an ending of its own and is not tagged; banished stays tagged as the better win, and life ranks banished above awoke but below the two bittersweet fates.",
+    "_notes": "where_the_gods_dwell resolutions (verified against the step graph): R3 dreamers_awoke = win (four-part 'win the campaign'); R1 escaped-the-grasp + R2 banished-Nyarlathotep = wins (banished = the superior win, you beat the villain); R4 stayed-in-the-Dreamlands-forever = win (the guide: 'win the campaign… and are never seen or heard from in the waking world again'); R5 traveled-beneath-the-monastery = special (the guide states no result); no_resolution_defeated nyarlathoteps_invasion_has_begun = loss. (Single-sided reading; the interconnected verdict is the epilogue matrix.) Every R1/R2 path records escaped-the-grasp or banished first and then exactly one of awoke / stayed forever / traveled beneath, so escaped-the-grasp is not an ending of its own and is not tagged; banished stays tagged as the better win, and life ranks banished above awoke but below the two fates of not waking.",
     "win": [
       "campaign_notes.dreamers_awoke",
-      "campaign_notes.dreamers_banished_nyarlathotep"
+      "campaign_notes.dreamers_banished_nyarlathotep",
+      "campaign_notes.dreamers_stayed_in_dreamlands_forever"
     ],
     "special": [
-      "campaign_notes.dreamers_stayed_in_dreamlands_forever",
       "campaign_notes.dreamers_traveled_beneath_the_monastery"
     ],
     "loss": [

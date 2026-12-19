@@ -6,12 +6,15 @@
     "torch": "return_to_the_gathering"
   },
   "outcomes": {
-    "_notes": "Auto-proposed by tools/outcomes.mjs from the ArkhamCards resolution->step graph; verify before trusting.",
+    "_notes": "As in notz: R3 lita_sacrificed is special, since the guide only says the investigators have survived.",
     "win": [
       "campaign_notes.ritual_broken"
     ],
     "loss": [
       "campaign_notes.arkham_succumbed"
+    ],
+    "special": [
+      "campaign_notes.lita_sacrificed"
     ],
     "betterWin": [
       "campaign_notes.umordhoth_repelled"
