@@ -111,7 +111,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		const state = toRecordedState(campaignLog, localLogs, {
 			difficulty: record.difficulty,
 			decks: record.decks,
-			storyCards: playStoryCards(record.decks, localLogs),
+			storyCards: playStoryCards(record.campaignCode, record.decks, localLogs),
 			partySize:
 				numberedHands(record.multiHanded, record.decks) ??
 				resolvePlayerCount(record.playerCount, record.participants.length),
@@ -295,7 +295,13 @@ page re-keys this component when the record is replaced (campaign change, restor
 			: undefined}
 	/>
 {:else if tab === 'decks'}
-	<PlayersAndDecksTab {record} isStandalone={!!standalone} />
+	<PlayersAndDecksTab
+		{record}
+		isStandalone={!!standalone}
+		story={campaignLog && !standalone && !record.endingOnly
+			? { campaignCode: record.campaignCode, logs: localLogs, onChange: setLogs }
+			: undefined}
+	/>
 {:else if !campaignLog}
 	<!-- The page offers no other tab without a campaign log. -->
 {:else if tab === 'logs'}
@@ -325,7 +331,6 @@ page re-keys this component when the record is replaced (campaign change, restor
 				{localLogs}
 				onlyScenario={standalone?.scenario}
 				decks={record.decks}
-				campaignCode={record.campaignCode}
 				onLogsChange={setLogs}
 			/>
 			{#if (tdeFamily === 'tdea' || tdeFamily === 'tdeb') && !standalone}

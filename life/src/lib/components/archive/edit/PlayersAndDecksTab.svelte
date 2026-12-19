@@ -1,7 +1,7 @@
 <!--
 @component
-The Players & Decks tab: who played, the player count it counts as, and the decks. Edits save at
-once.
+The Players & Decks tab: who played, the player count it counts as, and the decks, each with its
+investigator's Earned Story Assets/Weaknesses box in a campaign with a log. Edits save at once.
 -->
 <script lang="ts">
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -10,13 +10,16 @@ once.
 	import DecksPanel from './DecksPanel.svelte';
 	import ParticipantsPanel from './ParticipantsPanel.svelte';
 	import PlayerCountPanel from './PlayerCountPanel.svelte';
+	import type { StoryLog } from './types';
 
 	interface Props {
 		record: CampaignRecord;
 		/** Standalone archive: one deck without upgrades, and standalone wording. */
 		isStandalone: boolean;
+		/** The log the decks' Earned Story Assets/Weaknesses boxes are kept in; absent without boxes. */
+		story?: StoryLog;
 	}
-	let { record, isStandalone }: Props = $props();
+	let { record, isStandalone, story }: Props = $props();
 
 	const resolved = $derived(
 		databaseStore.doc ? resolvedParticipants(databaseStore.doc, record) : { players: [], decks: [] }
@@ -42,5 +45,6 @@ once.
 		players={resolved.players}
 		singleDeck={isStandalone}
 		showHands={playerCount === 1 && record.multiHanded === true}
+		{story}
 	/>
 </div>

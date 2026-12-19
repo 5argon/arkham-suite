@@ -43,7 +43,8 @@ export const RESERVED = {
 	 *  (set up some other way, like playing the campaign up to it). */
 	standaloneWithoutInstructions: '__standalone_without_instructions',
 	/** Logs: deck id → hand edits to that investigator's Earned Story Assets/Weaknesses box, each a
-	 *  `+code` (added) or `-code` (taken out of what the deck fills in). See `story-cards.ts`. */
+	 *  `+code` (added), `-code` (taken out of what the deck fills in), `xcode` (crossed off) or
+	 *  `ocode` (not crossed off though the deck says so). See `story-cards.ts`. */
 	storyCards: '__story_cards'
 } as const;
 

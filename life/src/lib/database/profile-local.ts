@@ -310,7 +310,7 @@ function recordFor(
 	const recorded = toRecordedState(log, localLogs, {
 		difficulty: c.difficulty,
 		decks: c.decks,
-		storyCards: playStoryCards(c.decks, localLogs),
+		storyCards: playStoryCards(c.campaignCode, c.decks, localLogs),
 		partySize:
 			numberedHands(c.multiHanded, c.decks) ??
 			resolvePlayerCount(c.playerCount, c.participants.length),

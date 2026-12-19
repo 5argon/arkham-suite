@@ -3,7 +3,8 @@
 A record's decks: imported upgrade chains, or an investigator without a deck, added with the face
 (original or parallel) each side was played with. Each shows its owner and, for a standalone, its
 Standalone Mode XP tier; a multi-handed solo numbers each deck's hand. A campaign's deck records the
-trauma its investigator ended the campaign with, and whether they were killed, driven insane or devoured.
+trauma its investigator ended the campaign with, and whether they were killed, driven insane or
+devoured, and shows their Earned Story Assets/Weaknesses box.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
@@ -37,6 +38,8 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import GuestChip from '../GuestChip.svelte';
 	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
 	import DeckTraumaModal from './DeckTraumaModal.svelte';
+	import EarnedStoryBox from './EarnedStoryBox.svelte';
+	import EarnedStoryModal from './EarnedStoryModal.svelte';
 	import EpicDeckModal from './EpicDeckModal.svelte';
 	import HandPicker from './HandPicker.svelte';
 	import { epicOf } from '$lib/database/document';
@@ -45,7 +48,9 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import TraumaLine from '$lib/components/campaign/TraumaLine.svelte';
 	import { effectiveTrauma, investigatorLimits } from '$lib/campaign/decks/deck-trauma-card';
+	import { earnedStoryBox, storyCardEdits } from '$lib/campaign/records/story-cards';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
+	import type { StoryLog } from './types';
 
 	interface Props {
 		recordId: string;
@@ -55,8 +60,15 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		singleDeck: boolean;
 		/** Multi-handed solo: number each deck's hand. */
 		showHands: boolean;
+		/** The log the Earned Story Assets/Weaknesses boxes are kept in; absent without boxes. */
+		story?: StoryLog;
 	}
-	let { recordId, decks, players, singleDeck, showHands }: Props = $props();
+	let { recordId, decks, players, singleDeck, showHands, story }: Props = $props();
+
+	const storyEdits = $derived(storyCardEdits(story?.logs ?? []));
+	/** The deck whose box is open to edit. */
+	let storyDeckId = $state<string | null>(null);
+	const storyDeck = $derived(decks.find((d) => d.id === storyDeckId) ?? null);
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
@@ -396,10 +408,23 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 						{/if}
 					{/if}
 				</div>
+
+				{#if story}
+					<div class={[deck && 'w-0 min-w-full']}>
+						<EarnedStoryBox
+							entries={earnedStoryBox(story.campaignCode, deckRow, storyEdits.get(deckRow.id))}
+							onOpen={() => (storyDeckId = deckRow.id)}
+						/>
+					</div>
+				{/if}
 			</div>
 		{/each}
 	</div>
 </div>
+
+{#if story}
+	<EarnedStoryModal deck={storyDeck} {story} onClose={() => (storyDeckId = null)} />
+{/if}
 
 {#if databaseStore.doc}
 	{#key attachKey}

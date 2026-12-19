@@ -32,19 +32,26 @@ describe('earnedStoryCards', () => {
 		// story asset.
 		expect(
 			earnedStoryCards(
+				'cob',
 				deck({ '01000': 1, '01021': 2 }, { '60554': 1, '01021': 2, '12181': 1, '13030': 1 })
 			)
-		).toEqual(['Fang of Zburamoarte']);
+		).toEqual([{ text: 'Fang of Zburamoarte' }]);
 	});
 
 	it('counts the start weakness even when the first version had none', () => {
-		expect(earnedStoryCards(deck({ '01021': 2 }, { '60554': 1, '01021': 2 }))).toEqual([]);
+		expect(earnedStoryCards('notz', deck({ '01021': 2 }, { '60554': 1, '01021': 2 }))).toEqual([]);
 	});
 
 	it('keeps a basic weakness the campaign added on top of the start one', () => {
-		expect(earnedStoryCards(deck({ '01096': 1 }, { '01096': 1, '01097': 1 }))).toEqual([
-			'Paranoia'
+		expect(earnedStoryCards('ptc', deck({ '01096': 1 }, { '01096': 1, '01097': 1 }))).toEqual([
+			{ text: 'Paranoia' }
 		]);
+	});
+
+	it('strikes through a card that left the deck', () => {
+		expect(
+			earnedStoryCards('tcu', deck({ '01021': 2 }, { '01021': 2, '05228': 1 }, { '01021': 2 }))
+		).toEqual([{ text: 'Puzzle Box', crossed: true }]);
 	});
 });
 

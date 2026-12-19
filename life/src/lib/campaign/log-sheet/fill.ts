@@ -65,15 +65,21 @@ export function unspentXp(deck: DeckRecord): number | null {
 	}
 }
 
-/** The names in an investigator's Earned Story Assets/Weaknesses box: what the deck fills in, with
- *  the player's edits on top (`story-cards.ts`). */
-export function earnedStoryCards(deck: DeckRecord, edits?: StoryCardEdits): string[] {
-	const names: string[] = [];
-	for (const code of earnedStoryBox(deck, edits)) {
+/** The lines of an investigator's Earned Story Assets/Weaknesses box: what the deck fills in, with
+ *  the player's edits on top (`story-cards.ts`). One line per name, crossed off when no card of that
+ *  name is left. */
+export function earnedStoryCards(
+	campaignCode: string,
+	deck: DeckRecord,
+	edits?: StoryCardEdits
+): SheetLine[] {
+	const lines: SheetLine[] = [];
+	for (const { code, crossed } of earnedStoryBox(campaignCode, deck, edits)) {
 		const name = cardByCode(code)?.name;
-		if (name && !names.includes(name)) names.push(name);
+		if (!name || lines.some((l) => l.text === name)) continue;
+		lines.push(crossed ? { text: name, crossed } : { text: name });
 	}
-	return names;
+	return lines;
 }
 
 /** A recorded entry as written in the log: its count and picked name filled in; null when no log
@@ -213,10 +219,7 @@ export function fillSheet(
 		text(`inv.${i}.xp`, unspentXp(deck));
 		text(`inv.${i}.physical`, trauma?.physical || null);
 		text(`inv.${i}.mental`, trauma?.mental || null);
-		lines(
-			`inv.${i}.assets`,
-			earnedStoryCards(deck, storyEdits.get(deck.id)).map((t) => ({ text: t }))
-		);
+		lines(`inv.${i}.assets`, earnedStoryCards(record.campaignCode, deck, storyEdits.get(deck.id)));
 	});
 	if (options.killedAndInsanePhotos) {
 		if (fallen.length) out.set('killed', { kind: 'photos', photos: fallen });
