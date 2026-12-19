@@ -97,6 +97,7 @@
 	"archive_ach_tip_story_box": "Automatically checked by inferring from the Earned Story Assets/Weaknesses boxes in your Players & Decks tab. You can click to check the details.",
 	"archive_ach_tip_log_story_box": "Automatically checked by inferring from your campaign log, including the Earned Story Assets/Weaknesses boxes. You can click to check the details.",
 	"archive_ach_tip_manual": "Needs manually checking as earned.",
+	"archive_ach_tip_manual_tally": "Checked when its tally reaches the goal. You can also check it manually.",
 	"archive_ach_tip_manual_partly": "In most cases, needs manually checking as earned (can be inferred in some rare cases but don't fully rely on it).",
 	"archive_ach_tip_manual_partly_story_box": "In most cases, needs manually checking as earned (a card in the Earned Story Assets/Weaknesses boxes can prove it in some cases, but don't fully rely on it).",
 	"archive_ach_earned_auto": "Earned (auto)",

@@ -25,7 +25,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	import { tskTrustAchievementConditions } from '$lib/campaign/campaigns/tsk/achievement-conditions';
 	import AchievementRow from './AchievementRow.svelte';
 	import type { AchievementTracker } from '$lib/database/document';
-	import { impliedEarned } from '$lib/campaign/achievements/achievement-aggregate';
+	import { impliedEarned, tallyReached } from '$lib/campaign/achievements/achievement-aggregate';
 	import { scenarioTitle } from '$lib/database/record-names';
 
 	interface Props {
@@ -123,7 +123,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 						trace={traceFor(a.def)}
 						{manual}
 						prereq={a.def.requires ? checkPrerequisite(a.def, recorded) : 'ok'}
-						implied={impliedEarned(a.def, recorded)}
+						implied={impliedEarned(a.def, recorded) || tallyReached(a.def, trackers[a.def.id])}
 						tracker={trackers[a.def.id]}
 						onTracker={(value) => onTracker(a.def.id, value)}
 						onToggle={(itemId, earned) => onToggle(a.def, itemId, earned)}

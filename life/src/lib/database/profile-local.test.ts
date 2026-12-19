@@ -13,6 +13,7 @@ import {
 	createCampaign,
 	createPlayGroup,
 	createStandalone,
+	setAchievementTracker,
 	setDeckTrauma,
 	setManualAchievement,
 	setRecordLogs,
@@ -966,6 +967,71 @@ describe('an achievement for winning as one investigator', () => {
 			true
 		);
 		expect(scream().earned).toBe(true);
+	});
+});
+
+describe('an achievement tallied across scenarios', () => {
+	it('is earned at its goal, and shows the highest count a campaign kept', () => {
+		const { doc, aCode } = build();
+		const play = (tally: number) => {
+			const c = createCampaign(doc, { campaignCode: 'tic', title: `Tally ${tally}` });
+			addParticipant(doc, c.id, doc.players[0]);
+			setAchievementTracker(doc, c.id, 'gone_fishing', tally);
+			setAchievementTracker(doc, c.id, 'bigger_fish', 'attempting');
+			return c;
+		};
+		const find = (id: string) =>
+			buildSubjectPayload(doc, aCode)
+				.achievements.families.find((f) => f.family === 'tic')!
+				.achievements.find((a) => a.id === id)!;
+		play(14);
+		expect(find('gone_fishing')).toMatchObject({ earned: false, tally: { highest: 14, goal: 20 } });
+
+		const best = play(23);
+		play(9);
+		expect(find('gone_fishing')).toMatchObject({
+			earned: true,
+			earnCount: 1,
+			tally: { highest: 23, goal: 20 }
+		});
+		// Lowered below the goal it isn't, unless ticked by hand.
+		setAchievementTracker(doc, best.id, 'gone_fishing', 19);
+		expect(find('gone_fishing')).toMatchObject({ earned: false, tally: { highest: 19 } });
+		setManualAchievement(
+			doc,
+			best.id,
+			{ family: 'tic', achievementId: 'gone_fishing', itemId: null },
+			true
+		);
+		expect(find('gone_fishing')).toMatchObject({ earned: true, tally: { highest: 19 } });
+		// A rule's note is no count, and a draft counts for nothing.
+		expect(find('bigger_fish')).not.toHaveProperty('tally');
+		updateRecordGeneral(doc, best.id, { draft: true });
+		expect(find('gone_fishing')).toMatchObject({ earned: false, tally: { highest: 14 } });
+	});
+
+	it('is never earned by a count without a fixed goal', () => {
+		const { doc, aCode } = build();
+		const c = createCampaign(doc, { campaignCode: 'tskc', title: 'Keys' });
+		addParticipant(doc, c.id, doc.players[0]);
+		setAchievementTracker(doc, c.id, 'cuisine', 5);
+		const cuisine = buildSubjectPayload(doc, aCode)
+			.achievements.families.flatMap((f) => f.achievements)
+			.find((a) => a.id === 'cuisine')!;
+		expect(cuisine).toMatchObject({ earned: false, tally: { highest: 5 } });
+		expect(cuisine.tally).not.toHaveProperty('goal');
+	});
+
+	it('changes the logs signature, so an open profile follows it', () => {
+		const { doc, c1 } = build();
+		const before = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		setAchievementTracker(doc, c1.id, 'gone_fishing', 3);
+		const after = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(after.logs).not.toBe(before.logs);
+		expect(after.cards).toBe(before.cards);
+		// A rule's note is read by nothing.
+		setAchievementTracker(doc, c1.id, 'bigger_fish', 'failed');
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).logs).toBe(after.logs);
 	});
 });
 

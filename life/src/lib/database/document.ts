@@ -179,8 +179,7 @@ export interface ManualAchievement {
 	itemId: string | null;
 }
 
-/** A note kept while an achievement is in progress: a tally's count, or how a campaign-wide rule
- *  is going. */
+/** A note kept for an achievement: a tally's count, or how a campaign-wide rule is going. */
 export type AchievementTracker = number | 'attempting' | 'failed';
 
 /** Whether the record is listed on the profile (calendar, campaigns played). Hidden, its decks name
@@ -216,8 +215,8 @@ export interface CampaignRecord {
 	/** The Dream-Eaters Linked Campaign Log: entries transcribed from the sibling campaign. */
 	linkedLog?: CampaignLogEntry[];
 	manualAchievements: ManualAchievement[];
-	/** Notes for achievements in progress, by achievement id, kept while the campaign is played.
-	 *  Nothing reads them for statistics. */
+	/** Notes for achievements, by achievement id. A tally that reaches its goal earns its achievement,
+	 *  and the profile shows the highest count. Nothing reads a rule's note. */
 	achievementTrackers?: Record<string, AchievementTracker>;
 	/** The one photo attached: its id in the browser's attachment store, where the AVIF is kept apart
 	 *  from the document. */

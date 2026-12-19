@@ -46,6 +46,8 @@ export interface ProfileFamilyAchievement {
 	acrossCampaigns?: true;
 	/** Kept through one playthrough's scenarios: a count to tally, or a rule to keep. */
 	acrossScenarios?: 'tally' | 'rule';
+	/** The highest count a campaign kept for a tally, and the count that earns it when it is fixed. */
+	tally?: { highest: number; goal?: number };
 	/** The scenario it is earned in, when it is tied to one. */
 	scenario?: string;
 	/** Earnable only in its Return To box. */
@@ -132,8 +134,20 @@ export function impliedEarned(def: AchievementDef, recorded: RecordedCampaignSta
 	return def.impliedBy ? evaluateInference(def.impliedBy, recorded) === true : false;
 }
 
-/** Whether one play earned the achievement, inferred or ticked. TSK's two "Trust …" achievements
- *  (`lifeInfer`) need a rule campaign-data can't express, so they are computed here. */
+/** Whether the count kept for a tally reached its goal, which earns it without a tick. One without a
+ *  fixed goal (the cafes of Local Cuisine, each to visit once) never does. */
+export function tallyReached(def: AchievementDef, count: unknown): boolean {
+	return (
+		def.acrossScenarios === 'tally' &&
+		def.type === 'count' &&
+		!!def.max &&
+		typeof count === 'number' &&
+		count >= def.max
+	);
+}
+
+/** Whether one play earned the achievement, inferred, tallied or ticked. TSK's two "Trust …"
+ *  achievements (`lifeInfer`) need a rule campaign-data can't express, so they are computed here. */
 export function playEarned(
 	def: AchievementDef,
 	rec: CampaignRecord,
@@ -142,7 +156,9 @@ export function playEarned(
 ): boolean {
 	const base = isInferred(def)
 		? (progress ?? evaluateAchievement(def, rec.recorded)).earned === true || rec.manual.has(def.id)
-		: rec.manual.has(def.id) || impliedEarned(def, rec.recorded);
+		: rec.manual.has(def.id) ||
+			impliedEarned(def, rec.recorded) ||
+			tallyReached(def, rec.tallies?.[def.id]);
 	if (base) return true;
 	if (def.lifeInfer && (def.id === 'trust_nobody' || def.id === 'trust_everybody')) {
 		return tskTrustAchievements({
@@ -223,6 +239,8 @@ export interface AchievementTierStats {
 	earnedDifficulties: string[];
 	/** `list` achievements only: each item, earned in any play (inferred or ticked). */
 	items?: Record<string, boolean>;
+	/** The highest count any play kept for one tallied across scenarios. */
+	highestTally?: number;
 }
 
 /** Lifetime state per (family, achievement), grouped by family. The achievements of `listed`
@@ -307,6 +325,8 @@ export function aggregateOfficialTiered(
 				if (a.def.acrossCampaigns)
 					acrossPlayTicks.set(key, [...(acrossPlayTicks.get(key) ?? []), { rec, items: ticked }]);
 			}
+			const tally = a.def.acrossScenarios === 'tally' ? rec.tallies?.[a.def.id] : undefined;
+			if (tally) e.highestTally = Math.max(e.highestTally ?? 0, tally);
 			if (earned) {
 				e.earned = true;
 				e.earnCount += 1;

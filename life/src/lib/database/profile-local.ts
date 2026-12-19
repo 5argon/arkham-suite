@@ -299,6 +299,15 @@ function subjectInvestigators(c: DocCampaign, playerCodes: Set<string> | null): 
 	return [...codes];
 }
 
+/** The counts a campaign kept for its tallied achievements. */
+function talliesOf(c: DocCampaign): Record<string, number> {
+	return Object.fromEntries(
+		Object.entries(c.achievementTrackers ?? {}).filter(
+			(t): t is [string, number] => typeof t[1] === 'number'
+		)
+	);
+}
+
 function recordFor(
 	doc: DatabaseDocument,
 	c: DocCampaign,
@@ -343,6 +352,7 @@ function recordFor(
 		campaignId: c.id,
 		recorded,
 		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
+		tallies: talliesOf(c),
 		scenarioXp: scenarioXpFromLogs(localLogs),
 		boons: recordUltimatumsBoons(doc, c).boons ?? [],
 		// TDC's tasks as worked out from the decks too (never stored).
@@ -560,6 +570,14 @@ function buildAchievementsData(
 				...(e.def.impliedBy ? { partlyInferred: true as const } : {}),
 				...(e.def.acrossCampaigns ? { acrossCampaigns: true as const } : {}),
 				...(e.def.acrossScenarios ? { acrossScenarios: e.def.acrossScenarios } : {}),
+				...(e.highestTally
+					? {
+							tally: {
+								highest: e.highestTally,
+								...(e.def.type === 'count' && e.def.max ? { goal: e.def.max } : {})
+							}
+						}
+					: {}),
 				...(e.def.scenario ? { scenario: e.def.scenario } : {}),
 				...(e.def.returnToOnly ? { returnToOnly: true as const } : {}),
 				...(e.def.needsCards ? { needsCards: e.def.needsCards } : {}),
@@ -1086,6 +1104,7 @@ function recordToken(c: DocCampaign): string {
 		decks,
 		logsToken(c),
 		manual,
+		JSON.stringify(talliesOf(c)),
 		// The Line in the Sand achievements count the Ultimatums; the showcase, the Boons too.
 		[...(c.ultimatums ?? [])].sort().join(','),
 		[...(c.boons ?? [])].sort().join(',')

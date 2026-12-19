@@ -115,6 +115,7 @@
 	"campaign_achievement_kind_manual_partly": "Requires manual bookkeeping (can be inferred in some cases)",
 	"campaign_achievement_across_campaigns": "Tracked across campaigns",
 	"campaign_achievement_tally": "Tallied across scenarios",
+	"campaign_achievement_tally_highest": "Highest count in one campaign: {count}",
 	"campaign_achievement_rule": "Campaign-wide rule",
 	"campaign_achievement_return_to_only": "'Return To' only",
 	"campaign_achievement_needs_cards": "Requires a specific player card"

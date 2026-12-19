@@ -8,6 +8,8 @@ export interface CampaignRecord {
 	recorded: RecordedCampaignState;
 	/** Manual achievement ticks: `def.id` and `def.id::itemId`. */
 	manual: ReadonlySet<string>;
+	/** The counts kept for achievements tallied across scenarios, by achievement id. */
+	tallies?: Readonly<Record<string, number>>;
 	/** Extra: per-scenario earned XP / victory display. */
 	scenarioXp?: Record<string, number>;
 	/** Extra: `"scenario.choiceId"` → chosen value. */

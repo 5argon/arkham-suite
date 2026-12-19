@@ -87,6 +87,7 @@
 								<AchievementTracking
 									acrossCampaigns={a.acrossCampaigns}
 									acrossScenarios={a.acrossScenarios}
+									tally={a.tally}
 									returnToOnly={a.returnToOnly}
 									needsCards={a.needsCards}
 								/>

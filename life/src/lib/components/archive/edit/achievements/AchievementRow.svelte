@@ -4,8 +4,8 @@ One achievement in the editor. A log-inferred one shows its state (the gear open
 a manual one, or an Extra-inferred one without its data, gets a tick box, warning when its
 prerequisite is missing. A `list` achievement has a row per item, ticked by its own rule, by hand, or
 by hand where its rule doesn't. Icons beside the title say how it is checked and how it is tracked. A
-tally or a campaign-wide rule not earned yet has a note to keep while the campaign is played: a count,
-or whether the rule is being attempted or failed.
+tally has a count to keep, past its goal and once earned too, since the profile shows the highest. A
+campaign-wide rule not earned yet has a note of whether it is being attempted or failed.
 -->
 <script lang="ts">
 	import AutoCheck from './AutoCheck.svelte';
@@ -45,9 +45,9 @@ or whether the rule is being attempted or failed.
 		/** Manual tick keys (see `manualTickKey`). */
 		manual: Set<string>;
 		prereq: 'ok' | 'warn' | 'unknown';
-		/** A manual one the log proves earned (`impliedBy`). */
+		/** A manual one the log proves earned (`impliedBy`), or whose tally reached its goal. */
 		implied?: boolean;
-		/** Its note while in progress, for a tally or a campaign-wide rule. */
+		/** Its note, for a tally or a campaign-wide rule. */
 		tracker?: AchievementTracker;
 		onTracker: (value: AchievementTracker | null) => void;
 		onToggle: (itemId: string | undefined, earned: boolean) => void;
@@ -113,7 +113,10 @@ or whether the rule is being attempted or failed.
 				: source === 'both'
 					? m.archive_ach_tip_log_story_box()
 					: m.archive_ach_tip_log();
-		if (!def.impliedBy) return m.archive_ach_tip_manual();
+		if (!def.impliedBy)
+			return def.acrossScenarios === 'tally' && def.type === 'count'
+				? m.archive_ach_tip_manual_tally()
+				: m.archive_ach_tip_manual();
 		return source === 'storyBox'
 			? m.archive_ach_tip_manual_partly_story_box()
 			: m.archive_ach_tip_manual_partly();
@@ -215,7 +218,7 @@ or whether the rule is being attempted or failed.
 				{/if}
 			</div>
 		{/if}
-		{#if def.acrossScenarios && !earned}
+		{#if def.acrossScenarios === 'tally' || (def.acrossScenarios && !earned)}
 			<div class="mt-2">
 				{#if def.acrossScenarios === 'tally'}
 					<div class="flex items-center gap-2 text-sm">
@@ -224,7 +227,7 @@ or whether the rule is being attempted or failed.
 							small
 							label={m.archive_ach_tally()}
 							value={typeof tracker === 'number' ? tracker : 0}
-							max={def.type === 'count' ? def.max : undefined}
+							goal={def.type === 'count' ? def.max : undefined}
 							onChange={(n) => onTracker(n)}
 						/>
 					</div>
