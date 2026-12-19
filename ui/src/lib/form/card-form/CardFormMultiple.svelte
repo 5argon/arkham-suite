@@ -175,7 +175,7 @@
 </script>
 
 <div class="flex items-start gap-2">
-	<div class="w-[400px]">
+	<div class="w-[400px] min-w-0">
 		<CardForm {label} {cards} {filter} {placeholder} onSelect={handleSelect}>
 			{#snippet selectedItems()}
 				{#if entries.length > 0}
