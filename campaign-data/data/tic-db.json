@@ -1430,7 +1430,7 @@
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "into_the_maelstrom",
-      "outcome": "special"
+      "outcome": "win"
     },
     {
       "id": "riches_of_the_deep_are_lost_forever",
@@ -1445,7 +1445,7 @@
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "into_the_maelstrom",
-      "outcome": "special"
+      "outcome": "win"
     },
     {
       "id": "deep_ones_have_flooded_the_earth",
