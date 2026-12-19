@@ -1,11 +1,11 @@
 <!--
 @component
 Decks page filters: searchable pickers for investigators, cards used and campaigns, and checkbox
-facets for class and whether the deck is in a campaign or a standalone. Which kind of deck to show
-is chosen on the page, not here. Selections stay drafts until Apply.
+facets for class, whether the deck is in a campaign or a standalone, and that record's Draft Mode
+(shown when the decks come from both). Which kind of deck to show is chosen on the page, not here. Selections stay drafts until Apply.
 -->
 <script module lang="ts">
-	export const DECK_FACETS = ['inv', 'card', 'cls', 'src', 'camp'] as const;
+	export const DECK_FACETS = ['inv', 'card', 'cls', 'src', 'camp', 'draft'] as const;
 	export type DeckFacet = (typeof DECK_FACETS)[number];
 </script>
 
@@ -23,6 +23,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import FacetCheckboxes from '$lib/components/archive/FacetCheckboxes.svelte';
+	import { draftFilterOptions } from '$lib/components/archive/standalone-labels';
 	import type { FilterDrafts } from '$lib/components/archive/list-url';
 	import type { DeckFilterOptions, DeckSource } from '$lib/database/deck-list';
 
@@ -153,6 +154,14 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 				options={archiveSources.map((src) => ({ value: src, label: SOURCE_LABEL[src]!() }))}
 				selected={drafts.src}
 				onToggle={(v) => onToggle('src', v)}
+			/>
+		{/if}
+		{#if options.draftModes.length > 1}
+			<FacetCheckboxes
+				title={m.archive_draft()}
+				options={draftFilterOptions(options.draftModes)}
+				selected={drafts.draft}
+				onToggle={(v) => onToggle('draft', v)}
 			/>
 		{/if}
 	</div>

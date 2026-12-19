@@ -24,7 +24,7 @@ import {
 } from './document';
 import { campaignName } from './record-names';
 import type { DeckSource } from '$lib/profile/profile-types';
-import { filterIn, paginate } from './repository';
+import { draftFilterOf, draftFilters, filterIn, paginate, type DraftFilter } from './repository';
 
 /** Where a deck was recorded. */
 export type { DeckSource };
@@ -218,6 +218,8 @@ export interface DeckListParams {
 	sources?: DeckSource[];
 	/** Campaign codes; only campaign decks match. */
 	campaigns?: string[];
+	/** Draft Mode of the campaign or standalone; a detached deck has none, so it never matches. */
+	draftModes?: DraftFilter[];
 	/** One kind of deck, or all of them. */
 	kind?: DeckKind | null;
 }
@@ -230,6 +232,7 @@ export interface DeckFilterOptions {
 	classes: string[];
 	campaigns: { code: string; name: string }[];
 	sources: DeckSource[];
+	draftModes: DraftFilter[];
 }
 
 /** The name a deck goes by in the list: its own, else its investigator's. */
@@ -284,7 +287,8 @@ function filterOptions(decks: ListDeck[]): DeckFilterOptions {
 		campaigns: [...campaignCodes]
 			.map((code) => ({ code, name: campaignName(code) }))
 			.sort((a, b) => a.name.localeCompare(b.name)),
-		sources: DECK_SOURCES.filter((s) => decks.some((d) => d.source === s))
+		sources: DECK_SOURCES.filter((s) => decks.some((d) => d.source === s)),
+		draftModes: draftFilters(decks.flatMap((d) => d.record ?? []))
 	};
 }
 
@@ -305,6 +309,7 @@ export function listDecks(all: ListDeck[], params: DeckListParams): DeckListData
 	decks = filterIn(decks, params.classes, (d) => d.cls);
 	decks = filterIn(decks, params.sources, (d) => d.source);
 	decks = filterIn(decks, params.campaigns, campaignOf);
+	decks = filterIn(decks, params.draftModes, (d) => d.record && draftFilterOf(d.record));
 	if (params.kind) decks = decks.filter((d) => deckKind(d) === params.kind);
 	if (params.cards?.length) {
 		const wanted = params.cards.map(canonCardCode);

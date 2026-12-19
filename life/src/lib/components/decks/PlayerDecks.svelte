@@ -56,6 +56,7 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		type DeckVersion,
 		type LocalPlayer
 	} from '$lib/database/document';
+	import type { DraftFilter } from '$lib/database/repository';
 	import { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
 	import DeckListControls from './DeckListControls.svelte';
 	import DeckTable from './DeckTable.svelte';
@@ -99,6 +100,7 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 			classes: listParam(page.url, 'cls'),
 			sources: listParam(page.url, 'src') as DeckSource[],
 			campaigns: listParam(page.url, 'camp'),
+			draftModes: listParam(page.url, 'draft') as DraftFilter[],
 			kind: kind && DECK_KINDS.includes(kind) ? kind : null
 		};
 	});

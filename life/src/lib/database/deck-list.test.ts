@@ -177,4 +177,15 @@ describe('deckListData', () => {
 		expect(data.options.campaigns.map((c) => c.code).sort()).toEqual(['dwl', 'notz']);
 		expect(data.options.investigators).toHaveLength(5);
 	});
+
+	it('filters by the Draft Mode of the campaign or standalone, which a detached deck has none of', () => {
+		const { doc, a, b } = build();
+		const only = (p: Partial<DeckListParams>) => names(deckListData(doc, a, params(p)).items);
+		expect(only({ draftModes: ['on'] })).toEqual(['Daisy']);
+		expect(only({ draftModes: ['off'] })).toEqual(['Roland', 'Agnes']);
+		expect(only({ draftModes: ['on', 'off'] })).toEqual(['Roland', 'Daisy', 'Agnes']);
+		expect(deckListData(doc, a, params()).options.draftModes).toEqual(['on', 'off']);
+		// Bob's one deck is of a finished campaign, so there is nothing to choose between.
+		expect(deckListData(doc, b, params()).options.draftModes).toEqual(['off']);
+	});
 });
