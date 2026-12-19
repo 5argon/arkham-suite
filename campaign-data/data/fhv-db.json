@@ -14,6 +14,7 @@
       "resolutions": [
         "R1"
       ],
+      "maxXp": 0,
       "choices": [
         {
           "id": "codex_read",
@@ -1085,6 +1086,7 @@
           ]
         }
       },
+      "maxXp": 0,
       "choices": [
         {
           "id": "codex_read",
@@ -1574,6 +1576,7 @@
         "R2": "win",
         "no_resolution": "loss"
       },
+      "maxXp": 0,
       "choices": [
         {
           "id": "codex_read",
@@ -1730,6 +1733,7 @@
         "R3": "loss",
         "no_resolution": "loss"
       },
+      "maxXp": 1,
       "choices": [
         {
           "id": "codex_read",
@@ -4441,7 +4445,20 @@
       "id": "captivating_scream",
       "type": "binary",
       "family": "fhv",
-      "lifeInfer": "log",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "investigator",
+            "cards": [
+              "06005"
+            ]
+          }
+        ]
+      },
       "needsCards": [
         "06005"
       ]

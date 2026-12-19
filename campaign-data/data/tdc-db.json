@@ -599,7 +599,8 @@
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution": "neutral"
-      }
+      },
+      "maxXp": 9
     },
     {
       "id": "the_awakening",
@@ -1673,7 +1674,8 @@
     },
     {
       "id": "stay_dead",
-      "type": "binary",
+      "type": "count",
+      "max": 20,
       "family": "tdc",
       "acrossScenarios": "tally"
     },

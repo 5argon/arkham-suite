@@ -822,7 +822,8 @@
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
-      }
+      },
+      "maxXp": 11
     }
   ],
   "startingChaosBag": {

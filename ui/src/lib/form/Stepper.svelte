@@ -2,8 +2,8 @@
 @component
 A "− n +" count: one bordered piece with the number between its two buttons. The number can also be
 typed: it commits on Enter or leaving the box, clamped to [min, max], and Escape takes it back. With
-`max` it stops there and shows "/max" (unless `hideMax`). The number is dimmed while it sits at
-`min`, so counts that were set stand out from untouched ones.
+`max` it stops there and shows "/max" (unless `hideMax`); a `goal` shows "/goal" and can be passed.
+The number is dimmed while it sits at `min`, so counts that were set stand out from untouched ones.
 -->
 <script lang="ts">
 	import clsx from 'clsx';
@@ -22,11 +22,23 @@ typed: it commits on Enter or leaving the box, clamped to [min, max], and Escape
 		small?: boolean;
 		/** Stops at `max` without showing it, for a limit that isn't a goal. */
 		hideMax?: boolean;
+		/** Shown as "/goal" without stopping there, for a count to reach or beat. */
+		goal?: number;
 	}
-	let { value, min = 0, max, onChange, label, small = false, hideMax = false }: Props = $props();
+	let {
+		value,
+		min = 0,
+		max,
+		onChange,
+		label,
+		small = false,
+		hideMax = false,
+		goal
+	}: Props = $props();
 
 	const atMin = $derived(value <= min);
 	const atMax = $derived(max != null && value >= max);
+	const outOf = $derived(goal ?? (hideMax ? undefined : max));
 
 	/** What is being typed; null while the number shows the value. */
 	let draft = $state<string | null>(null);
@@ -97,8 +109,8 @@ typed: it commits on Enter or leaving the box, clamped to [min, max], and Escape
 			onfocus={(e) => e.currentTarget.select()}
 			onblur={commit}
 			onkeydown={onKeydown}
-		/>{#if max != null && !hideMax}<span class="text-primary-400 dark:text-primary-500 font-normal"
-				>/{max}</span
+		/>{#if outOf != null}<span class="text-primary-400 dark:text-primary-500 font-normal"
+				>/{outOf}</span
 			>{/if}
 	</span>
 	<button

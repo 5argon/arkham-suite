@@ -640,6 +640,58 @@
         "Miguel"
       ],
       "family": "cob",
+      "itemInfer": {
+        "daniela": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "investigator",
+              "cards": [
+                "08001",
+                "12001"
+              ]
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        },
+        "Miguel": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "investigator",
+              "cards": [
+                "60551"
+              ]
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "itemsByHand": true,
       "acrossCampaigns": true,
       "needsCards": [
         "08001",
