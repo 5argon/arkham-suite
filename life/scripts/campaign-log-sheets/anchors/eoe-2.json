@@ -1,0 +1,397 @@
+{
+	"sheet": "eoe-2",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Locations Revealed",
+			"bbox": [
+				54.9,
+				352.5,
+				155.7,
+				378.4
+			],
+			"origin": [
+				54.9,
+				367.6
+			],
+			"angle": -0.1,
+			"size": 12.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Seals Placed",
+			"bbox": [
+				56.3,
+				574.8,
+				124.2,
+				603.4
+			],
+			"origin": [
+				57.0,
+				592.6
+			],
+			"angle": -2.5,
+			"size": 12.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Ice and Death",
+			"bbox": [
+				98.6,
+				326.7,
+				187.3,
+				358.1
+			],
+			"origin": [
+				98.9,
+				344.0
+			],
+			"angle": 1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Memories Discovered",
+			"bbox": [
+				60.3,
+				117.5,
+				175.7,
+				143.7
+			],
+			"origin": [
+				60.3,
+				132.4
+			],
+			"angle": 0.3,
+			"size": 12.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Fatal Mirage",
+			"bbox": [
+				105.8,
+				85.2,
+				191.1,
+				116.8
+			],
+			"origin": [
+				106.2,
+				104.2
+			],
+			"angle": -1.2,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Memories Banished",
+			"bbox": [
+				60.3,
+				191.0,
+				164.8,
+				217.2
+			],
+			"origin": [
+				60.3,
+				205.9
+			],
+			"angle": 0.3,
+			"size": 12.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Heart of Madness",
+			"bbox": [
+				81.0,
+				533.2,
+				224.4,
+				572.3
+			],
+			"origin": [
+				82.1,
+				559.7
+			],
+			"angle": -3.7,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Expedition Team",
+			"bbox": [
+				404.6,
+				212.7,
+				498.1,
+				230.0
+			],
+			"origin": [
+				405.0,
+				226.9
+			],
+			"angle": -2.5,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "&T\u0010 #m[ -enUNeT",
+			"bbox": [
+				316.9,
+				294.1,
+				410.2,
+				309.2
+			],
+			"origin": [
+				317.1,
+				306.1
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "2ToH\u0010 9iNNiam &[eT",
+			"bbox": [
+				317.0,
+				342.8,
+				428.8,
+				358.3
+			],
+			"origin": [
+				317.2,
+				355.2
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "&anHoTtJ",
+			"bbox": [
+				316.9,
+				393.9,
+				366.8,
+				408.1
+			],
+			"origin": [
+				317.1,
+				405.0
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "4oaNd ENNUYoTtJ",
+			"bbox": [
+				319.1,
+				440.0,
+				412.4,
+				455.1
+			],
+			"origin": [
+				319.3,
+				452.0
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "Ta",
+			"bbox": [
+				322.1,
+				492.7,
+				334.7,
+				506.2
+			],
+			"origin": [
+				322.3,
+				503.1
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "Mada *iToMo",
+			"bbox": [
+				334.5,
+				491.3,
+				402.9,
+				505.9
+			],
+			"origin": [
+				334.7,
+				502.9
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "#XeT[ %Na[pooN",
+			"bbox": [
+				322.1,
+				539.4,
+				409.1,
+				554.4
+			],
+			"origin": [
+				322.3,
+				551.3
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "&T\u0010 /aNa 5inJa",
+			"bbox": [
+				322.5,
+				588.9,
+				409.6,
+				603.9
+			],
+			"origin": [
+				322.7,
+				600.8
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": ",ameU ŉ%ooMieŊ",
+			"bbox": [
+				324.1,
+				629.3,
+				417.4,
+				644.4
+			],
+			"origin": [
+				324.3,
+				641.3
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "(TedeTiEMU",
+			"bbox": [
+				324.3,
+				641.9,
+				386.6,
+				656.4
+			],
+			"origin": [
+				324.5,
+				653.3
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "E",
+			"bbox": [
+				324.4,
+				687.3,
+				330.8,
+				700.7
+			],
+			"origin": [
+				324.6,
+				697.6
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "Ni[aJ #UJeXaM",
+			"bbox": [
+				330.6,
+				685.7,
+				411.4,
+				700.6
+			],
+			"origin": [
+				330.8,
+				697.5
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "&amaIe",
+			"bbox": [
+				487.1,
+				256.8,
+				524.5,
+				270.8
+			],
+			"origin": [
+				487.3,
+				267.7
+			],
+			"angle": -1.2,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "*oTToT",
+			"bbox": [
+				541.1,
+				255.6,
+				578.4,
+				269.2
+			],
+			"origin": [
+				541.2,
+				266.1
+			],
+			"angle": -0.5,
+			"size": 10.0,
+			"font": "font00000000276ba3eb"
+		},
+		{
+			"text": "Supplies Recovered",
+			"bbox": [
+				52.3,
+				425.7,
+				148.4,
+				451.6
+			],
+			"origin": [
+				52.3,
+				440.8
+			],
+			"angle": -0.1,
+			"size": 12.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Seals Recovered",
+			"bbox": [
+				60.4,
+				648.1,
+				144.4,
+				677.4
+			],
+			"origin": [
+				61.1,
+				666.6
+			],
+			"angle": -2.5,
+			"size": 12.0,
+			"font": "WolgastScript"
+		}
+	]
+}

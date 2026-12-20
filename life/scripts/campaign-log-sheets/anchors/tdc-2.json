@@ -1,0 +1,285 @@
+{
+	"sheet": "tdc-2",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Obsidian",
+			"bbox": [
+				315.1,
+				443.4,
+				363.9,
+				475.5
+			],
+			"origin": [
+				318.3,
+				467.8
+			],
+			"angle": -12.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Canyons",
+			"bbox": [
+				317.8,
+				454.7,
+				373.6,
+				488.2
+			],
+			"origin": [
+				321.0,
+				480.5
+			],
+			"angle": -12.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Court of the",
+			"bbox": [
+				490.4,
+				445.5,
+				569.3,
+				480.3
+			],
+			"origin": [
+				492.8,
+				472.5
+			],
+			"angle": -9.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Ancients",
+			"bbox": [
+				504.1,
+				460.8,
+				555.6,
+				491.3
+			],
+			"origin": [
+				506.5,
+				483.5
+			],
+			"angle": -9.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "The Grand",
+			"bbox": [
+				512.8,
+				567.0,
+				578.9,
+				603.7
+			],
+			"origin": [
+				516.2,
+				596.0
+			],
+			"angle": -13.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Vault",
+			"bbox": [
+				515.7,
+				584.9,
+				559.1,
+				616.4
+			],
+			"origin": [
+				519.1,
+				608.7
+			],
+			"angle": -13.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "The Apiary",
+			"bbox": [
+				318.3,
+				604.0,
+				386.2,
+				636.1
+			],
+			"origin": [
+				320.5,
+				628.3
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "The Drowned",
+			"bbox": [
+				84.5,
+				692.9,
+				160.5,
+				734.5
+			],
+			"origin": [
+				88.5,
+				726.9
+			],
+			"angle": -15.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Quarter",
+			"bbox": [
+				105.3,
+				707.6,
+				156.2,
+				742.2
+			],
+			"origin": [
+				109.3,
+				734.6
+			],
+			"angle": -15.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "The Western",
+			"bbox": [
+				89.3,
+				619.4,
+				174.3,
+				667.2
+			],
+			"origin": [
+				94.1,
+				659.8
+			],
+			"angle": -18.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Wall",
+			"bbox": [
+				137.0,
+				635.6,
+				166.7,
+				665.1
+			],
+			"origin": [
+				141.9,
+				657.6
+			],
+			"angle": -18.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "Sepulchre",
+			"bbox": [
+				218.2,
+				573.1,
+				277.3,
+				607.7
+			],
+			"origin": [
+				221.5,
+				600.0
+			],
+			"angle": -12.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "of the Sleeper",
+			"bbox": [
+				211.8,
+				582.8,
+				294.1,
+				622.4
+			],
+			"origin": [
+				215.1,
+				614.7
+			],
+			"angle": -12.4,
+			"size": 14.0,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "R’lyeh, as corroborated by",
+			"bbox": [
+				55.2,
+				480.5,
+				191.3,
+				540.5
+			],
+			"origin": [
+				59.3,
+				533.5
+			],
+			"angle": -16.9,
+			"size": 12.9,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "accounts of both Gustaf Johansen",
+			"bbox": [
+				41.7,
+				487.7,
+				212.4,
+				558.2
+			],
+			"origin": [
+				45.8,
+				551.2
+			],
+			"angle": -16.9,
+			"size": 12.9,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "and Andy van Nortwick",
+			"bbox": [
+				66.6,
+				507.7,
+				191.5,
+				564.3
+			],
+			"origin": [
+				70.8,
+				557.2
+			],
+			"angle": -16.9,
+			"size": 12.9,
+			"font": "JP2LTPro"
+		},
+		{
+			"text": "R’lyeh!",
+			"bbox": [
+				482.0,
+				689.5,
+				556.7,
+				741.5
+			],
+			"origin": [
+				488.3,
+				730.1
+			],
+			"angle": -15.9,
+			"size": 21.0,
+			"font": "JP2LTPro"
+		}
+	]
+}

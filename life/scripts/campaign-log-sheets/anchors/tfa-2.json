@@ -1,0 +1,269 @@
+{
+	"sheet": "tfa-2",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "—Prologue—",
+			"bbox": [
+				294.2,
+				30.4,
+				356.8,
+				69.8
+			],
+			"origin": [
+				296.2,
+				45.6
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "The Untamed Wilds",
+			"bbox": [
+				303.2,
+				56.4,
+				411.9,
+				101.3
+			],
+			"origin": [
+				305.3,
+				71.6
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "—Restless Nights–",
+			"bbox": [
+				311.1,
+				82.3,
+				418.5,
+				127.0
+			],
+			"origin": [
+				313.1,
+				97.5
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "The Doom of Eztli",
+			"bbox": [
+				310.0,
+				107.5,
+				414.2,
+				151.9
+			],
+			"origin": [
+				312.0,
+				122.8
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "—Expedition’s End—",
+			"bbox": [
+				310.8,
+				132.2,
+				424.9,
+				177.7
+			],
+			"origin": [
+				312.8,
+				147.4
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "Threads of Fate",
+			"bbox": [
+				313.4,
+				157.5,
+				395.3,
+				199.2
+			],
+			"origin": [
+				315.4,
+				172.7
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "The Boundary Beyond",
+			"bbox": [
+				300.7,
+				181.0,
+				420.6,
+				227.2
+			],
+			"origin": [
+				302.7,
+				196.2
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "—The Jungle Beckons—",
+			"bbox": [
+				307.0,
+				207.4,
+				429.9,
+				253.9
+			],
+			"origin": [
+				309.0,
+				222.6
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "Heart of the Elders",
+			"bbox": [
+				332.7,
+				234.7,
+				440.2,
+				279.4
+			],
+			"origin": [
+				334.7,
+				249.9
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "The City of Archives",
+			"bbox": [
+				329.4,
+				259.3,
+				439.5,
+				304.3
+			],
+			"origin": [
+				331.5,
+				274.5
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "The Depths of Yoth",
+			"bbox": [
+				312.6,
+				307.2,
+				420.1,
+				352.0
+			],
+			"origin": [
+				314.6,
+				322.5
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "–The Darkness–",
+			"bbox": [
+				306.0,
+				331.4,
+				391.1,
+				373.5
+			],
+			"origin": [
+				308.0,
+				346.6
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "Shattered Aeons",
+			"bbox": [
+				298.4,
+				355.4,
+				381.0,
+				397.2
+			],
+			"origin": [
+				300.4,
+				370.6
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "—Epilogue–",
+			"bbox": [
+				292.7,
+				379.8,
+				354.5,
+				419.1
+			],
+			"origin": [
+				294.7,
+				395.0
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "—Those Held Captive–",
+			"bbox": [
+				315.3,
+				282.6,
+				438.4,
+				329.1
+			],
+			"origin": [
+				317.3,
+				297.8
+			],
+			"angle": 6.7,
+			"size": 22.0,
+			"font": "SchoonerScript"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				172.5,
+				440.9,
+				386.3,
+				471.4
+			],
+			"origin": [
+				172.7,
+				455.9
+			],
+			"angle": 3.0,
+			"size": 15.8,
+			"font": "Teutonic"
+		}
+	]
+}

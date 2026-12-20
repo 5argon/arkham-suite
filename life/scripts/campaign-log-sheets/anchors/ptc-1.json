@@ -1,0 +1,637 @@
+{
+	"sheet": "ptc-1",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "The Path to Carcosa",
+			"bbox": [
+				110.1,
+				20.1,
+				285.4,
+				63.4
+			],
+			"origin": [
+				110.2,
+				45.4
+			],
+			"angle": -0.2,
+			"size": 20.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Campaign Log:",
+			"bbox": [
+				39.0,
+				30.1,
+				105.4,
+				45.8
+			],
+			"origin": [
+				39.0,
+				41.8
+			],
+			"angle": 0.5,
+			"size": 13.6,
+			"font": "Teutonic"
+		},
+		{
+			"text": "INVESTIGATORS",
+			"bbox": [
+				233.9,
+				49.7,
+				317.0,
+				66.2
+			],
+			"origin": [
+				233.9,
+				62.6
+			],
+			"angle": -0.1,
+			"size": 14.7,
+			"font": "Teutonic"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				41.2,
+				66.3,
+				81.8,
+				73.8
+			],
+			"origin": [
+				41.3,
+				71.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				161.5,
+				67.6,
+				202.0,
+				74.9
+			],
+			"origin": [
+				161.5,
+				72.7
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				279.4,
+				68.5,
+				320.0,
+				76.3
+			],
+			"origin": [
+				279.4,
+				73.5
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				398.8,
+				68.3,
+				439.3,
+				75.8
+			],
+			"origin": [
+				398.8,
+				73.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				41.2,
+				88.9,
+				85.2,
+				96.4
+			],
+			"origin": [
+				41.3,
+				94.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				161.5,
+				89.4,
+				205.4,
+				96.9
+			],
+			"origin": [
+				161.5,
+				94.4
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				279.4,
+				90.7,
+				323.3,
+				98.1
+			],
+			"origin": [
+				279.4,
+				95.9
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				398.8,
+				90.8,
+				442.8,
+				98.7
+			],
+			"origin": [
+				398.8,
+				95.9
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				41.2,
+				110.7,
+				108.0,
+				118.1
+			],
+			"origin": [
+				41.2,
+				116.0
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				161.5,
+				111.0,
+				228.3,
+				118.6
+			],
+			"origin": [
+				161.5,
+				116.1
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				279.4,
+				112.1,
+				346.2,
+				119.7
+			],
+			"origin": [
+				279.4,
+				117.1
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				398.8,
+				113.2,
+				465.6,
+				120.6
+			],
+			"origin": [
+				398.8,
+				118.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				41.2,
+				132.0,
+				67.1,
+				139.4
+			],
+			"origin": [
+				41.3,
+				137.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				161.5,
+				132.2,
+				187.3,
+				139.5
+			],
+			"origin": [
+				161.5,
+				137.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				279.4,
+				132.5,
+				305.2,
+				139.9
+			],
+			"origin": [
+				279.4,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				398.8,
+				134.1,
+				424.6,
+				141.6
+			],
+			"origin": [
+				398.8,
+				139.4
+			],
+			"angle": -0.6,
+			"size": 5.7,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				76.4,
+				132.0,
+				101.7,
+				139.4
+			],
+			"origin": [
+				76.5,
+				137.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				196.7,
+				132.5,
+				222.0,
+				139.8
+			],
+			"origin": [
+				196.7,
+				137.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				314.6,
+				132.5,
+				339.9,
+				139.9
+			],
+			"origin": [
+				314.6,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				434.2,
+				134.1,
+				459.4,
+				141.5
+			],
+			"origin": [
+				434.2,
+				139.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				117.9,
+				131.0,
+				141.2,
+				138.3
+			],
+			"origin": [
+				117.9,
+				136.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				238.1,
+				132.5,
+				260.2,
+				139.8
+			],
+			"origin": [
+				238.1,
+				137.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				356.0,
+				132.5,
+				378.1,
+				139.9
+			],
+			"origin": [
+				356.0,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				475.6,
+				134.1,
+				497.7,
+				141.5
+			],
+			"origin": [
+				475.6,
+				139.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				41.2,
+				161.9,
+				148.3,
+				169.4
+			],
+			"origin": [
+				41.2,
+				167.2
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				161.5,
+				162.2,
+				268.6,
+				170.1
+			],
+			"origin": [
+				161.5,
+				167.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				279.4,
+				162.6,
+				387.7,
+				170.5
+			],
+			"origin": [
+				279.4,
+				167.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				398.8,
+				163.4,
+				505.8,
+				171.3
+			],
+			"origin": [
+				398.8,
+				168.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "Campaign Notes",
+			"bbox": [
+				121.1,
+				231.0,
+				217.4,
+				270.6
+			],
+			"origin": [
+				122.4,
+				248.3
+			],
+			"angle": 6.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "VIPs Interviewed",
+			"bbox": [
+				334.1,
+				308.4,
+				448.1,
+				344.2
+			],
+			"origin": [
+				334.8,
+				325.7
+			],
+			"angle": 3.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Chasing the Stranger",
+			"bbox": [
+				335.0,
+				253.3,
+				453.6,
+				289.4
+			],
+			"origin": [
+				335.6,
+				270.6
+			],
+			"angle": 3.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Doubt",
+			"bbox": [
+				66.8,
+				461.5,
+				110.5,
+				496.4
+			],
+			"origin": [
+				67.1,
+				481.3
+			],
+			"angle": 1.0,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Conviction",
+			"bbox": [
+				183.2,
+				492.0,
+				247.5,
+				527.3
+			],
+			"origin": [
+				183.4,
+				511.8
+			],
+			"angle": 1.0,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "VIPs Slain",
+			"bbox": [
+				348.0,
+				388.3,
+				422.8,
+				422.0
+			],
+			"origin": [
+				348.7,
+				405.6
+			],
+			"angle": 3.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2017 FFG.",
+			"bbox": [
+				278.8,
+				523.2,
+				421.9,
+				530.1
+			],
+			"origin": [
+				278.8,
+				528.0
+			],
+			"angle": 0.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.fantasyflightgames.com",
+			"bbox": [
+				273.0,
+				529.2,
+				425.5,
+				536.1
+			],
+			"origin": [
+				273.0,
+				534.0
+			],
+			"angle": 0.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		}
+	]
+}

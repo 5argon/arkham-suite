@@ -1,0 +1,445 @@
+{
+	"sheet": "fhv-2",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Mother Rachel",
+			"bbox": [
+				114.2,
+				17.7,
+				208.8,
+				47.6
+			],
+			"origin": [
+				114.2,
+				35.0
+			],
+			"angle": 0.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				105.7,
+				329.8,
+				179.0,
+				350.6
+			],
+			"origin": [
+				105.9,
+				342.5
+			],
+			"angle": -1.2,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				398.7,
+				340.1,
+				472.3,
+				362.2
+			],
+			"origin": [
+				399.1,
+				354.1
+			],
+			"angle": -2.2,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				97.9,
+				535.5,
+				171.1,
+				556.0
+			],
+			"origin": [
+				98.0,
+				546.6
+			],
+			"angle": 1.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				387.1,
+				518.1,
+				460.4,
+				539.0
+			],
+			"origin": [
+				387.4,
+				530.9
+			],
+			"angle": -1.2,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				79.5,
+				737.4,
+				152.8,
+				758.3
+			],
+			"origin": [
+				79.8,
+				750.2
+			],
+			"angle": -1.2,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				311.5,
+				671.8,
+				385.5,
+				695.4
+			],
+			"origin": [
+				312.0,
+				682.9
+			],
+			"angle": 3.5,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Leah Atwood",
+			"bbox": [
+				409.2,
+				27.9,
+				491.4,
+				59.3
+			],
+			"origin": [
+				409.4,
+				45.3
+			],
+			"angle": 1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				88.8,
+				41.2,
+				112.0,
+				60.4
+			],
+			"origin": [
+				88.8,
+				52.3
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				100.4,
+				206.7,
+				123.6,
+				226.0
+			],
+			"origin": [
+				100.4,
+				217.9
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				386.5,
+				221.9,
+				409.7,
+				241.1
+			],
+			"origin": [
+				386.5,
+				233.0
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				360.2,
+				398.1,
+				383.5,
+				417.4
+			],
+			"origin": [
+				360.2,
+				409.3
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				113.4,
+				413.0,
+				136.6,
+				432.2
+			],
+			"origin": [
+				113.4,
+				424.1
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				81.9,
+				615.8,
+				105.2,
+				635.0
+			],
+			"origin": [
+				81.9,
+				626.9
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				330.6,
+				550.7,
+				353.8,
+				569.9
+			],
+			"origin": [
+				330.6,
+				561.8
+			],
+			"angle": 0.0,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Notes",
+			"bbox": [
+				376.2,
+				41.6,
+				399.9,
+				61.4
+			],
+			"origin": [
+				376.4,
+				52.7
+			],
+			"angle": 1.5,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Simeon Atwood",
+			"bbox": [
+				130.6,
+				186.9,
+				217.0,
+				216.8
+			],
+			"origin": [
+				130.6,
+				204.2
+			],
+			"angle": 0.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "William Hemlock",
+			"bbox": [
+				405.4,
+				196.6,
+				501.0,
+				228.6
+			],
+			"origin": [
+				405.8,
+				216.0
+			],
+			"angle": -1.2,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "River Hawthorne",
+			"bbox": [
+				136.3,
+				391.0,
+				240.0,
+				420.9
+			],
+			"origin": [
+				136.3,
+				408.3
+			],
+			"angle": 0.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Gideon Mizrah",
+			"bbox": [
+				403.4,
+				375.1,
+				495.9,
+				407.4
+			],
+			"origin": [
+				403.8,
+				392.4
+			],
+			"angle": 1.5,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Judith Park",
+			"bbox": [
+				121.8,
+				592.3,
+				195.3,
+				622.2
+			],
+			"origin": [
+				121.8,
+				609.6
+			],
+			"angle": 0.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Theo Peters",
+			"bbox": [
+				387.6,
+				530.9,
+				461.4,
+				560.9
+			],
+			"origin": [
+				387.6,
+				548.3
+			],
+			"angle": 0.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				103.3,
+				161.1,
+				176.8,
+				182.7
+			],
+			"origin": [
+				103.7,
+				174.6
+			],
+			"angle": -1.9,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Relationship Level",
+			"bbox": [
+				369.6,
+				164.2,
+				442.8,
+				184.9
+			],
+			"origin": [
+				369.8,
+				175.4
+			],
+			"angle": 1.1,
+			"size": 9.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2024 FFG.",
+			"bbox": [
+				53.7,
+				751.1,
+				196.9,
+				762.9
+			],
+			"origin": [
+				53.8,
+				760.8
+			],
+			"angle": -2.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.fantasyflightgames.com",
+			"bbox": [
+				53.9,
+				756.7,
+				206.5,
+				768.9
+			],
+			"origin": [
+				54.0,
+				766.8
+			],
+			"angle": -2.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "71",
+			"bbox": [
+				298.6,
+				757.8,
+				314.1,
+				775.9
+			],
+			"origin": [
+				298.6,
+				772.5
+			],
+			"angle": 0.0,
+			"size": 16.0,
+			"font": "Bolton"
+		}
+	]
+}
