@@ -1,0 +1,40 @@
+{
+	"slug": "hc-ch2-core-only-3p-daniela-trish-dexter",
+	"name": "HC Chapter 2 Core Only - 3P : Daniela, Trish, Dexter",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks within HungryColquhoun's Chapter 2 Core Only starter decks series, with any overlaps resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Chapter 2 Core Only", "3C+0ID"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "daniela-reyes-arkham-linebacker"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "trish-scarborough-i-spy-a-seeker"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12047", "copies": 1 },
+				{ "remove": "12044", "add": "12048", "copies": 1 },
+				{ "remove": "12052", "add": "12036", "copies": 1 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "dexter-drake-the-prestige"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12061", "copies": 1 },
+				{ "remove": "12044", "add": "12048", "copies": 1 },
+				{ "remove": "12052", "add": "12064", "copies": 1 }
+			]
+		}
+	]
+}

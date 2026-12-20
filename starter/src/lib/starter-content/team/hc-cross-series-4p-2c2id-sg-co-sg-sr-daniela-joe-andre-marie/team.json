@@ -1,0 +1,44 @@
+{
+	"slug": "hc-cross-series-4p-2c2id-sg-co-sg-sr-daniela-joe-andre-marie",
+	"name": "HC Cross Series 4P - 2C+2ID - Daniela (SG), Joe (CO), André (SG), Marie (SR)",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks across multiple of HungryColquhoun's starter deck series, where their overlaps are only a few of Core Set neutral skill cards and a reprinted Vicious Blow. Those overlaps were resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Cross Series", "2C+2ID", "Adjacent Core"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "hurting-for-clues"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12081", "copies": 2 },
+				{ "remove": "12025", "add": "60169", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "joe-diamond-the-drawlord"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "money-buys-happiness"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "marie-poppin-cultists"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12064", "copies": 2 }
+			]
+		}
+	]
+}

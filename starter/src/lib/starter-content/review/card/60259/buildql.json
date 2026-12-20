@@ -1,0 +1,8 @@
+{
+	"presets": [
+		"benefits-from-taking-horror",
+		"benefits-from-horror-placed-on-it",
+		"benefits-from-being-defeated",
+		"ally-with-2-plus-sanity"
+	]
+}

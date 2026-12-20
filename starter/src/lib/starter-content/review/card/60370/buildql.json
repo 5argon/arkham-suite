@@ -1,0 +1,14 @@
+{
+	"presets": [
+		{
+			"preset": "fast-card",
+			"cost": [1, null]
+		},
+		{
+			"preset": "fast-card",
+			"cost": [2, null]
+		},
+		"tests-agility",
+		"tests-without-agility"
+	]
+}

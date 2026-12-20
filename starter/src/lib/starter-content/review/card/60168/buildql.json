@@ -1,0 +1,20 @@
+{
+	"presets": [
+		{
+			"label": "[[Item]] asset testing [willpower] / [combat] / [agility]",
+			"query": "tr == \"item\" & type == \"asset\" & (text ? [\"([willpower]\", \"[willpower])\", \"([combat]\", \"[combat])\", \"([agility]\", \"[agility])\"] | text ?? [\"test [willpower]\", \"test [combat]\", \"test [agility]\"])"
+		},
+		{
+			"label": "[[Item]] asset testing [combat]",
+			"query": "tr == \"item\" & type == \"asset\" & (text ? [\"([combat]\", \"[combat])\"] | text == \"test [combat]\")"
+		},
+		{
+			"label": "[[Item]] asset testing [agility]",
+			"query": "tr == \"item\" & type == \"asset\" & (text ? [\"([agility]\", \"[agility])\"] | text == \"test [agility]\")"
+		},
+		{
+			"label": "[[Item]] asset testing [willpower]",
+			"query": "tr == \"item\" & type == \"asset\" & (text ? [\"([willpower]\", \"[willpower])\"] | text == \"test [willpower]\")"
+		}
+	]
+}

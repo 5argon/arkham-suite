@@ -1,0 +1,3 @@
+{
+	"presets": ["fight-assets", "fight-events", "investigate-assets", "investigate-events"]
+}

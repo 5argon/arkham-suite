@@ -1,0 +1,9 @@
+{
+	"presets": [
+		{
+			"label": "[[Relic]] or [[Charm]] asset you can't normally take",
+			"query": "tr ?? [\"relic\", \"charm\"] & type == \"asset\" & ia != \"{ia}\"",
+			"level": [0, 3]
+		}
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"presets": [
+		"benefits-from-taking-damage",
+		"benefits-from-damage-placed-on-it",
+		"benefits-from-being-defeated"
+	]
+}

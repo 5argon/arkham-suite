@@ -1,0 +1,43 @@
+{
+	"slug": "hc-ch2-starter-guide-4p-joe-trish-dexter-miguel",
+	"name": "HC Chapter 2 Starter Guide - 4P : Joe, Trish, Dexter, Miguel",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks within HungryColquhoun's Chapter 2 Starter Guide series, with any overlaps resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Chapter 2 Starter Guide", "3C+1ID", "Adjacent Core"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "rancher-rambo"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12081", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "a-faustian-bargain"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "pocket-sand"
+			},
+			"changes": [
+				{ "remove": "12039", "add": "60267", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "shoot-first-questions-later"
+			}
+		}
+	]
+}

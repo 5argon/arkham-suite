@@ -1,0 +1,28 @@
+{
+	"presets": [
+		"spell-asset",
+		{
+			"label": "[[Item]] asset",
+			"query": "tr == \"item\" & type == \"asset\""
+		},
+		{
+			"label": "[[Spell]] or [[Item]] asset",
+			"query": "tr ?? [\"spell\", \"item\"] & type == \"asset\""
+		},
+		{
+			"label": "[[Spell]] or [[Item]] asset",
+			"query": "tr ?? [\"spell\", \"item\"] & type == \"asset\"",
+			"cost": [2, null]
+		},
+		{
+			"label": "[[Spell]] or [[Item]] asset",
+			"query": "tr ?? [\"spell\", \"item\"] & type == \"asset\"",
+			"cost": [2, 2]
+		},
+		{
+			"label": "[[Spell]] or [[Item]] asset",
+			"query": "tr ?? [\"spell\", \"item\"] & type == \"asset\"",
+			"level": [1, 5]
+		}
+	]
+}

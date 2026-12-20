@@ -1,0 +1,12 @@
+{
+	"presets": [
+		{
+			"label": "Tests [willpower] / [combat] / [agility]",
+			"query": "text ? [\"([willpower]\", \"[willpower])\", \"([combat]\", \"[combat])\", \"([agility]\", \"[agility])\"] | text ?? [\"test [willpower]\", \"test [combat]\", \"test [agility]\"]"
+		},
+		"succeed-by-willpower",
+		"succeed-by-combat",
+		"succeed-by-agility",
+		"raise-success"
+	]
+}

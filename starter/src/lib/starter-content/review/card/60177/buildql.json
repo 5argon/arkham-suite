@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"uses-combat",
+		{
+			"label": "Take non-direct damage",
+			"query": "((text = \"take damage\" & text != \"after you take\") | text = \"deal damage investigator\") & text !== \"direct damage\""
+		}
+	]
+}

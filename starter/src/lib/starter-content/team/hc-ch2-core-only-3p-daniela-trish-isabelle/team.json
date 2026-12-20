@@ -1,0 +1,40 @@
+{
+	"slug": "hc-ch2-core-only-3p-daniela-trish-isabelle",
+	"name": "HC Chapter 2 Core Only - 3P : Daniela, Trish, Isabelle",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks within HungryColquhoun's Chapter 2 Core Only starter decks series, with any overlaps resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Chapter 2 Core Only", "3C+0ID"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "daniela-reyes-arkham-linebacker"
+			},
+			"changes": [
+				{ "remove": "12073", "add": "12086", "copies": 2 },
+				{ "remove": "12081", "add": "12024", "copies": 2 },
+				{ "remove": "12094", "add": "12021", "copies": 2 },
+				{ "remove": "12084", "copies": 1, "side": true }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "trish-scarborough-i-spy-a-seeker"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "izzie-barnes-mad-skillz"
+			},
+			"changes": [
+				{ "remove": "12078", "add": "12064", "copies": 2 },
+				{ "remove": "12084", "copies": 1, "side": true }
+			]
+		}
+	]
+}

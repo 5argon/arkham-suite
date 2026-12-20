@@ -1,0 +1,11 @@
+{
+	"presets": [
+		"spell-event",
+		{
+			"preset": "spell-event",
+			"level": [1, 5]
+		},
+		"benefits-from-damage-placed-on-it",
+		"benefits-from-being-defeated"
+	]
+}

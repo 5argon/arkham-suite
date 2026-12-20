@@ -1,0 +1,46 @@
+{
+	"slug": "hc-cross-series-4p-3c1id-co-sg-co-sg-daniela-trish-dexter-miguel",
+	"name": "HC Cross Series 4P - 3C+1ID - Daniela (CO), Trish (SG), Dexter (CO), Miguel (SG)",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks across multiple of HungryColquhoun's starter deck series, where their overlaps are only a few of Core Set neutral skill cards. Those overlaps were resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Cross Series", "3C+1ID"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "daniela-reyes-arkham-linebacker"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12021", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "pocket-sand"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "dexter-drake-the-prestige"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12064", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "rancher-rambo"
+			},
+			"changes": [
+				{ "remove": "12091", "add": "12080", "copies": 2 }
+			]
+		}
+	]
+}

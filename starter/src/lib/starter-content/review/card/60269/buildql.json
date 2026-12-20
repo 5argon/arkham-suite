@@ -1,0 +1,3 @@
+{
+	"presets": ["tome-with-secrets", "tests-intellect", "tests-intellect-not-investigate"]
+}

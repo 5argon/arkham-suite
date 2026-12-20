@@ -1,0 +1,13 @@
+{
+	"presets": [
+		{
+			"preset": "event",
+			"cost": [1, null]
+		},
+		{
+			"label": "Fast event",
+			"query": "type == \"event\" & text == \"fast.\"",
+			"cost": [1, null]
+		}
+	]
+}

@@ -1,0 +1,273 @@
+{
+	"slug": "pre-built-team-4p-core-2026",
+	"order": 1,
+	"name": "Pre-Built Team for 4P Core 2026",
+	"description": "Sets of 4 Core 2026 investigator decks built together, each taking every advantage of the cards donated from the one missing Core investigator stated in the team name. They are automatically compatible with 2P or 3P games as well, as long as that one investigator stays missing.",
+	"iconCardCode": "12088",
+	"decks": [
+		{
+			"id": 66077,
+			"slug": "no-dexter-1",
+			"environment": "evergreen",
+			"introMd": "[Daniela](/card/12001) gets both [Logan Hastings](/card/12018) and [Aleksey Saburov](/card/12072) and will be the other [Charisma](/card/12095) user of this team. [Meat Cleaver](/card/12077) is a powerful asset that reaches the +2 <span class=\"icon-combat\"></span> range quickly, and for +1 damage, you can keep healing back if it's not a boss fight.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-dexter-1/4p-no-dexter-daniela.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66077.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66077.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66077.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDk1MAM4AwoSEgUxMjAxNhoFMTIwMjcwAjgFChISBTEyMDg2GgUxMjAyODADOAgKEhIFMTIwMjEaBTEyMDI5MAU4DQoSEgUxMjA4NhoFMTIwMjgwAzgQChISBTEyMDIxGgUxMjAyOTAFOBUSShoCWFAqBwoD4oaSEAEyDQoEQ29zdBIFVG90YWw6BggBEAEYAUICCAFIAVocKFZpZXcgYXQgYXJraGFtLXN0YXJ0ZXIuY29tKWABGhgKBAgBEAMSBBIAGgAaCggBEAEgASgBMAEqCQoFMTIwMDIQASoJCgUxMjAwMxABKgkKBTEyMDE2EAEqCQoFMTIwMTcQASoJCgUxMjAxOBACKgkKBTEyMDE5EAIqCQoFMTIwMjEQAioJCgUxMjAyMhACKgkKBTEyMDIzEAIqCQoFMTIwMjUQAioJCgUxMjA3MhACKgkKBTEyMDczEAIqCQoFMTIwNzQQASoJCgUxMjA3NhABKgkKBTEyMDc3EAIqCQoFMTIwODYQAioJCgUxMjA4ORACKgkKBTEyMDkwEAIqCQoFMTIwOTIQAioJCgUwMTAwMBABMgkKBTEyMDI3EAEyCQoFMTIwMjgQAjIJCgUxMjAyORACMgkKBTEyMDk1EAE%3D"
+		},
+		{
+			"id": 66078,
+			"slug": "no-dexter-2",
+			"environment": "evergreen",
+			"introMd": "[Joe](/card/12004) holds [Magnifying Glass](/card/12034) permanently, adding to his [Dorothy Simmons](/card/12030) for unlimited decent investigation. [Endurance](/card/12017) has the potential to be super good in the endgame, when he has too many resources from Dorothy, and suddenly Joe is evading at 6 <span class=\"icon-agility\"></span> by paying 2.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-dexter-2/4p-no-dexter-joe.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66078.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66078.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66078.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDk1MAM4AwoSEgUxMjAxNhoFMTIwMjcwAjgFChISBTEyMDM1GgUxMjA0MTACOAcKEhIFMTIwMzUaBTEyMDQxMAI4CQoLGgUxMjA0MjADOAwKEhIFMTIwODYaBTEyMDI2MAE4DQoSEgUxMjA4NhoFMTIwMjYwATgOCgsaBTEyMDQyMAM4ERJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAwNRABKgkKBTEyMDA2EAEqCQoFMTIwMTYQASoJCgUxMjAxNxABKgkKBTEyMDIwEAIqCQoFMTIwMjQQAioJCgUxMjAzMBACKgkKBTEyMDMyEAIqCQoFMTIwMzQQAioJCgUxMjAzNRACKgkKBTEyMDM2EAIqCQoFMTIwMzgQAioJCgUxMjA4NhACKgkKBTEyMDg4EAIqCQoFMTIwODkQAioJCgUxMjA5MhACKgkKBTEyMDkzEAIqCQoFMTIwOTQQAioJCgUwMTAwMBABMgkKBTEyMDI2EAIyCQoFMTIwMjcQATIJCgUxMjA0MRACMgkKBTEyMDQyEAIyCQoFMTIwOTUQAQ%3D%3D"
+		},
+		{
+			"id": 66079,
+			"slug": "no-dexter-3",
+			"environment": "evergreen",
+			"introMd": "[Trish](/card/12007) is a [Prestidigitation](/card/12052) user with [Olivier Bishop](/card/12046) as her ally, of course, since she has the free evade. This allows discounting expensive hand assets like [Local Map](/card/12033) and [Fingerprint Kit](/card/12031), while returning much cheaper ***Item*** assets that have been used up.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-dexter-3/4p-no-dexter-trish.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66079.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66079.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66079.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDU2MAM4AwoLGgUxMjA1NjADOAYKEhIFMTIwNTMaBTEyMDU3MAM4CQoSEgUxMjA1MxoFMTIwNTcwAzgMChISBTEyMDQ4GgUxMjA1NDACOA4KEhIFMTIwNDgaBTEyMDU0MAI4EBJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAwOBABKgkKBTEyMDA5EAEqCQoFMTIwMzEQAioJCgUxMjAzMxACKgkKBTEyMDM5EAIqCQoFMTIwNDQQAioJCgUxMjA0NRACKgkKBTEyMDQ2EAIqCQoFMTIwNDgQAioJCgUxMjA0ORACKgkKBTEyMDUwEAIqCQoFMTIwNTIQAioJCgUxMjA1MxACKgkKBTEyMDg4EAIqCQoFMTIwODkQAioJCgUxMjA5MRACKgkKBTEyMDkzEAIqCQoFMDEwMDAQATIJCgUxMjA1NBACMgkKBTEyMDU2EAIyCQoFMTIwNTcQAg%3D%3D"
+		},
+		{
+			"id": 66080,
+			"slug": "no-dexter-4",
+			"environment": "evergreen",
+			"introMd": "[Isabelle](/card/12013) gets the full Mystic suite of 2x [Cosmic Flame](/card/12059) + 2x [Second Sight](/card/12062). She has the clue-cheating [Will of the Cosmos](/card/12066) technique (usually Dexter's thing) with [Premonition](/card/12064) and [Jumpsuit](/card/12075) to void away the doom.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-dexter-4/4p-no-dexter-isabelle.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66080.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66080.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66080.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDg4GgUxMjA2OTACOAIKEhIFMTIwODgaBTEyMDY5MAI4BAoSEgUxMjA3OBoFMTIwODIwATgFChISBTEyMDc4GgUxMjA4MjABOAYKEhIFMTIwODAaBTEyMDg1MAM4CQoSEgUxMjA5MRoFMTIwODUwAzgMChISBTEyMDk0GgUxMjA4NDACOA4KEhIFMTIwOTQaBTEyMDg0MAI4EBJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAxNBABKgkKBTEyMDE1EAEqCQoFMTIwNTkQAioJCgUxMjA2MBACKgkKBTEyMDYxEAEqCQoFMTIwNjIQAioJCgUxMjA2NBACKgkKBTEyMDY2EAIqCQoFMTIwNzQQASoJCgUxMjA3NRACKgkKBTEyMDc2EAEqCQoFMTIwNzgQAioJCgUxMjA4MBABKgkKBTEyMDgxEAIqCQoFMTIwODgQAioJCgUxMjA4ORACKgkKBTEyMDkwEAIqCQoFMTIwOTEQAioJCgUxMjA5NBACKgkKBTAxMDAwEAEyCQoFMTIwNjkQAjIJCgUxMjA4MhACMgkKBTEyMDgzEAIyCQoFMTIwODQQAjIJCgUxMjA4NRAC"
+		},
+		{
+			"id": 66104,
+			"slug": "no-joe-1",
+			"environment": "evergreen",
+			"introMd": "[Daniela](/card/12001) gets the full set of [M1911](/card/12019), [Machete](/card/12020), and [Meat Cleaver](/card/12077). With 2x [Right Tool for the Job](/card/12023) too, surely you can find a 2-damage weapon as well as [Daniela's Wrench](/card/12002).",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-joe-1/4p-no-joe-daniela.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66104.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66104.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66104.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDk1MAM4AwoSEgUxMjAxNhoFMTIwMjcwAjgFChISBTEyMDE2GgUxMjAyNzACOAcKEhIFMTIwMjAaBTEyMDI4MAM4CgoSEgUxMjAyMBoFMTIwMjkwBTgPChISBTEyMDIxGgUxMjAyNjABOBAKEhIFMTIwMjEaBTEyMDI2MAE4EQoSEgUxMjAxNxoFMTIwMjgwAzgUEkoaAlhQKgcKA%2BKGkhABMg0KBENvc3QSBVRvdGFsOgYIARABGAFCAggBSAFaHChWaWV3IGF0IGFya2hhbS1zdGFydGVyLmNvbSlgARoYCgQIARADEgQSABoAGgoIARABIAEoATABKgkKBTEyMDAyEAEqCQoFMTIwMDMQASoJCgUxMjAxNhACKgkKBTEyMDE3EAIqCQoFMTIwMTgQAioJCgUxMjAxORACKgkKBTEyMDIwEAIqCQoFMTIwMjEQAioJCgUxMjAyMhACKgkKBTEyMDIzEAIqCQoFMTIwMjQQAioJCgUxMjAyNRACKgkKBTEyMDczEAIqCQoFMTIwNzUQASoJCgUxMjA3NhABKgkKBTEyMDc3EAIqCQoFMTIwODkQAioJCgUxMjA5MhACKgkKBTAxMDAwEAEyCQoFMTIwMjYQAjIJCgUxMjAyNxACMgkKBTEyMDI4EAIyCQoFMTIwMjkQATIJCgUxMjA5NRAB"
+		},
+		{
+			"id": 66105,
+			"slug": "no-joe-2",
+			"environment": "evergreen",
+			"introMd": "[Trish](/card/12007) took [Dorothy Simmons](/card/12030) and [Laboratory Assistant](/card/12032), and gave up [Olivier Bishop](/card/12046) for Dexter. Stack up Dorothy + [Magnifying Glass](/card/12034) + [Fingerprint Kit](/card/12031) and get that fat over-success.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-joe-2/4p-no-joe-trish.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66105.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66105.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66105.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDU2MAM4AwoSEgUxMjA1MhoFMTIwNTQwAjgFCgsaBTEyMDU2MAM4CAoSEgUxMjA5NBoFMTIwNDEwAjgKChISBTEyMDk0GgUxMjA0MTACOAwKEhIFMTIwNTMaBTEyMDU3MAM4DwoSEgUxMjA1MxoFMTIwNTcwAzgSEkoaAlhQKgcKA%2BKGkhABMg0KBENvc3QSBVRvdGFsOgYIARABGAFCAggBSAFaHChWaWV3IGF0IGFya2hhbS1zdGFydGVyLmNvbSlgARoYCgQIARADEgQSABoAGgoIARABIAEoATABKgkKBTEyMDA4EAEqCQoFMTIwMDkQASoJCgUxMjAzMBACKgkKBTEyMDMxEAIqCQoFMTIwMzIQAioJCgUxMjAzNBACKgkKBTEyMDM2EAIqCQoFMTIwMzgQAioJCgUxMjAzORACKgkKBTEyMDQ0EAEqCQoFMTIwNDUQAioJCgUxMjA0NxABKgkKBTEyMDQ4EAEqCQoFMTIwNTAQAioJCgUxMjA1MhABKgkKBTEyMDUzEAIqCQoFMTIwODkQAioJCgUxMjA5MxACKgkKBTEyMDk0EAIqCQoFMDEwMDAQATIJCgUxMjA0MRACMgkKBTEyMDU0EAEyCQoFMTIwNTYQAjIJCgUxMjA1NxAC"
+		},
+		{
+			"id": 66106,
+			"slug": "no-joe-3",
+			"environment": "evergreen",
+			"introMd": "This is a rather Rogue-ish [Dexter](/card/12010) that starts with just 1x [Cosmic Flame](/card/12059) because otherwise Isabelle would be too pitiful. It's intended to quickly fill the void with [Cosmic Flame (5)](/card/12071) alongside it.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-joe-3/4p-no-joe-dexter.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66106.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66106.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66106.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDU4GgUxMjA3MTAFOAUKEhIFMTIwNTIaBTEyMDU0MAI4BwoLGgUxMjA5NTADOAoKEhIFMTIwODgaBTEyMDcwMAM4DQoSEgUxMjA4OBoFMTIwNzAwAzgQEkoaAlhQKgcKA%2BKGkhABMg0KBENvc3QSBVRvdGFsOgYIARABGAFCAggBSAFaHChWaWV3IGF0IGFya2hhbS1zdGFydGVyLmNvbSlgARoYCgQIARADEgQSABoAGgoIARABIAEoATABKgkKBTEyMDExEAEqCQoFMTIwMTIQASoJCgUxMjA0NBABKgkKBTEyMDQ2EAIqCQoFMTIwNDcQASoJCgUxMjA0OBABKgkKBTEyMDQ5EAIqCQoFMTIwNTIQASoJCgUxMjA1OBABKgkKBTEyMDU5EAEqCQoFMTIwNjAQAioJCgUxMjA2MhACKgkKBTEyMDY0EAIqCQoFMTIwNjUQAioJCgUxMjA2NhACKgkKBTEyMDY3EAIqCQoFMTIwODgQAioJCgUxMjA4ORACKgkKBTEyMDkwEAIqCQoFMTIwOTEQAioJCgUwMTAwMBABMgkKBTEyMDU0EAEyCQoFMTIwNzAQAjIJCgUxMjA3MRABMgkKBTEyMDk1EAE%3D"
+		},
+		{
+			"id": 66107,
+			"slug": "no-joe-4",
+			"environment": "evergreen",
+			"introMd": "[Lucky Charm](/card/12061) is a combo with [Aleksey Saburov](/card/12072), so [Isabelle](/card/12013) can continue doing it and heal out. The space in this deck is filled with all the neutral skills in the game as well as both Survivor skills.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-joe-4/4p-no-joe-isabelle.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66107.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66107.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66107.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDg2GgUxMjA4NTADOAMKEhIFMTIwODYaBTEyMDg1MAM4BgoSEgUxMjA3ORoFMTIwODMwAjgIChISBTEyMDc5GgUxMjA4MzACOAoKEhIFMTIwODAaBTEyMDY5MAI4DAoSEgUxMjA4MBoFMTIwNjkwAjgOChISBTEyMDk0GgUxMjA4NDACOBAKEhIFMTIwOTQaBTEyMDg0MAI4EhJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAxNBABKgkKBTEyMDE1EAEqCQoFMTIwNTkQASoJCgUxMjA2MRACKgkKBTEyMDcyEAIqCQoFMTIwNzQQASoJCgUxMjA3NRABKgkKBTEyMDc2EAEqCQoFMTIwNzgQAioJCgUxMjA3ORACKgkKBTEyMDgwEAIqCQoFMTIwODEQAioJCgUxMjA4NhACKgkKBTEyMDg5EAIqCQoFMTIwOTAQAioJCgUxMjA5MRACKgkKBTEyMDkyEAIqCQoFMTIwOTMQAioJCgUxMjA5NBACKgkKBTAxMDAwEAEyCQoFMTIwNjkQAjIJCgUxMjA4MxACMgkKBTEyMDg0EAIyCQoFMTIwODUQAg%3D%3D"
+		},
+		{
+			"id": 66239,
+			"slug": "no-trish-1",
+			"environment": "evergreen",
+			"introMd": "Since Isabelle is on [Jim Culver](/card/12060) with her full suite of spells, Daniela uses [Logan Hastings](/card/12018) + [Aleksey Saburov](/card/12072) in this deck, which will be better after [Charisma](/card/12095).",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-trish-1/4p-no-trish-daniela.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66239.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66239.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66239.19xp.json"
+				}
+			],
+			"upgradePlan": "CgsaBTEyMDk1MAM4AwoSEgUxMjAxNhoFMTIwMjcwAjgFChISBTEyMDg2GgUxMjA4MjABOAYKEhIFMTIwODYaBTEyMDgyMAE4BwoSEgUxMjAyMRoFMTIwMjgwAzgKChISBTEyMDIxGgUxMjAyOTAFOA8KEhIFMTIwMjMaBTEyMDI4MAM4EhJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAwMhABKgkKBTEyMDAzEAEqCQoFMTIwMTYQASoJCgUxMjAxNxABKgkKBTEyMDE4EAIqCQoFMTIwMTkQAioJCgUxMjAyMRACKgkKBTEyMDIyEAIqCQoFMTIwMjMQASoJCgUxMjAyNBACKgkKBTEyMDI1EAIqCQoFMTIwNzIQAioJCgUxMjA3MxABKgkKBTEyMDc0EAEqCQoFMTIwNzYQASoJCgUxMjA3NxACKgkKBTEyMDg2EAIqCQoFMTIwODkQAioJCgUxMjA5MBACKgkKBTEyMDkyEAIqCQoFMDEwMDAQATIJCgUxMjAyNxABMgkKBTEyMDI4EAIyCQoFMTIwMjkQATIJCgUxMjA4MhACMgkKBTEyMDk1EAE%3D"
+		},
+		{
+			"id": 66240,
+			"slug": "no-trish-2",
+			"environment": "evergreen",
+			"introMd": "Along with [Hand-Crank Flashlight](/card/12088), Joe gets all the Seeker hand assets in the game with the absence of Trish.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-trish-2/4p-no-trish-joe.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66240.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66240.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66240.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDMzGgUxMjA0MTACOAIKEhIFMTIwMzMaBTEyMDQxMAI4BAoSEgUxMjAxNhoFMTIwMjcwAjgGCgsaBTEyMDQyMAM4CQoSEgUxMjAzOBoFMTIwMjYwATgKChISBTEyMDM4GgUxMjAyNjABOAsKCxoFMTIwOTUwAzgOCgsaBTEyMDQyMAM4ERJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAwNRABKgkKBTEyMDA2EAEqCQoFMTIwMTYQASoJCgUxMjAxNxABKgkKBTEyMDIwEAIqCQoFMTIwMjMQASoJCgUxMjAzMBACKgkKBTEyMDMxEAIqCQoFMTIwMzIQAioJCgUxMjAzMxACKgkKBTEyMDM0EAIqCQoFMTIwMzUQASoJCgUxMjAzNhACKgkKBTEyMDM4EAIqCQoFMTIwMzkQAioJCgUxMjA4OBACKgkKBTEyMDg5EAIqCQoFMTIwOTIQAioJCgUxMjA5MxACKgkKBTAxMDAwEAEyCQoFMTIwMjYQAjIJCgUxMjAyNxABMgkKBTEyMDQxEAIyCQoFMTIwNDIQAjIJCgUxMjA5NRAB"
+		},
+		{
+			"id": 66241,
+			"slug": "no-trish-3",
+			"environment": "evergreen",
+			"introMd": "Because cards are limited and all Rogue cards are free to use, it is tempting to give him the less optimal <span class=\"icon-agility\"></span> suite of [Thieves' Kit](/card/12049) + [M1903 Hammerless](/card/12045) + [Olivier Bishop](/card/12046) + [Sticky Fingers](/card/12048), and so [Isabelle Barnes](/card/12013) can have her full working suite of [Cosmic Flame](/card/12059) + [Second Sight](/card/12062).",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-trish-3/4p-no-trish-dexter.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66241.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66241.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66241.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDQ1GgUxMjA3MTAFOAUKEhIFMTIwNDUaBTEyMDcxMAU4CgoSEgUxMjA0OBoFMTIwNTQwAjgMChISBTEyMDQ4GgUxMjA1NDACOA4KEhIFMTIwNjQaBTEyMDY4MAE4DxJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAxMRABKgkKBTEyMDEyEAEqCQoFMTIwNDQQAioJCgUxMjA0NRACKgkKBTEyMDQ2EAIqCQoFMTIwNDcQAioJCgUxMjA0OBACKgkKBTEyMDQ5EAIqCQoFMTIwNTIQAioJCgUxMjA1OBABKgkKBTEyMDY0EAEqCQoFMTIwNjUQAioJCgUxMjA2NhACKgkKBTEyMDY3EAIqCQoFMTIwODkQAioJCgUxMjA5MBACKgkKBTEyMDkxEAIqCQoFMTIwOTQQAioJCgUwMTAwMBABMgkKBTEyMDU0EAIyCQoFMTIwNjgQAjIJCgUxMjA3MRAC"
+		},
+		{
+			"id": 66242,
+			"slug": "no-trish-4",
+			"environment": "evergreen",
+			"introMd": "Isabelle gets a comfortable full set of 2x [Cosmic Flame](/card/12059) + 2x [Second Sight](/card/12062) + 2x [Jim Culver](/card/12060), along with the [Lucky Charm](/card/12061) + [Cloak of Resonance](/card/12058) damage-pinging technique.",
+			"bannerUrl": "/image/starter/5argon/pre-built-team-4p-core-2026/no-trish-4/4p-no-trish-isabelle.webp",
+			"versions": [
+				{
+					"breakpoint": 0,
+					"file": "66242.json"
+				},
+				{
+					"breakpoint": 9,
+					"file": "66242.9xp.json"
+				},
+				{
+					"breakpoint": 19,
+					"file": "66242.19xp.json"
+				}
+			],
+			"upgradePlan": "ChISBTEyMDc5GgUxMjA2OTACOAIKEhIFMTIwNzkaBTEyMDY5MAI4BAoSEgUxMjA3MxoFMTIwODMwAjgGChISBTEyMDc1GgUxMjA4MzACOAgKEhIFMTIwOTMaBTEyMDg0MAI4CgoSEgUxMjA5MxoFMTIwODQwAjgMChISBTEyMDU4GgUxMjA4NTADOA8KEhIFMTIwNjEaBTEyMDg1MAM4EhJKGgJYUCoHCgPihpIQATINCgRDb3N0EgVUb3RhbDoGCAEQARgBQgIIAUgBWhwoVmlldyBhdCBhcmtoYW0tc3RhcnRlci5jb20pYAEaGAoECAEQAxIEEgAaABoKCAEQASABKAEwASoJCgUxMjAxNBABKgkKBTEyMDE1EAEqCQoFMTIwNTgQASoJCgUxMjA1ORACKgkKBTEyMDYwEAIqCQoFMTIwNjEQASoJCgUxMjA2MhACKgkKBTEyMDY0EAEqCQoFMTIwNzMQASoJCgUxMjA3NBABKgkKBTEyMDc1EAIqCQoFMTIwNzYQASoJCgUxMjA3OBACKgkKBTEyMDc5EAIqCQoFMTIwODAQAioJCgUxMjA4MRACKgkKBTEyMDg5EAIqCQoFMTIwOTEQAioJCgUxMjA5MxACKgkKBTEyMDk0EAIqCQoFMDEwMDAQATIJCgUxMjA2ORACMgkKBTEyMDgzEAIyCQoFMTIwODQQAjIJCgUxMjA4NRAC"
+		}
+	]
+}

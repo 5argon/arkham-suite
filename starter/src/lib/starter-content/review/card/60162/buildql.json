@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"firearm-asset",
+		{
+			"preset": "firearm-asset",
+			"level": [1, 5]
+		}
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"presets": [
+		"weapon",
+		{
+			"preset": "weapon-or-tool",
+			"level": [1, 5]
+		},
+		"tool-and-not-weapon"
+	]
+}

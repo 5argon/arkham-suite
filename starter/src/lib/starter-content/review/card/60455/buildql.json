@@ -1,0 +1,19 @@
+{
+	"presets": [
+		{
+			"label": "[[Spell]] card",
+			"query": "tr == \"spell\""
+		},
+		"spell-asset",
+		"spell-event",
+		{
+			"label": "[[Spell]] skill",
+			"query": "tr == \"spell\" & type == \"skill\""
+		},
+		{
+			"label": "[[Spell]] card",
+			"query": "tr == \"spell\"",
+			"level": [1, 5]
+		}
+	]
+}

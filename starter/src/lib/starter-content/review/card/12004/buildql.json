@@ -1,0 +1,23 @@
+{
+	"presets": [
+		{
+			"label": "Use good stats",
+			"query": "text ? [\"([intellect]\", \"[intellect])\", \"add [intellect]\", \"([combat]\", \"[combat])\", \"add [combat]\"] | text ?? [\"test [intellect]\", \"test [combat]\"]",
+			"icon": "GoodStats"
+		},
+		{
+			"label": "Double commit for [intellect] / [combat]",
+			"query": "(intellect + wild >= 2 | combat + wild >= 2) & type !== \"investigator\"",
+			"icon": "DoubleCommit",
+			"level": [0, 0]
+		},
+		"gain-resource",
+		"draws-cards",
+		"investigate-assets",
+		"investigate-events",
+		{
+			"label": "Investigate payoff",
+			"query": "text ? [\"after you investigate\", \"successfully investigate\", \"successful while investigating\", \"successful during an investigation\"]"
+		}
+	]
+}

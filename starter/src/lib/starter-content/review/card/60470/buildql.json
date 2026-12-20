@@ -1,0 +1,20 @@
+{
+	"presets": [
+		{
+			"label": "[[Spell]] or [[Ritual]] card",
+			"query": "tr ?? [\"spell\", \"ritual\"]"
+		},
+		"spell-asset",
+		"spell-event",
+		"ritual-asset",
+		{
+			"label": "[[Ritual]] event",
+			"query": "tr == \"ritual\" & type == \"event\""
+		},
+		{
+			"label": "[[Spell]] or [[Ritual]] card",
+			"query": "tr ?? [\"spell\", \"ritual\"]",
+			"cost": [1, 1]
+		}
+	]
+}

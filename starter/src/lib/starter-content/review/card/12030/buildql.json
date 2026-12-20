@@ -1,0 +1,11 @@
+{
+	"presets": [
+		"uses-intellect",
+		{
+			"label": "Success precision",
+			"query": "text = \"succeed more or less\" | (text ? [\"after revealing chaos tokens\", \"would succeed at a skill test\"] & text ? [\"you get 1 skill value\", \"you get 3 skill value\"])"
+		},
+		"succeed-by-intellect",
+		"raise-success"
+	]
+}

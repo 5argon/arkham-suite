@@ -1,0 +1,43 @@
+{
+	"slug": "hc-cross-series-4p-2c2id-sg-co-sg-sr-joe-trish-marie-miguel",
+	"name": "HC Cross Series 4P - 2C+2ID - Joe (SG), Trish (CO), Marie (SG), Miguel (SR)",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks across multiple of HungryColquhoun's starter deck series, where their overlaps are only a few of Core Set neutral skill cards and a reprinted Deduction. Those overlaps were resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Cross Series", "2C+2ID", "Adjacent Core"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "shoot-first-questions-later"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-core-only",
+				"slug": "trish-scarborough-i-spy-a-seeker"
+			},
+			"changes": [
+				{ "remove": "12039", "add": "60267", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "blood-money"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "disaster-artist"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12080", "copies": 2 }
+			]
+		}
+	]
+}

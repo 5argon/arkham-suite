@@ -1,0 +1,44 @@
+{
+	"slug": "hc-ch2-starters-revisited-4p-tommy-carolyn-andre-marie",
+	"name": "HC Ch2 Starters Revisited - 4P : Tommy, Carolyn, André, Marie",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks within HungryColquhoun's Ch2 Starters Revisited series, with any overlaps resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Ch2 Starters Revisited", "0C+4ID"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "the-fatal-thespian"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "living-her-bast-life"
+			},
+			"changes": [
+				{ "remove": "12093", "add": "60264", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "marie-poppin-cultists"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starters-revisited",
+				"slug": "tommy-squared"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12090", "copies": 1 },
+				{ "remove": "12094", "add": "60167", "copies": 1 }
+			]
+		}
+	]
+}

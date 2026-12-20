@@ -1,0 +1,26 @@
+{
+	"presets": [
+		{
+			"label": "[survivor] Survivor asset or event",
+			"query": "faction == \"survivor\" & type ?? [\"asset\", \"event\"]"
+		},
+		{
+			"label": "[survivor] Survivor asset or event",
+			"query": "faction == \"survivor\" & type ?? [\"asset\", \"event\"]",
+			"doubleCommit": true
+		},
+		{
+			"label": "[survivor] Survivor asset or event",
+			"query": "faction == \"survivor\" & type ?? [\"asset\", \"event\"]",
+			"level": [1, 5]
+		},
+		{
+			"label": "[survivor] Survivor asset",
+			"query": "faction == \"survivor\" & type == \"asset\""
+		},
+		{
+			"label": "[survivor] Survivor event",
+			"query": "faction == \"survivor\" & type == \"event\""
+		}
+	]
+}

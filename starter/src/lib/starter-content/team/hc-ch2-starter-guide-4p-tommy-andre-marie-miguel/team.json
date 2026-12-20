@@ -1,0 +1,47 @@
+{
+	"slug": "hc-ch2-starter-guide-4p-tommy-andre-marie-miguel",
+	"name": "HC Chapter 2 Starter Guide - 4P : Tommy, André, Marie, Miguel",
+	"authorSlug": "hungry-colquhoun",
+	"description": "This team is assembled from decks within HungryColquhoun's Chapter 2 Starter Guide series, with any overlaps resolved for your convenience by arkham-starter.com's editor.",
+	"tags": ["HC Chapter 2 Starter Guide", "0C+4ID"],
+	"decks": [
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "blood-money"
+			}
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "money-buys-happiness"
+			},
+			"changes": [
+				{ "remove": "12093", "add": "12053", "copies": 1 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "got-yourself-a-gun"
+			},
+			"changes": [
+				{ "remove": "12093", "add": "12090", "copies": 1 },
+				{ "remove": "12094", "add": "60167", "copies": 2 }
+			]
+		},
+		{
+			"source": {
+				"author": "hungry-colquhoun",
+				"series": "ch2-starter-guide",
+				"slug": "rancher-rambo"
+			},
+			"changes": [
+				{ "remove": "12094", "add": "12081", "copies": 2 }
+			]
+		}
+	]
+}

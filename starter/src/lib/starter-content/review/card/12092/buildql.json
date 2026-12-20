@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"tests-combat",
+		{
+			"label": "Tests [combat], not Fight",
+			"query": "(text ? [\"([combat]\", \"[combat])\"] | text == \"test [combat]\") & text !== \"<b>fight\""
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"tests-combat",
+		{
+			"label": "Take damage",
+			"query": "text ? [\"take damage\", \"deal damage investigator\"] & text != \"after you take\" & text !== \"takes 1 or more\""
+		}
+	]
+}

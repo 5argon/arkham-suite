@@ -1,0 +1,9 @@
+{
+	"presets": [
+		{
+			"label": "Arcane slot asset",
+			"query": "slot = \"arcane\"",
+			"cost": [0, 2]
+		}
+	]
+}

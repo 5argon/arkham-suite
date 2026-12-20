@@ -1,0 +1,17 @@
+{
+	"presets": [
+		{
+			"preset": "event",
+			"level": [0, 2]
+		},
+		{
+			"preset": "event",
+			"level": [0, 2],
+			"doubleCommit": true
+		},
+		{
+			"preset": "event",
+			"level": [1, 2]
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"presets": [
+		"tests-willpower",
+		{
+			"label": "Assets with charges or secrets",
+			"query": "text ? [\"uses charges\", \"uses secrets\"]"
+		},
+		{
+			"label": "Forces a symbol token",
+			"query": "text = \"until symbol token is revealed\""
+		},
+		{
+			"label": "Resolves a sealed token instead",
+			"query": "text = \"as if it were just revealed\""
+		},
+		{
+			"label": "Reveals more or redraws chaos tokens",
+			"query": "text ? [\"reveal additional token\", \"reveal chaos tokens instead\"] | (text = \"cancel token\" & text = \"reveal\")"
+		}
+	]
+}

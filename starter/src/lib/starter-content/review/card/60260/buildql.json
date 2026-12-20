@@ -1,0 +1,13 @@
+{
+	"presets": [
+		{
+			"label": "[[Tome]] asset",
+			"query": "tr == \"tome\" & type == \"asset\""
+		},
+		{
+			"label": "[[Tome]] asset",
+			"query": "tr == \"tome\" & type == \"asset\"",
+			"level": [1, 5]
+		}
+	]
+}

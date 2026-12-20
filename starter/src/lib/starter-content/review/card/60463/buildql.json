@@ -1,0 +1,21 @@
+{
+	"presets": [
+		{
+			"label": "[[Spell]] or [[Ritual]] asset",
+			"query": "tr ?? [\"spell\", \"ritual\"] & type == \"asset\""
+		},
+		"ritual-asset",
+		{
+			"label": "[[Spell]] or [[Ritual]] asset",
+			"query": "tr ?? [\"spell\", \"ritual\"] & type == \"asset\"",
+			"cost": [3, null]
+		},
+		{
+			"label": "[[Spell]] or [[Ritual]] asset",
+			"query": "tr ?? [\"spell\", \"ritual\"] & type == \"asset\"",
+			"cost": [3, 3]
+		},
+		"benefits-from-damage-placed-on-it",
+		"benefits-from-being-defeated"
+	]
+}

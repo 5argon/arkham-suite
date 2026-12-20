@@ -1,0 +1,17 @@
+{
+	"presets": [
+		{
+			"label": "Use good stats",
+			"query": "text ? [\"([agility]\", \"[agility])\", \"add [agility]\"] | text == \"test [agility]\"",
+			"icon": "GoodStats"
+		},
+		{
+			"preset": "double-commit-for-intellect-agility",
+			"level": [0, 0]
+		},
+		"gain-resource",
+		"draws-cards",
+		"succeed-by",
+		"raise-success"
+	]
+}

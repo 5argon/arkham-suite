@@ -1,0 +1,14 @@
+{
+	"presets": [
+		"weapon",
+		{
+			"preset": "weapon-or-tool",
+			"level": [1, 5]
+		},
+		{
+			"preset": "weapon-or-tool",
+			"doubleCommit": true
+		},
+		"tool-and-not-weapon"
+	]
+}

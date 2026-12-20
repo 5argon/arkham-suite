@@ -1,0 +1,69 @@
+[
+	{
+		"by": "quick-learner",
+		"title": "Should You Upgrade This Card? Let's Ask Pax! (Arkham Horror Game Discussion)",
+		"date": "2026-10-16",
+		"media": {
+			"youtube": "2fk-26Bfbug"
+		},
+		"cards": [
+			{
+				"code": "60213",
+				"start": "32:32"
+			},
+			{
+				"code": "60223",
+				"start": "32:32"
+			}
+		]
+	},
+	{
+		"by": "quick-learner",
+		"title": "Should You Upgrade This Card? Let's Ask Fylion! (Arkham Horror Game Discussion)",
+		"date": "2026-10-09",
+		"media": {
+			"youtube": "RJvpRR0fw6Y"
+		},
+		"cards": [
+			{
+				"code": "60226",
+				"start": "26:30"
+			}
+		]
+	},
+	{
+		"by": "quick-learner",
+		"title": "Should You Upgrade This Card? Let's Ask Justin! (Arkham Horror Game Discussion)",
+		"date": "2026-10-02",
+		"media": {
+			"youtube": "_9JX6gLEXxo"
+		},
+		"cards": [
+			{
+				"code": "60207",
+				"start": "16:25"
+			}
+		]
+	},
+	{
+		"by": "ancient-evils",
+		"title": "Investigator Expansion Review: Investigator Starter Decks",
+		"date": "2022-09-18",
+		"media": {
+			"url": "https://derbk.com/ancientevils/investigator-expansion-review-investigator-starter-decks/"
+		},
+		"covers": "all"
+	},
+	{
+		"guest": {
+			"name": "Fantasy Flight Games"
+		},
+		"title": "Your Investigation Begins",
+		"date": "2020-03-24",
+		"official": true,
+		"media": {
+			"url": "https://web.archive.org/web/20240204123201/https://www.fantasyflightgames.com/en/news/2020/3/24/your-investigation-begins/"
+		},
+		"covers": "investigators"
+	}
+]

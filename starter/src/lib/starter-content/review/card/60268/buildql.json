@@ -1,0 +1,6 @@
+{
+	"presets": [
+		"insight-event",
+		{ "preset": "insight-event", "level": [1, 5] }
+	]
+}

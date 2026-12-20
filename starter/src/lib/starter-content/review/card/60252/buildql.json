@@ -1,0 +1,8 @@
+{
+	"presets": [
+		{
+			"preset": "ally-with-2-plus-sanity",
+			"all": true
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"ally-with-2-plus-sanity",
+		{
+			"label": "[[Ally]] with 3+ sanity",
+			"query": "tr == \"ally\" & sanity >= 3"
+		}
+	]
+}

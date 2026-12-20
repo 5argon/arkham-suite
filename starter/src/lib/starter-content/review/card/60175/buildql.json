@@ -1,0 +1,13 @@
+{
+	"presets": [
+		{
+			"label": "[[Firearm]] with ammo",
+			"query": "tr == \"firearm\" & text = \"uses ammo\""
+		},
+		{
+			"label": "[[Firearm]] with ammo",
+			"query": "tr == \"firearm\" & text = \"uses ammo\"",
+			"level": [1, 5]
+		}
+	]
+}

@@ -1,0 +1,3 @@
+{
+	"presets": ["uses-agility", "benefits-from-failing"]
+}

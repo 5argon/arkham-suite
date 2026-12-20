@@ -1,0 +1,28 @@
+{
+	"presets": [
+		{
+			"preset": "asset",
+			"cost": [1, 2]
+		},
+		{
+			"preset": "asset",
+			"cost": [3, null]
+		},
+		{
+			"preset": "asset",
+			"cost": [4, null]
+		},
+		{
+			"preset": "event",
+			"cost": [1, 2]
+		},
+		{
+			"preset": "event",
+			"cost": [3, null]
+		},
+		{
+			"preset": "event",
+			"cost": [4, null]
+		}
+	]
+}

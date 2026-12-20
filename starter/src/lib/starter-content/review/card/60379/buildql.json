@@ -1,0 +1,9 @@
+{
+	"presets": [
+		"gain-resource",
+		{
+			"label": "Adds one skill to another",
+			"query": "text == \"add your [\""
+		}
+	]
+}
