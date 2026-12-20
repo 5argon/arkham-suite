@@ -7,8 +7,11 @@ A product as a graphic button, with its art, icon, colors and what kind of produ
 	import {
 		color,
 		Product,
+		productChapterOneInvestigatorExpansions,
+		productChapterTwoInvestigatorExpansions,
 		productDeckbuildingExpansions,
-		productInvestigatorDeck
+		productInvestigatorDeck,
+		productInvestigatorStarterDeck
 	} from '@5argon/arkham-kohaku';
 	import { m as stringMessages, u as stringUtils } from '@5argon/arkham-string';
 
@@ -29,21 +32,23 @@ A product as a graphic button, with its art, icon, colors and what kind of produ
 	}
 	const { product, onClick, active, locked }: Prop = $props();
 
-	const subtext = $derived.by(() => {
-		if (product === Product.CoreSet2026) return undefined;
-		if (productInvestigatorDeck.includes(product)) {
-			return stringMessages.productTypeInvestigatorDeck();
-		}
-		return productDeckbuildingExpansions.includes(product)
-			? stringMessages.productTypeDeckbuildingExpansion()
-			: stringMessages.productTypeInvestigatorExpansion();
-	});
+	/**
+	 * The kinds of product that are named after something else, like an investigator or a campaign.
+	 */
+	const kinds: [readonly Product[], () => string][] = [
+		[productInvestigatorDeck, stringMessages.productTypeInvestigatorDeck],
+		[productInvestigatorStarterDeck, stringMessages.productTypeInvestigatorStarterDeck],
+		[productDeckbuildingExpansions, stringMessages.productTypeDeckbuildingExpansion],
+		[productChapterOneInvestigatorExpansions, stringMessages.productTypeInvestigatorExpansion],
+		[productChapterTwoInvestigatorExpansions, stringMessages.productTypeInvestigatorExpansion]
+	];
+	const subtext = $derived(kinds.find(([products]) => products.includes(product))?.[1]());
 </script>
 
 <GraphicButton
 	small
 	{locked}
-	text={stringUtils.productName(product)}
+	text={stringUtils.productName(product, true)}
 	{subtext}
 	graphic={productImageUrl(product)}
 	accentColor={color.getColor(color.productToColors(product), 950, false)}

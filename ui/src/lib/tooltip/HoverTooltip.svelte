@@ -25,6 +25,13 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 	let x = $state(0);
 	let y = $state(0);
 
+	/**
+	 * What it pointed at, once that is gone from the page. The pointer never leaves something that is
+	 * gone, so nobody else would close it.
+	 */
+	let goneReference = $state<HTMLElement | null>(null);
+	const isShowing = $derived(visible && !!referenceElement && referenceElement !== goneReference);
+
 	onMount(() => void floatingLayer());
 
 	/**
@@ -43,12 +50,16 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 	}
 
 	$effect(() => {
-		if (!visible || !referenceElement || !floatingElement) {
+		if (!isShowing || !referenceElement || !floatingElement) {
 			return;
 		}
 
 		const cleanup = autoUpdate(referenceElement, floatingElement, async () => {
 			if (!referenceElement || !floatingElement) return;
+			if (!referenceElement.isConnected) {
+				goneReference = referenceElement;
+				return;
+			}
 
 			const { x: newX, y: newY } = await computePosition(referenceElement, floatingElement, {
 				strategy: 'fixed',
@@ -64,7 +75,7 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 	});
 </script>
 
-{#if visible && referenceElement}
+{#if isShowing}
 	<div
 		bind:this={floatingElement}
 		use:portal
