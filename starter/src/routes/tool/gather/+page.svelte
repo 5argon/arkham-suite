@@ -1,0 +1,387 @@
+<script lang="ts">
+	import {
+		BorderedContainer,
+		Button,
+		ButtonGroup,
+		Checkbox,
+		DeckBanner,
+		DeckDisplay,
+		FaIconType,
+		FlexibleCardDisplay,
+		ImportDecksModal,
+		MarginFull,
+		Modal,
+		PageLead,
+		Tabs,
+		TextParagraph,
+		findLinkedCardsSpecial,
+		type CardItem
+	} from '@5argon/arkham-life-ui';
+	import {
+		type Card,
+		CardClass,
+		CardResolver,
+		CardType,
+		type Deck,
+		deck as deckUtility,
+		service,
+		type TabooLists
+	} from '@5argon/arkham-kohaku';
+	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { linkedAhdbDeckToDeck } from '@5argon/arkham-kohaku';
+	import { clearStashedDecks, readStashedDecks } from '$lib/tool/interop/transient-decks';
+	import * as m from '$lib/paraglide/messages.js';
+	import { getAllCards, loadAllTabooLists } from '$lib/card-data';
+	import type { PageProps } from './$types';
+	import { resolve } from '$app/paths';
+
+	const { data }: PageProps = $props();
+
+	const tabooLists: TabooLists = loadAllTabooLists();
+	const allCards: Card[] = getAllCards();
+	const cardResolver = new CardResolver(allCards);
+
+	let showImportModal = $state(false);
+	let preLoadedDecks = $derived(data.preLoadedDecks);
+	// Decks handed over from another tool (Team Builder, Team Assembler...)
+	// take over the page: while they exist, deck links and imports are ignored.
+	let handedOver = $state<Deck[] | null>(null);
+	onMount(() => {
+		const stashed = readStashedDecks();
+		if (stashed !== null) {
+			handedOver = stashed.map((deck) => linkedAhdbDeckToDeck({ deck }, cardResolver, tabooLists));
+		}
+	});
+	let importedDecksNotForwarded = $derived<Deck[]>(handedOver ?? preLoadedDecks ?? []);
+	let displayMode = $state<'all' | 'overlaps'>('all');
+	let deckModalDeck = $state<Deck | null>(null);
+	let excludeSideDecks = $state(false);
+	let importedDecks = $derived.by(() => {
+		return importedDecksNotForwarded.map(
+			(deck) => deckUtility.forwardDefault(deck, cardResolver).deck
+		);
+	});
+
+	const existingDeckIds = $derived(
+		importedDecks.map((deck) => {
+			const predicted = service.predictDeckInput(deck.id);
+			return predicted.browserUrl;
+		})
+	);
+
+	const combinedCardItems = $derived.by(() => {
+		const items: CardItem[] = [];
+		const linkedCardCodes = new Set<string>();
+
+		importedDecks.forEach((deck, deckIndex) => {
+			const investigator = deck.investigator;
+
+			deck.mainDeck.forEach((cq) => {
+				const cardCode = cq.card.code;
+				const card = cardResolver.resolve(cardCode);
+				items.push({
+					card: card,
+					quantity: cq.quantity,
+					id: `deck${deckIndex}-main-${card.code}`,
+					owner: investigator
+				});
+
+				const linked = findLinkedCardsSpecial(card, cardResolver);
+				linked.forEach((linkedCard) => {
+					if (!linkedCardCodes.has(linkedCard.code)) {
+						linkedCardCodes.add(linkedCard.code);
+						items.push({
+							card: linkedCard,
+							quantity: linkedCard.cardType === CardType.Upgrade ? 1 : linkedCard.quantity,
+							id: `deck${deckIndex}-linked-${linkedCard.code}`,
+							owner: investigator,
+							quantityColor: CardClass.Seeker,
+							labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
+						});
+					}
+				});
+			});
+
+			if (!excludeSideDecks) {
+				deck.sideDeck.forEach((cq) => {
+					const card = cq.card;
+					items.push({
+						card: card,
+						quantity: cq.quantity,
+						id: `deck${deckIndex}-side-${card.code}`,
+						owner: investigator,
+						quantityColor: CardClass.Survivor,
+						labels: [{ text: m.tool_label_side(), color: CardClass.Survivor }]
+					});
+
+					const linked = findLinkedCardsSpecial(card, cardResolver);
+					linked.forEach((linkedCard) => {
+						if (!linkedCardCodes.has(linkedCard.code)) {
+							linkedCardCodes.add(linkedCard.code);
+							items.push({
+								card: linkedCard,
+								quantity: linkedCard.cardType === CardType.Upgrade ? 1 : linkedCard.quantity,
+								id: `deck${deckIndex}-linked-side-${linkedCard.code}`,
+								owner: investigator,
+								quantityColor: CardClass.Seeker,
+								labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
+							});
+						}
+					});
+				});
+			}
+
+			if (deck.meta.extraDeck !== undefined) {
+				deck.meta.extraDeck.forEach((cq) => {
+					const cardCode = cq.card.code;
+					const card = cardResolver.resolve(cardCode);
+					items.push({
+						card: card,
+						quantity: cq.quantity,
+						id: `deck${deckIndex}-extra-${card.code}`,
+						owner: investigator,
+						quantityColor: CardClass.Mystic,
+						labels: [{ text: m.tool_label_extra(), color: CardClass.Mystic }]
+					});
+
+					const linked = findLinkedCardsSpecial(card, cardResolver);
+					linked.forEach((linkedCard) => {
+						if (!linkedCardCodes.has(linkedCard.code)) {
+							linkedCardCodes.add(linkedCard.code);
+							items.push({
+								card: linkedCard,
+								quantity: linkedCard.cardType === CardType.Upgrade ? 1 : linkedCard.quantity,
+								id: `deck${deckIndex}-linked-extra-${linkedCard.code}`,
+								owner: investigator,
+								quantityColor: CardClass.Seeker,
+								labels: [{ text: m.tool_gather_linked(), color: CardClass.Seeker }]
+							});
+						}
+					});
+				});
+			}
+		});
+
+		return items;
+	});
+
+	const decksForOverlapDetection = $derived(
+		importedDecks.map((d) => deckUtility.forwardDefault(d, cardResolver).deck)
+	);
+
+	const overlaps = $derived.by(() => {
+		const deckOverlaps = deckUtility.findDeckOverlaps(decksForOverlapDetection, {
+			excludeSideDeck: excludeSideDecks
+		});
+		return deckOverlaps.map((overlap) => ({
+			cardCode: overlap.cardCode,
+			totalQuantity: overlap.totalQuantity,
+			cardLimit: overlap.cardLimit
+		}));
+	});
+
+	const cardItemsWithOverlaps = $derived.by(() => {
+		if (overlaps.length === 0) {
+			return combinedCardItems;
+		}
+
+		return combinedCardItems.map((item) => {
+			const overlap = overlaps.find((ov) => ov.cardCode === item.card.code);
+			if (overlap) {
+				return {
+					...item,
+					labels: [
+						...(item.labels ?? []),
+						{
+							text: `${overlap.totalQuantity}/${overlap.cardLimit}`,
+							color: CardClass.Survivor
+						}
+					]
+				};
+			}
+			return item;
+		});
+	});
+
+	const overlappingCardItems = $derived.by(() => {
+		const overlapCodes = new Set(overlaps.map((ov) => ov.cardCode));
+		return cardItemsWithOverlaps.filter((item) => overlapCodes.has(item.card.code));
+	});
+
+	const totalCardCount = $derived(combinedCardItems.reduce((sum, item) => sum + item.quantity, 0));
+
+	const overlappingCardCount = $derived(
+		overlappingCardItems.reduce((sum, item) => sum + item.quantity, 0)
+	);
+
+	function handleImportDecks(decks: Deck[]) {
+		importedDecks = decks;
+		showImportModal = false;
+		updateUrl();
+	}
+
+	function handleClearDecks() {
+		if (handedOver !== null) {
+			clearStashedDecks();
+			handedOver = null;
+		}
+		importedDecks = [];
+		updateUrl();
+	}
+
+	function updateUrl() {
+		if (handedOver !== null) return;
+		const searchParams: string[] = [];
+		importedDecks.forEach((deck, i) => {
+			searchParams.push(`p${i + 1}=${deck.id}`);
+		});
+
+		const query = searchParams.join('&');
+		goto(resolve(query.length > 0 ? `/tool/gather?${query}` : '/tool/gather'), { replace: true });
+	}
+
+	const sharingUrl = $derived.by(() => {
+		if (importedDecks.length === 0) {
+			return 'https://arkham-starter.com/tool/gather';
+		}
+		const searchParams: string[] = [];
+		importedDecks.forEach((deck, i) => {
+			searchParams.push(`p${i + 1}=${deck.id}`);
+		});
+		return `https://arkham-starter.com/tool/gather?${searchParams.join('&')}`;
+	});
+
+	const displayedCards = $derived(
+		displayMode === 'overlaps' ? overlappingCardItems : cardItemsWithOverlaps
+	);
+</script>
+
+<OpenGraph
+	description={m.tool_gather_og_description()}
+	image="image/resource/gather.webp"
+	title={m.tool_gather_title()}
+	url="/tool/gather"
+/>
+
+<MarginFull>
+	<PageLead description={m.tool_gather_description()} title={m.tool_gather_title()} />
+
+	{#if handedOver !== null}
+		<div
+			class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-600 bg-amber-600/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300"
+		>
+			<span>{m.tool_gather_interop_banner()}</span>
+			<Button
+				icon={FaIconType.Delete}
+				label={m.tool_gather_interop_clear()}
+				onClick={handleClearDecks}
+			/>
+		</div>
+	{/if}
+	{#if importedDecks.length === 0}
+		<BorderedContainer>
+			<div class="flex flex-col items-center gap-4 p-8">
+				<Button
+					label={m.tool_import_decks()}
+					icon={FaIconType.Import}
+					onClick={() => (showImportModal = true)}
+				/>
+			</div>
+		</BorderedContainer>
+	{:else}
+		<div class="flex flex-col gap-4">
+			{#if handedOver === null}
+				<BorderedContainer>
+					<ButtonGroup align="start">
+						<Button
+							label={m.tool_gather_add_more_decks()}
+							icon={FaIconType.Plus}
+							onClick={() => (showImportModal = true)}
+						/>
+						<Button
+							label={m.tool_clear_all()}
+							icon={FaIconType.Delete}
+							onClick={handleClearDecks}
+						/>
+						<Button
+							label={m.tool_copy_sharing_url()}
+							onClick={() => navigator.clipboard.writeText(sharingUrl)}
+						/>
+					</ButtonGroup>
+				</BorderedContainer>
+			{/if}
+
+			<BorderedContainer>
+				<div class="flex flex-wrap justify-center">
+					{#each importedDecks as deck (deck.id)}
+						<div class="p-1">
+							<DeckBanner
+								{cardResolver}
+								{deck}
+								mode="decklist"
+								onClick={() => (deckModalDeck = deck)}
+							/>
+						</div>
+					{/each}
+				</div>
+			</BorderedContainer>
+
+			<div class="flex justify-center">
+				<Checkbox label={m.tool_exclude_side_decks()} bind:checked={excludeSideDecks} />
+			</div>
+
+			<Tabs
+				direction="horizontal"
+				activeTabIndex={displayMode === 'all' ? 0 : 1}
+				onTabChange={(index) => (displayMode = index === 0 ? 'all' : 'overlaps')}
+				tabs={[
+					{ label: m.tool_gather_all_cards({ count: totalCardCount }) },
+					{ label: m.tool_gather_overlaps_only({ count: overlappingCardCount }) }
+				]}
+			/>
+			{#if displayedCards.length === 0}
+				<TextParagraph>
+					{displayMode === 'overlaps' ? m.tool_gather_no_overlapping() : m.tool_gather_no_cards()}
+				</TextParagraph>
+			{:else}
+				{#key displayMode}
+					<FlexibleCardDisplay
+						cards={displayedCards}
+						defaultViewMode="list"
+						hideIconsView
+						defaultSettings={{
+							grouping: ['set'],
+							sortingOrder: ['position']
+						}}
+					/>
+				{/key}
+			{/if}
+		</div>
+	{/if}
+</MarginFull>
+
+<ImportDecksModal
+	{cardResolver}
+	confirmButtonText={m.tool_import_decks()}
+	initialDeckIds={existingDeckIds}
+	isOpen={showImportModal}
+	onClose={() => (showImportModal = false)}
+	onConfirm={handleImportDecks}
+	taboos={tabooLists}
+/>
+
+<Modal
+	isOpen={deckModalDeck != null}
+	maxWidth="full"
+	onClose={() => (deckModalDeck = null)}
+	title={m.tool_deck_details()}
+>
+	<DeckDisplay
+		{cardResolver}
+		deck={deckModalDeck!}
+		mode="decklist"
+		deckViewerUrl={`/deck/view?id=${deckModalDeck!.id}`}
+	/>
+</Modal>

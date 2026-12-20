@@ -1,0 +1,15 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"precon_title": "Precon In-Depth",
+	"precon_intro_before_strong": "Just opened your {core} box, picked your first investigator, and is looking for longer read than provided in the play guide to get the most out of it? This guide is a comprehensive reviews for each card's interaction with this investigator, and other teammates",
+	"precon_intro_strong": "all assuming using precon decks",
+	"precon_intro_after_strong": ".",
+	"precon_design_before_strong": "The design of preconstructed decks is that they give each one each of",
+	"precon_design_strong": "all possible",
+	"precon_design_after_strong": "class-colored Lv. 0 cards in the game that the investigator could access. It is great to learn the core set player card text together as a team as they come up. The higher the player count, the more possible fun combo and moments could be realized due to everyone having a bit of everything.",
+	"precon_advice_before_strong": "The common advice was \"precon sucks\" and a modification is needed even before your first play. But I've tried them as-is and the above's advantage can't be underestimated especially in 3~4 players. It's a lot of fun to cover each other's inconsistencies, too see clearly which one you are going to cut or add more in your upcoming first time deckbuilding, and you definitely learn a lot more multiplayer interactions in one short session.",
+	"precon_advice_strong": "Two players and above, I highly recommended just using the pre-con and see the magic works out.",
+	"precon_advice_after_strong": "In Core 2026 I suggest modifying the deck immediately only if you are playing solo.",
+	"precon_page_for": "Precon page for: {slug}",
+	"precon_description": "A closer look at the ready-made investigator decks of the {core}."
+}

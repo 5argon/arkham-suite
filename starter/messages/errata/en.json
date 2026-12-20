@@ -1,0 +1,26 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"errata_title": "Errata Patch Cards",
+	"errata_patch_intro": "Apply a \"patch\" to your copy of Campaign Expansion that was printed before a certain errata version by sliding these cards under. The original card is placed on the empty space.",
+	"errata_check_version": "Your copy may already have a certain errata version applied, you should check and selectively choose just versions newer than that.",
+	"errata_orientation": "The orientation of these cards depends on the type of the card they patch. The back shows the card to patch.",
+	"errata_new": "New!",
+	"errata_mpc_before_link": ": This project is available on",
+	"errata_mpc_between_links": "to generate your own copy of",
+	"errata_mpc_after_link": "project to order prints from them.",
+	"errata_by_version": "Cards by Version",
+	"errata_faq_version": "FAQ v{version}",
+	"errata_grimoire_version": "Grimoire v{version}",
+	"errata_card_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} card",
+				"countPlural=other": "{count} cards"
+			}
+		}
+	],
+	"errata_campaign_guide": "{name} Campaign Guide",
+	"errata_back": "{name}, back"
+}

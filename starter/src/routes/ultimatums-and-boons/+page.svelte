@@ -1,0 +1,309 @@
+<script lang="ts">
+	import { tick } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { Boon, Ultimatum, Refraction } from '@5argon/arkham-kohaku';
+	import * as u from '@5argon/arkham-string';
+	import {
+		BorderedContainer,
+		MarginFull,
+		MarginText,
+		PageLead,
+		Tabs,
+		TextParagraph,
+		MagnifiedModal,
+		UltimatumBoonItem,
+		Button,
+		ButtonGroup,
+		FaIconType
+	} from '@5argon/arkham-life-ui';
+	import OpenGraph from '$lib/components/OpenGraph.svelte';
+	import * as m from '$lib/paraglide/messages.js';
+	import { ultimatumBoonImagePath } from '$lib/ultimatum-boon';
+	import { browser } from '$app/env';
+	import { resolve } from '$app/paths';
+	import type { PageData } from './$types';
+	import type { RefractionCampaignLink } from './+page.server';
+	import { chapterLists, chapters, tabTypes, type Chapter, type TabType } from './chapter';
+
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
+
+	let activeChapter = $state<Chapter>(chapters[0]);
+	let activeTab = $state<TabType>('ultimatums');
+	let selectedIndex = $state(0);
+	let magnifiedOpen = $state(false);
+
+	// Items whose card image failed to load, shown as a placeholder instead
+	const missingImages = new SvelteSet<string>();
+
+	// Update state when data changes (e.g., navigation), then scroll into view
+	$effect(() => {
+		activeChapter = data.initialChapter;
+		activeTab = data.initialTab;
+		selectedIndex = data.initialIndex;
+		scrollToSelectedItem();
+	});
+
+	const currentList = $derived(() => chapterLists[activeChapter][activeTab]);
+
+	const selectedItem = $derived(currentList()[selectedIndex] ?? null);
+
+	const selectedImagePath = $derived(selectedItem ? ultimatumBoonImagePath(selectedItem) : null);
+
+	const selectedName = $derived(() => {
+		if (!selectedItem) return '';
+		switch (activeTab) {
+			case 'ultimatums':
+				return u.u.ultimatumName(selectedItem as Ultimatum);
+			case 'boons':
+				return u.u.boonName(selectedItem as Boon);
+			case 'refractions':
+				return u.u.refractionName(selectedItem as Refraction);
+		}
+	});
+
+	// A refraction links to its campaign's reference, on the setup card of its scenario if it has one
+	const selectedCampaignLink = $derived(
+		selectedItem ? (data.refractionLinks[selectedItem] ?? null) : null
+	);
+
+	function campaignHref(link: RefractionCampaignLink): string {
+		const path = resolve('/campaign/[campaignCode]', { campaignCode: link.campaign });
+		return link.scenarioPage === undefined ? path : `${path}?tab=setup&s=${link.scenarioPage}`;
+	}
+
+	function markImageMissing(item: string | null) {
+		if (item) missingImages.add(item);
+	}
+
+	function updateUrl(item: string) {
+		if (!browser) return;
+		const url = new URL(window.location.href);
+		url.searchParams.set('c', String(activeChapter));
+		url.searchParams.set('i', item);
+		window.history.replaceState({}, '', url);
+	}
+
+	// Handle chapter change, keeping the same item selected if the other chapter also lists it
+	function handleChapterChange(index: number) {
+		const previousItem = currentList()[selectedIndex];
+		activeChapter = chapters[index];
+		selectedIndex = Math.max(currentList().indexOf(previousItem), 0);
+		const newItem = currentList()[selectedIndex];
+		if (newItem) updateUrl(newItem);
+		scrollToSelectedItem();
+	}
+
+	function handleTabChange(index: number) {
+		activeTab = tabTypes[index];
+		selectedIndex = 0;
+		const newItem = currentList()[0];
+		if (newItem) updateUrl(newItem);
+	}
+
+	function handleItemClick(index: number) {
+		selectedIndex = index;
+		const item = currentList()[index];
+		if (item) updateUrl(item);
+		// There's no side panel below `lg`, so the picture opens in a modal.
+		if (browser && window.innerWidth < 1024) {
+			magnifiedOpen = true;
+		}
+	}
+
+	async function scrollToSelectedItem() {
+		if (!browser) return;
+		await tick();
+		const selectedButton = document.querySelector(
+			`[data-item-index="${selectedIndex}"]`
+		) as HTMLElement;
+		const container = document.querySelector('.list-scroll-container') as HTMLElement;
+		if (selectedButton && container) {
+			const buttonRect = selectedButton.getBoundingClientRect();
+			const containerRect = container.getBoundingClientRect();
+			const scrollTop =
+				container.scrollTop +
+				buttonRect.top -
+				containerRect.top -
+				container.clientHeight / 2 +
+				selectedButton.clientHeight / 2;
+			container.scrollTo({ top: scrollTop, behavior: 'smooth' });
+		}
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		const list = currentList();
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			const newIndex = Math.min(selectedIndex + 1, list.length - 1);
+			if (newIndex !== selectedIndex) {
+				selectedIndex = newIndex;
+				const item = currentList()[selectedIndex];
+				if (item) updateUrl(item);
+				scrollToSelectedItem();
+			}
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			const newIndex = Math.max(selectedIndex - 1, 0);
+			if (newIndex !== selectedIndex) {
+				selectedIndex = newIndex;
+				const item = currentList()[selectedIndex];
+				if (item) updateUrl(item);
+				scrollToSelectedItem();
+			}
+		}
+	}
+</script>
+
+<svelte:window onkeydown={handleKeydown} />
+
+{#snippet campaignLink()}
+	{#if selectedCampaignLink}
+		<Button
+			label={m.ultimatums_and_boons_campaign_reference()}
+			onClick={campaignHref(selectedCampaignLink)}
+		/>
+	{/if}
+{/snippet}
+
+{#snippet missingCard()}
+	<div
+		class="flex h-96 w-64 flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-gray-400 p-4 text-center text-gray-500"
+	>
+		<span class="font-semibold">{selectedName()}</span>
+		<span class="text-sm">{m.ultimatums_and_boons_card_image_not_available()}</span>
+	</div>
+{/snippet}
+
+<OpenGraph
+	description={m.resource_ultimatums_and_boons_description()}
+	image="image/resource/ultimatum.webp"
+	title={m.resource_ultimatums_and_boons_title()}
+	url="/ultimatums-and-boons"
+/>
+
+<MarginFull>
+	<PageLead
+		title={m.resource_ultimatums_and_boons_title()}
+		description={m.ultimatums_and_boons_description()}
+		image="/image/resource/ultimatum.webp"
+	/>
+</MarginFull>
+
+<MarginText>
+	<TextParagraph>
+		{m.ultimatums_and_boons_intro_before_faq_link()}
+		<a
+			href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc_faq_v25_february_2026-web-1.pdf"
+			target="_blank">{m.ultimatums_and_boons_intro_faq_link()}</a
+		>
+		{m.ultimatums_and_boons_intro_between_links()}
+		<a
+			href="https://www.fantasyflightgames.com/product/arkham-horror-the-card-game/"
+			target="_blank">The Arkham Grimoire</a
+		>
+		{m.ultimatums_and_boons_intro_after_links()}
+	</TextParagraph>
+
+	<TextParagraph>
+		{m.ultimatums_and_boons_graphics_before_link()}
+		{m.ultimatums_and_boons_graphics_link()}{m.ultimatums_and_boons_graphics_after_link()}
+	</TextParagraph>
+
+	<ButtonGroup align="start">
+		<Button
+			icon={FaIconType.ExternalLink}
+			label={m.common_google_drive_link()}
+			onClick="https://drive.google.com/drive/folders/12M8eFWklxruSpeojdZiCCbJfJ2oBmMYm?usp=share_link"
+		/>
+	</ButtonGroup>
+
+	<div class="my-4">
+		<Tabs
+			direction="horizontal"
+			activeTabIndex={chapters.indexOf(activeChapter)}
+			onTabChange={handleChapterChange}
+			tabs={chapters.map((chapter) => ({ label: m.ultimatums_and_boons_chapter({ chapter }) }))}
+		/>
+		<Tabs
+			direction="horizontal"
+			activeTabIndex={tabTypes.indexOf(activeTab)}
+			onTabChange={handleTabChange}
+			tabs={[{ label: 'Ultimatums' }, { label: 'Boons' }, { label: 'Refractions' }]}
+		/>
+	</div>
+
+	<MagnifiedModal isShowing={magnifiedOpen} onClose={() => (magnifiedOpen = false)}>
+		<div class="flex flex-col items-center gap-3">
+			{#if selectedItem && missingImages.has(selectedItem)}
+				{@render missingCard()}
+			{:else}
+				<img
+					src={selectedImagePath}
+					alt={selectedName()}
+					class="max-h-[80vh] max-w-[90vw] w-auto rounded-xl object-contain"
+					onerror={() => markImageMissing(selectedItem)}
+				/>
+			{/if}
+			{@render campaignLink()}
+		</div>
+	</MagnifiedModal>
+
+	<div class="flex flex-col gap-4 lg:flex-row lg:items-start">
+		<div class="w-full lg:w-1/2">
+			<BorderedContainer>
+				<div class="flex flex-col h-150 overflow-y-auto list-scroll-container">
+					{#each currentList() as item, index (item)}
+						{@const isSelected = index === selectedIndex}
+						<button
+							type="button"
+							data-item-index={index}
+							class="text-left p-3 transition-colors rounded
+								{isSelected
+								? 'bg-primary-500/20 dark:bg-primary-500/30'
+								: 'hover:bg-primary-500/10 dark:hover:bg-primary-500/20'}"
+							onclick={() => handleItemClick(index)}
+						>
+							<UltimatumBoonItem
+								item={item as Ultimatum | Boon | Refraction}
+								imageSrc={ultimatumBoonImagePath(item)}
+							/>
+						</button>
+					{/each}
+				</div>
+			</BorderedContainer>
+		</div>
+
+		<div class="hidden lg:block lg:w-1/2">
+			<BorderedContainer>
+				<div class="h-150 flex flex-col items-center justify-center gap-3">
+					{#if selectedItem && missingImages.has(selectedItem)}
+						{@render missingCard()}
+					{:else if selectedImagePath}
+						<img
+							src={selectedImagePath}
+							alt={selectedName()}
+							class="w-auto rounded-[20px] {selectedCampaignLink ? 'max-h-136' : 'max-h-150'}"
+							onerror={() => markImageMissing(selectedItem)}
+						/>
+					{:else}
+						<div class="flex items-center justify-center h-96 text-gray-500">
+							{m.ultimatums_and_boons_select_item()}
+						</div>
+					{/if}
+					{@render campaignLink()}
+				</div>
+			</BorderedContainer>
+		</div>
+	</div>
+</MarginText>
+
+<style>
+	button:focus-visible {
+		outline: 2px solid var(--color-primary-500);
+		outline-offset: 2px;
+	}
+</style>

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"player_view_all_cards": "View All Cards in This Environment",
+	"player_view_by_environment": "View by Environment",
+	"player_env_title": "Player Cards by Environment",
+	"player_env_description": "View every player card usable together in each environment. Evergreen Products stay in print and never rotate out, while each newer Current Environment changes with the rotating products released.",
+	"player_env_point_description": "Every player card usable in this environment, all pooled together.",
+	"player_env_since": "Since {date}",
+	"player_reward_description": "Every Reward card from every product, in the order they came out.",
+	"player_explore_description": "Explore player cards from {name}.",
+	"player_cycle_meta": "Cycle Meta",
+	"player_fitting_room": "Fitting Room",
+	"player_fitting_room_help": "Select investigators to see which cards from this expansion they can include in their deck. This might help you make a more informed purchase decision based on existing investigators in your collection.",
+	"player_from_this_expansion": "From This Expansion",
+	"player_search_all_investigators": "Search All Investigators",
+	"player_unusable_cards_display": "Unusable Cards Display",
+	"player_greyed_out": "Greyed Out",
+	"player_remove": "Remove"
+}

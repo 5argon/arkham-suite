@@ -1,0 +1,7 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"deck_viewer_page_title": "Deck Viewer | arkham-starter.com",
+	"deck_viewer_description": "View decks from arkhamdb.com or arkham.build with this site's UI. A shortcut to this tool is by viewing decks on those sites, then replace the site's name with 'arkham-starter.com' in the URL.",
+	"deck_import_deck": "Import Deck",
+	"deck_view_different_deck": "View Different Deck"
+}

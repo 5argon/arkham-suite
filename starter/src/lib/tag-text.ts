@@ -1,0 +1,108 @@
+import type { CardTextHtml } from '@5argon/arkham-life-ui';
+import { parseArkhamDbCardText, parseArkhamDbText } from '@5argon/arkham-life-ui/arkham-markup';
+import { markdownToTrustedHtml } from '@5argon/arkham-life-ui/markdown';
+import {
+	isCompoundTagType,
+	isTagType,
+	parseTopicText,
+	plainText,
+	tagTopics,
+	type Description,
+	type TopicId,
+	type TopicTexts
+} from '@5argon/arkham-tags';
+import { createCardResolver } from '$lib/card-data';
+import { cardByCode, hrefOf } from '$lib/tag-browser';
+import { printedText } from '$lib/tag-search';
+
+/**
+ * The words about the tags, `tags/text/en/<topic>.md`. Read as they are, so an edit shows up in the dev
+ * server without building the tags.
+ */
+const files = import.meta.glob<string>('../../../tags/text/en/*.md', {
+	query: '?raw',
+	import: 'default'
+});
+
+export interface TagTexts {
+	topics: TopicTexts;
+	/** What's said about a tag or compound, or about a family of tags (`cost-action-*`). */
+	of: (id: string) => Description | undefined;
+	/** The tags and compounds its text names, then those whose texts name it. */
+	lookAlikes: (id: string) => string[];
+	/** The tags and compounds with every word of the search in their name or short description, those
+	 *  with all of them in the name first. */
+	search: (query: string) => string[];
+}
+
+const isId = (id: string): boolean => isTagType(id) || isCompoundTagType(id);
+
+export async function loadTagTexts(): Promise<TagTexts> {
+	const read = Object.entries(files).map(async ([path, load]) => [
+		path.replace(/^.*\/|\.md$/g, ''),
+		parseTopicText(await load())
+	]);
+	const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
+	const texts = new Map(
+		(Object.keys(tagTopics) as TopicId[]).flatMap((id) => Object.entries(topics[id].tags))
+	);
+
+	const named = new Map<string, Set<string>>();
+	const naming = new Map<string, Set<string>>();
+	const add = (map: Map<string, Set<string>>, from: string, to: string) =>
+		map.set(from, (map.get(from) ?? new Set()).add(to));
+	for (const [id, { short, long }] of texts) {
+		for (const [, other] of `${short} ${long}`.matchAll(/`([a-z0-9-]+)`/g)) {
+			if (!isId(other) || other === id) continue;
+			add(named, id, other);
+			add(naming, other, id);
+		}
+	}
+
+	const searched = [...texts]
+		.filter(([id]) => isId(id))
+		.map(([id, { short }]) => ({ id, all: `${id} ${plainText(short).toLowerCase()}` }));
+	return {
+		topics,
+		of: (id) => texts.get(id),
+		lookAlikes: (id) => [...new Set([...(named.get(id) ?? []), ...(naming.get(id) ?? [])])],
+		search: (query) => {
+			const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+			const inAll = searched.filter(({ all }) => words.every((w) => all.includes(w)));
+			const inName = (id: string) => words.every((w) => id.includes(w));
+			return [
+				...inAll.filter(({ id }) => inName(id)),
+				...inAll.filter(({ id }) => !inName(id))
+			].map(({ id }) => id);
+		}
+	};
+}
+
+/** A text as HTML: its card links can be hovered inside a `CardLinkArea`, and a tag it names goes to that
+ *  tag's page. */
+export function tagTextHtml(markdown: string): string {
+	const linked = markdown.replace(/`([a-z0-9-]+)`/g, (code, id: string) =>
+		isId(id) ? `<a href="${hrefOf(id)}"><code>${id}</code></a>` : code
+	);
+	const icons = linked.replace(/\[\[[^\]]+\]\]|\[[a-z_]+\](?!\()/g, (markup) =>
+		parseArkhamDbText(markup)
+	);
+	return markdownToTrustedHtml(icons, createCardResolver());
+}
+
+/** A card's traits and text, shown when hovering its link. */
+export function tagCardText(code: string): CardTextHtml | undefined {
+	const text = printedText(code);
+	const traits = cardByCode(code)?.traits;
+	return text
+		? {
+				front: {
+					traits: traits
+						?.filter(Boolean)
+						.map((t) => `${t}.`)
+						.join(' '),
+					text: parseArkhamDbCardText(text)
+				}
+			}
+		: undefined;
+}
