@@ -32,8 +32,6 @@ Parley: parleys, and what works with parleying ([Alessandra Zorzi](/card/10009))
 
 Which kinds of ability the card has: action, fast, reaction or forced.
 
-Which kinds of ability the text box has. Never written by hand: `deriveTags` reads them off the text (`src/derived.ts`), since the icon or the bold word always tells.
-
 ### ability-action
 
 Has an ability that costs an action (e.g. [Old Book of Lore](/card/01031)).
@@ -62,7 +60,7 @@ A Forced ability.
 
 Taking, gaining, or losing actions: extra actions, immediate actions, and cards whose ability performs a fight, evade, investigate, move, parley, or engage.
 
-An ability that performs the action, bold on the card ("<b>Fight.</b>"). Read off the text when the JSON is compiled (`src/derived.ts`); write one only for an ability that performs the action without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you TAKE the action is `action-take-immediate`.
+An ability that performs the action, bold on the card ("<b>Fight.</b>"), or without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you TAKE the action is `action-take-immediate`.
 
 ### action-activate-ignoring-cost
 
@@ -143,8 +141,6 @@ Works with PARLEYS without being one: a bonus while parleying ([Fine Clothes](/c
 ## keyword
 
 The card's keywords, such as fast, permanent, exceptional, myriad or dreaming.
-
-The card's keywords. Never written by hand: `deriveTags` reads them off the text (`src/derived.ts`).
 
 ### keyword-fast
 
