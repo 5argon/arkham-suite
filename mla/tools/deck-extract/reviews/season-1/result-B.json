@@ -1,0 +1,34 @@
+[
+  {
+    "video": "09-I1lhkN5ayX4",
+    "investigator": "03005",
+    "slots": {"03020": 2, "12019": 2, "01076": 1, "10121": 2, "12017": 2, "08081": 1, "08072": 1, "12078": 1, "60523": 1, "60161": 2, "03016": 1, "12089": 1, "60576": 2, "04104": 1, "12024": 2, "06111": 2, "04201": 2, "60582": 1, "07196": 2, "12025": 2},
+    "changes": [
+      "Added 1x Schoffner's Catalogue (level 0, 08072): second row of the Asset 11 group, under .32 Colt, seen at t=429 and t=561-566 (frames 00013, 00145, 00150). Its badge sits below the panel edge, but it has no stacked copies above it (same as the 1x Stray Cat and Plucky), and 1 copy makes the group 11"
+    ],
+    "check": "William Yorick: size 30 (want 30) xp 19/19 by type {'asset': 11, 'event': 11, 'skill': 9} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "22-0rOdWm21Zpg",
+    "investigator": "12010",
+    "slots": {"60478": 1, "60455": 2, "08111": 1, "60426": 2, "12058": 2, "60310": 1, "12044": 2, "02154": 2, "11074": 2, "12011": 1, "06026": 3, "12089": 2, "06117": 1, "06201": 2, "03033": 2, "03270": 2, "01089": 2, "12094": 2},
+    "changes": [
+      "Added 2x Ward of Protection (level 2, 03270): second row of Event 13, seen at t=290 and t=299 (frames 00224, 00233). Badge reads 2 x with a stacked copy. It is the level 2 printing: two lit level dots on the cost circle, the 2017 frame and the text 'Play when an investigator at any location draws...' (the level 0 12065 says 'when you draw')",
+      "Added 2x Guts (level 0, 01089) and 2x Unexpected Courage (level 0, 12094): the Skill 4 group the pipeline missed, seen at t=299 (frame 00233), both badges 2 x",
+      "Left out The Necronomicon (12012): it is Dexter's signature weakness. The check line was run with it included so the Asset total matches the header 16"
+    ],
+    "check": "Dexter Drake: size 30 (want 30) xp 29/29 by type {'asset': 16, 'event': 13, 'skill': 4} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "24-hGwogjb8-4Y",
+    "investigator": "10009",
+    "slots": {"10062": 1, "10082": 1, "02272": 2, "06239": 1, "12044": 1, "60374": 1, "05028": 1, "11053": 2, "04028": 1, "11054": 2, "10010": 3, "06026": 3, "12089": 2, "09060": 2, "09081": 3, "60466": 2, "60369": 1, "09101": 1, "60370": 2, "08052": 1},
+    "changes": [
+      "Power Word (level 0, 09081) 2x -> 3x: the badge reads 3 x with three stacked tops at t=245, 261, 264 and 281 (frames 00069, 00085, 00088, 00105). Its upgrade sheet beside it has Thrice Spoken checked, which allows 3 copies, so the checker's OVER DECK LIMIT note is expected. The checker counts only printed levels, not customization XP"
+    ],
+    "check": "OVER DECK LIMIT: Power Word x3 / Alessandra Zorzi: size 30 (want 30) xp 10/29 by type {'asset': 8, 'event': 20, 'skill': 5} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "@5argon/arkham-mla",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Major League Arkham (fan competition by PlayingBoardGames) seasons: rules, scoring metrics, card pool, teams, results and decks.",
+  "scripts": {
+    "generate": "node tools/generate.mjs",
+    "build": "node tools/generate.mjs && tsc -b",
+    "test": "vitest run",
+    "fetch-pool": "node tools/fetch-pool.mjs",
+    "prepare": "npm run build"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@5argon/arkham-kohaku": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

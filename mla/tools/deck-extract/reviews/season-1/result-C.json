@@ -1,0 +1,34 @@
+[
+  {
+    "video": "25-_Sso7bTSkEU",
+    "investigator": "04001",
+    "slots": {"11027":1,"12095":2,"60177":1,"05313":1,"04265":2,"12019":2,"08083":2,"04006":1,"11060":1,"60157":2,"08096":2,"52006":1,"06155":2,"11053":1,"06026":3,"01693":1,"06111":2,"01089":1,"11029":2,"60370":1,"12025":2},
+    "changes": ["Changed 1x Emergency Cache from level 3 (03239) to level 2 (01693): the card at t=464 reads 'Gain 3 resources and draw 1 card.', (c) 2016 FFG, collector number 194 (the Blood on the Altar level 2 printing); level 3 is from The Pallid Mask"],
+    "check": "Leo Anderson: size 30 (want 30) xp 29/29 by type {'asset': 20, 'event': 5, 'skill': 8, 'enemy': 1, 'treachery': 1} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "26-BEVKNnBrYl0",
+    "investigator": "60301",
+    "slots": {"10077":2,"01055":2,"12017":1,"06162":1,"06239":2,"12044":2,"60363":2,"12054":2,"06167":1,"09067":1,"11054":1,"09074":2,"06026":3,"01693":1,"05111":1,"60302":1,"06240":2,"60369":2,"01092":2,"60370":2,"08052":2,"12094":2},
+    "changes": ["Removed 2x Guts (level 0): Winifred's Skill 14 page at t=443 shows Anything You Can Do Better, Arrogance, Daredevil, Easy Street, Manual Dexterity, Out the Door, Savant, Unexpected Courage only; the Guts at t=641 is in Dexter Drake's Skill 4 section (after his Ward of Protection)"],
+    "check": "Winifred Habbamock: size 35 (want 35) xp 29/29 by type {'asset': 15, 'event': 9, 'skill': 14, 'treachery': 1} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "26-BEVKNnBrYl0",
+    "investigator": "12010",
+    "slots": {"60470":1,"60408":1,"12058":1,"05279":2,"11073":1,"11067":2,"02269":1,"04158":2,"12096":1,"02154":1,"11074":2,"12011":1,"06026":3,"12089":2,"06117":2,"06201":2,"03033":2,"12065":1,"01089":2,"01092":2},
+    "changes": ["Added 2x Guts (level 0) and 2x Manual Dexterity (level 0), seen at t=641 under Dexter's 'Skill 4' header right after his Ward of Protection (the pipeline had given this section to Winifred); his weakness Obsessive follows at t=643"],
+    "check": "Dexter Drake: size 30 (want 30) xp 29/29 by type {'asset': 16, 'event': 13, 'skill': 4, 'treachery': 1} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "28-t9tavi7I0mc",
+    "investigator": "01002",
+    "slots": {"06324":2,"07303":1,"01094":1,"01008":1,"09044":2,"09051":2,"06116":1,"60225":2,"05110":2,"60224":2,"03265":1,"06197":2,"02022":2,"12039":2,"04157":2,"60268":2,"03231":2,"01089":2,"60269":2,"01090":2,"08037":2},
+    "changes": ["No slot change. The 12th event at t=367 (x=1348, the low-score 'Backstab' read) is 1x Quantum Paradox (09125), a basic weakness, so it stays out of slots"],
+    "check": "Daisy Walker: size 35 (want 35) xp 29/29 by type {'asset': 11, 'event': 12, 'skill': 16} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "video": "05-dpG3peRoqkw",
+    "investigator": "03004",
+    "slots": {"60455": 2, "11067": 2, "05313": 1, "60409": 2, "05316": 1, "02154": 2, "03014": 1, "60465": 2, "06029": 2, "12064": 2, "06117": 2, "06201": 2, "03033": 2, "12065": 2, "60467": 2, "09090": 2, "01089": 2},
+    "changes": ["Removed 2x Blood Curse (level 3) [60477]: the deck has only one Blood Curse, 2x level 0 [60467]. The card has 4 wild icons (level 3 has 5) and no level pips, seen at t=384 (also the only Blood Curse at t=349)"],
+    "check": "Akachi Onyele: size 30 (want 30) xp 8/9 by type {'asset': 11, 'event': 14, 'skill': 6} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "06-2oznC6ewyHY",
+    "investigator": "03005",
+    "slots": {"05313": 1, "12019": 2, "08072": 2, "08094": 1, "06155": 2, "04276": 1, "05036": 2, "11090": 3, "03016": 1, "12089": 2, "06111": 2, "01089": 2, "01092": 2, "01091": 2, "04201": 2, "07196": 2, "12025": 2},
+    "changes": ["Added 2x Vicious Blow (level 0) [12025], the lone card on the second Skill row, its badge cut off at the bottom but one stacked copy above it, seen at t=464"],
+    "check": "William Yorick: size 30 (want 30) xp 9/9 by type {'asset': 11, 'event': 6, 'skill': 14} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "06-2oznC6ewyHY",
+    "investigator": "01002",
+    "slots": {"01008": 1, "09044": 2, "05316": 1, "06116": 2, "60223": 2, "05110": 2, "01693": 2, "03265": 2, "09048": 2, "06029": 3, "02022": 2, "12039": 1, "03231": 2, "60269": 2, "01090": 2, "11042": 3},
+    "changes": ["Changed 2x Emergency Cache from level 3 [03239] to level 2 [01693]: the card reads 'Gain 3 resources and draw 1 card.' (level 3 gains 4), seen at t=551"],
+    "check": "Daisy Walker: size 30 (want 30) xp 9/9 by type {'asset': 9, 'event': 13, 'skill': 10, 'treachery': 1} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  },
+  {
+    "video": "07-dsda11PMWKY",
+    "investigator": "03005",
+    "slots": {"03114": 2, "01086": 2, "01072": 1, "60171": 2, "08072": 2, "06155": 2, "05036": 2, "12078": 1, "03016": 1, "60562": 2, "01084": 2, "02184": 1, "08020": 1, "06166": 1, "01089": 2, "10116": 2, "01091": 2, "12094": 1, "12025": 2},
+    "changes": ["Added 2x Track Shoes (level 0) [05036], the lone card on the second Asset row (read by the pipeline in frames it left unassigned), seen at t=126 with its 2x badge at t=237"],
+    "check": "William Yorick: size 30 (want 30) xp 9/9 by type {'asset': 13, 'enemy': 1, 'event': 8, 'skill': 10} (types count weaknesses and signatures, like the arkham.build headers)",
+    "unresolved": null
+  }
+]

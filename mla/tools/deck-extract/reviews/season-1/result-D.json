@@ -1,0 +1,100 @@
+[
+ {
+  "video": "31-f6ezaAJTiLs",
+  "investigator": "02004",
+  "slots": {
+   "12095": 1,
+   "12058": 1,
+   "60411": 2,
+   "01071": 2,
+   "02012": 1,
+   "11069": 2,
+   "02154": 2,
+   "11074": 1,
+   "06285": 1,
+   "05321": 1,
+   "60161": 2,
+   "01024": 1,
+   "12089": 2,
+   "12052": 2,
+   "60466": 1,
+   "03033": 2,
+   "12065": 1,
+   "11072": 2,
+   "01089": 2,
+   "60419": 2,
+   "60471": 1
+  },
+  "changes": [
+   "Removed 1x Wither (level 0) [05157]: the deck has one Wither, and it is level 4 (two combat icons; level 0 has one). The pipeline matched the same card as level 0 in some frames and level 4 in others. Seen at t=128, 171 and 243",
+   "Added 1x Eldritch Whispers (level 1) [60471], the first card of the Skill row. The pipeline missed it because the mouse pointer was on it. Seen at t=229"
+  ],
+  "check": "Jim Culver: size 30 (want 30) xp 29/29 by type {'asset': 14, 'event': 13, 'skill': 5, 'treachery': 2} (with weaknesses Final Rhapsody 02013 and Self-Centered 06035 included for the check)",
+  "unresolved": null
+ },
+ {
+  "video": "32-Pse5ZE83SKc",
+  "investigator": "02004",
+  "slots": {
+   "12095": 1,
+   "12058": 1,
+   "60411": 2,
+   "01071": 2,
+   "02012": 1,
+   "11069": 2,
+   "02154": 2,
+   "11074": 1,
+   "06285": 1,
+   "05321": 1,
+   "60161": 2,
+   "01024": 1,
+   "12089": 2,
+   "12052": 2,
+   "60466": 1,
+   "03033": 2,
+   "12065": 1,
+   "11072": 2,
+   "01089": 2,
+   "60419": 2,
+   "60471": 1
+  },
+  "changes": [
+   "Removed 2x Shrivelling (level 5) [02306]: the deck has one Shrivelling stack of 2, and it is level 3 (one willpower and one combat icon, text '+2 willpower and deal +1 damage'). Level 5 has three icons and +3. Seen at t=66, 96, 193, 205, 284 and 287",
+   "Removed 1x Wither (level 0) [05157]: the deck has one Wither, and it is level 4 (two combat icons). Seen at t=66 and 287",
+   "Added 1x Eldritch Whispers (level 1) [60471], 2x Guts [01089] and 2x Prescient [60419]. NOT SEEN in this video: these are copied from the day 1 skills (video 31, t=229)"
+  ],
+  "check": "Jim Culver: size 30 (want 30) xp 29/29 by type {'asset': 14, 'event': 13, 'skill': 5}",
+  "unresolved": "Skills and treachery never shown in this video. Copied from finals-1, where this deck's assets and events match card for card."
+ },
+ {
+  "video": "32-Pse5ZE83SKc",
+  "investigator": "12010",
+  "slots": {
+   "60455": 2,
+   "60426": 2,
+   "12058": 1,
+   "60411": 2,
+   "11067": 1,
+   "01071": 2,
+   "11074": 2,
+   "12012": 1,
+   "12011": 1,
+   "08055": 2,
+   "06026": 3,
+   "12089": 1,
+   "12052": 2,
+   "06201": 1,
+   "60466": 1,
+   "09095": 2,
+   "12065": 1,
+   "11072": 1,
+   "01089": 2,
+   "60370": 2
+  },
+  "changes": [
+   "Added 2x Guts (level 0) [01089] and 2x Out the Door (level 0) [60370]. They are the whole Skill 4 section, seen only at t=260 (raw0/00204.png), which the pipeline did not keep. Treachery 1 below it is Obsessive (weakness, left out)"
+  ],
+  "check": "Dexter Drake: size 30 (want 30) xp 29/29 by type {'asset': 13, 'event': 15, 'skill': 4, 'treachery': 1} (with weakness Obsessive 60204 included for the check)",
+  "unresolved": null
+ }
+]
