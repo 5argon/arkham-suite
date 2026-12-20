@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const costDiscount = defineDetails({
+const costDiscount = defineParameters({
   /** The amount of discount. Use "dynamic" for a variable (X) amount. */
   value: "amount",
 });

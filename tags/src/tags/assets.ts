@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const playAreaPlay = defineDetails({
+const playAreaPlay = defineParameters({
   /** A trait the played card has ("an [[Item]] asset"). */
   "trait?": "text",
   /** A class the played card is ("[seeker] assets", Unearth the Ancients). */
@@ -26,18 +26,18 @@ const playAreaPlay = defineDetails({
   "later?": "yes",
 });
 
-const slotAdditional = defineDetails({
+const slotAdditional = defineParameters({
   /** Only for cards of this trait (Daisy's Tote Bag, "only for Tome assets"). */
   "restrictedToTrait?": "text",
 });
 
-const usesStarting = defineDetails({
+const usesStarting = defineParameters({
   value: "amount",
   /** True when the printed amount is per investigator ("Uses (1 [per_investigator] locks)"). */
   "perInvestigator?": "boolean",
 });
 
-const usesSupport = defineDetails({
+const usesSupport = defineParameters({
   /**
    * How this card fuels OTHER assets' uses: "place" new tokens on them (Extra Ammunition), "move" tokens
    * onto them from elsewhere (Eldritch Sophist), or "pool" — the tokens stay on THIS card and may be spent

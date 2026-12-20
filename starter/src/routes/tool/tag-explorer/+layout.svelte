@@ -12,6 +12,7 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 	import { explorerTabs, tabHref, tabOf, withParams } from '$lib/tag-explorer';
 	import { tagCardText } from '$lib/tag-text';
 	import TagHoverArea from './TagHoverArea.svelte';
+	import TagSystemButton from './TagSystemButton.svelte';
 
 	import type { LayoutProps } from './$types';
 
@@ -70,11 +71,14 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 		onTabChange={openTab}
 		tabs={explorerTabs.map((tab) => ({ label: labels[tab] }))}
 	/>
-	<div class="mt-3 mb-4">
-		{#if place}<Breadcrumb
-				current={{ name: page.data.backName!, kind: place.kind }}
-				trail={place.trail}
-			/>{/if}
+	<div class="mt-3 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+		<div class="min-w-0">
+			{#if place}<Breadcrumb
+					current={{ name: page.data.backName!, kind: place.kind }}
+					trail={place.trail}
+				/>{/if}
+		</div>
+		<TagSystemButton />
 	</div>
 </MarginFull>
 

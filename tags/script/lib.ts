@@ -6,11 +6,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   isTagType,
+  parseParameterTexts,
   parseTopicText,
   placeOfTag,
   tagTopics,
   type Description,
-  type DetailSpec,
+  type ParameterSpec,
+  type ParameterTexts,
   type Tag,
   type TaggedCard,
   type TopicId,
@@ -23,11 +25,11 @@ import { cardDataDir, referenceDir, root } from "./paths.ts";
 export { referenceDir, root, srcDir } from "./paths.ts";
 export const topicIds = Object.keys(tagTopics) as TopicId[];
 
-/** A tag as plain data, its details readable by name. */
+/** A tag as plain data, its parameters readable by name. */
 export interface CorpusTag {
   type: string;
   upgrade?: string;
-  [detail: string]: unknown;
+  [parameter: string]: unknown;
 }
 
 export interface CorpusCard extends Omit<TaggedCard, "tags"> {
@@ -104,28 +106,28 @@ const WORDS: Record<string, (v: unknown) => boolean> = {
   texts: (v) => Array.isArray(v) && v.every((x) => typeof x === "string"),
 };
 
-/** A detail's definition as one line: `"card" | "either"`, or its kind. */
-export const detailKind = (spec: DetailSpec): string => (typeof spec === "string" ? spec : spec.map((w) => JSON.stringify(w)).join(" | "));
-/** A tag's details as one line, "" when it takes none. */
-export const detailsLine = (id: string): string =>
-  isTagType(id) ? Object.entries(placeOfTag(id).details).map(([k, spec]) => `${k}: ${detailKind(spec)}`).join("; ") : "";
+/** A parameter's definition as one line: `"card" | "either"`, or its kind. */
+export const parameterKind = (spec: ParameterSpec): string => (typeof spec === "string" ? spec : spec.map((w) => JSON.stringify(w)).join(" | "));
+/** A tag's parameters as one line, "" when it takes none. */
+export const parametersLine = (id: string): string =>
+  isTagType(id) ? Object.entries(placeOfTag(id).parameters).map(([k, spec]) => `${k}: ${parameterKind(spec)}`).join("; ") : "";
 
 /**
- * What is wrong with a tag given as plain data: a name that doesn't exist, a detail it doesn't take or
+ * What is wrong with a tag given as plain data: a name that doesn't exist, a parameter it doesn't take or
  * lacks, a value of the wrong kind. The type check says the same of a pack file, this says it before
  * anything is written. Throws.
  */
 export function assertTag(tag: CorpusTag): asserts tag is Tag & CorpusTag {
   const { type, upgrade: _, ...given } = tag;
   if (!isTagType(type)) throw new Error(`there is no tag "${type}"`);
-  const { details } = placeOfTag(type);
+  const { parameters } = placeOfTag(type);
   for (const [name, value] of Object.entries(given)) {
-    const spec = details[name] ?? details[`${name}?`];
-    if (!spec) throw new Error(`${type} has no detail "${name}" (it takes: ${detailsLine(type) || "none"})`);
+    const spec = parameters[name] ?? parameters[`${name}?`];
+    if (!spec) throw new Error(`${type} has no parameter "${name}" (it takes: ${parametersLine(type) || "none"})`);
     const right = typeof spec === "string" ? (WORDS[spec]?.(value) ?? true) : spec.includes(value as string);
-    if (!right) throw new Error(`${type}: ${name} can't be ${JSON.stringify(value)} (${detailKind(spec)})`);
+    if (!right) throw new Error(`${type}: ${name} can't be ${JSON.stringify(value)} (${parameterKind(spec)})`);
   }
-  for (const name of Object.keys(details)) if (!name.endsWith("?") && !(name in given)) throw new Error(`${type} needs "${name}"`);
+  for (const name of Object.keys(parameters)) if (!name.endsWith("?") && !(name in given)) throw new Error(`${type} needs "${name}"`);
 }
 
 /** Structural equality of two tag objects / argument values. */
@@ -139,6 +141,9 @@ export function sameTag(a: unknown, b: unknown): boolean {
 const NO_WORDS: Description = { short: "", long: "" };
 
 /** The words of `text/en`: by topic, and those of one group, or of one tag or compound. */
+export const loadParameterTexts = async (): Promise<ParameterTexts> =>
+  parseParameterTexts(await readFile(join(root, "text", "en", "parameters.md"), "utf8"));
+
 export async function loadTexts(): Promise<{ topics: TopicTexts; group: (id: string) => Description; tag: (id: string) => Description }> {
   const read = topicIds.map(async (id) => [id, parseTopicText(await readFile(join(root, "text", "en", `${id}.md`), "utf8"))] as const);
   const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;

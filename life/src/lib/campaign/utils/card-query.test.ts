@@ -11,7 +11,7 @@ import { card as cardUtils, CardType, Slot, type Card } from '@5argon/arkham-koh
 import { cardByCode } from '$lib/card-data';
 import { canonPlayerCards } from '$lib/campaign/decks/card-identity';
 import cardTags from '$lib/data/card-tags.json';
-import cardTagDetails from '$lib/data/card-tag-details.json';
+import cardTagParameters from '$lib/data/card-tag-parameters.json';
 import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
 import { WIDGET_CATALOGUE } from '$lib/campaign/profile/profile-widgets';
 import { buildSubjectPayload } from '$lib/database/profile-local';
@@ -34,16 +34,16 @@ import { databaseWithPlayer } from '$lib/database/test-database';
 const { hasTrait, levelBetween, typeWithTrait } = filters;
 
 const TAG_IDS = (cardTags as { cards: Record<string, string[]> }).cards;
-const DETAILS = cardTagDetails as unknown as Record<string, BuildQlTag[]>;
+const PARAMETERS = cardTagParameters as unknown as Record<string, BuildQlTag[]>;
 
-/** The fields as life reads them: a card's tags with their details, and the ids that have none. */
+/** The fields as life reads them: a card's tags with their parameters, and the ids that have none. */
 const fields = cardFields({
 	// A card has the tags of the cards bonded to it too.
 	tags: (c) =>
 		[c.code, ...(c.bondedCardsCardCodes ?? [])].flatMap((code) => {
-			const detailed = DETAILS[code] ?? [];
-			const bare = (TAG_IDS[code] ?? []).filter((id) => !detailed.some((t) => t.type === id));
-			return [...detailed, ...bare.map((type) => ({ type }))];
+			const own = PARAMETERS[code] ?? [];
+			const bare = (TAG_IDS[code] ?? []).filter((id) => !own.some((t) => t.type === id));
+			return [...own, ...bare.map((type) => ({ type }))];
 		}),
 	access: (c, code) => {
 		const investigator = cardByCode(code);

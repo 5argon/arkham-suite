@@ -100,7 +100,7 @@ const tabooChanges = new Map(
 
 // ---------- forms ----------
 
-type Tagged = { type: string; [detail: string]: unknown };
+type Tagged = { type: string; [parameter: string]: unknown };
 /** A form of a card, with its tags, the boxes checked for it, and the cards bonded to it. */
 interface Form {
   card: Card;
@@ -109,21 +109,21 @@ interface Form {
   bonded: { card: Card; tags: Tagged[] }[];
 }
 
-/** Compounds have no details, so an id the details lack is one. */
-const withIds = (ids: Iterable<string>, details: readonly Tagged[]): Tagged[] => {
-  const known = new Set(details.map((t) => t.type));
-  return [...details, ...[...ids].filter((id) => !known.has(id)).map((type) => ({ type }))];
+/** Compounds have no parameters, so an id the parameters lack is one. */
+const withIds = (ids: Iterable<string>, parameters: readonly Tagged[]): Tagged[] => {
+  const known = new Set(parameters.map((t) => t.type));
+  return [...parameters, ...[...ids].filter((id) => !known.has(id)).map((type) => ({ type }))];
 };
 const everyTag = (entry: Entry | undefined): Tagged[] =>
-  entry ? withIds(entry.tags, entry.details as unknown as Tagged[]) : [];
+  entry ? withIds(entry.tags, entry.parameters as unknown as Tagged[]) : [];
 
 /** The tags of a customizable card as printed, or with one upgrade. */
 function tagsWith(entry: Entry, option?: number): Tagged[] {
   const upgrade = entry.upgrades.find((u) => u.option === option);
   const others = new Set(entry.upgrades.flatMap((u) => u.tags));
   for (const id of upgrade?.tags ?? []) others.delete(id);
-  const details = (entry.details as unknown as Tagged[]).filter((t) => t.upgrade === undefined || t.upgrade === upgrade?.name);
-  return withIds(entry.tags.filter((id) => !others.has(id)), details.filter((t) => !others.has(t.type)));
+  const parameters = (entry.parameters as unknown as Tagged[]).filter((t) => t.upgrade === undefined || t.upgrade === upgrade?.name);
+  return withIds(entry.tags.filter((id) => !others.has(id)), parameters.filter((t) => !others.has(t.type)));
 }
 
 type Option = NonNullable<Card["customizationOptions"]>[number];
@@ -160,7 +160,7 @@ function formsOf(card: Card): { printed: Form[]; taboo: Form | null } {
     ...(typeof change?.deck_limit === "number" ? { deckLimit: change.deck_limit } : {}),
   };
   const tags = entry?.taboo
-    ? withIds(entry.taboo.tags, entry.taboo.details as unknown as Tagged[])
+    ? withIds(entry.taboo.tags, entry.taboo.parameters as unknown as Tagged[])
     : everyTag(entry).filter((t) => t.upgrade === undefined);
   return { printed, taboo: { card: tabooed, boxes: 0, tags, bonded } };
 }

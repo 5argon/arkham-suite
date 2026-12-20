@@ -8,7 +8,7 @@ A centered row of product graphic buttons, wrapping as needed.
 	import type { Snippet } from 'svelte';
 
 	interface Prop {
-		products: Product[];
+		products: readonly Product[];
 		/**
 		 * A function runs on click, a string is a link.
 		 */

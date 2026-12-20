@@ -1,6 +1,6 @@
 /**
  * What a change to the tags moves, to judge before it is released: every card that joined or left a tag,
- * a compound or a widget of arkham.life, or whose tag has other details. It compares the pack files
+ * a compound or a widget of arkham.life, or whose tag has other parameters. It compares the pack files
  * with the last release (`json/release`) and the widgets' kept lists (`reference/widgets.json`).
  *
  *   node ./script/changes.ts            write changes.md, keeping what is ticked in it
@@ -33,15 +33,15 @@ const accept = process.argv.includes("--accept");
 
 // ---------- before and after ----------
 
-type Details = { type: string; [detail: string]: unknown }[];
+type TagParameters = { type: string; [parameter: string]: unknown }[];
 interface Box {
   tags: string[];
-  details: Details;
+  parameters: TagParameters;
 }
 const released = async <T>(file: string): Promise<T> => JSON.parse(await readFile(join(root, "json", "release", file), "utf8")) as T;
 const ids = await released<{ cards: Record<string, string[]>; taboo: Record<string, { tags: string[] }> }>("card-tags.json");
-const details = await released<Record<string, Details>>("card-tag-details.json");
-const tabooDetails = await released<Record<string, Details>>("card-tag-taboo-details.json");
+const parameters = await released<Record<string, TagParameters>>("card-tag-parameters.json");
+const tabooParameters = await released<Record<string, TagParameters>>("card-tag-taboo-parameters.json");
 
 const isDefined = (id: string): boolean => isTagType(id) || isCompoundTagType(id);
 const cardsById = (lists: Iterable<[string, string[]]>): Map<string, Set<string>> => {
@@ -64,14 +64,14 @@ const nameNow = (id: string): string => renamed.get(id) ?? id;
 const before = (code: string, taboo: boolean): Box | undefined => {
   const box =
     taboo && ids.taboo[code]
-      ? { tags: ids.taboo[code].tags, details: tabooDetails[code] ?? [] }
-      : ids.cards[code] && { tags: ids.cards[code], details: details[code] ?? [] };
-  return box && { tags: box.tags.map(nameNow), details: box.details.map((t) => ({ ...t, type: nameNow(t.type) })) };
+      ? { tags: ids.taboo[code].tags, parameters: tabooParameters[code] ?? [] }
+      : ids.cards[code] && { tags: ids.cards[code], parameters: parameters[code] ?? [] };
+  return box && { tags: box.tags.map(nameNow), parameters: box.parameters.map((t) => ({ ...t, type: nameNow(t.type) })) };
 };
 const after = (code: string, taboo: boolean): Box | undefined => {
   const entry = entries.get(code);
   const box = (taboo && entry?.taboo) || entry;
-  return box && { tags: box.tags, details: box.details as unknown as Details };
+  return box && { tags: box.tags, parameters: box.parameters as unknown as TagParameters };
 };
 
 // ---------- moves ----------
@@ -91,11 +91,11 @@ const describe = (id: string): string => plainText(words.tag(id).short);
 /** The tags of a card that put it in a compound. */
 const through = (id: string, box: Box | undefined): string => {
   const members = compoundTags.find((c) => c.type === id)?.tags ?? [];
-  const tags = (box?.details ?? []).filter((t) => members.some((m) => memberMatches(m, t as unknown as Tag))).map((t) => t.type);
+  const tags = (box?.parameters ?? []).filter((t) => members.some((m) => memberMatches(m, t as unknown as Tag))).map((t) => t.type);
   return tags.length ? ` Through ${[...new Set(tags)].map((t) => `\`${t}\``).join(", ")}.` : "";
 };
-const detailsOf = (box: Box, id: string): string =>
-  box.details
+const parametersOf = (box: Box, id: string): string =>
+  box.parameters
     .filter((t) => t.type === id)
     .map(({ type: _, ...rest }) => JSON.stringify(rest))
     .sort()
@@ -113,8 +113,8 @@ function boxMoves(was: Box | undefined, is: Box | undefined, isNew: boolean): Mo
     ...[...now].filter((id) => !old.has(id)).map((id) => move(id, "joined", is)),
     ...[...old].filter((id) => !now.has(id)).map((id) => move(id, "left", was)),
     ...[...now]
-      .filter((id) => old.has(id) && detailsOf(was!, id) !== detailsOf(is!, id))
-      .map((id) => ({ key: `other details for the tag **${id}**: ${detailsOf(was!, id)} → ${detailsOf(is!, id)}`, about: describe(id) })),
+      .filter((id) => old.has(id) && parametersOf(was!, id) !== parametersOf(is!, id))
+      .map((id) => ({ key: `other parameters for the tag **${id}**: ${parametersOf(was!, id)} → ${parametersOf(is!, id)}`, about: describe(id) })),
   ];
 }
 
@@ -315,7 +315,7 @@ const removed = gone.map(([id, codes]) => (renamed.has(id) ? renamedLine : remov
 const perList = new Map<string, { joined: Set<string>; left: Set<string>; other: Set<string> }>();
 for (const g of groups)
   for (const m of g.moves) {
-    const [, way = "joined", what = "new cards without tags"] = /^(joined|left|other details for) the (.*?)(?:: \{.*)?$/s.exec(m.key) ?? [];
+    const [, way = "joined", what = "new cards without tags"] = /^(joined|left|other parameters for) the (.*?)(?:: \{.*)?$/s.exec(m.key) ?? [];
     const list = perList.get(what) ?? perList.set(what, { joined: new Set(), left: new Set(), other: new Set() }).get(what)!;
     g.cards.forEach((c) => list[way === "joined" || way === "left" ? way : "other"].add(withLevel(c[0])));
   }

@@ -56,7 +56,7 @@ Leaves play: a card leaving play in any way. A defeated card leaves play too, so
 
 Moving cards into or out of play: putting them into play directly, playing them from other zones, or returning them to hand or deck.
 
-What a play may be, in the card's words: each detail narrows it, none leaves any card. Give one tag per trait named ("a [[Spell]] or [[Ritual]] asset" is two).
+What a play may be, in the card's words: each parameter narrows it, none leaves any card. Give one tag per trait named ("a [[Spell]] or [[Ritual]] asset" is two).
 
 ### play-area-to-hand
 

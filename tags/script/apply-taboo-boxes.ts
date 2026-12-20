@@ -6,7 +6,7 @@
  *   node ./script/apply-taboo-boxes.ts <boxes.json> [--check]
  *
  *   --check   validate only (no writes): every card exists, has a text change in the latest list, and
- *             every tag exists and has the right details
+ *             every tag exists and has the right parameters
  *
  * boxes.json is an array of:
  *   { "code": "04110", "name": "Counterspell",          // name is a guard

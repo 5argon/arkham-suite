@@ -17,9 +17,9 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { compoundTags, memberMatches, plainText, tagTopics, tagTypes, type Tag as TypedTag } from "../src/index.ts";
+import { compoundTags, memberMatches, namePatternFits, parameterText, placeOfTag, plainText, tagTopics, tagTypes, type Tag as TypedTag } from "../src/index.ts";
 import { deriveTags } from "../src/derived.ts";
-import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
+import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
 import { entries } from "./release-data.ts";
 
 // ---------- args ----------
@@ -252,6 +252,27 @@ for (const ct of compoundTags) {
     if (corpus.some((c) => c.tags.some((t) => memberMatches(m, t as TypedTag)))) continue;
     if (isAllowed("compound-dead-member", key)) suppressed++;
     else if (!onlyPack) findings.push({ level: "WARN", rule: "compound-dead-member", msg: `${key} matches no card — drop the member or fix the filter` });
+  }
+}
+
+// ---------- the words about the parameters ----------
+if (!onlyPack) {
+  const texts = await loadParameterTexts();
+  const wrong = (msg: string) => findings.push({ level: "ERROR", rule: "parameter-texts", msg: `text/en/parameters.md ${msg}` });
+  const taking = new Map<string, string[]>();
+  for (const id of tagTypes) {
+    for (const key of Object.keys(placeOfTag(id).parameters)) {
+      const name = key.replace(/\?$/, "");
+      taking.set(name, [...(taking.get(name) ?? []), id]);
+      if (!parameterText(texts, name, id)) wrong(`says nothing of "${name}" (${id})`);
+    }
+  }
+  for (const [name, { on }] of Object.entries(texts.parameters)) {
+    // Any tag of a customizable card can name the upgrade that gives it.
+    if (!taking.has(name) && name !== "upgrade") wrong(`explains "${name}", which no tag takes`);
+    for (const pattern of Object.keys(on)) {
+      if (!taking.get(name)?.some((id) => namePatternFits(pattern, id))) wrong(`explains "${name}" on ${pattern}, which fits no tag that takes it`);
+    }
   }
 }
 

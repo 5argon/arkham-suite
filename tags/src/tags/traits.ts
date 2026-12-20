@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const traitSupport = defineDetails({
+const traitSupport = defineParameters({
   /**
    * The card type the text names right after the trait: "[[Weapon]] asset" (Prepared for the Worst),
    * "[[Spell]] event" (Ritual Dagger), "[[Practiced]] skill". Left out when the text says "card" or names

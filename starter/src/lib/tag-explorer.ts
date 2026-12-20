@@ -12,10 +12,12 @@ import {
 	type TagType,
 	type TopicId
 } from '@5argon/arkham-tags';
+import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 import { getAllCards } from '$lib/card-data';
 import * as m from '$lib/paraglide/messages.js';
 import { cardByCode, cardsWith, tagRepo, tagsOn } from '$lib/tag-cards';
 import { productToExploreRoute } from '$lib/utility/product';
+import { rewardCards, rewardRoute } from '$lib/utility/reward';
 
 /**
  * Build a new URL from the current location with the given search-param updates
@@ -55,20 +57,21 @@ export function parseWhere(raw: string | null): Record<string, unknown> | undefi
 	}
 }
 
-/** Structural equality of two argument values (nested arg objects compare key by key). */
-function sameValue(a: unknown, b: unknown): boolean {
-	if (a === b) return true;
-	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
-	const ra = a as Record<string, unknown>;
-	const rb = b as Record<string, unknown>;
-	const keys = Object.keys(ra);
-	return keys.length === Object.keys(rb).length && keys.every((k) => sameValue(ra[k], rb[k]));
+/** Whether a tag has these parameters. A value may be written as text (`"2"`), and an empty text or null
+ *  asks for a tag without the parameter. */
+export function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
+	const own = tagArguments(tag);
+	return Object.entries(where).every(([name, value]) => {
+		const values = parameterValues(own[name]);
+		return parameterValues(value).every((v) => values.includes(v));
+	});
 }
 
-/** Whether a tag's arguments satisfy a partial `where` (every where key equals). */
-export function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
-	const args = tagArguments(tag);
-	return Object.entries(where).every(([k, v]) => sameValue(args[k], v));
+/** A parameter's value as readers see it. */
+export function valueName(value: string): string {
+	if (value === '') return m.tool_tag_explorer_value_none();
+	if (value === 'true') return m.tool_tag_explorer_value_yes();
+	return value === 'false' ? m.tool_tag_explorer_value_no() : value;
 }
 
 /** The cards with the tag, with these arguments and without those. */
@@ -152,6 +155,9 @@ const tagsByPrefix = new Map(
 /** The tags that some card has, by what their names start with. */
 export const tagsOfPrefix = (prefix: TagGroupId): TagType[] => tagsByPrefix.get(prefix) ?? [];
 
+/** The page that explains every parameter. */
+export const parametersHref = `${tagExplorerHref}/parameters`;
+
 export const isPrefix = (text: string): text is TagGroupId => tagsByPrefix.has(text as TagGroupId);
 
 /** What a tag's name starts with. `customizable` is a whole name, so it has none. */
@@ -176,9 +182,9 @@ export const categories = (Object.keys(tagTopics) as TopicId[]).map((id) => {
 export const categoryOfPrefix = (prefix: TagGroupId): TopicId =>
 	categories.find(({ prefixes }) => prefixes.includes(prefix))!.id;
 
-/** How many cards have any of the prefix's tags. */
-export const countOfPrefix = (prefix: TagGroupId): number =>
-	new Set(tagsOfPrefix(prefix).flatMap((type) => cardsWith(type))).size;
+/** How many cards have any of the tags. */
+const countOfAny = (tags: readonly TagType[]): number =>
+	new Set(tags.flatMap((type) => cardsWith(type))).size;
 
 /** The prefix in a name like `cost-`, which is how a prefix is written beside tags. */
 function prefixIn(name: string): TagGroupId | undefined {
@@ -205,11 +211,30 @@ export function hrefOf(name: string): string {
 	return isCompoundTagType(name) ? compoundHref(name) : tagHref(name);
 }
 
-/** How many cards have the tag, or a tag with the prefix. */
-export function countOfName(name: string): number {
-	const prefix = prefixIn(name);
-	return prefix ? countOfPrefix(prefix) : countOf(name);
+export interface TagCounts {
+	/** How many cards have the tag, or any tag of the prefix. */
+	cards: number;
+	/** How many tags a prefix has. */
+	tags?: number;
 }
+
+export function countsOfName(name: string): TagCounts {
+	const prefix = prefixIn(name);
+	return prefix ? countsOfTags(tagsOfPrefix(prefix)) : { cards: countOf(name) };
+}
+
+/** For a prefix, from its tags. */
+export const countsOfTags = (tags: readonly TagType[]): Required<TagCounts> => ({
+	cards: countOfAny(tags),
+	tags: tags.length
+});
+
+/** "7 tags, 114 cards", or only the cards. */
+export const countsInWords = ({ cards, tags }: TagCounts): string =>
+	[
+		...(tags === undefined ? [] : [m.tool_tag_explorer_tag_count({ count: tags })]),
+		m.tool_tag_explorer_card_count({ count: cards })
+	].join(', ');
 
 /** What a page loads to say where it is: in the header, and for the back button. */
 function placed(tab: ExplorerTab, above: Crumb[], backName: string, kind?: string) {
@@ -228,6 +253,8 @@ const categoryCrumb = (id: TopicId, categories: CategoryNames): Crumb => ({
 
 export const placeOfCategory = (id: TopicId, categories: CategoryNames) =>
 	placed('tags', [], categories[id].name, m.tool_tag_explorer_category());
+
+export const placeOfParameters = () => placed('tags', [], m.tool_tag_explorer_parameters());
 
 export const placeOfPrefix = (prefix: TagGroupId, categories: CategoryNames) =>
 	placed(
@@ -250,10 +277,10 @@ export function placeOfBaseTag(type: TagType, categories: CategoryNames) {
 	return placed('tags', above, type, kindName(type));
 }
 
-export const placeOfPack = (pack: PackInfo) => placed('cards', [], pack.name);
+export const placeOfPack = (pack: Pack) => placed('cards', [], pack.name);
 
 export function placeOfCard(card: Card) {
-	const pack = taggedPacks().find(({ product }) => product === card.product);
+	const pack = packOf(card);
 	return placed('cards', pack ? [{ name: pack.name, href: packHref(pack.code) }] : [], card.name);
 }
 
@@ -265,17 +292,8 @@ export function cardHref(code: string): string {
 	return `${tagExplorerHref}/card/${code}`;
 }
 
-export function formatArgValue(v: unknown): string {
-	if (Array.isArray(v)) return v.join(', ');
-	if (v !== null && typeof v === 'object') {
-		const o = v as Record<string, unknown>;
-		if ('type' in o && 'cards' in o) return `${o.type} ${o.cards}`;
-		return Object.entries(o)
-			.map(([k, x]) => `${k} ${x}`)
-			.join(' ');
-	}
-	return String(v);
-}
+export const formatArgValue = (value: unknown): string =>
+	parameterValues(value).map(valueName).join(', ');
 
 /**
  * A tag's arguments as {key, value} pairs for a rich tag chip. When the tag is `dynamic`
@@ -308,44 +326,51 @@ export function memberArgPairs({
 	];
 }
 
-export interface PackInfo {
-	product: Product;
+export interface Pack {
 	code: string;
 	name: string;
-	/** How many of this pack's cards carry tags. */
-	count: number;
+	cards: Card[];
+	/** Left out for the Reward cards, which come from many products. */
+	product?: Product;
+}
+
+let allPacks: Pack[] | null = null;
+
+/**
+ * Every product with a tagged card, and the Reward cards as one more pack. A product that only has Reward
+ * cards, like a campaign, isn't a pack of its own.
+ */
+export function packs(): Pack[] {
+	allPacks ??= [
+		...[...new Set(tagRepo.cards.map(({ code }) => cardByCode(code)?.product))]
+			.filter((product) => product !== undefined)
+			.map((product) => ({
+				product,
+				code: productToExploreRoute(product),
+				name: stringUtils.productName(product),
+				cards: packCards(product)
+			}))
+			.filter(({ cards }) => cards.some((card) => !card.reward)),
+		{ code: rewardRoute, name: m.common_reward_cards(), cards: rewardCards(getAllCards()) }
+	];
+	return allPacks;
+}
+
+export const packByCode = (code: string): Pack | undefined =>
+	packs().find((pack) => pack.code === code);
+
+/** The pack a card is shown in. A Reward card of a product with a pack is in that one. */
+export function packOf(card: Card): Pack | undefined {
+	const own = packs().find(({ product }) => product === card.product);
+	return own ?? (card.reward ? packByCode(rewardRoute) : undefined);
 }
 
 /**
- * Every pack with a tagged card, by name.
+ * The player cards of a pack in printed order, untagged ones too so gaps in coverage show. The back of a
+ * card that ArkhamDB lists on its own isn't one more card.
  */
-export function taggedPacks(): PackInfo[] {
-	const counts = new Map<Product, number>();
-	for (const t of tagRepo.cards) {
-		const c = cardByCode(t.code);
-		if (!c) continue;
-		counts.set(c.product, (counts.get(c.product) ?? 0) + 1);
-	}
-	return Array.from(counts.entries())
-		.map(([product, count]) => ({
-			product,
-			code: productToExploreRoute(product),
-			name: stringUtils.productName(product),
-			count
-		}))
-		.sort((a, b) => a.name.localeCompare(b.name));
-}
-
-export function packByCode(code: string | null | undefined): PackInfo | undefined {
-	if (!code) return undefined;
-	return taggedPacks().find((p) => p.code === code);
-}
-
-/**
- * The player cards of a pack in printed order, untagged ones too so gaps in coverage show.
- */
-export function packCards(product: Product): Card[] {
+function packCards(product: Product): Card[] {
 	return getAllCards()
-		.filter((c) => cardUtil.playerCardsNonCampaignFilter(c) && c.product === product)
+		.filter((c) => cardUtil.playerCardsNonCampaignFilter(c) && c.product === product && !c.hidden)
 		.sort((a, b) => sorter('position', a, b));
 }

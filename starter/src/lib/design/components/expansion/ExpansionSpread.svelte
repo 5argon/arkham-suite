@@ -166,7 +166,7 @@
 	{/each}
 </div>
 
-<SectionSeparator inner title="Return To" />
+<SectionSeparator inner title={m.common_return_to()} />
 
 <div class="flex gap-1">
 	{#each productReturnTo as product (product)}

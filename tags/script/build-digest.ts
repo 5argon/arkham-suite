@@ -1,6 +1,6 @@
 /**
  * Build reference/_taxonomy-digest.md, everything decided so far in one file, for agents tagging many
- * cards. Topic by topic: the definitions as written (each detail explained), then for every compound and
+ * cards. Topic by topic: the definitions as written (each parameter explained), then for every compound and
  * tag its whole description, its members (the precedent to cite), and the rulings on it.
  *
  *   node ./script/build-digest.ts [--exclude code,code,…] [--bare] [--out path]

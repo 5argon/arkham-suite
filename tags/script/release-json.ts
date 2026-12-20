@@ -15,18 +15,18 @@
  *                      taboo: code → the card as the latest taboo list rewrites it, the whole box again:
  *                      { tags, upgrades } like a card's own. Only cards whose tags the change changes.
  *                      One card per line, so a diff reads well.
- *   - card-tag-details.json
- *                      card code → its tags with their details ({ type, value, action, upgrade, … }): the
+ *   - card-tag-parameters.json
+ *                      card code → its tags with their parameters ({ type, value, action, upgrade, … }): the
  *                      written and the read-off ones, no compounds. For a consumer that wants how much a
  *                      card heals, not only that it heals. One card per line.
- *   - card-tag-taboo-details.json
+ *   - card-tag-taboo-parameters.json
  *                      the same for the cards of `taboo`, under the latest taboo list.
- *   - tags.json        what the ids mean: { topics, groups, tags, compounds }. Each has its short
+ *   - tags.json        what the ids mean: { topics, groups, tags, compounds }, and a tag's parameters with their values. Each has its short
  *                      description from `text/en`, a topic its name too, a group its topic, a tag its
  *                      group, and a compound its topic and members. Topics are in the order to learn them.
  *
- * Then copies card-tags.json and card-tag-details.json into arkham.life's data. What a consumer asks
- * about often is a compound; a detail (how much, which skill) is in card-tag-details.json.
+ * Then copies card-tags.json and card-tag-parameters.json into arkham.life's data. What a consumer asks
+ * about often is a compound; a parameter (how much, which skill) is in card-tag-parameters.json.
  *
  *   node ./script/release-json.ts [--check]
  *
@@ -35,8 +35,8 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { compoundTags, placeOfTag, plainText, tagTopics, tagTypes } from "../src/index.ts";
-import { loadTexts, root, topicIds } from "./lib.ts";
+import { compoundTags, parameterText, placeOfTag, plainText, tagTopics, tagTypes, type TagType } from "../src/index.ts";
+import { loadParameterTexts, loadTexts, root, topicIds } from "./lib.ts";
 import { entries, type Entry } from "./release-data.ts";
 
 /** Where the sites keep their copies; one that isn't in this checkout is skipped. */
@@ -54,18 +54,35 @@ const cardTags =
   `${lines(byCode.flatMap(([code, { upgrades }]) => (upgrades.length ? [[code, upgrades] as [string, unknown]] : [])))}\n},"taboo":{\n` +
   `${lines(tabooed.map(([code, { tags, upgrades }]) => [code, upgrades.length ? { tags, upgrades } : { tags }]))}\n}}\n`;
 
-const cardTagDetails = `{\n${lines(byCode.map(([code, { details }]) => [code, details]))}\n}\n`;
-const cardTagTabooDetails = `{\n${lines(tabooed.map(([code, { details }]) => [code, details]))}\n}\n`;
+const cardTagParameters = `{\n${lines(byCode.map(([code, { parameters }]) => [code, parameters]))}\n}\n`;
+const cardTagTabooParameters = `{\n${lines(tabooed.map(([code, { parameters }]) => [code, parameters]))}\n}\n`;
 
 const words = await loadTexts();
+const parameterTexts = await loadParameterTexts();
 const used = new Set([...entries.values()].flatMap(({ tags, taboo }) => [...tags, ...(taboo?.tags ?? [])]));
 const sorted = <T>(list: Iterable<[string, T]>) => Object.fromEntries([...list].sort(([a], [b]) => (a < b ? -1 : 1)));
+/** What each parameter of a tag means there, and the values it has on cards. */
+function parametersOf(id: TagType): Record<string, { description: string; values: unknown[] }> | undefined {
+  const names = Object.keys(placeOfTag(id).parameters).map((key) => key.replace(/\?$/, ""));
+  if (names.length === 0) return undefined;
+  const tags = [...entries.values()].flatMap(({ parameters }) => parameters).filter((tag) => tag.type === id) as unknown as Record<string, unknown>[];
+  const valuesOf = (name: string) => [...new Map(tags.filter((tag) => name in tag).map((tag) => [JSON.stringify(tag[name]), tag[name]])).values()];
+  const inOrder = (a: unknown, b: unknown) => String(a).localeCompare(String(b), "en", { numeric: true });
+  return Object.fromEntries(
+    names.map((name) => [name, { description: plainText(parameterText(parameterTexts, name, id) ?? ""), values: valuesOf(name).sort(inOrder) }]),
+  );
+}
+
 const vocabulary =
   JSON.stringify(
     {
       topics: Object.fromEntries(topicIds.map((id) => [id, { name: words.topics[id].name, description: plainText(words.topics[id].short) }])),
       groups: sorted(topicIds.flatMap((topic) => Object.keys(tagTopics[topic]).map((id): [string, object] => [id, { topic, description: plainText(words.group(id).short) }]))),
-      tags: sorted(tagTypes.filter((id) => used.has(id)).map((id) => [id, { group: placeOfTag(id).group, description: plainText(words.tag(id).short) }])),
+      tags: sorted(
+        tagTypes
+          .filter((id) => used.has(id))
+          .map((id) => [id, { group: placeOfTag(id).group, description: plainText(words.tag(id).short), parameters: parametersOf(id) }]),
+      ),
       compounds: sorted(
         compoundTags.map((c) => [
           c.type as string,
@@ -83,14 +100,14 @@ const vocabulary =
 
 const files: [string, string][] = [
   [join(releaseDir, "card-tags.json"), cardTags],
-  [join(releaseDir, "card-tag-details.json"), cardTagDetails],
-  [join(releaseDir, "card-tag-taboo-details.json"), cardTagTabooDetails],
+  [join(releaseDir, "card-tag-parameters.json"), cardTagParameters],
+  [join(releaseDir, "card-tag-taboo-parameters.json"), cardTagTabooParameters],
   [join(releaseDir, "tags.json"), vocabulary],
   ...(existsSync(LIFE_DATA)
     ? ([
         [join(LIFE_DATA, "card-tags.json"), cardTags],
-        [join(LIFE_DATA, "card-tag-details.json"), cardTagDetails],
-        [join(LIFE_DATA, "card-tag-taboo-details.json"), cardTagTabooDetails],
+        [join(LIFE_DATA, "card-tag-parameters.json"), cardTagParameters],
+        [join(LIFE_DATA, "card-tag-taboo-parameters.json"), cardTagTabooParameters],
       ] as [string, string][])
     : []),
 ];

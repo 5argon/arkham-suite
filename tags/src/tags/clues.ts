@@ -1,11 +1,11 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const clueAdditional = defineDetails({
+const clueAdditional = defineParameters({
   /** Required, so "an additional clue" is written as 1. */
   value: "amount",
 });
 
-const clueDiscover = defineDetails({
+const clueDiscover = defineParameters({
   value: "amount",
   /**
    * Discovered by an ability of its own, not as a skill test's result, on a card that also has a test

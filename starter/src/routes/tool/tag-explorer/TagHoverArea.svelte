@@ -7,8 +7,7 @@ inside with a `data-tag`, its name.
 	import type { Snippet } from 'svelte';
 	import { HoverTooltip } from '@5argon/arkham-life-ui';
 	import { afterNavigate } from '$app/navigation';
-	import * as m from '$lib/paraglide/messages.js';
-	import { countOfName, kindName } from '$lib/tag-explorer';
+	import { countsInWords, countsOfName, kindName } from '$lib/tag-explorer';
 	import type { TagTexts } from '$lib/tag-text';
 	import TagText from './TagText.svelte';
 
@@ -21,10 +20,8 @@ inside with a `data-tag`, its name.
 	let hovered = $state<HTMLElement | null>(null);
 	const name = $derived(hovered?.dataset.tag ?? '');
 	const about = $derived(texts.of(name));
-	/** A chip narrowed by details counts only those cards. */
-	const cards = $derived(
-		hovered?.dataset.tagCount ?? m.tool_tag_explorer_card_count({ count: countOfName(name) })
-	);
+	/** A chip narrowed by parameters counts only those cards. */
+	const counts = $derived(hovered?.dataset.tagCount ?? countsInWords(countsOfName(name)));
 
 	const tagAt = (target: EventTarget | null): HTMLElement | null =>
 		target instanceof Element ? target.closest<HTMLElement>('[data-tag]') : null;
@@ -56,7 +53,7 @@ inside with a `data-tag`, its name.
 	<div class="text-primary-900 dark:text-primary-100 max-w-80 py-2 text-sm">
 		<p class="font-semibold wrap-anywhere">{name}</p>
 		<p class="text-primary-700 dark:text-primary-300 mb-1 text-xs">
-			{kindName(name)} · {cards}
+			{kindName(name)} · {counts}
 		</p>
 		{#if about}<TagText markdown={about.short} />{/if}
 	</div>

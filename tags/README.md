@@ -6,8 +6,8 @@ Ward of Protection has `cancel-revelation` and `cost-horror-self`, so it is in `
 
 ## What a tag is
 
-- **Tag**: one thing the card's text does, close to the card's own words. Some have details, like `heal-horror-you` with `value: 2`. The name starts with its group, and groups belong to a topic, like Enemies and fighting. It has no other name.
-- **Compound**: a group of tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for details (`where`) or leave some out (`unless`).
+- **Tag**: one thing the card's text does, close to the card's own words. Some have parameters, like `heal-horror-you` with `value: 2`. The name starts with its group, and groups belong to a topic, like Enemies and fighting. It has no other name.
+- **Compound**: a group of tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`).
 - **Read off the text**: `ability-*`, `keyword-*` and most `action-bold-*` tags are added by `src/derived.ts`, never by hand.
 - **No tags**: weaknesses, and anything printed outside the text box (icons, health, level, cost).
 
@@ -18,9 +18,9 @@ Take the JSON in `json/release`. It needs none of this package's code. Every pri
 | File | What it has |
 | --- | --- |
 | `card-tags.json` | `cards`: each card's tags and compounds. `upgrades`: what each upgrade of a customizable card adds, and the level it takes. `taboo`: cards the latest taboo list changes. |
-| `card-tag-details.json` | Each card's tags with their details |
-| `card-tag-taboo-details.json` | The same under the latest taboo list |
-| `tags.json` | What every tag, compound, group and topic means |
+| `card-tag-parameters.json` | Each card's tags with their parameters |
+| `card-tag-taboo-parameters.json` | The same under the latest taboo list |
+| `tags.json` | What every tag, compound, group and topic means, and each tag's parameters with their values |
 
 ## Changing the tags
 
@@ -58,7 +58,9 @@ The long one, as many paragraphs as it needs. Link any card like [Flashlight](/c
 
 An entry named `### cost-action-*` is about every tag whose name starts so.
 
-`yarn lint-tags` finds a tag without words, a link to the wrong card, an example that doesn't have the tag, and a tag name that doesn't exist.
+`parameters.md` explains the parameters: `## value` on any tag, and `### cost-*-spend-resource` under it where it means something more exact. The values are read off the cards, so they are never written.
+
+`yarn lint-tags` finds a tag or a parameter without words, a link to the wrong card, an example that doesn't have the tag, and a tag name that doesn't exist.
 
 ## Looking things up
 

@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { countsInWords, countsOfName } from '$lib/tag-explorer';
 	import { studyPrefix } from '$lib/tag-study';
 	import PlaceHeading from '../../PlaceHeading.svelte';
+	import PrefixName from '../../PrefixName.svelte';
 	import TagList from '../../TagList.svelte';
-	import TagTableView from '../../TagTableView.svelte';
 	import TagText from '../../TagText.svelte';
 
 	import type { PageProps } from './$types';
@@ -17,7 +18,11 @@
 	const layout = $derived(studyPrefix(data.prefix));
 </script>
 
-<PlaceHeading icon={FaIconType.TagPrefix} kind={m.tool_tag_explorer_prefix()} {name} />
+<PlaceHeading
+	icon={FaIconType.TagPrefix}
+	kind={`${m.tool_tag_explorer_prefix()} · ${countsInWords(countsOfName(name))}`}
+	{name}
+/>
 {#if text}
 	<div class="mb-6 space-y-3">
 		<TagText markdown={text.short} />
@@ -30,15 +35,12 @@
 	{#if layout.single.length > 0}
 		<TagList names={layout.single} shared={name} {texts} />
 	{/if}
-	{#each layout.tables as table (table.columns[0])}
-		<div class="mt-4"><TagTableView {table} {texts} /></div>
-	{/each}
-	{#each layout.families as family (family.prefix)}
-		{@const about = texts.of(`${family.prefix}*`)}
+	{#each layout.longerPrefixes as { prefix, tags } (prefix)}
+		{@const about = texts.of(`${prefix}*`)}
 		<div class="mt-4">
-			<SectionSeparator inner title={family.prefix} />
+			<SectionSeparator inner><PrefixName name={prefix} {tags} /></SectionSeparator>
 			{#if about}<TagText markdown={about.short} />{/if}
-			<TagList names={family.tags} shared={family.prefix} {texts} />
+			<TagList names={tags} shared={prefix} {texts} />
 		</div>
 	{/each}
 </section>

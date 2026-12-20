@@ -58,5 +58,6 @@
 	"common_google_drive_link": "Google Drive Link",
 	"common_other": "Other",
 	"common_placeholder": "Placeholder",
-	"common_card_not_found": "Card not found: {code}"
+	"common_card_not_found": "Card not found: {code}",
+	"common_return_to": "Return To"
 }

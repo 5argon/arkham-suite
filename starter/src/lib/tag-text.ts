@@ -4,10 +4,13 @@ import { markdownToTrustedHtml } from '@5argon/arkham-life-ui/markdown';
 import {
 	isCompoundTagType,
 	isTagType,
+	parameterText,
+	parseParameterTexts,
 	parseTopicText,
 	plainText,
 	tagTopics,
 	type Description,
+	type ParameterTexts,
 	type TopicId,
 	type TopicTexts
 } from '@5argon/arkham-tags';
@@ -27,8 +30,11 @@ const files = import.meta.glob<string>('../../../tags/text/en/*.md', {
 export interface TagTexts {
 	/** By category, which the tags package calls a topic. */
 	categories: TopicTexts;
-	/** What's said about a tag, a compound tag, a prefix (`cost-`) or a family of tags (`cost-action-*`). */
+	/** What's said about a tag, a compound tag, a prefix (`cost-`) or a longer one in it (`cost-action-*`). */
 	of: (name: string) => Description | undefined;
+	/** What a parameter means on a tag. */
+	parameter: (name: string, tag: string) => string;
+	parameters: ParameterTexts;
 	/** The tags and compounds its text names, then those whose texts name it. */
 	lookAlikes: (id: string) => string[];
 	/** The tags and compounds with every word of the search in their name or short description, those
@@ -39,12 +45,13 @@ export interface TagTexts {
 const isId = (id: string): boolean => isTagType(id) || isCompoundTagType(id);
 
 export async function loadTagTexts(): Promise<TagTexts> {
-	const read = Object.entries(files).map(async ([path, load]) => [
-		path.replace(/^.*\/|\.md$/g, ''),
-		parseTopicText(await load())
-	]);
-	const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
+	const fileOf = new Map(
+		Object.entries(files).map(([path, load]) => [path.replace(/^.*\/|\.md$/g, ''), load])
+	);
 	const ids = Object.keys(tagTopics) as TopicId[];
+	const read = ids.map(async (id) => [id, parseTopicText(await fileOf.get(id)!())]);
+	const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
+	const parameters = parseParameterTexts(await fileOf.get('parameters')!());
 	const texts = new Map(ids.flatMap((id) => Object.entries(topics[id].tags)));
 	const prefixes = new Map(
 		ids.flatMap((id) => Object.entries(topics[id].groups)).map(([id, text]) => [`${id}-`, text])
@@ -68,6 +75,8 @@ export async function loadTagTexts(): Promise<TagTexts> {
 	return {
 		categories: topics,
 		of: (name) => texts.get(name) ?? prefixes.get(name),
+		parameter: (name, tag) => parameterText(parameters, name, tag) ?? '',
+		parameters,
 		lookAlikes: (id) => [...new Set([...(named.get(id) ?? []), ...(naming.get(id) ?? [])])],
 		search: (query) => {
 			const words = query.toLowerCase().split(/\s+/).filter(Boolean);

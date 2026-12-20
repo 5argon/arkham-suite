@@ -163,6 +163,11 @@ export const backRoutes = {
 		parent: '/tool/tag-explorer',
 		ownParent: ownBackParent
 	},
+	'/tool/tag-explorer/parameters': {
+		label: () => m.common_back_to({ name: m.tool_tag_explorer_parameters() }),
+		parent: '/tool/tag-explorer',
+		ownParent: ownBackParent
+	},
 	'/tool/tag-explorer/prefix/[prefix]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
 		parent: '/tool/tag-explorer',

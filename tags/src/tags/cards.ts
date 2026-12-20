@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const deckLook = defineDetails({ value: "amount", reorder: "boolean" });
+const deckLook = defineParameters({ value: "amount", reorder: "boolean" });
 
 export const cards = defineTopic({
   deck: {

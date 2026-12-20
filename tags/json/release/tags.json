@@ -290,15 +290,57 @@
   },
   "action-activate-from-hand": {
    "group": "action",
-   "description": "Use an asset's ability while the card is still in your hand, without playing it first (e.g. Anchor Chain)."
+   "description": "Use an asset's ability while the card is still in your hand, without playing it first (e.g. Anchor Chain).",
+   "parameters": {
+    "discardInstead": {
+     "description": "The asset is discarded instead of exhausted.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "action-activate-ignoring-cost": {
    "group": "action",
-   "description": "Resolve an asset's action or fast ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination)."
+   "description": "Resolve an asset's action or fast ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination).",
+   "parameters": {
+    "zone": {
+     "description": "Where the card is.",
+     "values": [
+      "discard"
+     ]
+    }
+   }
   },
   "action-additional": {
    "group": "action",
-   "description": "Gain extra actions for a turn, for you or another investigator, sometimes usable only for one kind of action (e.g. Leo De Luca)."
+   "description": "Gain extra actions for a turn, for you or another investigator, sometimes usable only for one kind of action (e.g. Leo De Luca).",
+   "parameters": {
+    "canOnlyBeUsedTo": {
+     "description": "The only action that the additional action can be used for. Left out when it can be any action.",
+     "values": [
+      "engage",
+      "evade",
+      "fight",
+      "parley",
+      "play"
+     ]
+    },
+    "value": {
+     "description": "How many additional actions. Left out when it is 1.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "target": {
+     "description": "Who gets the action: you (self), or an investigator you choose. Left out when it is you.",
+     "values": [
+      "investigator"
+     ]
+    }
+   }
   },
   "action-additional-attack": {
    "group": "action",
@@ -306,31 +348,91 @@
   },
   "action-bold-engage": {
    "group": "action",
-   "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word."
+   "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": []
+    }
+   }
   },
   "action-bold-evade": {
    "group": "action",
-   "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion."
+   "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": [
+      "action",
+      "fast",
+      "reaction"
+     ]
+    }
+   }
   },
   "action-bold-fight": {
    "group": "action",
-   "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card."
+   "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": [
+      "action",
+      "fast",
+      "reaction"
+     ]
+    }
+   }
   },
   "action-bold-investigate": {
    "group": "action",
-   "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card."
+   "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": [
+      "action",
+      "fast",
+      "reaction"
+     ]
+    }
+   }
   },
   "action-bold-move": {
    "group": "action",
-   "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word."
+   "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": [
+      "action",
+      "fast",
+      "free"
+     ]
+    }
+   }
   },
   "action-bold-parley": {
    "group": "action",
-   "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card."
+   "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": [
+      "action"
+     ]
+    }
+   }
   },
   "action-bold-resign": {
    "group": "action",
-   "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word."
+   "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word.",
+   "parameters": {
+    "on": {
+     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "values": []
+    }
+   }
   },
   "action-end-turn": {
    "group": "action",
@@ -346,7 +448,25 @@
   },
   "action-take-immediate": {
    "group": "action",
-   "description": "Take an action right away, outside the normal action sequence (e.g. Swift Reflexes); extra actions to spend during your turn are action-additional."
+   "description": "Take an action right away, outside the normal action sequence (e.g. Swift Reflexes); extra actions to spend during your turn are action-additional.",
+   "parameters": {
+    "target": {
+     "description": "Who takes the action: you (self), or an investigator you choose. Left out when it is you.",
+     "values": [
+      "investigator"
+     ]
+    },
+    "action": {
+     "description": "The action it has to be. A card that names several has the tag once for each. Left out when it can be any action.",
+     "values": [
+      "engage",
+      "evade",
+      "fight",
+      "investigate",
+      "move"
+     ]
+    }
+   }
   },
   "aoo-ignore": {
    "group": "aoo",
@@ -354,7 +474,13 @@
   },
   "aoo-no-provoke": {
    "group": "aoo",
-   "description": "An action, card play, or ability that does not provoke attacks of opportunity from engaged enemies (e.g. Cat Burglar)."
+   "description": "An action, card play, or ability that does not provoke attacks of opportunity from engaged enemies (e.g. Cat Burglar).",
+   "parameters": {
+    "action": {
+     "description": "The action that doesn't provoke attacks of opportunity. Left out when it isn't about one kind of action.",
+     "values": []
+    }
+   }
   },
   "attach-asset": {
    "group": "attach",
@@ -370,7 +496,15 @@
   },
   "attach-location": {
    "group": "attach",
-   "description": "Attaches to a location, changing what happens there for enemies or investigators (e.g. Barricade)."
+   "description": "Attaches to a location, changing what happens there for enemies or investigators (e.g. Barricade).",
+   "parameters": {
+    "connecting": {
+     "description": "It can also attach to a connecting location.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "auto-evade": {
    "group": "auto",
@@ -390,11 +524,27 @@
   },
   "buff-asset-health": {
    "group": "buff",
-   "description": "Raises the health of your assets, so they can soak more damage (e.g. Trusted)."
+   "description": "Raises the health of your assets, so they can soak more damage (e.g. Trusted).",
+   "parameters": {
+    "value": {
+     "description": "How much health it adds. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "buff-asset-sanity": {
    "group": "buff",
-   "description": "Raises the sanity of your assets, so they can soak more horror (e.g. Trusted)."
+   "description": "Raises the sanity of your assets, so they can soak more horror (e.g. Trusted).",
+   "parameters": {
+    "value": {
+     "description": "How much sanity it adds. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "buff-cannot-attack-you": {
    "group": "buff",
@@ -406,11 +556,29 @@
   },
   "buff-investigator-health": {
    "group": "buff",
-   "description": "Raises your investigator's maximum health (e.g. Five of Pentacles)."
+   "description": "Raises your investigator's maximum health (e.g. Five of Pentacles).",
+   "parameters": {
+    "value": {
+     "description": "How much health it adds. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "buff-investigator-sanity": {
    "group": "buff",
-   "description": "Raises your investigator's maximum sanity (e.g. Five of Pentacles)."
+   "description": "Raises your investigator's maximum sanity (e.g. Five of Pentacles).",
+   "parameters": {
+    "value": {
+     "description": "How much sanity it adds. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "campaign-deck-swap-between-games": {
    "group": "campaign",
@@ -434,7 +602,15 @@
   },
   "cancel-attack": {
    "group": "cancel",
-   "description": "Cancel an enemy attack, including attacks of opportunity (e.g. Dodge)."
+   "description": "Cancel an enemy attack, including attacks of opportunity (e.g. Dodge).",
+   "parameters": {
+    "others": {
+     "description": "The attack can be on another investigator. Left out when it has to be on you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "cancel-chaos": {
    "group": "cancel",
@@ -446,7 +622,16 @@
   },
   "cancel-doom": {
    "group": "cancel",
-   "description": "Cancels doom as it is placed, on any scenario card or on an enemy (e.g. Fortune or Fate)."
+   "description": "Cancels doom as it is placed, on any scenario card or on an enemy (e.g. Fortune or Fate).",
+   "parameters": {
+    "target": {
+     "description": "What it is for.",
+     "values": [
+      "enemy",
+      "scenario-card"
+     ]
+    }
+   }
   },
   "cancel-encounter-draw": {
    "group": "cancel",
@@ -478,27 +663,135 @@
   },
   "chaos-bag-add-bless": {
    "group": "chaos",
-   "description": "Add bless tokens to the chaos bag (e.g. Keep Faith)."
+   "description": "Add bless tokens to the chaos bag (e.g. Keep Faith).",
+   "parameters": {
+    "value": {
+     "description": "How many tokens. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "chaos-bag-add-curse": {
    "group": "chaos",
-   "description": "Add curse tokens to the chaos bag, as an effect or as a cost to play or trigger the card (e.g. Promise of Power)."
+   "description": "Add curse tokens to the chaos bag, as an effect or as a cost to play or trigger the card (e.g. Promise of Power).",
+   "parameters": {
+    "value": {
+     "description": "How many tokens. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      10,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "chaos-bag-count-condition": {
    "group": "chaos",
-   "description": "Only works or scales based on how many bless or curse tokens are in the chaos bag (e.g. The Stygian Eye)."
+   "description": "Only works or scales based on how many bless or curse tokens are in the chaos bag (e.g. The Stygian Eye).",
+   "parameters": {
+    "token": {
+     "description": "Which tokens are counted. both compares the bless and curse tokens in the bag.",
+     "values": [
+      "bless",
+      "both",
+      "curse"
+     ]
+    }
+   }
   },
   "chaos-bag-remove-bless": {
    "group": "chaos",
-   "description": "Remove bless tokens from the chaos bag, often as a cost to pay for a powerful effect (e.g. Hallow)."
+   "description": "Remove bless tokens from the chaos bag, often as a cost to pay for a powerful effect (e.g. Hallow).",
+   "parameters": {
+    "value": {
+     "description": "How many tokens. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "chaos-bag-remove-curse": {
    "group": "chaos",
-   "description": "Remove curse tokens from the chaos bag, returning them to the token pool (e.g. Harmony Restored)."
+   "description": "Remove curse tokens from the chaos bag, returning them to the token pool (e.g. Harmony Restored).",
+   "parameters": {
+    "value": {
+     "description": "How many tokens. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "chaos-bag-replace": {
    "group": "chaos",
-   "description": "Swap tokens in the chaos bag, replacing curse tokens with bless tokens or the other way around (e.g. Tides of Fate)."
+   "description": "Swap tokens in the chaos bag, replacing curse tokens with bless tokens or the other way around (e.g. Tides of Fate).",
+   "parameters": {
+    "value": {
+     "description": "How many tokens. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      5,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": []
+    },
+    "from": {
+     "description": "The token that leaves the chaos bag.",
+     "values": [
+      "bless",
+      "curse"
+     ]
+    },
+    "to": {
+     "description": "The token that takes its place.",
+     "values": [
+      "bless",
+      "curse"
+     ]
+    }
+   }
   },
   "chaos-do-not-reveal": {
    "group": "chaos",
@@ -506,11 +799,28 @@
   },
   "chaos-downside-action": {
    "group": "chaos",
-   "description": "Lose actions (one, or all you have left) as a penalty when certain chaos tokens are revealed for this card (e.g. Blinding Light)."
+   "description": "Lose actions (one, or all you have left) as a penalty when certain chaos tokens are revealed for this card (e.g. Blinding Light).",
+   "parameters": {
+    "value": {
+     "description": "How much of it you take or lose.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "chaos-downside-damage": {
    "group": "chaos",
-   "description": "Causes damage as a penalty when certain chaos tokens are revealed for this card (e.g. Alchemical Transmutation)."
+   "description": "Causes damage as a penalty when certain chaos tokens are revealed for this card (e.g. Alchemical Transmutation).",
+   "parameters": {
+    "value": {
+     "description": "How much of it you take or lose.",
+     "values": [
+      1,
+      2
+     ]
+    }
+   }
   },
   "chaos-downside-discard": {
    "group": "chaos",
@@ -518,11 +828,29 @@
   },
   "chaos-downside-horror": {
    "group": "chaos",
-   "description": "Causes horror as a penalty when certain chaos tokens are revealed for this card (e.g. Shrivelling)."
+   "description": "Causes horror as a penalty when certain chaos tokens are revealed for this card (e.g. Shrivelling).",
+   "parameters": {
+    "value": {
+     "description": "How much of it you take or lose.",
+     "values": [
+      1,
+      2
+     ]
+    }
+   }
   },
   "chaos-downside-resource": {
    "group": "chaos",
-   "description": "Lose resources as a penalty when certain chaos tokens are revealed for this card (e.g. Ineffable Truth)."
+   "description": "Lose resources as a penalty when certain chaos tokens are revealed for this card (e.g. Ineffable Truth).",
+   "parameters": {
+    "value": {
+     "description": "How much of it you take or lose.",
+     "values": [
+      1,
+      2
+     ]
+    }
+   }
   },
   "chaos-ignore-effect": {
    "group": "chaos",
@@ -534,7 +862,16 @@
   },
   "chaos-modifier": {
    "group": "chaos",
-   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver)."
+   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver).",
+   "parameters": {
+    "treatAs": {
+     "description": "The modifier that the token is treated as.",
+     "values": [
+      0,
+      1
+     ]
+    }
+   }
   },
   "chaos-predict": {
    "group": "chaos",
@@ -546,7 +883,15 @@
   },
   "chaos-resolve-additional": {
    "group": "chaos",
-   "description": "Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. Eldritch Inspiration)."
+   "description": "Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. Eldritch Inspiration).",
+   "parameters": {
+    "token": {
+     "description": "The token that it names.",
+     "values": [
+      "elder-sign"
+     ]
+    }
+   }
   },
   "chaos-resolve-choose": {
    "group": "chaos",
@@ -598,7 +943,15 @@
   },
   "chaos-reveal-token-modifier": {
    "group": "chaos",
-   "description": "Cares about a revealed token by whether its modifier is negative, which a curse token is and a bless token is not (e.g. Nautical Prowess)."
+   "description": "Cares about a revealed token by whether its modifier is negative, which a curse token is and a bless token is not (e.g. Nautical Prowess).",
+   "parameters": {
+    "modifier": {
+     "description": "Whether the revealed token's modifier is negative or non-negative.",
+     "values": [
+      "negative"
+     ]
+    }
+   }
   },
   "chaos-reveal-token-skull": {
    "group": "chaos",
@@ -606,7 +959,22 @@
   },
   "chaos-reveal-token-symbol": {
    "group": "chaos",
-   "description": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers)."
+   "description": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers).",
+   "parameters": {
+    "except": {
+     "description": "The one symbol that it leaves out.",
+     "values": [
+      "auto-fail",
+      "elder-sign"
+     ]
+    },
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "chaos-reveal-token-tablet": {
    "group": "chaos",
@@ -662,7 +1030,15 @@
   },
   "chaos-spend-sealed": {
    "group": "chaos",
-   "description": "Release sealed chaos tokens, or return them to the token pool, to pay for or power an effect (e.g. Shield of Faith)."
+   "description": "Release sealed chaos tokens, or return them to the token pool, to pay for or power an effect (e.g. Shield of Faith).",
+   "parameters": {
+    "implied": {
+     "description": "It spends sealed tokens without saying the word \"seal\".",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "chaos-symbol-payoff": {
    "group": "chaos",
@@ -670,31 +1046,128 @@
   },
   "chaos-treat-token-as": {
    "group": "chaos",
-   "description": "Treat a revealed chaos token as a different token, such as an elder sign or a \"0\" token (e.g. Eucatastrophe, Snipe)."
+   "description": "Treat a revealed chaos token as a different token, such as an elder sign or a \"0\" token (e.g. Eucatastrophe, Snipe).",
+   "parameters": {
+    "to": {
+     "description": "The token that takes its place.",
+     "values": [
+      "0",
+      "bless",
+      "curse",
+      "elder-sign",
+      "skull"
+     ]
+    }
+   }
   },
   "clue-additional-other-location": {
    "group": "clue",
-   "description": "On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. Seeking Answers)."
+   "description": "On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. Seeking Answers).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "instead": {
+     "description": "yes when the clue replaces the one at your location, so you don't get more clues. no when it is on top of it.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
   },
   "clue-additional-this-location": {
    "group": "clue",
-   "description": "Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. Deduction)."
+   "description": "Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. Deduction).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    }
+   }
   },
   "clue-discover-any-location": {
    "group": "clue",
-   "description": "Discover clues at a location that can be anywhere, not just yours or a connecting one (e.g. Connect the Dots)."
+   "description": "Discover clues at a location that can be anywhere, not just yours or a connecting one (e.g. Connect the Dots).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "noTest": {
+     "description": "The clue is discovered without a skill test, on a card that also has one.",
+     "values": []
+    }
+   }
   },
   "clue-discover-connecting-location": {
    "group": "clue",
-   "description": "Discover clues at a connecting location, or split them among your location and connecting ones (e.g. Snitch)."
+   "description": "Discover clues at a connecting location, or split them among your location and connecting ones (e.g. Snitch).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "noTest": {
+     "description": "The clue is discovered without a skill test, on a card that also has one.",
+     "values": []
+    }
+   }
   },
   "clue-discover-your-location": {
    "group": "clue",
-   "description": "Discover clues at your location directly, not as the result of a successful investigation (e.g. Working a Hunch)."
+   "description": "Discover clues at your location directly, not as the result of a successful investigation (e.g. Working a Hunch).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "noTest": {
+     "description": "The clue is discovered without a skill test, on a card that also has one.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "clue-place-your-location": {
    "group": "clue",
-   "description": "Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. Forewarned)."
+   "description": "Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. Forewarned).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      3
+     ]
+    },
+    "fromBank": {
+     "description": "The clue comes from the token bank, not from an investigator.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "commit-any-test": {
    "group": "commit",
@@ -714,7 +1187,18 @@
   },
   "commit-during-basic-action": {
    "group": "commit",
-   "description": "Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. Sharp Vision)."
+   "description": "Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. Sharp Vision).",
+   "parameters": {
+    "action": {
+     "description": "The action whose test it is committed to.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate",
+      "parley"
+     ]
+    }
+   }
   },
   "commit-during-evade": {
    "group": "commit",
@@ -722,23 +1206,83 @@
   },
   "commit-fetch": {
    "group": "commit",
-   "description": "Dig a card out of a deck or discard pile and commit it straight to the current skill test (e.g. Practice Makes Perfect)."
+   "description": "Dig a card out of a deck or discard pile and commit it straight to the current skill test (e.g. Practice Makes Perfect).",
+   "parameters": {
+    "source": {
+     "description": "Where the committed card comes from.",
+     "values": [
+      "investigator-discard",
+      "own-deck"
+     ]
+    }
+   }
   },
   "commit-from-non-hand": {
    "group": "commit",
-   "description": "Commit cards from somewhere other than your hand: your deck, a discard pile, or cards attached or set beneath (e.g. Persistence)."
+   "description": "Commit cards from somewhere other than your hand: your deck, a discard pile, or cards attached or set beneath (e.g. Persistence).",
+   "parameters": {
+    "source": {
+     "description": "Where the committed card comes from.",
+     "values": [
+      "attached",
+      "deck-top",
+      "discard"
+     ]
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "commit-max": {
    "group": "commit",
-   "description": "Limits how many can be committed to one skill test, usually \"Max 1 committed per skill test\" (e.g. Guts)."
+   "description": "Limits how many can be committed to one skill test, usually \"Max 1 committed per skill test\" (e.g. Guts).",
+   "parameters": {
+    "value": {
+     "description": "How many can be committed to one skill test.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "commit-other-investigator": {
    "group": "commit",
-   "description": "Commit cards to another investigator's skill test, sometimes even at a different location (e.g. Fighting Lessons)."
+   "description": "Commit cards to another investigator's skill test, sometimes even at a different location (e.g. Fighting Lessons).",
+   "parameters": {
+    "range": {
+     "description": "Where the other investigator can be: at your-location, at a connecting one too, or at any location.",
+     "values": [
+      "any",
+      "connecting",
+      "your-location"
+     ]
+    }
+   }
   },
   "condition-actions": {
    "group": "condition",
-   "description": "Scales with how many actions were taken this turn, round or phase, or spent on the ability (e.g. Pay Day)."
+   "description": "Scales with how many actions were taken this turn, round or phase, or spent on the ability (e.g. Pay Day).",
+   "parameters": {
+    "span": {
+     "description": "Which of your actions count: those of the turn, round or phase, or those of one ability.",
+     "values": [
+      "ability",
+      "phase",
+      "round",
+      "turn"
+     ]
+    },
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "condition-additional-tokens-revealed": {
    "group": "condition",
@@ -750,11 +1294,45 @@
   },
   "condition-clue-held": {
    "group": "condition",
-   "description": "Only works or scales based on how many clues you control (e.g. Newspaper)."
+   "description": "Only works or scales based on how many clues you control (e.g. Newspaper).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value. Left out when the effect grows with each clue.",
+     "values": [
+      "max",
+      "min"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
   },
   "condition-copies": {
    "group": "condition",
-   "description": "Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. Three Aces)."
+   "description": "Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. Three Aces).",
+   "parameters": {
+    "zone": {
+     "description": "Where the copies have to be.",
+     "values": [
+      "committed",
+      "discard",
+      "hand",
+      "in-play"
+     ]
+    },
+    "of": {
+     "description": "Whether the copies are of the card itself (self) or of a card you choose (chosen).",
+     "values": [
+      "chosen"
+     ]
+    }
+   }
   },
   "condition-damage-horror-taken": {
    "group": "condition",
@@ -762,7 +1340,21 @@
   },
   "condition-damage-on-you": {
    "group": "condition",
-   "description": "Scales with, or needs, the damage on you (e.g. Rough)."
+   "description": "Scales with, or needs, the damage on you (e.g. Rough).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": [
+      "min"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      5
+     ]
+    }
+   }
   },
   "condition-engaged-alone": {
    "group": "condition",
@@ -774,23 +1366,101 @@
   },
   "condition-hand-size": {
    "group": "condition",
-   "description": "Only works or scales based on how many cards are in your hand (e.g. Higher Education)."
+   "description": "Only works or scales based on how many cards are in your hand (e.g. Higher Education).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": [
+      "max",
+      "min"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      0,
+      4,
+      5,
+      8,
+      10
+     ]
+    }
+   }
   },
   "condition-health": {
    "group": "condition",
-   "description": "Only works based on your remaining health, most often when it is 3 or lower (e.g. Sacrificial Doll)."
+   "description": "Only works based on your remaining health, most often when it is 3 or lower (e.g. Sacrificial Doll).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": [
+      "max"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      3
+     ]
+    }
+   }
   },
   "condition-horror-on-you": {
    "group": "condition",
-   "description": "Scales with, or needs, the horror on you (e.g. Fight or Flight)."
+   "description": "Scales with, or needs, the horror on you (e.g. Fight or Flight).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": []
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": []
+    }
+   }
   },
   "condition-resource": {
    "group": "condition",
-   "description": "Only works or scales based on how many resources you have, whether a big pile or none at all (e.g. Dark Horse)."
+   "description": "Only works or scales based on how many resources you have, whether a big pile or none at all (e.g. Dark Horse).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": [
+      "max",
+      "min"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      0,
+      4,
+      5,
+      9,
+      10
+     ]
+    }
+   }
   },
   "condition-sanity": {
    "group": "condition",
-   "description": "Only works or scales based on your remaining sanity, most often when it is 3 or lower (e.g. Say Your Prayers)."
+   "description": "Only works or scales based on your remaining sanity, most often when it is 3 or lower (e.g. Say Your Prayers).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, and max for at most the value.",
+     "values": [
+      "max",
+      "min"
+     ]
+    },
+    "value": {
+     "description": "The number that it compares with.",
+     "values": [
+      3,
+      5
+     ]
+    }
+   }
   },
   "control-transfer-asset": {
    "group": "control",
@@ -822,7 +1492,31 @@
   },
   "cost-action-spend-resource": {
    "group": "cost",
-   "description": "An action ability that costs resources, from your pool or from resources such as evidence on the card (e.g. Book of Shadows)."
+   "description": "An action ability that costs resources, from your pool or from resources such as evidence on the card (e.g. Book of Shadows).",
+   "parameters": {
+    "source": {
+     "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
+     "values": [
+      "card"
+     ]
+    },
+    "value": {
+     "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "cost-action-spend-secret": {
    "group": "cost",
@@ -834,15 +1528,78 @@
   },
   "cost-add-doom-self": {
    "group": "cost",
-   "description": "Place doom on a card you control as a cost, trading doom for power (e.g. Blood Pact)."
+   "description": "Place doom on a card you control as a cost, trading doom for power (e.g. Blood Pact).",
+   "parameters": {
+    "value": {
+     "description": "How much doom.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "cost-alternate-payment": {
    "group": "cost",
-   "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic)."
+   "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic).",
+   "parameters": {
+    "traits": {
+     "description": "The traits whose cards can be used to pay.",
+     "values": [
+      [
+       "Armor",
+       "Firearm",
+       "Melee"
+      ],
+      [
+       "Charm",
+       "Tactic",
+       "Tome"
+      ],
+      [
+       "Favor",
+       "Relic",
+       "Ritual"
+      ],
+      [
+       "Fortune",
+       "Spell",
+       "Spirit"
+      ],
+      [
+       "Insight"
+      ],
+      [
+       "Insight",
+       "Tool",
+       "Trick"
+      ],
+      [
+       "Item"
+      ],
+      [
+       "Spell"
+      ]
+     ]
+    }
+   }
   },
   "cost-commit-spend-resource": {
    "group": "cost",
-   "description": "As an additional cost to commit it to a skill test, spend resources from your pool (e.g. \"Watch this!\")."
+   "description": "As an additional cost to commit it to a skill test, spend resources from your pool (e.g. \"Watch this!\").",
+   "parameters": {
+    "value": {
+     "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
+     "values": [
+      3
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "cost-damage-self": {
    "group": "cost",
@@ -850,15 +1607,58 @@
   },
   "cost-discard-card": {
    "group": "cost",
-   "description": "Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. Cornered)."
+   "description": "Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. Cornered).",
+   "parameters": {
+    "from": {
+     "description": "Where the discarded card comes from: your hand, play, or either of them.",
+     "values": [
+      "either",
+      "hand",
+      "play"
+     ]
+    },
+    "optional": {
+     "description": "The discard is up to you, and the card works without it.",
+     "values": [
+      true
+     ]
+    },
+    "exile": {
+     "description": "The card is exiled instead of discarded.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "cost-discount": {
    "group": "cost",
-   "description": "Reduces the cost of other cards you or others play (e.g. Ever Vigilant); a card lowering only its own cost is cost-discount-self."
+   "description": "Reduces the cost of other cards you or others play (e.g. Ever Vigilant); a card lowering only its own cost is cost-discount-self.",
+   "parameters": {
+    "value": {
+     "description": "How many resources less the card costs. dynamic is an amount that isn't a fixed number, like X.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "cost-discount-self": {
    "group": "cost",
-   "description": "Reduces its own cost to play, usually offsetting a high printed cost (e.g. Extensive Research)."
+   "description": "Reduces its own cost to play, usually offsetting a high printed cost (e.g. Extensive Research).",
+   "parameters": {
+    "value": {
+     "description": "How many resources less the card costs. dynamic is an amount that isn't a fixed number, like X.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    }
+   }
   },
   "cost-free-damage-self": {
    "group": "cost",
@@ -894,7 +1694,31 @@
   },
   "cost-free-spend-resource": {
    "group": "cost",
-   "description": "A fast ability that costs resources, from your pool or from the card itself (e.g. Physical Training)."
+   "description": "A fast ability that costs resources, from your pool or from the card itself (e.g. Physical Training).",
+   "parameters": {
+    "source": {
+     "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
+     "values": [
+      "card",
+      "either"
+     ]
+    },
+    "value": {
+     "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "cost-free-spend-secret": {
    "group": "cost",
@@ -950,7 +1774,29 @@
   },
   "cost-reaction-spend-resource": {
    "group": "cost",
-   "description": "A reaction that costs resources, from your pool or from resources such as evidence on the card (e.g. Lucky Dice)."
+   "description": "A reaction that costs resources, from your pool or from resources such as evidence on the card (e.g. Lucky Dice).",
+   "parameters": {
+    "source": {
+     "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
+     "values": [
+      "card"
+     ]
+    },
+    "value": {
+     "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
   },
   "cost-reaction-spend-secret": {
    "group": "cost",
@@ -966,15 +1812,65 @@
   },
   "damage-instead-fail-range": {
    "group": "damage",
-   "description": "If the attack fails and would hit another investigator, it deals damage equal to how much you failed by, within set limits (e.g. Shotgun)."
+   "description": "If the attack fails and would hit another investigator, it deals damage equal to how much you failed by, within set limits (e.g. Shotgun).",
+   "parameters": {
+    "from": {
+     "description": "The damage before the change.",
+     "values": [
+      1
+     ]
+    },
+    "to": {
+     "description": "The damage after the change.",
+     "values": [
+      3,
+      5,
+      6
+     ]
+    }
+   }
   },
   "damage-instead-range": {
    "group": "damage",
-   "description": "Instead of standard damage, the attack deals damage equal to how much you succeed by, within a minimum and maximum (e.g. Shotgun)."
+   "description": "Instead of standard damage, the attack deals damage equal to how much you succeed by, within a minimum and maximum (e.g. Shotgun).",
+   "parameters": {
+    "from": {
+     "description": "The damage before the change.",
+     "values": [
+      1
+     ]
+    },
+    "to": {
+     "description": "The damage after the change.",
+     "values": [
+      3,
+      5,
+      6
+     ]
+    }
+   }
   },
   "damage-plus": {
    "group": "damage",
-   "description": "An attack or other damage effect deals extra damage (e.g. .45 Automatic)."
+   "description": "An attack or other damage effect deals extra damage (e.g. .45 Automatic).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      "dynamic"
+     ]
+    },
+    "attack": {
+     "description": "The bonus is for any attack, not only for this card's own.",
+     "values": [
+      "any"
+     ]
+    }
+   }
   },
   "damage-redirect-attack": {
    "group": "damage",
@@ -982,39 +1878,160 @@
   },
   "damage-redirect-own-attack": {
    "group": "damage",
-   "description": "Moves your own attack's damage onto a different enemy (e.g. Oops!); an enemy's attack turned on another enemy is damage-redirect-attack."
+   "description": "Moves your own attack's damage onto a different enemy (e.g. Oops!); an enemy's attack turned on another enemy is damage-redirect-attack.",
+   "parameters": {
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "damage-spread": {
    "group": "damage",
-   "description": "Divide damage as you choose among several enemies at once (e.g. Flamethrower)."
+   "description": "Divide damage as you choose among several enemies at once (e.g. Flamethrower).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      4,
+      "dynamic"
+     ]
+    }
+   }
   },
   "damage-to-attacking-enemy": {
    "group": "damage",
-   "description": "Deal damage to an enemy that attacks (e.g. Guard Dog)."
+   "description": "Deal damage to an enemy that attacks (e.g. Guard Dog).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": []
+    }
+   }
   },
   "damage-to-each-enemy": {
    "group": "damage",
-   "description": "Deal damage to each enemy at a location, or to several at once (e.g. Dynamite Blast)."
+   "description": "Deal damage to each enemy at a location, or to several at once (e.g. Dynamite Blast).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "damage-to-enemy-connecting-location": {
    "group": "damage",
-   "description": "Deal damage to an enemy at a connecting location or farther away (e.g. Dynamite Blast)."
+   "description": "Deal damage to an enemy at a connecting location or farther away (e.g. Dynamite Blast).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "damage-to-enemy-your-location": {
    "group": "damage",
-   "description": "Deal damage to an enemy at your location (e.g. Beat Cop)."
+   "description": "Deal damage to an enemy at your location (e.g. Beat Cop).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      "dynamic"
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "damage-to-engaged-enemy": {
    "group": "damage",
-   "description": "Deal damage to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross)."
+   "description": "Deal damage to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": []
+    }
+   }
   },
   "damage-to-evaded-enemy": {
    "group": "damage",
-   "description": "Deal damage to the enemy you just evaded (e.g. Blinding Light)."
+   "description": "Deal damage to the enemy you just evaded (e.g. Blinding Light).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "ownFight": {
+     "description": "It is part of this card's own Fight.",
+     "values": []
+    }
+   }
   },
   "damage-to-investigator": {
    "group": "damage",
-   "description": "Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. Dynamite Blast)."
+   "description": "Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. Dynamite Blast).",
+   "parameters": {
+    "value": {
+     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   },
   "deck-discard-card-choose": {
    "group": "deck",
@@ -1034,31 +2051,116 @@
   },
   "deck-draw-attached": {
    "group": "deck",
-   "description": "Draws cards set aside under or attached to a card, not from a deck (e.g. Ancestral Knowledge)."
+   "description": "Draws cards set aside under or attached to a card, not from a deck (e.g. Ancestral Knowledge).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    }
+   }
   },
   "deck-draw-encounter": {
    "group": "deck",
-   "description": "Voluntarily draw cards from the encounter deck, usually for a payoff (e.g. Drawn to the Flame)."
+   "description": "Voluntarily draw cards from the encounter deck, usually for a payoff (e.g. Drawn to the Flame).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    }
+   }
   },
   "deck-draw-fill-hand": {
    "group": "deck",
-   "description": "Draw until your hand reaches a set size, so the number of cards varies (e.g. Nothing Left to Lose)."
+   "description": "Draw until your hand reaches a set size, so the number of cards varies (e.g. Nothing Left to Lose).",
+   "parameters": {
+    "value": {
+     "description": "The number of cards you draw up to.",
+     "values": [
+      "dynamic"
+     ]
+    }
+   }
   },
   "deck-draw-investigator": {
    "group": "deck",
-   "description": "Lets you choose an investigator, possibly another player, to draw cards (e.g. Cryptic Research)."
+   "description": "Lets you choose an investigator, possibly another player, to draw cards (e.g. Cryptic Research).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   }
   },
   "deck-draw-you": {
    "group": "deck",
-   "description": "Draw cards from your deck (e.g. Rabbit's Foot)."
+   "description": "Draw cards from your deck (e.g. Rabbit's Foot).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "deck-look-encounter": {
    "group": "deck",
-   "description": "Looks at cards of the encounter deck (e.g. Scrying)."
+   "description": "Looks at cards of the encounter deck (e.g. Scrying).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      "dynamic"
+     ]
+    },
+    "reorder": {
+     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
   },
   "deck-look-investigator": {
    "group": "deck",
-   "description": "Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates)."
+   "description": "Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3,
+      5,
+      6
+     ]
+    },
+    "reorder": {
+     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
   },
   "deck-look-place-bottom": {
    "group": "deck",
@@ -1070,7 +2172,27 @@
   },
   "deck-look-you": {
    "group": "deck",
-   "description": "Look at or reveal the top cards of your deck (or any player's), maybe reordering them, without searching (e.g. Unbridled Knowledge)."
+   "description": "Look at or reveal the top cards of your deck (or any player's), maybe reordering them, without searching (e.g. Unbridled Knowledge).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9
+     ]
+    },
+    "reorder": {
+     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
   },
   "deck-restriction": {
    "group": "deck",
@@ -1078,19 +2200,76 @@
   },
   "deck-reveal-encounter": {
    "group": "deck",
-   "description": "Reveals cards from the encounter deck for everyone to see (e.g. Antediluvian Hymn)."
+   "description": "Reveals cards from the encounter deck for everyone to see (e.g. Antediluvian Hymn).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3,
+      5,
+      "dynamic"
+     ]
+    }
+   }
   },
   "deck-search-discard": {
    "group": "deck",
-   "description": "Search a discard pile, yours or another investigator's, for a card (e.g. Smuggled Goods)."
+   "description": "Search a discard pile, yours or another investigator's, for a card (e.g. Smuggled Goods).",
+   "parameters": {
+    "range": {
+     "description": "How many cards from the top or the bottom of the deck it looks through, or all of them.",
+     "values": [
+      "all"
+     ]
+    }
+   }
   },
   "deck-search-encounter": {
    "group": "deck",
-   "description": "Search the encounter deck for a card, usually to pull out an enemy (e.g. On the Hunt)."
+   "description": "Search the encounter deck for a card, usually to pull out an enemy (e.g. On the Hunt).",
+   "parameters": {
+    "range": {
+     "description": "How many cards from the top or the bottom of the deck it looks through, or all of them.",
+     "values": [
+      {
+       "type": "top",
+       "cards": 9
+      },
+      "all"
+     ]
+    }
+   }
   },
   "deck-search-investigator": {
    "group": "deck",
-   "description": "Lets you choose an investigator, possibly another player, to search their deck for a card (e.g. No Stone Unturned)."
+   "description": "Lets you choose an investigator, possibly another player, to search their deck for a card (e.g. No Stone Unturned).",
+   "parameters": {
+    "range": {
+     "description": "How many cards from the top or the bottom of the deck it looks through, or all of them.",
+     "values": [
+      {
+       "type": "top",
+       "cards": 3
+      },
+      {
+       "type": "top",
+       "cards": 6
+      },
+      {
+       "type": "top",
+       "cards": 9
+      },
+      "all"
+     ]
+    },
+    "yours": {
+     "description": "You get the card that it finds, not the investigator whose deck it is.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "deck-search-reaction": {
    "group": "deck",
@@ -1098,7 +2277,35 @@
   },
   "deck-search-you": {
    "group": "deck",
-   "description": "Search your deck for a card (e.g. Research Librarian)."
+   "description": "Search your deck for a card (e.g. Research Librarian).",
+   "parameters": {
+    "range": {
+     "description": "How many cards from the top or the bottom of the deck it looks through, or all of them.",
+     "values": [
+      {
+       "type": "top",
+       "cards": "dynamic"
+      },
+      {
+       "type": "top",
+       "cards": 3
+      },
+      {
+       "type": "top",
+       "cards": 9
+      },
+      {
+       "type": "top",
+       "cards": 6
+      },
+      {
+       "type": "top",
+       "cards": 12
+      },
+      "all"
+     ]
+    }
+   }
   },
   "deck-shuffle-encounter": {
    "group": "deck",
@@ -1122,7 +2329,15 @@
   },
   "discard-pile-to-deck": {
    "group": "discard-pile",
-   "description": "Puts cards from a discard pile back into a deck: the whole pile, chosen cards, or a card played from there (e.g. Quantum Flux)."
+   "description": "Puts cards from a discard pile back into a deck: the whole pile, chosen cards, or a card played from there (e.g. Quantum Flux).",
+   "parameters": {
+    "bottom": {
+     "description": "It goes to the bottom of the deck instead of being shuffled in.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "discard-pile-to-hand": {
    "group": "discard-pile",
@@ -1130,15 +2345,41 @@
   },
   "discard-treachery-in-play": {
    "group": "discard",
-   "description": "Discard a treachery that is already in play, such as one in a threat area; removal, not a cancel (e.g. Alter Fate)."
+   "description": "Discard a treachery that is already in play, such as one in a threat area; removal, not a cancel (e.g. Alter Fate).",
+   "parameters": {
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "doom-add": {
    "group": "doom",
-   "description": "Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. Arcane Initiate)."
+   "description": "Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. Arcane Initiate).",
+   "parameters": {
+    "target": {
+     "description": "What the doom is on.",
+     "values": [
+      "agenda",
+      "enemy",
+      "own-card"
+     ]
+    }
+   }
   },
   "doom-cannot-be-placed": {
    "group": "doom",
-   "description": "Doom cannot be placed on a card, such as an attached enemy (e.g. Handcuffs)."
+   "description": "Doom cannot be placed on a card, such as an attached enemy (e.g. Handcuffs).",
+   "parameters": {
+    "target": {
+     "description": "What the doom is on.",
+     "values": [
+      "enemy"
+     ]
+    }
+   }
   },
   "doom-check": {
    "group": "doom",
@@ -1158,7 +2399,18 @@
   },
   "doom-remove": {
    "group": "doom",
-   "description": "Removes doom from a card: your own, an enemy, the agenda or any card in play (e.g. Moonlight Ritual)."
+   "description": "Removes doom from a card: your own, an enemy, the agenda or any card in play (e.g. Moonlight Ritual).",
+   "parameters": {
+    "from": {
+     "description": "What the doom is removed from.",
+     "values": [
+      "agenda",
+      "any-card",
+      "enemy",
+      "own-card"
+     ]
+    }
+   }
   },
   "dream-condition": {
    "group": "dream",
@@ -1166,15 +2418,41 @@
   },
   "dream-flip-asset": {
    "group": "dream",
-   "description": "Flips a card in play facedown with dreams on it, as a cost, a drawback or instead of losing it (e.g. Oathsworn)."
+   "description": "Flips a card in play facedown with dreams on it, as a cost, a drawback or instead of losing it (e.g. Oathsworn).",
+   "parameters": {
+    "value": {
+     "description": "How many dreams. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   },
   "dream-move": {
    "group": "dream",
-   "description": "Moves dreams from one dreaming card to another (e.g. Grimoire of Ages)."
+   "description": "Moves dreams from one dreaming card to another (e.g. Grimoire of Ages).",
+   "parameters": {
+    "value": {
+     "description": "How many dreams. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "dream-place": {
    "group": "dream",
-   "description": "Places dreams on a dreaming card, as a cost or a drawback (e.g. Enchanting Fife)."
+   "description": "Places dreams on a dreaming card, as a cost or a drawback (e.g. Enchanting Fife).",
+   "parameters": {
+    "value": {
+     "description": "How many dreams. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "dream-play": {
    "group": "dream",
@@ -1182,7 +2460,15 @@
   },
   "dream-remove": {
    "group": "dream",
-   "description": "Removes dreams from a dreaming card, so it wakes sooner (e.g. Dream Mastery)."
+   "description": "Removes dreams from a dreaming card, so it wakes sooner (e.g. Dream Mastery).",
+   "parameters": {
+    "value": {
+     "description": "How many dreams. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "duration-enemy-phase": {
    "group": "duration",
@@ -1190,7 +2476,17 @@
   },
   "duration-next": {
    "group": "duration",
-   "description": "A one-shot effect that applies to your next skill test, attack, or similar event, then ends (e.g. Fieldwork)."
+   "description": "A one-shot effect that applies to your next skill test, attack, or similar event, then ends (e.g. Fieldwork).",
+   "parameters": {
+    "window": {
+     "description": "It has to happen within this turn, phase or round, or the effect is gone. Left out when it can wait forever.",
+     "values": [
+      "phase",
+      "round",
+      "turn"
+     ]
+    }
+   }
   },
   "duration-until-end-phase": {
    "group": "duration",
@@ -1206,7 +2502,16 @@
   },
   "encounter-blank-text": {
    "group": "encounter",
-   "description": "Treat an enemy's or treachery's text box as blank, removing its abilities and keywords but not its traits (e.g. Mind Wipe)."
+   "description": "Treat an enemy's or treachery's text box as blank, removing its abilities and keywords but not its traits (e.g. Mind Wipe).",
+   "parameters": {
+    "target": {
+     "description": "What it is for.",
+     "values": [
+      "enemy",
+      "treachery"
+     ]
+    }
+   }
   },
   "encounter-offload": {
    "group": "encounter",
@@ -1234,7 +2539,21 @@
   },
   "enemy-engage-disengage": {
    "group": "enemy",
-   "description": "Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. Elusive)."
+   "description": "Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. Elusive).",
+   "parameters": {
+    "withoutExhaust": {
+     "description": "The enemy doesn't exhaust when you disengage.",
+     "values": [
+      true
+     ]
+    },
+    "fromAll": {
+     "description": "It disengages from every enemy engaged with you at once.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "enemy-engage-effect": {
    "group": "enemy",
@@ -1278,7 +2597,25 @@
   },
   "enemy-ignore-keyword": {
    "group": "enemy",
-   "description": "Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. .45 Automatic)."
+   "description": "Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. .45 Automatic).",
+   "parameters": {
+    "keyword": {
+     "description": "The keyword that is ignored.",
+     "values": [
+      "Alert",
+      "All",
+      "Aloof",
+      "Elusive",
+      "Retaliate"
+     ]
+    },
+    "loses": {
+     "description": "The enemy loses the keyword for a while, instead of you ignoring it.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "enemy-mitigation-back-to-encounter-deck": {
    "group": "enemy",
@@ -1310,7 +2647,18 @@
   },
   "enemy-trait-restriction": {
    "group": "enemy",
-   "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs)."
+   "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the enemy has to have.",
+     "values": [
+      "Creature",
+      "Geist",
+      "Humanoid",
+      "Monster"
+     ]
+    }
+   }
   },
   "enemy-value-damage": {
    "group": "enemy",
@@ -1346,7 +2694,22 @@
   },
   "enemy-value-remaining-health": {
    "group": "enemy",
-   "description": "Cares about damage on an enemy or its remaining health, as a finisher that needs it low or a bonus that scales with it (e.g. Garrote Wire)."
+   "description": "Cares about damage on an enemy or its remaining health, as a finisher that needs it low or a bonus that scales with it (e.g. Garrote Wire).",
+   "parameters": {
+    "comparison": {
+     "description": "min asks for at least the value, max for at most the value, and exact for that number only.",
+     "values": [
+      "exact",
+      "max"
+     ]
+    },
+    "value": {
+     "description": "The remaining health that it asks for.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "exile-self": {
    "group": "exile",
@@ -1366,7 +2729,20 @@
   },
   "gain-resource-investigator": {
    "group": "gain",
-   "description": "Another investigator, or whoever performs the test, gains resources: economy support for the team (e.g. Stand Together)."
+   "description": "Another investigator, or whoever performs the test, gains resources: economy support for the team (e.g. Stand Together).",
+   "parameters": {
+    "value": {
+     "description": "How many resources. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      "dynamic"
+     ]
+    }
+   }
   },
   "gain-resource-move-investigator": {
    "group": "gain",
@@ -1374,7 +2750,29 @@
   },
   "gain-resource-you": {
    "group": "gain",
-   "description": "You gain resources (e.g. Hot Streak)."
+   "description": "You gain resources (e.g. Hot Streak).",
+   "parameters": {
+    "value": {
+     "description": "How many resources. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      "dynamic"
+     ]
+    },
+    "refund": {
+     "description": "It only gives back what this card made you spend.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "gain-retaliate": {
    "group": "gain",
@@ -1382,55 +2780,195 @@
   },
   "hand-size-dependent": {
    "group": "hand-size",
-   "description": "Scales with, or only works at, a number of cards in your hand; some reward a big hand, others punish it (e.g. Higher Education)."
+   "description": "Scales with, or only works at, a number of cards in your hand; some reward a big hand, others punish it (e.g. Higher Education).",
+   "parameters": {
+    "comparison": {
+     "description": "min is better with more cards in your hand, and max with fewer.",
+     "values": [
+      "max",
+      "min"
+     ]
+    }
+   }
   },
   "hand-size-max-decrease": {
    "group": "hand-size",
-   "description": "Reduces your maximum hand size, forcing more discards in the upkeep phase: a drawback (e.g. Patrice Hathaway)."
+   "description": "Reduces your maximum hand size, forcing more discards in the upkeep phase: a drawback (e.g. Patrice Hathaway).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "hand-size-max-increase": {
    "group": "hand-size",
-   "description": "Increases your maximum hand size, so you discard less at the end of the upkeep phase (e.g. Laboratory Assistant)."
+   "description": "Increases your maximum hand size, so you discard less at the end of the upkeep phase (e.g. Laboratory Assistant).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    }
+   }
   },
   "hand-size-opening-increase": {
    "group": "hand-size",
-   "description": "Begins each game with more cards in your opening hand (e.g. Studious)."
+   "description": "Begins each game with more cards in your opening hand (e.g. Studious).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3
+     ]
+    }
+   }
   },
   "heal-damage-ally": {
    "group": "heal",
-   "description": "Heals damage from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence)."
+   "description": "Heals damage from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "yours": {
+     "description": "Only for cards that you control, so it doesn't help another investigator.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "heal-damage-investigator": {
    "group": "heal",
-   "description": "Heals damage from an investigator you choose, including other players (e.g. Emergency Aid)."
+   "description": "Heals damage from an investigator you choose, including other players (e.g. Emergency Aid).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      "dynamic"
+     ]
+    }
+   }
   },
   "heal-damage-self": {
    "group": "heal",
-   "description": "This card heals damage from itself, restoring its own soak over time (e.g. Jessica Hyde)."
+   "description": "This card heals damage from itself, restoring its own soak over time (e.g. Jessica Hyde).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    }
+   }
   },
   "heal-damage-you": {
    "group": "heal",
-   "description": "Heals damage from your own investigator (e.g. Second Wind)."
+   "description": "Heals damage from your own investigator (e.g. Second Wind).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "heal-horror-ally": {
    "group": "heal",
-   "description": "Heals horror from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence)."
+   "description": "Heals horror from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "yours": {
+     "description": "Only for cards that you control, so it doesn't help another investigator.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "heal-horror-investigator": {
    "group": "heal",
-   "description": "Heals horror from an investigator you choose, including other players (e.g. Liquid Courage)."
+   "description": "Heals horror from an investigator you choose, including other players (e.g. Liquid Courage).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "heal-horror-self": {
    "group": "heal",
-   "description": "This card heals horror from itself, restoring its own soak over time (e.g. Peter Sylvestre)."
+   "description": "This card heals horror from itself, restoring its own soak over time (e.g. Peter Sylvestre).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    }
+   }
   },
   "heal-horror-you": {
    "group": "heal",
-   "description": "Heals horror from your own investigator (e.g. Moment of Respite)."
+   "description": "Heals horror from your own investigator (e.g. Moment of Respite).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    }
+   }
   },
   "horror-to-investigator": {
    "group": "horror",
-   "description": "Deals horror to an investigator, yourself or others, as an effect (e.g. Scroll of the Pharaohs)."
+   "description": "Deals horror to an investigator, yourself or others, as an effect (e.g. Scroll of the Pharaohs).",
+   "parameters": {
+    "value": {
+     "description": "How much horror. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    }
+   }
   },
   "ignore-damage": {
    "group": "ignore",
@@ -1454,7 +2992,17 @@
   },
   "ignore-use-instead": {
    "group": "ignore",
-   "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self)."
+   "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self).",
+   "parameters": {
+    "stat": {
+     "description": "The skill whose test it replaces.",
+     "values": [
+      "agility",
+      "combat",
+      "intellect"
+     ]
+    }
+   }
   },
   "ignore-weakness-draw": {
    "group": "ignore",
@@ -1462,7 +3010,17 @@
   },
   "keyword-dreaming": {
    "group": "keyword",
-   "description": "Enters play facedown with dreams on it and wakes when they are gone (e.g. Knight's Longsword)."
+   "description": "Enters play facedown with dreams on it and wakes when they are gone (e.g. Knight's Longsword).",
+   "parameters": {
+    "value": {
+     "description": "The number after Dreaming.",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   }
   },
   "keyword-exceptional": {
    "group": "keyword",
@@ -1494,7 +3052,32 @@
   },
   "limit-in-play": {
    "group": "limit",
-   "description": "A printed cap on how many cards with a trait can be in play, per investigator or per location (e.g. Moxie: Limit 1 Composure in play)."
+   "description": "A printed cap on how many cards with a trait can be in play, per investigator or per location (e.g. Moxie: Limit 1 Composure in play).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that is limited.",
+     "values": [
+      "Composure",
+      "Footwear",
+      "Mask",
+      "Sigil",
+      "Trap"
+     ]
+    },
+    "count": {
+     "description": "How many can be in play.",
+     "values": [
+      1
+     ]
+    },
+    "per": {
+     "description": "Whether the limit counts all of them in-play, or those at one location.",
+     "values": [
+      "in-play",
+      "location"
+     ]
+    }
+   }
   },
   "location-clue-exist": {
    "group": "location",
@@ -1518,7 +3101,15 @@
   },
   "location-enemy-exist": {
    "group": "location",
-   "description": "Better with an enemy at your location: needs one there, or grows with how many (e.g. Scene of the Crime)."
+   "description": "Better with an enemy at your location: needs one there, or grows with how many (e.g. Scene of the Crime).",
+   "parameters": {
+    "exhausted": {
+     "description": "The enemy has to be exhausted.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "location-enemy-zero": {
    "group": "location",
@@ -1566,7 +3157,17 @@
   },
   "location-shroud-reduction": {
    "group": "location",
-   "description": "Lowers a location's shroud, making it easier to investigate (e.g. Flashlight)."
+   "description": "Lowers a location's shroud, making it easier to investigate (e.g. Flashlight).",
+   "parameters": {
+    "value": {
+     "description": "How much lower the shroud is. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    }
+   }
   },
   "location-your-ally": {
    "group": "location",
@@ -1578,11 +3179,33 @@
   },
   "location-your-investigator": {
    "group": "location",
-   "description": "The effect targets or helps an investigator at your location, including effects that reach any investigator anywhere (e.g. First Aid)."
+   "description": "The effect targets or helps an investigator at your location, including effects that reach any investigator anywhere (e.g. First Aid).",
+   "parameters": {
+    "anyLocation": {
+     "description": "The investigator can be at any location, not only at yours.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "multiclass-class-count": {
    "group": "multiclass",
-   "description": "Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. Gang Up)."
+   "description": "Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. Gang Up).",
+   "parameters": {
+    "reward": {
+     "description": "What you get for having more classes.",
+     "values": [
+      "charge",
+      "combat",
+      "cost-reduction",
+      "damage",
+      "effect",
+      "resource",
+      "wild-icon"
+     ]
+    }
+   }
   },
   "phase-repeat": {
    "group": "phase",
@@ -1598,39 +3221,366 @@
   },
   "play-area-into-play-from-deck": {
    "group": "play-area",
-   "description": "Puts a card directly into play from a deck, skipping your hand (e.g. Dr. Elli Horowitz)."
+   "description": "Puts a card directly into play from a deck, skipping your hand (e.g. Dr. Elli Horowitz).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Relic",
+      "Tarot"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": []
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": []
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": []
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    }
+   }
   },
   "play-area-into-play-from-discard": {
    "group": "play-area",
-   "description": "Puts a card directly into play from a discard pile (e.g. A Chance Encounter)."
+   "description": "Puts a card directly into play from a discard pile (e.g. A Chance Encounter).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": []
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": []
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": [
+      true
+     ]
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    }
+   }
   },
   "play-area-into-play-from-hand": {
    "group": "play-area",
-   "description": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand)."
+   "description": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Charm",
+      "Illicit",
+      "Item",
+      "Spell",
+      "Tome",
+      "Tool"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": [
+      "seeker"
+     ]
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": []
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": []
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    }
+   }
   },
   "play-area-play-from-hand": {
    "group": "play-area",
-   "description": "Plays a card from your hand as part of its effect, often cheaper (e.g. Ever Vigilant, Primed for Action), or plays itself (Winds of Power)."
+   "description": "Plays a card from your hand as part of its effect, often cheaper (e.g. Ever Vigilant, Primed for Action), or plays itself (Winds of Power).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Firearm",
+      "Item",
+      "Ritual",
+      "Spell",
+      "Tome",
+      "Upgrade",
+      "Weapon"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": []
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": [
+      "dreaming"
+     ]
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": [
+      true
+     ]
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "play-area-play-from-other-zone": {
    "group": "play-area",
-   "description": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet)."
+   "description": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Charm",
+      "Dreamlands",
+      "Illicit",
+      "Insight",
+      "Item",
+      "Relic",
+      "Ritual",
+      "Spell",
+      "Supply",
+      "Tactic",
+      "Weapon"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event",
+      "skill"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": [
+      0
+     ]
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": [
+      true
+     ]
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": [
+      true
+     ]
+    },
+    "zone": {
+     "description": "Where the card is.",
+     "values": [
+      "attached",
+      "deck",
+      "discard",
+      "other-hand",
+      "set-aside",
+      "top-deck"
+     ]
+    },
+    "only": {
+     "description": "It can only be played from there, never from your hand.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "play-area-play-ignoring-cost": {
    "group": "play-area",
-   "description": "Plays a card without paying its resource cost (e.g. Easy Mark)."
+   "description": "Plays a card without paying its resource cost (e.g. Easy Mark).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Spell"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": [
+      0
+     ]
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": [
+      "dreaming"
+     ]
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": []
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    }
+   }
   },
   "play-area-to-deck": {
    "group": "play-area",
-   "description": "Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom (e.g. Improvised Shield)."
+   "description": "Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom (e.g. Improvised Shield).",
+   "parameters": {
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "play-area-to-hand": {
    "group": "play-area",
-   "description": "Returns a card from play to your hand, often to replay it or save it from the discard pile (e.g. Magnifying Glass)."
+   "description": "Returns a card from play to your hand, often to replay it or save it from the discard pile (e.g. Magnifying Glass).",
+   "parameters": {
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "ready-asset": {
    "group": "ready",
-   "description": "Readies another asset, sometimes only one of a certain trait or class, so its exhaust ability can be used again (e.g. Galvanize)."
+   "description": "Readies another asset, sometimes only one of a certain trait or class, so its exhaust ability can be used again (e.g. Galvanize).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Ally"
+     ]
+    }
+   }
   },
   "ready-self": {
    "group": "ready",
@@ -1678,11 +3628,27 @@
   },
   "skill-commit-gain-icon": {
    "group": "skill-commit",
-   "description": "A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. Leadership)."
+   "description": "A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. Leadership).",
+   "parameters": {
+    "other": {
+     "description": "The icons go to another card, not to this one.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "skill-test-condition-fail": {
    "group": "skill-test-condition",
-   "description": "Has an effect that happens only if the skill test fails, either a consolation or a penalty (e.g. Take Heart)."
+   "description": "Has an effect that happens only if the skill test fails, either a consolation or a penalty (e.g. Take Heart).",
+   "parameters": {
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "skill-test-condition-successful": {
    "group": "skill-test-condition",
@@ -1702,19 +3668,61 @@
   },
   "skill-value-fail-by-exactly": {
    "group": "skill-value",
-   "description": "Pays off only when you fail by an exact amount (e.g. Crystal Pendulum)."
+   "description": "Pays off only when you fail by an exact amount (e.g. Crystal Pendulum).",
+   "parameters": {
+    "value": {
+     "description": "The number in \"succeed by 2 or more\". dynamic is one that isn't fixed, like X.",
+     "values": [
+      "dynamic"
+     ]
+    }
+   }
   },
   "skill-value-fail-by-or-less": {
    "group": "skill-value",
-   "description": "Rewards a near miss: triggers when you fail a skill test by a set amount or less (e.g. \"Look what I found!\")."
+   "description": "Rewards a near miss: triggers when you fail a skill test by a set amount or less (e.g. \"Look what I found!\").",
+   "parameters": {
+    "value": {
+     "description": "The number in \"succeed by 2 or more\". dynamic is one that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   },
   "skill-value-fail-by-or-more": {
    "group": "skill-value",
-   "description": "Triggers when you fail a skill test by a set amount or more (e.g. Precious Memento)."
+   "description": "Triggers when you fail a skill test by a set amount or more (e.g. Precious Memento).",
+   "parameters": {
+    "value": {
+     "description": "The number in \"succeed by 2 or more\". dynamic is one that isn't fixed, like X.",
+     "values": [
+      2
+     ]
+    }
+   }
   },
   "skill-value-margin-adjust": {
    "group": "skill-value",
-   "description": "Shifts or sets how much a skill test succeeds or fails by, setting up exact-margin payoffs (e.g. Steady-Handed)."
+   "description": "Shifts or sets how much a skill test succeeds or fails by, setting up exact-margin payoffs (e.g. Steady-Handed).",
+   "parameters": {
+    "on": {
+     "description": "Whether it changes a success, a fail, or any result.",
+     "values": [
+      "any",
+      "fail",
+      "success"
+     ]
+    },
+    "set": {
+     "description": "It sets the margin to a number instead of changing it.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "skill-value-succeed-by-dynamic": {
    "group": "skill-value",
@@ -1722,127 +3730,595 @@
   },
   "skill-value-succeed-by-exactly": {
    "group": "skill-value",
-   "description": "Pays off only when you succeed by an exact amount (e.g. Katana)."
+   "description": "Pays off only when you succeed by an exact amount (e.g. Katana).",
+   "parameters": {
+    "value": {
+     "description": "The number in \"succeed by 2 or more\". dynamic is one that isn't fixed, like X.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      "dynamic"
+     ]
+    }
+   }
   },
   "skill-value-succeed-by-or-more": {
    "group": "skill-value",
-   "description": "Gives a bonus only if you succeed by a set amount or more, such as 2 or more (e.g. Switchblade)."
+   "description": "Gives a bonus only if you succeed by a set amount or more, such as 2 or more (e.g. Switchblade).",
+   "parameters": {
+    "value": {
+     "description": "The number in \"succeed by 2 or more\". dynamic is one that isn't fixed, like X.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      "dynamic"
+     ]
+    }
+   }
   },
   "slot-additional-accessory": {
    "group": "slot",
-   "description": "Gives you an extra accessory slot, sometimes only for certain traits (e.g. Relic Hunter)."
+   "description": "Gives you an extra accessory slot, sometimes only for certain traits (e.g. Relic Hunter).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Blessed",
+      "Cursed",
+      "Illicit"
+     ]
+    }
+   }
   },
   "slot-additional-ally": {
    "group": "slot",
-   "description": "Gives you an extra ally slot, sometimes only for certain allies (e.g. Charisma)."
+   "description": "Gives you an extra ally slot, sometimes only for certain allies (e.g. Charisma).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Creature",
+      "Miskatonic"
+     ]
+    }
+   }
   },
   "slot-additional-arcane": {
    "group": "slot",
-   "description": "Gives you an extra arcane slot, sometimes only for certain traits such as Spell (e.g. Book of Shadows)."
+   "description": "Gives you an extra arcane slot, sometimes only for certain traits such as Spell (e.g. Book of Shadows).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Blessed",
+      "Cursed",
+      "Ritual",
+      "Spell"
+     ]
+    }
+   }
   },
   "slot-additional-hand": {
    "group": "slot",
-   "description": "Gives you an extra hand slot, sometimes only for certain traits such as Weapon or Tome (e.g. Bandolier)."
+   "description": "Gives you an extra hand slot, sometimes only for certain traits such as Weapon or Tome (e.g. Bandolier).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Blessed",
+      "Cursed",
+      "Firearm",
+      "Illicit",
+      "Science",
+      "Tome",
+      "Tool",
+      "Weapon"
+     ]
+    }
+   }
   },
   "slot-additional-tarot": {
    "group": "slot",
-   "description": "Gives you an extra tarot slot (e.g. Anna Kaslow)."
+   "description": "Gives you an extra tarot slot (e.g. Anna Kaslow).",
+   "parameters": {
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": []
+    }
+   }
   },
   "slot-convert": {
    "group": "slot",
-   "description": "Lets slots of one type hold cards that normally take up another type (e.g. The Hierophant • V)."
+   "description": "Lets slots of one type hold cards that normally take up another type (e.g. The Hierophant • V).",
+   "parameters": {
+    "from": {
+     "description": "The slot that you give up.",
+     "values": [
+      "arcane"
+     ]
+    },
+    "to": {
+     "description": "The slot that you get.",
+     "values": [
+      "accessory",
+      "hand"
+     ]
+    }
+   }
   },
   "slot-ignore": {
    "group": "slot",
-   "description": "Lets certain assets take up none of the slots they normally would (e.g. Detective's Colt 1911s)."
+   "description": "Lets certain assets take up none of the slots they normally would (e.g. Detective's Colt 1911s).",
+   "parameters": {
+    "slot": {
+     "description": "The slot that is ignored.",
+     "values": [
+      "hand"
+     ]
+    },
+    "restrictedToTrait": {
+     "description": "Only for cards with this trait. Left out when it is for any card.",
+     "values": [
+      "Firearm",
+      "Illicit",
+      "Relic",
+      "Tome",
+      "Tool"
+     ]
+    }
+   }
   },
   "slot-share": {
    "group": "slot",
-   "description": "Several copies of this card fit together in a single slot (e.g. Empower Self)."
+   "description": "Several copies of this card fit together in a single slot (e.g. Empower Self).",
+   "parameters": {
+    "copies": {
+     "description": "How many copies share the slot.",
+     "values": [
+      2,
+      3
+     ]
+    }
+   }
   },
   "stats-mod-add-stat": {
    "group": "stats-mod",
-   "description": "Adds the value of a second skill on top of the skill being tested (e.g. Lockpicks)."
+   "description": "Adds the value of a second skill on top of the skill being tested (e.g. Lockpicks).",
+   "parameters": {
+    "from": {
+     "description": "The skill that is added.",
+     "values": [
+      "agility",
+      "combat",
+      "intellect",
+      "willpower"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    },
+    "other": {
+     "description": "It helps a test that isn't yours.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "stats-mod-boost-in-test-agility": {
    "group": "stats-mod",
-   "description": "Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. Hard Knocks)."
+   "description": "Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. Hard Knocks).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight"
+     ]
+    }
+   }
   },
   "stats-mod-boost-in-test-any": {
    "group": "stats-mod",
-   "description": "Adds to your skill value for a single skill test, whatever skill is being tested (e.g. Lucky!)."
+   "description": "Adds to your skill value for a single skill test, whatever skill is being tested (e.g. Lucky!).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "stats-mod-boost-in-test-combat": {
    "group": "stats-mod",
-   "description": "Gives you a combat bonus for a single skill test, such as one attack (e.g. Machete)."
+   "description": "Gives you a combat bonus for a single skill test, such as one attack (e.g. Machete).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight"
+     ]
+    }
+   }
   },
   "stats-mod-boost-in-test-intellect": {
    "group": "stats-mod",
-   "description": "Gives you an intellect bonus for a single skill test, such as one investigation (e.g. Hyperawareness)."
+   "description": "Gives you an intellect bonus for a single skill test, such as one investigation (e.g. Hyperawareness).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight",
+      "investigate",
+      "parley"
+     ]
+    }
+   }
   },
   "stats-mod-boost-in-test-willpower": {
    "group": "stats-mod",
-   "description": "Gives you a willpower bonus for a single skill test (e.g. Arcane Studies)."
+   "description": "Gives you a willpower bonus for a single skill test (e.g. Arcane Studies).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "stats-mod-boost-lasting-agility": {
    "group": "stats-mod",
-   "description": "Gives an agility bonus that lasts beyond one test, such as until the end of the round (e.g. Fight or Flight)."
+   "description": "Gives an agility bonus that lasts beyond one test, such as until the end of the round (e.g. Fight or Flight).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
   },
   "stats-mod-boost-lasting-any": {
    "group": "stats-mod",
-   "description": "Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. Encyclopedia)."
+   "description": "Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. Encyclopedia).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight"
+     ]
+    }
+   }
   },
   "stats-mod-boost-lasting-combat": {
    "group": "stats-mod",
-   "description": "Gives a combat bonus that lasts beyond one test, such as until the end of the phase or round (e.g. Keen Eye)."
+   "description": "Gives a combat bonus that lasts beyond one test, such as until the end of the phase or round (e.g. Keen Eye).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
   },
   "stats-mod-boost-lasting-intellect": {
    "group": "stats-mod",
-   "description": "Gives an intellect bonus that lasts beyond one test, such as until the end of the phase (e.g. Keen Eye)."
+   "description": "Gives an intellect bonus that lasts beyond one test, such as until the end of the phase (e.g. Keen Eye).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
   },
   "stats-mod-boost-passive-agility": {
    "group": "stats-mod",
-   "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar)."
+   "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade"
+     ]
+    }
+   }
   },
   "stats-mod-boost-passive-any": {
    "group": "stats-mod",
-   "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys)."
+   "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "parley"
+     ]
+    }
+   }
   },
   "stats-mod-boost-passive-combat": {
    "group": "stats-mod",
-   "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop)."
+   "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight"
+     ]
+    }
+   }
   },
   "stats-mod-boost-passive-intellect": {
    "group": "stats-mod",
-   "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass)."
+   "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "investigate"
+     ]
+    }
+   }
   },
   "stats-mod-boost-passive-willpower": {
    "group": "stats-mod",
-   "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary)."
+   "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
   },
   "stats-mod-from-resource": {
    "group": "stats-mod",
-   "description": "Adds to or sets your skill value based on how many resources you have, without spending them (e.g. Well Connected)."
+   "description": "Adds to or sets your skill value based on how many resources you have, without spending them (e.g. Well Connected).",
+   "parameters": {
+    "per": {
+     "description": "How many resources you need for each +1.",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   }
   },
   "stats-mod-pump-resource": {
    "group": "stats-mod",
-   "description": "Spend resources as many times as you like for a bigger skill bonus: the more you pay, the more you get (e.g. Physical Training)."
+   "description": "Spend resources as many times as you like for a bigger skill bonus: the more you pay, the more you get (e.g. Physical Training).",
+   "parameters": {
+    "valuePerPump": {
+     "description": "How much is added each time you pay.",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   },
   "stats-mod-pump-uses": {
    "group": "stats-mod",
-   "description": "Spend any number of uses from the card (ammo, charges, secrets or offerings) for a bigger bonus (e.g. M1918 BAR)."
+   "description": "Spend any number of uses from the card (ammo, charges, secrets or offerings) for a bigger bonus (e.g. M1918 BAR).",
+   "parameters": {
+    "valuePerPump": {
+     "description": "How much is added each time you pay.",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "useType": {
+     "description": "The kind of uses it is about, like ammo or charge.",
+     "values": [
+      "ammo",
+      "charge",
+      "offering",
+      "secret"
+     ]
+    }
+   }
   },
   "stats-mod-set-base": {
    "group": "stats-mod",
-   "description": "Sets a skill's base value to a fixed number instead of adding a bonus (e.g. Duke)."
+   "description": "Sets a skill's base value to a fixed number instead of adding a bonus (e.g. Duke).",
+   "parameters": {
+    "value": {
+     "description": "What the base skill value becomes.",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "stats-mod-use-instead": {
    "group": "stats-mod",
-   "description": "Lets a test use one skill in place of another, such as agility instead of combat (e.g. Backstab)."
+   "description": "Lets a test use one skill in place of another, such as agility instead of combat (e.g. Backstab).",
+   "parameters": {
+    "use": {
+     "description": "The skill that is used.",
+     "values": [
+      "agility",
+      "combat",
+      "intellect",
+      "willpower"
+     ]
+    },
+    "instead": {
+     "description": "The skill that is replaced.",
+     "values": [
+      "agility",
+      "combat",
+      "intellect"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "tank-move-damage-horror": {
    "group": "tank",
-   "description": "Moves damage or horror already on player cards onto other player cards, rather than healing it (e.g. Solemn Vow)."
+   "description": "Moves damage or horror already on player cards onto other player cards, rather than healing it (e.g. Solemn Vow).",
+   "parameters": {
+    "scope": {
+     "description": "Who the damage or horror moves between: your own cards (self), to another investigator (cross-investigator), or away from you (offload).",
+     "values": [
+      "cross-investigator",
+      "offload",
+      "self"
+     ]
+    }
+   }
   },
   "tank-redirect-attack": {
    "group": "tank",
@@ -1862,31 +4338,125 @@
   },
   "test-difficulty-increase": {
    "group": "test-difficulty",
-   "description": "Raises a skill test's difficulty, usually as a cost or drawback (e.g. Double or Nothing)."
+   "description": "Raises a skill test's difficulty, usually as a cost or drawback (e.g. Double or Nothing).",
+   "parameters": {
+    "value": {
+     "description": "How much the difficulty changes. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
   },
   "test-difficulty-reduce": {
    "group": "test-difficulty",
-   "description": "Lowers a skill test's difficulty directly, rather than boosting your skill or reducing a location's shroud (e.g. Fine Clothes)."
+   "description": "Lowers a skill test's difficulty directly, rather than boosting your skill or reducing a location's shroud (e.g. Fine Clothes).",
+   "parameters": {
+    "value": {
+     "description": "How much the difficulty changes. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "investigate",
+      "parley"
+     ]
+    }
+   }
   },
   "test-initiate-agility": {
    "group": "test",
-   "description": "Has you or another investigator test agility against a difficulty set by the card, outside a normal evasion attempt (e.g. Waylay)."
+   "description": "Has you or another investigator test agility against a difficulty set by the card, outside a normal evasion attempt (e.g. Waylay).",
+   "parameters": {
+    "difficulty": {
+     "description": "The difficulty of the test. dynamic is one that isn't a fixed number, such as an enemy's fight value.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      "dynamic"
+     ]
+    }
+   }
   },
   "test-initiate-combat": {
    "group": "test",
-   "description": "Has you or another investigator test combat against a difficulty set by the card, outside a normal attack (e.g. Interrogate)."
+   "description": "Has you or another investigator test combat against a difficulty set by the card, outside a normal attack (e.g. Interrogate).",
+   "parameters": {
+    "difficulty": {
+     "description": "The difficulty of the test. dynamic is one that isn't a fixed number, such as an enemy's fight value.",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      "dynamic"
+     ]
+    }
+   }
   },
   "test-initiate-intellect": {
    "group": "test",
-   "description": "Has you or another investigator test intellect against a difficulty set by the card, outside a normal investigation (e.g. Medical Texts)."
+   "description": "Has you or another investigator test intellect against a difficulty set by the card, outside a normal investigation (e.g. Medical Texts).",
+   "parameters": {
+    "difficulty": {
+     "description": "The difficulty of the test. dynamic is one that isn't a fixed number, such as an enemy's fight value.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      "dynamic"
+     ]
+    }
+   }
   },
   "test-initiate-willpower": {
    "group": "test",
-   "description": "Has you or another investigator test willpower against a difficulty set by the card (e.g. Liquid Courage)."
+   "description": "Has you or another investigator test willpower against a difficulty set by the card (e.g. Liquid Courage).",
+   "parameters": {
+    "difficulty": {
+     "description": "The difficulty of the test. dynamic is one that isn't a fixed number, such as an enemy's fight value.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8,
+      "dynamic"
+     ]
+    }
+   }
   },
   "test-on-treachery": {
    "group": "test",
-   "description": "A skill test on a treachery or during its revelation: a bonus for it, a way through it, or what passing it does (e.g. Tooth of Eztli, Tennessee Sour Mash)."
+   "description": "A skill test on a treachery or during its revelation: a bonus for it, a way through it, or what passing it does (e.g. Tooth of Eztli, Tennessee Sour Mash).",
+   "parameters": {
+    "after": {
+     "description": "It answers a test that you already passed, instead of helping you with one.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "test-repeat-failed": {
    "group": "test",
@@ -1894,7 +4464,16 @@
   },
   "test-you-perform": {
    "group": "test",
-   "description": "Only works on skill tests you perform yourself, not on other investigators' tests (e.g. Opportunist)."
+   "description": "Only works on skill tests you perform yourself, not on other investigators' tests (e.g. Opportunist).",
+   "parameters": {
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "timing-after-defeat-enemy": {
    "group": "timing",
@@ -1902,7 +4481,15 @@
   },
   "timing-after-discard-from-hand": {
    "group": "timing",
-   "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle)."
+   "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
+   "parameters": {
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "timing-after-discover-clue": {
    "group": "timing",
@@ -1934,7 +4521,15 @@
   },
   "timing-after-fail-skill-test": {
    "group": "timing",
-   "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count."
+   "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count.",
+   "parameters": {
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "timing-after-heal-damage": {
    "group": "timing",
@@ -1950,11 +4545,42 @@
   },
   "timing-after-play-card": {
    "group": "timing",
-   "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea)."
+   "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Creature",
+      "Illicit",
+      "Insight",
+      "Item",
+      "Spell",
+      "Tactic",
+      "Tome",
+      "Trick",
+      "Upgrade"
+     ]
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    }
+   }
   },
   "timing-after-seal-cancel-ignore-token": {
    "group": "timing",
-   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum)."
+   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
+   "parameters": {
+    "seal": {
+     "description": "Sealing a token is one of the things that it answers.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "timing-after-successfully-evade-enemy": {
    "group": "timing",
@@ -1982,51 +4608,155 @@
   },
   "timing-phase-enemy-begins": {
    "group": "timing",
-   "description": "Triggers when the enemy phase begins (e.g. Infighting)."
+   "description": "Triggers when the enemy phase begins (e.g. Infighting).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
   "timing-phase-enemy-ends": {
    "group": "timing",
-   "description": "Triggers at the end of the enemy phase (e.g. Hiding Spot)."
+   "description": "Triggers at the end of the enemy phase (e.g. Hiding Spot).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "at/if"
+     ]
+    }
+   }
   },
   "timing-phase-investigation-begins": {
    "group": "timing",
-   "description": "Triggers at the start of the investigation phase (e.g. Joe Diamond)."
+   "description": "Triggers at the start of the investigation phase (e.g. Joe Diamond).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "at/if",
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-investigation-ends": {
    "group": "timing",
-   "description": "Triggers when the investigation phase ends (e.g. Ultimate Sacrifice)."
+   "description": "Triggers when the investigation phase ends (e.g. Ultimate Sacrifice).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-investigation-take-action": {
    "group": "timing",
-   "description": "Triggers after an action is performed, such as repeating or undoing it (e.g. Haste)."
+   "description": "Triggers after an action is performed, such as repeating or undoing it (e.g. Haste).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
   "timing-phase-investigation-turn-begins": {
    "group": "timing",
-   "description": "Triggers when or after your turn begins (e.g. Leo Anderson)."
+   "description": "Triggers when or after your turn begins (e.g. Leo Anderson).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-investigation-turn-ends": {
    "group": "timing",
-   "description": "Triggers when or after your turn ends (e.g. Peter Sylvestre)."
+   "description": "Triggers when or after your turn ends (e.g. Peter Sylvestre).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "at/if",
+      "before",
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-mythos-check-doom": {
    "group": "timing",
-   "description": "Triggers when the doom threshold is checked, such as when the agenda would advance (e.g. Mystifying Song)."
+   "description": "Triggers when the doom threshold is checked, such as when the agenda would advance (e.g. Mystifying Song).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "before"
+     ]
+    }
+   }
   },
   "timing-phase-mythos-draw-encounter": {
    "group": "timing",
-   "description": "Triggers at the mythos phase's \"draw encounter cards\" step, usually replacing your encounter draw (e.g. On the Hunt)."
+   "description": "Triggers at the mythos phase's \"draw encounter cards\" step, usually replacing your encounter draw (e.g. On the Hunt).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-mythos-ends": {
    "group": "timing",
-   "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual)."
+   "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "at/if",
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-upkeep-draw-resource": {
    "group": "timing",
-   "description": "Triggers at the upkeep phase step when each investigator draws 1 card and gains 1 resource."
+   "description": "Triggers at the upkeep phase step when each investigator draws 1 card and gains 1 resource.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-upkeep-ends": {
    "group": "timing",
-   "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle)."
+   "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "at/if",
+      "when"
+     ]
+    }
+   }
   },
   "timing-play-window": {
    "group": "timing",
@@ -2034,31 +4764,96 @@
   },
   "timing-skill-st1-determine-skill-type": {
    "group": "timing",
-   "description": "Triggers as a skill test begins, before cards are committed, such as changing which skill is tested (e.g. Money Talks)."
+   "description": "Triggers as a skill test begins, before cards are committed, such as changing which skill is tested (e.g. Money Talks).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "at/if",
+      "before",
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st2-commit-cards": {
    "group": "timing",
-   "description": "Triggers when or after cards are committed to a skill test (e.g. Grisly Totem)."
+   "description": "Triggers when or after cards are committed to a skill test (e.g. Grisly Totem).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st3-reveal-chaos-token": {
    "group": "timing",
-   "description": "Triggers around revealing chaos tokens in a skill test, including \"if a skull, cultist, tablet or elder thing is revealed\" riders (e.g. Shrivelling)."
+   "description": "Triggers around revealing chaos tokens in a skill test, including \"if a skull, cultist, tablet or elder thing is revealed\" riders (e.g. Shrivelling).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "at/if",
+      "before",
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st4-apply-chaos-effect": {
    "group": "timing",
-   "description": "Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. Defiance)."
+   "description": "Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. Defiance).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st6-determine-result": {
    "group": "timing",
-   "description": "Triggers when a skill test would succeed or fail, while the result can still change (e.g. Lucky!)."
+   "description": "Triggers when a skill test would succeed or fail, while the result can still change (e.g. Lucky!).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st7-apply-results": {
    "group": "timing",
-   "description": "Triggers after you succeed at or fail a skill test, as its results are applied (e.g. Lucky Cigarette Case)."
+   "description": "Triggers after you succeed at or fail a skill test, as its results are applied (e.g. Lucky Cigarette Case).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
   "timing-skill-st8-test-ends": {
    "group": "timing",
-   "description": "Triggers when or after a skill test ends, once all its results have resolved (e.g. Live and Learn)."
+   "description": "Triggers when or after a skill test ends, once all its results have resolved (e.g. Live and Learn).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    }
+   }
   },
   "timing-when-defeated": {
    "group": "timing",
@@ -2086,11 +4881,51 @@
   },
   "timing-when-take-damage": {
    "group": "timing",
-   "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. Guard Dog)."
+   "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. Guard Dog).",
+   "parameters": {
+    "source": {
+     "description": "enemy-attack when it only answers an enemy's attack. Left out when the damage or horror can come from anything.",
+     "values": [
+      "enemy-attack"
+     ]
+    },
+    "self": {
+     "description": "Only damage or horror on this card itself counts, so direct damage or horror never does.",
+     "values": [
+      true
+     ]
+    },
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "timing-when-take-horror": {
    "group": "timing",
-   "description": "Triggers when horror is dealt to or placed on you or one of your cards (e.g. Agnes Baker); some count only horror from an enemy attack."
+   "description": "Triggers when horror is dealt to or placed on you or one of your cards (e.g. Agnes Baker); some count only horror from an enemy attack.",
+   "parameters": {
+    "source": {
+     "description": "enemy-attack when it only answers an enemy's attack. Left out when the damage or horror can come from anything.",
+     "values": [
+      "enemy-attack"
+     ]
+    },
+    "self": {
+     "description": "Only damage or horror on this card itself counts, so direct damage or horror never does.",
+     "values": [
+      true
+     ]
+    },
+    "penalty": {
+     "description": "What happens is bad for you.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "timing-when-would-fail-test": {
    "group": "timing",
@@ -2102,103 +4937,304 @@
   },
   "trait-support-ally": {
    "group": "trait",
-   "description": "Retrieves, plays, trades or protects Ally assets (e.g. A Chance Encounter)."
+   "description": "Retrieves, plays, trades or protects Ally assets (e.g. A Chance Encounter).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-armor": {
    "group": "trait",
-   "description": "Pays for Armor cards (e.g. Bruiser)."
+   "description": "Pays for Armor cards (e.g. Bruiser).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": []
+    }
+   }
   },
   "trait-support-charm": {
    "group": "trait",
-   "description": "Finds, plays or pays for Charm assets (e.g. Mirror Form)."
+   "description": "Finds, plays or pays for Charm assets (e.g. Mirror Form).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-firearm": {
    "group": "trait",
-   "description": "Supports Firearm assets with extra ammo, attack bonuses, searches or discounts (e.g. Extra Ammunition)."
+   "description": "Supports Firearm assets with extra ammo, attack bonuses, searches or discounts (e.g. Extra Ammunition).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-fortune": {
    "group": "trait",
-   "description": "Pays for or boosts Fortune cards (e.g. Prophetic)."
+   "description": "Pays for or boosts Fortune cards (e.g. Prophetic).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": []
+    }
+   }
   },
   "trait-support-illicit": {
    "group": "trait",
-   "description": "Finds, speeds up or stores Illicit cards (e.g. Fence)."
+   "description": "Finds, speeds up or stores Illicit cards (e.g. Fence).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-innate": {
    "group": "trait",
-   "description": "Recovers or otherwise supports Innate skills (e.g. True Survivor)."
+   "description": "Recovers or otherwise supports Innate skills (e.g. True Survivor).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "skill"
+     ]
+    }
+   }
   },
   "trait-support-insight": {
    "group": "trait",
-   "description": "Finds, replays or rewards Insight events (e.g. Eidetic Memory)."
+   "description": "Finds, replays or rewards Insight events (e.g. Eidetic Memory).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-item": {
    "group": "trait",
-   "description": "Retrieves, discounts, plays or trades Item assets (e.g. Scavenging)."
+   "description": "Retrieves, discounts, plays or trades Item assets (e.g. Scavenging).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-melee": {
    "group": "trait",
-   "description": "Rewards attacking with Melee assets, or helps pay for them (e.g. Flurry of Blows)."
+   "description": "Rewards attacking with Melee assets, or helps pay for them (e.g. Flurry of Blows).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-practiced": {
    "group": "trait",
-   "description": "Finds and commits Practiced skills (e.g. Practice Makes Perfect)."
+   "description": "Finds and commits Practiced skills (e.g. Practice Makes Perfect).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "skill"
+     ]
+    }
+   }
   },
   "trait-support-ranged": {
    "group": "trait",
-   "description": "Boosts attacks made with Ranged assets (e.g. Marksmanship)."
+   "description": "Boosts attacks made with Ranged assets (e.g. Marksmanship).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-relic": {
    "group": "trait",
-   "description": "Finds, recharges or rewards controlling Relic assets (e.g. Dr. Elli Horowitz)."
+   "description": "Finds, recharges or rewards controlling Relic assets (e.g. Dr. Elli Horowitz).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-science": {
    "group": "trait",
-   "description": "Powers up or rewards controlling Science assets (e.g. Fine Tuning)."
+   "description": "Powers up or rewards controlling Science assets (e.g. Fine Tuning).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-spell": {
    "group": "trait",
-   "description": "Finds, discounts, recharges or rewards playing Spell cards (e.g. Book of Shadows)."
+   "description": "Finds, discounts, recharges or rewards playing Spell cards (e.g. Book of Shadows).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-spirit": {
    "group": "trait",
-   "description": "Finds or pays for Spirit cards (e.g. Boxing Gloves)."
+   "description": "Finds or pays for Spirit cards (e.g. Boxing Gloves).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-supply": {
    "group": "trait",
-   "description": "Finds or stores Supply cards (e.g. Backpack)."
+   "description": "Finds or stores Supply cards (e.g. Backpack).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-tactic": {
    "group": "trait",
-   "description": "Finds, discounts or speeds up Tactic events (e.g. Chuck Fergus)."
+   "description": "Finds, discounts or speeds up Tactic events (e.g. Chuck Fergus).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-talent": {
    "group": "trait",
-   "description": "Plays Talent assets at a discount or cashes them in for resources (e.g. the parallel Jenny Barnes)."
+   "description": "Plays Talent assets at a discount or cashes them in for resources (e.g. the parallel Jenny Barnes).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-tarot": {
    "group": "trait",
-   "description": "Finds, boosts or has room for Tarot cards (e.g. Moon Pendant)."
+   "description": "Finds, boosts or has room for Tarot cards (e.g. Moon Pendant).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-tome": {
    "group": "trait",
-   "description": "Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one (e.g. Research Librarian)."
+   "description": "Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one (e.g. Research Librarian).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-tool": {
    "group": "trait",
-   "description": "Discounts, boosts or rewards controlling Tool assets (e.g. Wilson Richards)."
+   "description": "Discounts, boosts or rewards controlling Tool assets (e.g. Wilson Richards).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "trait-support-trick": {
    "group": "trait",
-   "description": "Finds, discounts or speeds up Trick cards (e.g. Chuck Fergus)."
+   "description": "Finds, discounts or speeds up Trick cards (e.g. Chuck Fergus).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
   },
   "trait-support-weapon": {
    "group": "trait",
-   "description": "Finds, plays or upgrades Weapon assets (e.g. Prepared for the Worst)."
+   "description": "Finds, plays or upgrades Weapon assets (e.g. Prepared for the Worst).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
   },
   "uses-accumulate": {
    "group": "uses",
-   "description": "Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. Decorated Skull)."
+   "description": "Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. Decorated Skull).",
+   "parameters": {
+    "tokenName": {
+     "description": "The kind of token that piles up on it.",
+     "values": [
+      "charge",
+      "evidence",
+      "generic",
+      "lead",
+      "offering"
+     ]
+    }
+   }
   },
   "uses-board-marker": {
    "group": "uses",
@@ -2206,111 +5242,583 @@
   },
   "uses-replenish": {
    "group": "uses",
-   "description": "Refills its own uses up to a limit, each round or when a condition is met (e.g. Physical Training)."
+   "description": "Refills its own uses up to a limit, each round or when a condition is met (e.g. Physical Training).",
+   "parameters": {
+    "useType": {
+     "description": "The kind of uses it is about, like ammo or charge.",
+     "values": [
+      "ammo",
+      "arrow",
+      "charge",
+      "inspiration",
+      "offering",
+      "resource",
+      "shell"
+     ]
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
   },
   "uses-self-place": {
    "group": "uses",
-   "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer)."
+   "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer).",
+   "parameters": {
+    "useType": {
+     "description": "The kind of uses it is about, like ammo or charge.",
+     "values": [
+      "ammo",
+      "charge",
+      "secret",
+      "supply"
+     ]
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "uses-starting-aether": {
    "group": "uses",
-   "description": "Has a printed aether pool, \"Uses (X aether)\" (e.g. Hyperphysical Shotcaster)."
+   "description": "Has a printed aether pool, \"Uses (X aether)\" (e.g. Hyperphysical Shotcaster).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-ammo": {
    "group": "uses",
-   "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic)."
+   "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-arrow": {
    "group": "uses",
-   "description": "Has a printed arrow pool, \"Uses (X arrow)\" (e.g. Longbow)."
+   "description": "Has a printed arrow pool, \"Uses (X arrow)\" (e.g. Longbow).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-charge": {
    "group": "uses",
-   "description": "Has a printed charge pool, \"Uses (X charges)\", spent to fuel its abilities (e.g. Shrivelling)."
+   "description": "Has a printed charge pool, \"Uses (X charges)\", spent to fuel its abilities (e.g. Shrivelling).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-durability": {
    "group": "uses",
-   "description": "Has a printed durability pool, \"Uses (X durability)\", spent to boost the asset it is attached to (e.g. Jury-Rig)."
+   "description": "Has a printed durability pool, \"Uses (X durability)\", spent to boost the asset it is attached to (e.g. Jury-Rig).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-evidence": {
    "group": "uses",
-   "description": "Has a printed evidence pool, \"Uses (X evidence)\", spent to fuel its abilities (e.g. Damning Testimony)."
+   "description": "Has a printed evidence pool, \"Uses (X evidence)\", spent to fuel its abilities (e.g. Damning Testimony).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      3,
+      5
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-inspiration": {
    "group": "uses",
-   "description": "Has a printed inspiration pool, \"Uses (X inspiration)\", spent to fuel its abilities (e.g. Book of Verse)."
+   "description": "Has a printed inspiration pool, \"Uses (X inspiration)\", spent to fuel its abilities (e.g. Book of Verse).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-key": {
    "group": "uses",
-   "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring)."
+   "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-lead": {
    "group": "uses",
-   "description": "Has a printed lead pool, \"Uses (X leads)\" (e.g. On Their Heels)."
+   "description": "Has a printed lead pool, \"Uses (X leads)\" (e.g. On Their Heels).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      5
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-leyline": {
    "group": "uses",
-   "description": "Has a printed leyline pool, \"Uses (X leylines)\", moved onto the board to power its effects (e.g. Archive of Conduits)."
+   "description": "Has a printed leyline pool, \"Uses (X leylines)\", moved onto the board to power its effects (e.g. Archive of Conduits).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-lock": {
    "group": "uses",
-   "description": "Has a printed lock pool, \"Uses (X locks)\" per investigator, removed to unlock its payoff (e.g. The Council's Coffer)."
+   "description": "Has a printed lock pool, \"Uses (X locks)\" per investigator, removed to unlock its payoff (e.g. The Council's Coffer).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "uses-starting-offering": {
    "group": "uses",
-   "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask)."
+   "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2,
+      3,
+      6
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-renown": {
    "group": "uses",
-   "description": "Has a printed renown pool, \"Uses (X renown)\" (e.g. Center Stage, Fame)."
+   "description": "Has a printed renown pool, \"Uses (X renown)\" (e.g. Center Stage, Fame).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3,
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-resource": {
    "group": "uses",
-   "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training)."
+   "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      9,
+      10
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-rumor": {
    "group": "uses",
-   "description": "Has a printed rumor pool, \"Uses (X rumors)\" (e.g. The Grapevine)."
+   "description": "Has a printed rumor pool, \"Uses (X rumors)\" (e.g. The Grapevine).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-secret": {
    "group": "uses",
-   "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore)."
+   "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-shell": {
    "group": "uses",
-   "description": "Has a printed shell pool, \"Uses (X shell)\" (e.g. Mauser Tankgewehr M1918)."
+   "description": "Has a printed shell pool, \"Uses (X shell)\" (e.g. Mauser Tankgewehr M1918).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-supply": {
    "group": "uses",
-   "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight)."
+   "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-time": {
    "group": "uses",
-   "description": "Has a printed time pool, \"Uses (X time)\" (e.g. Makeshift Trap)."
+   "description": "Has a printed time pool, \"Uses (X time)\" (e.g. Makeshift Trap).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-starting-try": {
    "group": "uses",
-   "description": "Has a printed pool of tries, \"Uses (X tries)\", spent to fuel its ability (e.g. Try and Try Again)."
+   "description": "Has a printed pool of tries, \"Uses (X tries)\", spent to fuel its ability (e.g. Try and Try Again).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
   },
   "uses-support-ammo": {
    "group": "uses",
-   "description": "Gives your Firearms more ammo, by adding it to them or holding ammo they can spend as if it were their own (e.g. Extra Ammunition, Cleaning Kit)."
+   "description": "Gives your Firearms more ammo, by adding it to them or holding ammo they can spend as if it were their own (e.g. Extra Ammunition, Cleaning Kit).",
+   "parameters": {
+    "supportType": {
+     "description": "How it helps: it can place new tokens on an asset, move tokens there from elsewhere, or keep a pool on itself that your assets can use.",
+     "values": [
+      "place",
+      "pool"
+     ]
+    },
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": []
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    },
+    "replenish": {
+     "description": "It refills up to the number of uses that the asset is printed with, never more.",
+     "values": [
+      true
+     ]
+    },
+    "double": {
+     "description": "It doubles the uses that are there, so it does nothing on an asset with none.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "uses-support-charge": {
    "group": "uses",
-   "description": "Gives your assets more charges, by adding or moving charges onto them or holding charges they can spend as if they were their own (e.g. Book of Shadows, Lost Arcana)."
+   "description": "Gives your assets more charges, by adding or moving charges onto them or holding charges they can spend as if they were their own (e.g. Book of Shadows, Lost Arcana).",
+   "parameters": {
+    "supportType": {
+     "description": "How it helps: it can place new tokens on an asset, move tokens there from elsewhere, or keep a pool on itself that your assets can use.",
+     "values": [
+      "move",
+      "place",
+      "pool"
+     ]
+    },
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": [
+      true
+     ]
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    },
+    "replenish": {
+     "description": "It refills up to the number of uses that the asset is printed with, never more.",
+     "values": [
+      true
+     ]
+    },
+    "double": {
+     "description": "It doubles the uses that are there, so it does nothing on an asset with none.",
+     "values": []
+    }
+   }
   },
   "uses-support-evidence": {
    "group": "uses",
-   "description": "Adds evidence to an asset you control (e.g. Darrell Simmons)."
+   "description": "Adds evidence to an asset you control (e.g. Darrell Simmons).",
+   "parameters": {
+    "supportType": {
+     "description": "How it helps: it can place new tokens on an asset, move tokens there from elsewhere, or keep a pool on itself that your assets can use.",
+     "values": [
+      "place"
+     ]
+    },
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": []
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    },
+    "replenish": {
+     "description": "It refills up to the number of uses that the asset is printed with, never more.",
+     "values": []
+    },
+    "double": {
+     "description": "It doubles the uses that are there, so it does nothing on an asset with none.",
+     "values": []
+    }
+   }
   },
   "uses-support-secret": {
    "group": "uses",
-   "description": "Gives your assets more secrets, by adding or moving secrets onto them or holding secrets they can spend as if they were their own (e.g. Truth from Fiction, Typewriter)."
+   "description": "Gives your assets more secrets, by adding or moving secrets onto them or holding secrets they can spend as if they were their own (e.g. Truth from Fiction, Typewriter).",
+   "parameters": {
+    "supportType": {
+     "description": "How it helps: it can place new tokens on an asset, move tokens there from elsewhere, or keep a pool on itself that your assets can use.",
+     "values": [
+      "move",
+      "place",
+      "pool"
+     ]
+    },
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": [
+      true
+     ]
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    },
+    "replenish": {
+     "description": "It refills up to the number of uses that the asset is printed with, never more.",
+     "values": [
+      true
+     ]
+    },
+    "double": {
+     "description": "It doubles the uses that are there, so it does nothing on an asset with none.",
+     "values": []
+    }
+   }
   },
   "uses-support-supply": {
    "group": "uses",
-   "description": "Gives your assets more supplies, by adding them or holding supplies they can spend as if they were their own (e.g. Emergency Cache, Cleaning Kit)."
+   "description": "Gives your assets more supplies, by adding them or holding supplies they can spend as if they were their own (e.g. Emergency Cache, Cleaning Kit).",
+   "parameters": {
+    "supportType": {
+     "description": "How it helps: it can place new tokens on an asset, move tokens there from elsewhere, or keep a pool on itself that your assets can use.",
+     "values": [
+      "place",
+      "pool"
+     ]
+    },
+    "choice": {
+     "description": "It is one side of a choice, and the other side needs nothing in play.",
+     "values": [
+      true
+     ]
+    },
+    "conditional": {
+     "description": "It only happens on a trigger, not whenever the card is played or used.",
+     "values": [
+      true
+     ]
+    },
+    "replenish": {
+     "description": "It refills up to the number of uses that the asset is printed with, never more.",
+     "values": [
+      true
+     ]
+    },
+    "double": {
+     "description": "It doubles the uses that are there, so it does nothing on an asset with none.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "victory-display-add-encounter": {
    "group": "victory",

@@ -1,13 +1,13 @@
 /** What cards do, from the tags package: `$lib/data/card-tags.json` is its compiled JSON, copied here by
- *  `yarn release` in `tags`, and `card-tag-details.json` the same tags with their details (how much,
+ *  `yarn release` in `tags`, and `card-tag-parameters.json` the same tags with their parameters (how much,
  *  which skill). An id is a tag, or a compound of them when it starts with `c-`. Lists of cards ask these
  *  ids, never the card text. A card has the tags of the cards bonded to it too. */
 import type { Card } from '@5argon/arkham-kohaku';
 import { queried, type CardFilter } from './card-query';
 import { cardByCode } from '$lib/card-data';
 import cardTags from '$lib/data/card-tags.json';
-import cardTagDetails from '$lib/data/card-tag-details.json';
-import cardTagTabooDetails from '$lib/data/card-tag-taboo-details.json';
+import cardTagParameters from '$lib/data/card-tag-parameters.json';
+import cardTagTabooParameters from '$lib/data/card-tag-taboo-parameters.json';
 
 /** An upgrade of a customizable card, with the ids the printed card lacks. */
 interface UpgradeTags {
@@ -17,17 +17,17 @@ interface UpgradeTags {
 	tags: string[];
 }
 
-/** A tag of a card with its details: `{ type: "chaos-bag-add-curse", value: 2 }`. */
-export interface TagDetail {
+/** A tag of a card with its parameters: `{ type: "chaos-bag-add-curse", value: 2 }`. */
+export interface TagWithParameters {
 	type: string;
 	/** The upgrade of a customizable card that gives it. */
 	upgrade?: string;
-	[detail: string]: unknown;
+	[parameter: string]: unknown;
 }
 
-const DETAILS = cardTagDetails as unknown as Record<string, TagDetail[]>;
-/** The details of the cards the latest taboo list rewrites, under it. */
-const TABOO_DETAILS = cardTagTabooDetails as unknown as Record<string, TagDetail[]>;
+const PARAMETERS = cardTagParameters as unknown as Record<string, TagWithParameters[]>;
+/** The parameters of the cards the latest taboo list rewrites, under it. */
+const TABOO_PARAMETERS = cardTagTabooParameters as unknown as Record<string, TagWithParameters[]>;
 
 const { cards, upgrades, taboo } = cardTags as {
 	/** A customizable card has the ids of all its upgrades here. */
@@ -139,17 +139,17 @@ export function lacksTag(...ids: string[]): CardFilter {
 	return queried((c) => !has(c), tagQuery(ids, true));
 }
 
-type DetailValue = string | number | boolean;
+type ParameterValue = string | number | boolean;
 
-/** The details a tag must have, each a value, `{ not: value }` for any other, or `{ atLeast: n }`. */
-export type WantedDetails = Record<
+/** The parameters a tag must have, each a value, `{ not: value }` for any other, or `{ atLeast: n }`. */
+export type WantedParameters = Record<
 	string,
-	DetailValue | { not: DetailValue } | { atLeast: number }
+	ParameterValue | { not: ParameterValue } | { atLeast: number }
 >;
 
-/** Whether a tag has the details. */
-function hasDetails(t: TagDetail, details: WantedDetails): boolean {
-	return Object.entries(details).every(([key, v]) => {
+/** Whether a tag has the parameters. */
+function hasParameters(t: TagWithParameters, parameters: WantedParameters): boolean {
+	return Object.entries(parameters).every(([key, v]) => {
 		const own = t[key];
 		if (typeof v !== 'object') return String(own ?? '') === String(v);
 		if ('not' in v) return String(own ?? '') !== String(v.not);
@@ -157,9 +157,9 @@ function hasDetails(t: TagDetail, details: WantedDetails): boolean {
 	});
 }
 
-/** The details in braces: `value:2`, `source:!card`, `value:>=2`. */
-function detailsQuery(details: WantedDetails): string {
-	return Object.entries(details)
+/** The parameters in braces: `value:2`, `source:!card`, `value:>=2`. */
+function parametersQuery(parameters: WantedParameters): string {
+	return Object.entries(parameters)
 		.map(([key, v]) =>
 			typeof v !== 'object'
 				? `${key}:${v}`
@@ -170,44 +170,46 @@ function detailsQuery(details: WantedDetails): string {
 		.join(',');
 }
 
-/** Whether a card has one of these tags with one of the sets of details, and the tags in a query. */
-function tagsWhere(types: string | string[], alternatives: WantedDetails[]) {
+/** Whether a card has one of these tags with one of the sets of parameters, and the tags in a query. */
+function tagsWhere(types: string | string[], alternatives: WantedParameters[]) {
 	const ids = typeof types === 'string' ? [types] : types;
 	for (const id of ids) askedTags.add(id);
 	return {
 		has: (c: Card) => {
 			const upgrade = FORM_UPGRADE.get(c);
-			const meets = (t: TagDetail) =>
-				ids.includes(t.type) && alternatives.some((details) => hasDetails(t, details));
+			const meets = (t: TagWithParameters) =>
+				ids.includes(t.type) && alternatives.some((parameters) => hasParameters(t, parameters));
 			return (
 				(
-					(TABOO_FORMS.has(c) && TABOO_DETAILS[c.code] ? TABOO_DETAILS : DETAILS)[c.code] ?? []
+					(TABOO_FORMS.has(c) && TABOO_PARAMETERS[c.code] ? TABOO_PARAMETERS : PARAMETERS)[
+						c.code
+					] ?? []
 				).some(
 					(t) =>
 						meets(t) && (upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade)
-				) || bondedCodes(c).some((code) => (DETAILS[code] ?? []).some(meets))
+				) || bondedCodes(c).some((code) => (PARAMETERS[code] ?? []).some(meets))
 			);
 		},
-		values: ids.flatMap((id) => alternatives.map((d) => `${id}{${detailsQuery(d)}}`))
+		values: ids.flatMap((id) => alternatives.map((d) => `${id}{${parametersQuery(d)}}`))
 	};
 }
 
-/** Has one of these tags with the details, or with any of the other sets of details given:
+/** Has one of these tags with the parameters, or with any of the other sets of parameters given:
  *  `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of a customizable card has its printed
- *  tags and its upgrade's. Says itself with the details in braces, `ct == "chaos-bag-add-curse{value:2}"`. */
+ *  tags and its upgrade's. Says itself with the parameters in braces, `ct == "chaos-bag-add-curse{value:2}"`. */
 export function hasTagWhere(
 	types: string | string[],
-	...alternatives: [WantedDetails, ...WantedDetails[]]
+	...alternatives: [WantedParameters, ...WantedParameters[]]
 ): CardFilter {
 	const { has, values } = tagsWhere(types, alternatives);
 	return queried(has, tagQuery(values));
 }
 
-/** Has none of these tags with the details: `lacksTagWhere('uses-replenish', { conditional: false })`,
+/** Has none of these tags with the parameters: `lacksTagWhere('uses-replenish', { conditional: false })`,
  *  `ct !== "uses-replenish{conditional:false}"`. */
 export function lacksTagWhere(
 	types: string | string[],
-	...alternatives: [WantedDetails, ...WantedDetails[]]
+	...alternatives: [WantedParameters, ...WantedParameters[]]
 ): CardFilter {
 	const { has, values } = tagsWhere(types, alternatives);
 	return queried((c) => !has(c), tagQuery(values, true));

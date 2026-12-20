@@ -1,17 +1,17 @@
 /**
- * Print what tags or compounds mean and who carries them: description, details, rulings, and the member
+ * Print what tags or compounds mean and who carries them: description, parameters, rulings, and the member
  * cards with their text. The view to check a tag before using it, or to judge its whole membership.
  *
  *   node ./script/roster.ts <tag-id | c-compound-id> [more ids…] [--head 5] [--where '{"action":"fight"}'] [--brief]
  *
  *   --head    only the first members, by different names
- *   --where   only members whose tag details include these values (tags only)
+ *   --where   only members whose tag parameters include these values (tags only)
  *   --brief   one line per card, no text
  *
  * A compound also shows how many cards each member tag pulls in, and which of them pulled in each card.
  */
 import { compoundTags, compoundTagsContaining, isCompoundTagType, isTagType, memberMatches, placeOfTag, plainText, type Tag } from "../src/index.ts";
-import { detailsLine, flagValue, loadCorpus, loadRulings, loadTexts, type CorpusTag } from "./lib.ts";
+import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, type CorpusTag } from "./lib.ts";
 
 const argv = process.argv.slice(2);
 const brief = argv.includes("--brief");
@@ -83,7 +83,7 @@ function print(id: string): void {
     const rows = corpus.flatMap((c) => c.tags.filter((t) => t.type === id && whereOk(t)).map((t) => ({ c, t })));
     console.log(`${id}: ${rows.length} tags on ${new Set(rows.map((r) => r.c.name)).size} names`);
     printWords(id);
-    if (detailsLine(id)) console.log(`  details (src/tags/${placeOfTag(id).topic}.ts says more): ${detailsLine(id)}`);
+    if (parametersLine(id)) console.log(`  parameters (src/tags/${placeOfTag(id).topic}.ts says more): ${parametersLine(id)}`);
     const inCompounds = compoundTagsContaining(id).map((c) => c.type);
     console.log(`  compounds: ${inCompounds.join(", ") || "(none)"}`);
     printRulings(id);

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { packCards } from '$lib/tag-explorer';
 	import PlaceHeading from '../../PlaceHeading.svelte';
 	import TagCardResults from '../../TagCardResults.svelte';
 
@@ -9,4 +8,4 @@
 </script>
 
 <PlaceHeading name={data.pack.name} />
-<TagCardResults cards={packCards(data.pack.product)} copies />
+<TagCardResults cards={data.pack.cards} copies />

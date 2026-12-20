@@ -166,12 +166,11 @@
 	"tool_assembler_unique_investigator_classes": "Unique Classes Only",
 	"tool_assembler_no_filter_matches": "No {playerCount} player combinations match the filters. Turn off a filter to see more.",
 	"tool_evergreen_team_overlap_count": "{used} copies used across the team, but only {available} available",
-	"tool_tag_explorer_browse_pack": "Browse a Pack",
 	"tool_tag_explorer_jump_label": "Jump to a Card",
 	"tool_tag_explorer_jump_placeholder": "Search by card name...",
 	"tool_tag_explorer_prev": "Previous",
 	"tool_tag_explorer_next": "Next",
-	"tool_tag_explorer_not_tagged": "Not tagged yet.",
+	"tool_tag_explorer_not_tagged": "No tag",
 	"tool_tag_explorer_without": "without",
 	"tool_tag_explorer_remove_tag": "Remove {name}",
 	"tool_tag_explorer_add_tag": "Add a Tag",
@@ -496,7 +495,6 @@
 	"tool_upgrade_latest_taboo": "Latest Taboo",
 	"tool_tag_explorer_description": "What player cards do, as tags. Learn what each tag means, and see every card that has it.",
 	"tool_tag_explorer_compare": "Compare With",
-	"tool_tag_explorer_details": "Details",
 	"tool_tag_explorer_no_tags_match": "No tags match \"{query}\".",
 	"tool_tag_explorer_copy_report": "Copy report as Markdown",
 	"tool_tag_explorer_report_errors": "Report errors",
@@ -566,16 +564,27 @@
 	"tool_tag_explorer_fits_any": "Any group",
 	"tool_tag_explorer_add_group": "Add Another Group",
 	"tool_tag_explorer_remove_group": "Remove this group",
-	"tool_tag_explorer_detail_any": "any",
-	"tool_tag_explorer_detail_yes": "yes",
-	"tool_tag_explorer_detail_no": "no",
-	"tool_tag_explorer_detail_is": "is",
-	"tool_tag_explorer_detail_is_not": "is not",
-	"tool_tag_explorer_detail_compared": "compared",
-	"tool_tag_explorer_detail_at_least": "at least {value}",
-	"tool_tag_explorer_detail_at_most": "at most {value}",
-	"tool_tag_explorer_detail_not": "not {value}",
 	"tool_tag_explorer_linked_list": "The cards of a list on arkham.life, by these tags:",
 	"tool_tag_explorer_new_search": "New Search",
-	"tool_tag_explorer_compound_with": "Compound Tags Containing {name}"
+	"tool_tag_explorer_compound_with": "Compound Tags Containing {name}",
+	"tool_tag_explorer_tag_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} tag",
+				"countPlural=other": "{count} tags"
+			}
+		}
+	],
+	"tool_tag_explorer_whats": "Introduction to Card Tags",
+	"tool_tag_explorer_parameters": "Parameters",
+	"tool_tag_explorer_all_parameters": "All Parameters",
+	"tool_tag_explorer_value_none": "none",
+	"tool_tag_explorer_value_yes": "yes",
+	"tool_tag_explorer_value_no": "no",
+	"tool_tag_explorer_value_from": "from",
+	"tool_tag_explorer_value_to": "to",
+	"tool_tag_explorer_value_any": "any",
+	"tool_tag_explorer_parameter_tags": "Tags"
 }

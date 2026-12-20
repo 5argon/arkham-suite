@@ -62,10 +62,10 @@ with the tags it asks, to look at only.
 		{m.tool_tag_explorer_linked_list()}
 	</p>
 	<div class="mb-3 flex flex-wrap gap-2">
-		{#each linkedTags as { value, without, id, details, count } (`${without} ${value}`)}
+		{#each linkedTags as { value, without, id, parameters, count } (`${without} ${value}`)}
 			<span class="inline-flex items-center gap-1 text-sm">
 				{#if without}{m.tool_tag_explorer_without()}{/if}
-				<TagChip args={details} {count} name={id} />
+				<TagChip args={parameters} {count} name={id} />
 			</span>
 		{/each}
 	</div>

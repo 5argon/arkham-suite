@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const damageToEnemy = defineDetails({
+const damageToEnemy = defineParameters({
   value: "amount",
   /** Dealt as part of the card's OWN Fight ability (Storm of Spirits, Chainsaw), not beside it. */
   "ownFight?": "yes",

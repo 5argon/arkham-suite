@@ -1,6 +1,9 @@
 <script lang="ts">
 	import {
 		Button,
+		type CardItem,
+		CardSquareGrid,
+		CardTextBlock,
 		FaIconType,
 		getCardBackImagePath,
 		getCardImagePath,
@@ -13,17 +16,19 @@
 	import {
 		cardHref,
 		cardsWhere,
-		packCards,
+		packOf,
 		tagArgPairs,
 		tagArguments,
 		tagHref,
 		tagLabel
 	} from '$lib/tag-explorer';
 	import { tagRepo } from '$lib/tag-cards';
+	import { tagCardText } from '$lib/tag-text';
 	import CardAuditReport from '../../CardAuditReport.svelte';
 	import PlaceHeading from '../../PlaceHeading.svelte';
 	import TagChip from '../../TagChip.svelte';
 
+	import type { Attachment } from 'svelte/attachments';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -35,18 +40,38 @@
 	// Hovering a compound chip rings the card's tags that make it belong.
 	let hoveredCompound = $state<CompoundTagType | null>(null);
 
-	/** The card's pack in printed order, the sequence Previous and Next walk. */
-	const sequence = $derived<Card[]>(packCards(card.product));
+	/** The cards of its pack, in the order that Previous and Next walk. */
+	const sequence = $derived<Card[]>(packOf(card)?.cards ?? []);
 	const position = $derived(sequence.findIndex((c) => c.code === card.code));
 	const prevCard = $derived<Card | null>(position > 0 ? sequence[position - 1] : null);
 	const nextCard = $derived<Card | null>(
 		position >= 0 && position < sequence.length - 1 ? sequence[position + 1] : null
 	);
+	const squares = $derived([
+		{ name: '', items: sequence.map((c) => ({ card: c, quantity: 1, id: c.code })) }
+	]);
+	const text = $derived(tagCardText(card.code));
 	const backImage = $derived<string | undefined>(getCardBackImagePath(card, 'full'));
 
 	function step(to: Card | null) {
 		if (to) goSideways(cardHref(to.code));
 	}
+
+	function jump(event: MouseEvent, { card: to }: CardItem) {
+		// Opening it in another tab or window is left to the browser.
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		if (to.code !== card.code) step(to);
+	}
+
+	/** On a phone only a few rows of squares show, so they scroll to the card this page is about. */
+	const showCurrent: Attachment<HTMLElement> = (box) => {
+		if (position < 0) return;
+		const current = box.querySelector('[aria-current]')?.getBoundingClientRect();
+		if (current === undefined) return;
+		const frame = box.getBoundingClientRect();
+		box.scrollTop += current.top - frame.top - (frame.height - current.height) / 2;
+	};
 
 	// ←/→ step through the pack. Ignored while typing in a field (e.g. the error-report box) or
 	// with a modifier held, so ⌘← still reaches the browser.
@@ -66,16 +91,27 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="flex flex-wrap items-center justify-end gap-2">
+<div class="max-h-44 overflow-y-auto sm:max-h-none" {@attach showCurrent}>
+	<CardSquareGrid
+		cardHref={(item) => cardHref(item.card.code)}
+		groups={squares}
+		isCurrent={(item) => item.card.code === card.code}
+		onLinkClick={jump}
+	/>
+</div>
+
+<div class="mt-3 flex flex-wrap items-center justify-center gap-2">
 	<Button
 		label={m.tool_tag_explorer_prev()}
 		icon={FaIconType.LeftSingle}
 		onClick={() => step(prevCard)}
 		disabled={!prevCard}
 	/>
-	<span class="text-primary-500 dark:text-primary-400 text-sm tabular-nums">
-		{position + 1} / {sequence.length}
-	</span>
+	{#if position >= 0}
+		<span class="text-primary-700 dark:text-primary-300 text-sm tabular-nums">
+			{position + 1} / {sequence.length}
+		</span>
+	{/if}
 	<Button
 		label={m.tool_tag_explorer_next()}
 		icon={FaIconType.RightSingle}
@@ -103,6 +139,10 @@
 	</div>
 	<div>
 		<PlaceHeading kind={card.code} name={card.name} />
+
+		{#if text}
+			<div class="mb-4 max-w-prose"><CardTextBlock side={text.front} /></div>
+		{/if}
 
 		{#if tags.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 mt-3 italic">

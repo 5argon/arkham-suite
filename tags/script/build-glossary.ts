@@ -1,7 +1,7 @@
 /**
  * Build reference/_tag-glossary.md, the whole taxonomy in short: one line per tag and compound with its
- * count, details and short description, topic by topic. Small enough for an agent to hold whole, where the
- * digest (details explained, long descriptions, members, rulings) is not; look a tag up with `yarn roster`
+ * count, parameters and short description, topic by topic. Small enough for an agent to hold whole, where the
+ * digest (parameters explained, long descriptions, members, rulings) is not; look a tag up with `yarn roster`
  * when its boundary matters.
  *
  *   node ./script/build-glossary.ts [--out path]
@@ -9,7 +9,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compoundTags, plainText, resolveCompounds, tagTopics, type Tag } from "../src/index.ts";
-import { detailsLine, flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, topicIds } from "./lib.ts";
+import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, topicIds } from "./lib.ts";
 
 const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, "_tag-glossary.md");
 const { topics } = await loadTexts();
@@ -22,7 +22,7 @@ const count = (id: string) => names.get(id)?.size ?? 0;
 const lines = [
   "# Tag glossary",
   "",
-  "Built by script/build-glossary.ts. One line per tag: its name (how many card names have it), the details it takes, what it means.",
+  "Built by script/build-glossary.ts. One line per tag: its name (how many card names have it), the parameters it takes, what it means.",
   "Tags exist so a player can go from a card they know to cards doing the same job, or browse by function.",
   "`yarn roster <id>` has the long description, the rulings and the cards.",
   "",
@@ -45,7 +45,7 @@ for (const topic of topicIds) {
       if (family.startsWith(`${group}-`) && family.endsWith("*")) lines.push(`- \`${family}\`: ${plainText(about.short)}`);
     for (const id of Object.keys(ids)) {
       tags++;
-      lines.push(`- \`${id}\` (${count(id)})${detailsLine(id) ? ` {${detailsLine(id)}}` : ""}: ${short(id)}`);
+      lines.push(`- \`${id}\` (${count(id)})${parametersLine(id) ? ` {${parametersLine(id)}}` : ""}: ${short(id)}`);
     }
   }
 }

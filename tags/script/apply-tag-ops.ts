@@ -4,7 +4,7 @@
  *   node ./script/apply-tag-ops.ts <ops.json> [--check]
  *
  *   --check   validate only (no writes): every op must name a real card, every removed / replaced tag must
- *             be on it, every added tag must be new, exist and have the right details
+ *             be on it, every added tag must be new, exist and have the right parameters
  *
  * ops.json is an array of:
  *   {
@@ -16,7 +16,7 @@
  *     "replace": [{ "from": { "type": "chaos-modifier", "where": { "treatAs": 0 } },
  *                   "to": [{ "type": "chaos-ignore-modifier" }] }]
  *   }
- * A `remove` / `from` matcher hits every tag of that type whose details include `where`.
+ * A `remove` / `from` matcher hits every tag of that type whose parameters include `where`.
  *
  * Run `yarn changes` afterwards and judge the moves.
  */

@@ -1,17 +1,17 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const testDifficulty = defineDetails({
+const testDifficulty = defineParameters({
   /** Amount the difficulty (target number) is changed by. "dynamic" for a dynamic amount. */
   value: "amount",
   /** Restrict to a specific action's tests (e.g. Fine Clothes = parley only). Omit = any test. */
   "action?": "test action",
 });
 
-const statsModBoostInTests = defineDetails({ value: "amount", "action?": "test action" });
+const statsModBoostInTests = defineParameters({ value: "amount", "action?": "test action" });
 
-const statsModBoostLasting = defineDetails({ value: "amount", "action?": "test action" });
+const statsModBoostLasting = defineParameters({ value: "amount", "action?": "test action" });
 
-const statsModBoostPassives = defineDetails({ value: "amount", "action?": "test action" });
+const statsModBoostPassives = defineParameters({ value: "amount", "action?": "test action" });
 
 export const tests = defineTopic({
   test: {

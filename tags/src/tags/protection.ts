@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const buffInvestigatorStats = defineDetails({
+const buffInvestigatorStats = defineParameters({
   /** The amount raised; "dynamic" when it scales (parallel Daisy: +1 sanity per Tome). */
   value: "amount",
 });

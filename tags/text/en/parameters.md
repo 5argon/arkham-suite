@@ -1,0 +1,569 @@
+# Parameters
+
+A parameter says more about a tag: how much, which action, where from. The same parameter can mean something else on another tag, so each tag's page explains its own.
+
+A card can leave a parameter out. That has a meaning too, like an action that is not limited to one kind.
+
+## action
+
+The action it is about. Left out when any action will do.
+
+### action-take-immediate
+
+The action it has to be. A card that names several has the tag once for each. Left out when it can be any action.
+
+### aoo-no-provoke
+
+The action that doesn't provoke attacks of opportunity. Left out when it isn't about one kind of action.
+
+### stats-mod-*
+
+Only for tests of this action. Left out when it works on any test.
+
+### test-*
+
+Only for tests of this action. Left out when it works on any test.
+
+### commit-during-basic-action
+
+The action whose test it is committed to.
+
+## after
+
+It answers a test that you already passed, instead of helping you with one.
+
+## anyLocation
+
+The investigator can be at any location, not only at yours.
+
+## attack
+
+The bonus is for any attack, not only for this card's own.
+
+## bottom
+
+It goes to the bottom of the deck instead of being shuffled in.
+
+## canOnlyBeUsedTo
+
+The only action that the additional action can be used for. Left out when it can be any action.
+
+## cardType
+
+The type that the other card has to be. Left out when the text names no type.
+
+## choice
+
+It is one side of a choice, and the other side needs nothing in play.
+
+## cls
+
+The class that the played card has to be.
+
+## comparison
+
+How the `value` is meant: `min` is at least that many, and `max` is at most that many.
+
+### chaos-bag-*
+
+`max` is "up to" that many, so you choose. Left out when the card or the game sets the amount.
+
+### cost-*-spend-resource
+
+`max` is "up to" that many, so you choose. Left out when the card or the game sets the amount.
+
+### condition-*
+
+`min` asks for at least the `value`, and `max` for at most the `value`.
+
+### condition-clue-held
+
+`min` asks for at least the `value`, and `max` for at most the `value`. Left out when the effect grows with each clue.
+
+### enemy-value-remaining-health
+
+`min` asks for at least the `value`, `max` for at most the `value`, and `exact` for that number only.
+
+### hand-size-dependent
+
+`min` is better with more cards in your hand, and `max` with fewer.
+
+## conditional
+
+It only happens on a trigger, not whenever the card is played or used.
+
+## connecting
+
+It can also attach to a connecting location.
+
+## copies
+
+How many copies share the slot.
+
+## count
+
+How many can be in play.
+
+## difficulty
+
+The difficulty of the test. `dynamic` is one that isn't a fixed number, such as an enemy's fight value.
+
+## discardInstead
+
+The asset is discarded instead of exhausted.
+
+## double
+
+It doubles the uses that are there, so it does nothing on an asset with none.
+
+## except
+
+The one symbol that it leaves out.
+
+## exhausted
+
+The enemy has to be exhausted.
+
+## exile
+
+The card is exiled instead of discarded.
+
+## from
+
+Where it comes from.
+
+### chaos-bag-replace
+
+The token that leaves the chaos bag.
+
+### cost-discard-card
+
+Where the discarded card comes from: your `hand`, `play`, or `either` of them.
+
+### damage-instead-*
+
+The damage before the change.
+
+### doom-remove
+
+What the doom is removed from.
+
+### slot-convert
+
+The slot that you give up.
+
+### stats-mod-add-stat
+
+The skill that is added.
+
+## fromAll
+
+It disengages from every enemy engaged with you at once.
+
+## fromBank
+
+The clue comes from the token bank, not from an investigator.
+
+## implied
+
+It spends sealed tokens without saying the word "seal".
+
+## instead
+
+What it replaces.
+
+### clue-additional-other-location
+
+`yes` when the clue replaces the one at your location, so you don't get more clues. `no` when it is on top of it.
+
+### stats-mod-use-instead
+
+The skill that is replaced.
+
+## keyword
+
+The keyword it names.
+
+### enemy-ignore-keyword
+
+The keyword that is ignored.
+
+### play-area-*
+
+A keyword that the played card has to have.
+
+## later
+
+The card is played later, not while this one resolves.
+
+## level
+
+The level that the played card has to be.
+
+## loses
+
+The enemy loses the keyword for a while, instead of you ignoring it.
+
+## modifier
+
+Whether the revealed token's modifier is `negative` or `non-negative`.
+
+## named
+
+It only plays the cards that it names or recorded.
+
+## noTest
+
+The clue is discovered without a skill test, on a card that also has one.
+
+## of
+
+Whether the copies are of the card itself (`self`) or of a card you choose (`chosen`).
+
+## on
+
+The kind of ability that the action is on: an `action`, `fast`, `reaction` or `free` ability. Left out on events and skills.
+
+### skill-value-margin-adjust
+
+Whether it changes a `success`, a `fail`, or `any` result.
+
+## only
+
+It can only be played from there, never from your hand.
+
+## optional
+
+The discard is up to you, and the card works without it.
+
+## other
+
+It helps a test that isn't yours.
+
+### skill-commit-gain-icon
+
+The icons go to another card, not to this one.
+
+## others
+
+The attack can be on another investigator. Left out when it has to be on you.
+
+## ownFight
+
+It is part of this card's own Fight.
+
+## penalty
+
+What happens is bad for you.
+
+## per
+
+How many resources you need for each +1.
+
+### limit-in-play
+
+Whether the limit counts all of them `in-play`, or those at one `location`.
+
+## perInvestigator
+
+The number is for each investigator in the game.
+
+## range
+
+How many cards from the top or the bottom of the deck it looks through, or `all` of them.
+
+### commit-other-investigator
+
+Where the other investigator can be: at `your-location`, at a `connecting` one too, or at `any` location.
+
+## refund
+
+It only gives back what this card made you spend.
+
+## reorder
+
+`yes` when you choose the order in which the cards go back, and `no` when you can't.
+
+## replenish
+
+It refills up to the number of uses that the asset is printed with, never more.
+
+## restrictedToTrait
+
+Only for cards with this trait. Left out when it is for any card.
+
+## reward
+
+What you get for having more classes.
+
+## scope
+
+Who the damage or horror moves between: your own cards (`self`), to another investigator (`cross-investigator`), or away from you (`offload`).
+
+## seal
+
+Sealing a token is one of the things that it answers.
+
+## self
+
+It is only about this card itself.
+
+### timing-when-take-*
+
+Only damage or horror on this card itself counts, so direct damage or horror never does.
+
+## set
+
+It sets the margin to a number instead of changing it.
+
+## slot
+
+The slot that is ignored.
+
+## source
+
+Where it comes from.
+
+### cost-*-spend-resource
+
+`card` spends the resources on this card, and `either` lets you use those or your own. Left out when you spend your own.
+
+### commit-*
+
+Where the committed card comes from.
+
+### timing-when-take-*
+
+`enemy-attack` when it only answers an enemy's attack. Left out when the damage or horror can come from anything.
+
+## span
+
+Which of your actions count: those of the `turn`, `round` or `phase`, or those of one `ability`.
+
+## stat
+
+The skill whose test it replaces.
+
+## supportType
+
+How it helps: it can `place` new tokens on an asset, `move` tokens there from elsewhere, or keep a `pool` on itself that your assets can use.
+
+## target
+
+What it is for.
+
+### action-additional
+
+Who gets the action: you (`self`), or an `investigator` you choose. Left out when it is you.
+
+### action-take-immediate
+
+Who takes the action: you (`self`), or an `investigator` you choose. Left out when it is you.
+
+### doom-*
+
+What the doom is on.
+
+## timing
+
+When it happens: `before`, `when`, `at/if` or `after`.
+
+## to
+
+Where it goes.
+
+### chaos-*
+
+The token that takes its place.
+
+### damage-instead-*
+
+The damage after the change.
+
+### slot-convert
+
+The slot that you get.
+
+## token
+
+The token that it names.
+
+### chaos-bag-count-condition
+
+Which tokens are counted. `both` compares the bless and curse tokens in the bag.
+
+## tokenName
+
+The kind of token that piles up on it.
+
+## trait
+
+The trait that the other card has.
+
+### enemy-trait-restriction
+
+The trait that the enemy has to have.
+
+### limit-in-play
+
+The trait that is limited.
+
+## traits
+
+The traits whose cards can be used to pay.
+
+## treatAs
+
+The modifier that the token is treated as.
+
+## upgrade
+
+The upgrade of a customizable card that gives it this tag. Left out when the card has it without any upgrade.
+
+## use
+
+The skill that is used.
+
+## useType
+
+The kind of uses it is about, like `ammo` or `charge`.
+
+## value
+
+How much. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### action-additional
+
+How many additional actions. Left out when it is 1.
+
+### buff-*-health
+
+How much health it adds. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### buff-*-sanity
+
+How much sanity it adds. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### chaos-bag-*
+
+How many tokens. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### chaos-downside-*
+
+How much of it you take or lose.
+
+### clue-*
+
+How many clues. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### commit-max
+
+How many can be committed to one skill test.
+
+### condition-*
+
+The number that it compares with.
+
+### cost-*-spend-resource
+
+How many resources one use costs. `dynamic` with a `comparison` of `max` is any number that you choose. Without it, the game sets the number.
+
+### cost-add-doom-self
+
+How much doom.
+
+### cost-discount*
+
+How many resources less the card costs. `dynamic` is an amount that isn't a fixed number, like X.
+
+### damage-*
+
+How much damage. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### deck-*
+
+How many cards. `dynamic` is a number that isn't fixed, like X.
+
+### deck-draw-fill-hand
+
+The number of cards you draw up to.
+
+### dream-*
+
+How many dreams. `dynamic` is a number that isn't fixed, like X.
+
+### enemy-value-remaining-health
+
+The remaining health that it asks for.
+
+### gain-resource-*
+
+How many resources. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### hand-size-*
+
+How many cards. `dynamic` is a number that isn't fixed, like X.
+
+### heal-*
+
+How much it heals. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### horror-*
+
+How much horror. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### keyword-dreaming
+
+The number after Dreaming.
+
+### location-shroud-reduction
+
+How much lower the shroud is. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### skill-value-*
+
+The number in "succeed by 2 or more". `dynamic` is one that isn't fixed, like X.
+
+### stats-mod-*
+
+How much is added to the skill value. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### stats-mod-set-base
+
+What the base skill value becomes.
+
+### test-difficulty-*
+
+How much the difficulty changes. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
+### uses-starting-*
+
+How many uses it starts with. `dynamic` is a number that isn't fixed, like X.
+
+## valuePerPump
+
+How much is added each time you pay.
+
+## window
+
+It has to happen within this `turn`, `phase` or `round`, or the effect is gone. Left out when it can wait forever.
+
+## withoutExhaust
+
+The enemy doesn't exhaust when you disengage.
+
+## yours
+
+Only for cards that you control, so it doesn't help another investigator.
+
+### deck-search-investigator
+
+You get the card that it finds, not the investigator whose deck it is.
+
+## zone
+
+Where the card is.
+
+### condition-copies
+
+Where the copies have to be.

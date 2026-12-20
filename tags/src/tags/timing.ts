@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const condition = defineDetails({
+const condition = defineParameters({
   /** Whether the threshold is an at-least (`min`) or at-most (`max`) gate. */
   comparison: ["min", "max"],
   /** The threshold the investigator's current self-state is compared against. */

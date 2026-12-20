@@ -4,8 +4,8 @@ import type { TagType } from "./tags/index.ts";
 /** `"dynamic"` is an amount the game works out, like "X is the number of clues you have". */
 export type Amount = number | "dynamic";
 
-/** What a detail of a tag holds, by the word its definition uses. */
-export interface DetailKinds {
+/** What a parameter of a tag holds, by the word its definition uses. */
+export interface ParameterKinds {
   amount: Amount;
   number: number;
   /** Present or left out, never false. */
@@ -21,10 +21,10 @@ export interface DetailKinds {
 }
 
 /** A kind above, or the list of words it can be. */
-export type DetailSpec = keyof DetailKinds | readonly string[];
+export type ParameterSpec = keyof ParameterKinds | readonly string[];
 
-/** The details a tag takes. One whose name ends in `?` can be left out. */
-export type TagSpec = Readonly<Record<string, DetailSpec>>;
+/** The parameters a tag takes. One whose name ends in `?` can be left out. */
+export type TagSpec = Readonly<Record<string, ParameterSpec>>;
 
 /** The tags of a topic, by group. */
 export type TopicSpec = Readonly<Record<string, Readonly<Record<string, TagSpec>>>>;
@@ -32,10 +32,10 @@ export type TopicSpec = Readonly<Record<string, Readonly<Record<string, TagSpec>
 /** A topic's tags. The words about them are in `text/en/<topic>.md`. */
 export const defineTopic = <const T extends TopicSpec>(groups: T): T => groups;
 
-/** Details that several tags of a topic take. */
-export const defineDetails = <const D extends TagSpec>(details: D): D => details;
+/** Parameters that several tags of a topic take. */
+export const defineParameters = <const D extends TagSpec>(parameters: D): D => parameters;
 
-type Held<S> = S extends readonly (infer Word)[] ? Word : S extends keyof DetailKinds ? DetailKinds[S] : never;
+type Held<S> = S extends readonly (infer Word)[] ? Word : S extends keyof ParameterKinds ? ParameterKinds[S] : never;
 
 /** A tag as a card carries it. `upgrade` names the upgrade of a customizable card that gives it. */
 export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
@@ -45,7 +45,7 @@ export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
 };
 
 /**
- * A member narrowed by its details: only tags that match every field of `where`, and none that match every
+ * A member narrowed by its parameters: only tags that match every field of `where`, and none that match every
  * field of `unless`. `c-ally-support` takes `ready-asset` only `where: { restrictedToTrait: "Ally" }`.
  */
 export interface CompoundMember {

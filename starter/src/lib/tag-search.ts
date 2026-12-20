@@ -10,7 +10,7 @@ import {
 	cardFields,
 	compileBuildQl,
 	fieldName,
-	readDetail,
+	readParameter,
 	tokenizeBuildQl,
 	type BuildQlError,
 	type BuildQlToken
@@ -23,21 +23,21 @@ import { cardByCode, countedCards, tagRepo, tagsOn } from '$lib/tag-cards';
  * write one. The search tab writes its own (`tag-conditions.ts`), and arkham.life's widgets link theirs.
  */
 
-/** A `card_tag` value read for a chip: the tag, and the details it asks, with `≠`, `≥`
+/** A `card_tag` value read for a chip: the tag, and the parameters it asks, with `≠`, `≥`
  *  and the like on those not asked to be equal. */
 export function readCardTag(value: string): {
 	id: string;
 	compound: boolean;
-	details: CardTagChipArg[];
+	parameters: CardTagChipArg[];
 } {
 	const [, id = '', inBraces = ''] = /^([^{]*)(?:\{(.*)\})?$/.exec(value.trim()) ?? [];
 	const signs = { '=': '', '!': '≠ ', '>=': '≥ ', '<=': '≤ ', '>': '> ', '<': '< ' };
-	const details = inBraces
+	const parameters = inBraces
 		.split(',')
-		.map(readDetail)
+		.map(readParameter)
 		.filter((d) => d.key)
 		.map((d) => ({ key: d.key, value: `${signs[d.comparison]}${d.value}` }));
-	return { id, compound: id.startsWith(COMPOUND_PREFIX), details };
+	return { id, compound: id.startsWith(COMPOUND_PREFIX), parameters };
 }
 
 /** The card text from the tags, which the bundled card data leaves out. Deckbuilding reads it for

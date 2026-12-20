@@ -3,7 +3,7 @@ name: tag-cards
 description: >-
   Tag Arkham Horror LCG player cards in this package (@5argon/arkham-tags) with the game-effect
   taxonomy, and judge what a change to a tag or compound moves. Use when new cards need tags, from a
-  handful to a whole cycle, or when a tag, its details or a compound changes.
+  handful to a whole cycle, or when a tag, its parameters or a compound changes.
 ---
 
 # Tag Arkham Horror LCG player cards
@@ -53,7 +53,7 @@ Commands run in `tags/`.
 2. `yarn precedent <code>` shows other levels of it, the cards worded most like it with their tags, and
    the rulings on those tags.
 3. Pick candidates for each effect, cost, condition, restriction and timing. Look them all up at once:
-   `yarn roster <id> <id> … --head 5` gives each one's description, details, rulings and first members.
+   `yarn roster <id> <id> … --head 5` gives each one's description, parameters, rulings and first members.
 4. Keep a tag only when its **definition** fits, and you can name a card that has it for the same reason.
    Without such a card, either the definition plainly fits (say "first member") or it goes on noFit.
 5. Write the card as an op, in plain objects:
@@ -80,7 +80,7 @@ Almost every mistake here came from matching a word on the card to a word in a t
 **A plain tag reads like the card's words**, split up and made a little consistent. When the words name a
 different thing it is its own tag, even where the rules nest one in the other: "When Rookie Cop is defeated"
 is `timing-when-defeated`, though a defeated card leaves play. Grouping them is a compound's job
-(`c-leaves-play`). A detail narrows the same words (an amount, a token), it never renames them.
+(`c-leaves-play`). A parameter narrows the same words (an amount, a token), it never renames them.
 
 **A tag is** an effect, a cost (before the colon), a condition or restriction, or a timing window that the
 card states. It is not a word that appears, nor something you infer.
@@ -111,21 +111,21 @@ hinges on one):
 - `location-connecting-*`: something AT a connecting location, never a move there.
 - `trait-support-*`: the card helps that trait. Having the trait is not enough.
 
-**Details**
-- Write every detail the definition requires: one ending in `?` can be left out. A variable amount is `"dynamic"`.
+**Parameters**
+- Write every parameter the definition requires: one ending in `?` can be left out. A variable amount is `"dynamic"`.
 - Never two identical tags. Two abilities doing the same thing: one tag. A base and a bonus of equal size
   (+1, then +1 more): one tag with the total, and the condition's tag. "N or M **instead**": two tags, one
   for each value.
 - Never work out a total that depends on how many times the player does something. "+2 for each token added" is
   `"dynamic"`, even when the card caps the tokens at 3: nothing on it says 6. An upgrade that only allows more
   of the same gets no tag for that (Runic Axe's Ancient Power).
-- The same effect for different skills or actions differs by its detail (`action`).
+- The same effect for different skills or actions differs by its parameter (`action`).
 - A customizable card is tagged for its upgrades too: `"upgrade": "<name>"` on each tag an upgrade gives. A
   value it prints higher is a second tag, beside the printed one.
 
 ## Judging what moved
 
-Run `yarn changes` after tagging cards, and after ANY change to a tag, its details or a compound. It is
+Run `yarn changes` after tagging cards, and after ANY change to a tag, its parameters or a compound. It is
 plain code, no judgment: it compares with the last release and writes `changes.md`, with every card that
 joined or left a tag, a compound or a widget of arkham.life. The widgets were designed by hand, each for
 one purpose its `why` states, and their lists were reviewed, so they are the best test there is: a card
@@ -134,7 +134,7 @@ that leaves one was put there for a reason.
 For each move, read the card's text and what the list is for, and decide which it is:
 - **A fix**: the card joined and belongs, or left and never belonged. Tick it and write why after the
   line, in one sentence about this card. "Follows from the compound" is not a reason.
-- **A break**: leave it empty, then fix the tag, its detail, or the compound's `where` / `unless`, and
+- **A break**: leave it empty, then fix the tag, its parameter, or the compound's `where` / `unless`, and
   run `yarn changes` again. Ticks stay.
 
 A new card that joins no widget or compound at all, or a surprising one, usually has a wrong or missing
@@ -177,7 +177,7 @@ up sees it.
 ## New tags and compounds
 
 Only when the user agrees. A tag's name is `<group>-<meaning>`, in the card's words. It is the only name it
-has: players read it and type it as it is. Add it under its group in `src/tags/<topic>.ts` with the details
+has: players read it and type it as it is. Add it under its group in `src/tags/<topic>.ts` with the parameters
 it takes, and describe it in `text/en/<topic>.md`.
 
 Those texts are what players learn the tags from, and the owner rewrites them. The first paragraph is one
@@ -186,7 +186,7 @@ more cards, and can go as deep as it needs. Link a card as `[Knife](/card/01086)
 and write no em dash. Lint checks the links, the names and that an example has the tag. `README.md` in this
 package has the format. Never reword a text the owner wrote unless asked.
 
-Compounds are in `src/compounds/<topic>.ts`. A member can ask for details (`where`) or leave some out
+Compounds are in `src/compounds/<topic>.ts`. A member can ask for parameters (`where`) or leave some out
 (`unless`). When a compound takes in a card that doesn't belong, look for the one member that is
 too broad, and narrow or split it. A compound that only renames a tag, or repeats part of another, isn't
 worth having.

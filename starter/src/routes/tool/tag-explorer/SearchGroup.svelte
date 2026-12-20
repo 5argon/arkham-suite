@@ -1,35 +1,28 @@
 <!--
 @component
-One group of a search: whether a card has all, any or none of its tags, the tags with their details, and
+One group of a search: whether a card has all, any or none of its tags, the tags with their parameters, and
 where to add another.
 -->
 <script lang="ts">
-	import {
-		Button,
-		Dropdown,
-		FaIconType,
-		type OptionOrGroup,
-		RadioButtons,
-		TextInput
-	} from '@5argon/arkham-life-ui';
+	import { Button, FaIconType, RadioButtons, TextInput } from '@5argon/arkham-life-ui';
 	import { isTagType } from '@5argon/arkham-tags';
 	import { SvelteSet } from 'svelte/reactivity';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
-		type DetailComparison,
-		detailPills,
+		parameterPills,
 		queryOf,
 		type TagGroup,
-		type WantedDetail,
 		wantedKinds,
+		type WantedParameter,
 		type WantedTag
 	} from '$lib/tag-conditions';
 	import { countOf } from '$lib/tag-explorer';
 	import { searchCards } from '$lib/tag-search';
-	import { type AskableDetail, askableDetails } from '$lib/tag-study';
+	import { parametersOf } from '$lib/tag-study';
 	import type { TagTexts } from '$lib/tag-text';
 	import TagChip from './TagChip.svelte';
 	import TagList from './TagList.svelte';
+	import WantedParameters from './WantedParameters.svelte';
 
 	interface Prop {
 		group: TagGroup;
@@ -53,22 +46,22 @@ where to add another.
 		word.trim() ? texts.search(word).filter(countOf).slice(0, MOST_SUGGESTIONS) : []
 	);
 
-	/** The tags whose details are open to change, by their place in the group. */
+	/** The tags whose parameters are open to change, by their place in the group. */
 	const opened = new SvelteSet<number>();
 
-	/** With its details, the cards that it finds alone. */
+	/** With its parameters, the cards that it finds alone. */
 	function countOfWanted(tag: WantedTag): number {
-		if (tag.details.length === 0) return countOf(tag.id);
+		if (tag.parameters.length === 0) return countOf(tag.id);
 		const alone = searchCards(queryOf({ fits: 'every', groups: [{ wanted: 'all', tags: [tag] }] }));
 		return 'cards' in alone ? alone.cards.length : 0;
 	}
 
-	const detailsOfTag = ({ id }: WantedTag): AskableDetail[] =>
-		isTagType(id) ? askableDetails(id) : [];
+	const hasParameters = ({ id }: WantedTag): boolean =>
+		isTagType(id) && parametersOf(id).length > 0;
 
 	function add(id: string) {
 		word = '';
-		onChange({ ...group, tags: [...group.tags, { id, details: [] }] });
+		onChange({ ...group, tags: [...group.tags, { id, parameters: [] }] });
 	}
 
 	function remove(at: number) {
@@ -76,73 +69,9 @@ where to add another.
 		onChange({ ...group, tags: group.tags.filter((_, i) => i !== at) });
 	}
 
-	function changeDetail(at: number, name: string, wanted: WantedDetail | null) {
-		const tags = group.tags.map((tag, i) =>
-			i === at
-				? {
-						...tag,
-						details: [...tag.details.filter((d) => d.name !== name), ...(wanted ? [wanted] : [])]
-					}
-				: tag
-		);
+	function changeParameters(at: number, parameters: WantedParameter[]) {
+		const tags = group.tags.map((tag, i) => (i === at ? { ...tag, parameters } : tag));
 		onChange({ ...group, tags });
-	}
-
-	/** A detail's choice as one option of its dropdown: how it's compared, and the value after a space. */
-	const ANY = '';
-	const optionOf = (comparison: DetailComparison, value: string) => `${comparison} ${value}`;
-
-	function chosen(tag: WantedTag, name: string): string {
-		const wanted = tag.details.find((d) => d.name === name);
-		return wanted ? optionOf(wanted.comparison, wanted.value) : ANY;
-	}
-
-	function choose(at: number, name: string, option: string) {
-		const [comparison, value] = option.split(/ (.*)/s);
-		changeDetail(
-			at,
-			name,
-			option === ANY ? null : { name, comparison: comparison as DetailComparison, value }
-		);
-	}
-
-	function optionsOf({ kind, values }: AskableDetail): OptionOrGroup[] {
-		const any = { value: ANY, label: m.tool_tag_explorer_detail_any() };
-		if (kind === 'yes') {
-			return [
-				any,
-				{ value: optionOf('=', 'true'), label: m.tool_tag_explorer_detail_yes() },
-				{ value: optionOf('!', 'true'), label: m.tool_tag_explorer_detail_no() }
-			];
-		}
-		const list = (
-			comparison: DetailComparison,
-			label: (words: { value: string }) => string,
-			of: string[]
-		) => of.map((value) => ({ value: optionOf(comparison, value), label: label({ value }) }));
-		const numbers = values.filter((value) => /^\d+$/.test(value));
-		return [
-			any,
-			{
-				groupLabel: m.tool_tag_explorer_detail_is(),
-				options: list('=', ({ value }) => value, values)
-			},
-			...(kind === 'number' && numbers.length > 1
-				? [
-						{
-							groupLabel: m.tool_tag_explorer_detail_compared(),
-							options: [
-								...list('>=', m.tool_tag_explorer_detail_at_least, numbers),
-								...list('<=', m.tool_tag_explorer_detail_at_most, numbers)
-							]
-						}
-					]
-				: []),
-			{
-				groupLabel: m.tool_tag_explorer_detail_is_not(),
-				options: list('!', m.tool_tag_explorer_detail_not, values)
-			}
-		];
 	}
 </script>
 
@@ -169,14 +98,13 @@ where to add another.
 	{#if group.tags.length > 0}
 		<ul class="mb-4 space-y-2">
 			{#each group.tags as tag, i (i)}
-				{@const details = detailsOfTag(tag)}
 				<li>
 					<div class="flex flex-wrap items-center gap-2">
-						<TagChip args={detailPills(tag)} count={countOfWanted(tag)} name={tag.id} />
-						{#if details.length > 0}
+						<TagChip args={parameterPills(tag)} count={countOfWanted(tag)} name={tag.id} />
+						{#if hasParameters(tag)}
 							<Button
 								icon={FaIconType.GroupingSorting}
-								label={m.tool_tag_explorer_details()}
+								label={m.tool_tag_explorer_parameters()}
 								onClick={() => (opened.has(i) ? opened.delete(i) : opened.add(i))}
 							/>
 						{/if}
@@ -187,19 +115,13 @@ where to add another.
 							onClick={() => remove(i)}
 						/>
 					</div>
-					{#if opened.has(i) && details.length > 0}
-						<div
-							class="border-primary-300 dark:border-primary-700 mt-2 ml-3 grid grid-cols-2 gap-x-3 gap-y-2 border-l-2 pl-3 sm:grid-cols-3 lg:grid-cols-4"
-						>
-							{#each details as detail (detail.name)}
-								<Dropdown
-									label={detail.name}
-									onchange={(option) => choose(i, detail.name, option)}
-									options={optionsOf(detail)}
-									value={chosen(tag, detail.name)}
-								/>
-							{/each}
-						</div>
+					{#if opened.has(i) && isTagType(tag.id)}
+						<WantedParameters
+							onChange={(parameters) => changeParameters(i, parameters)}
+							{texts}
+							type={tag.id}
+							wanted={tag.parameters}
+						/>
 					{/if}
 				</li>
 			{/each}

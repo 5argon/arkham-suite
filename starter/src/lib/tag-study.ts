@@ -1,106 +1,138 @@
-import { placeOfTag, type TagGroupId, type TagType } from '@5argon/arkham-tags';
+import { parameterValues } from '@5argon/arkham-life-ui/buildql';
+import { placeOfTag, tagTypes, type TagGroupId, type TagType } from '@5argon/arkham-tags';
 import { cardsWith, tagsOn } from '$lib/tag-cards';
-import { countOf, tagsOfPrefix } from '$lib/tag-explorer';
+import { countOf, prefixOf, tagsOfPrefix } from '$lib/tag-explorer';
 
-/** How the tags of a prefix are laid out to be learned: the ones that repeat a pattern together. */
+/** How the tags of a prefix are laid out to be learned: the ones that start the same together. */
 
-/** Tags whose names differ in two parts, `cost-action-` or `cost-free-` with `exhaust-self`. */
-export interface TagTable {
-	/** What the names in each column start with. */
-	columns: string[];
-	/** What they end with, and the tag in each column that exists. */
-	rows: { ending: string; tags: (TagType | undefined)[] }[];
-}
-/** Tags whose names start the same. */
-export interface TagFamily {
+/** A prefix within the prefix, like `deck-draw-` in `deck-`. */
+export interface LongerPrefix {
 	prefix: string;
 	tags: TagType[];
 }
 export interface TagLayout {
-	tables: TagTable[];
-	/** The tags of no table and no family. */
+	/** The tags in no longer prefix. */
 	single: TagType[];
-	families: TagFamily[];
+	longerPrefixes: LongerPrefix[];
 }
-
-const TABLES: Partial<Record<TagGroupId, string[][]>> = {
-	cost: [['cost-action-', 'cost-free-', 'cost-reaction-']],
-	'stats-mod': [
-		['stats-mod-boost-in-test-', 'stats-mod-boost-passive-', 'stats-mod-boost-lasting-']
-	],
-	chaos: [['chaos-bag-add-', 'chaos-bag-remove-', 'chaos-seal-token-', 'chaos-reveal-token-']],
-	uses: [['uses-starting-', 'uses-support-']],
-	heal: [['heal-damage-', 'heal-horror-']]
-};
 
 /** Prefixes whose tags follow the order things happen in. The rest have the most used ones first. */
 const IN_ORDER: ReadonlySet<TagGroupId> = new Set(['timing', 'phase', 'duration']);
 
-/** This few tags need no families. */
+/** This few tags aren't split up by longer prefixes. */
 const FEW = 8;
 
-function tableOf(columns: string[], tags: TagType[]): TagTable {
-	const endings = columns.flatMap((c) =>
-		tags.filter((t) => t.startsWith(c)).map((t) => t.slice(c.length))
-	);
-	const rows = [...new Set(endings)].map((ending) => ({
-		ending,
-		tags: columns.map((c) => tags.find((t) => t === c + ending))
+/** The tags by the next part of their names after `start`. */
+function byNextPart(start: string, tags: TagType[]): LongerPrefix[] {
+	const starts = new Set(tags.map((t) => `${start}${t.slice(start.length).split('-')[0]}-`));
+	return [...starts].map((prefix) => ({
+		prefix,
+		tags: tags.filter((t) => t.startsWith(prefix))
 	}));
-	// The endings that most columns have first.
-	const filled = (row: TagTable['rows'][number]) => row.tags.filter(Boolean).length;
-	return { columns, rows: rows.sort((a, b) => filled(b) - filled(a)) };
 }
 
-function familiesOf(prefix: TagGroupId, tags: TagType[]): TagFamily[] {
-	if (tags.length <= FEW) return [];
-	const starts = new Set(tags.map((t) => `${prefix}-${t.slice(prefix.length + 1).split('-')[0]}-`));
-	return [...starts]
-		.map((start) => ({ prefix: start, tags: tags.filter((t) => t.startsWith(start)) }))
-		.filter((f) => f.tags.length > 2);
+const isGroup = ({ tags }: LongerPrefix): boolean => tags.length > 2;
+
+/** `stats-mod-boost-in-` as `stats-mod-boost-in-test-`, when all of its tags go on like that. */
+function wholeStart(longer: LongerPrefix): LongerPrefix {
+	const next = byNextPart(longer.prefix, longer.tags);
+	return next.length === 1 ? wholeStart(next[0]) : longer;
+}
+
+/** Many tags as still longer prefixes, if that leaves none of them alone. */
+function split(longer: LongerPrefix): LongerPrefix[] {
+	const next = byNextPart(longer.prefix, longer.tags);
+	const isSplit = longer.tags.length > FEW && next.length > 1 && next.every(isGroup);
+	return isSplit ? next.map(wholeStart).flatMap(split) : [longer];
+}
+
+function longerPrefixesOf(prefix: TagGroupId, tags: TagType[]): LongerPrefix[] {
+	return tags.length > FEW ? byNextPart(`${prefix}-`, tags).filter(isGroup).flatMap(split) : [];
 }
 
 /** The tags of a prefix that some card has, laid out. */
 export function studyPrefix(prefix: TagGroupId): TagLayout {
 	const used = tagsOfPrefix(prefix);
 	const tags = IN_ORDER.has(prefix) ? used : [...used].sort((a, b) => countOf(b) - countOf(a));
-	const tables = (TABLES[prefix] ?? []).map((columns) => tableOf(columns, tags));
-	const inTable = new Set(tables.flatMap((t) => t.rows.flatMap((r) => r.tags)));
-	const rest = tags.filter((t) => !inTable.has(t));
-	const families = familiesOf(prefix, rest);
-	const inFamily = new Set(families.flatMap((f) => f.tags));
-	return { tables, families, single: rest.filter((t) => !inFamily.has(t)) };
+	const longerPrefixes = longerPrefixesOf(prefix, tags);
+	const inLonger = new Set(longerPrefixes.flatMap((f) => f.tags));
+	return { longerPrefixes, single: tags.filter((t) => !inLonger.has(t)) };
 }
 
-/** The details a tag takes, as a search asks them: `value`, and what it can be. */
-export const detailsOf = (type: TagType): { name: string; holds: string }[] =>
-	Object.entries(placeOfTag(type).details).map(([name, spec]) => ({
-		name: name.replace(/\?$/, ''),
-		holds: typeof spec === 'string' ? spec : spec.join(', ')
-	}));
+/** A value that a parameter has on some card, as a search asks it: empty when a card leaves it out. */
+export interface ParameterValue {
+	value: string;
+	/** How many cards have it. */
+	cards: number;
+}
 
-/** A detail that a search can ask, with every value it has on a card. */
-export interface AskableDetail {
+export interface TagParameter {
 	name: string;
-	/** `yes` is there or not, and `number` can be compared. */
-	kind: 'yes' | 'number' | 'word';
-	values: string[];
+	values: ParameterValue[];
 }
 
-/** The details of a tag that a search can ask. One holding a list or a range can't be. */
-export function askableDetails(type: TagType): AskableDetail[] {
-	const tags = cardsWith(type).flatMap((card) => tagsOn(card).filter((tag) => tag.type === type));
-	return detailsOf(type).flatMap(({ name }) => {
-		const found = [...new Set(tags.map((tag) => tag[name]))].filter((v) =>
-			['string', 'number', 'boolean'].includes(typeof v)
-		);
-		if (found.length === 0) return [];
-		const kind = found.some((v) => typeof v === 'boolean')
-			? 'yes'
-			: found.some((v) => typeof v === 'number')
-				? 'number'
-				: 'word';
-		const values = found.map(String).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-		return [{ name, kind, values }];
+const inOrder = (a: string, b: string): number =>
+	Number(a === '') - Number(b === '') || a.localeCompare(b, 'en', { numeric: true });
+
+const parametersByTag = new Map<string, TagParameter[]>();
+
+/** The parameters of a tag that some card gives, with every value that they have on cards. */
+export function parametersOf(type: TagType): TagParameter[] {
+	const known = parametersByTag.get(type);
+	if (known) return known;
+	const all = Object.keys(placeOfTag(type).parameters).map((key) => {
+		const name = key.replace(/\?$/, '');
+		const counts = new Map<string, number>();
+		for (const card of cardsWith(type)) {
+			const tags = tagsOn(card).filter((tag) => tag.type === type);
+			for (const value of new Set(tags.flatMap((tag) => parameterValues(tag[name])))) {
+				counts.set(value, (counts.get(value) ?? 0) + 1);
+			}
+		}
+		const values = [...counts].map(([value, cards]) => ({ value, cards }));
+		return { name, values: values.sort((a, b) => inOrder(a.value, b.value)) };
 	});
+	const parameters = all.filter(({ values }) => values.some(({ value }) => value !== ''));
+	parametersByTag.set(type, parameters);
+	return parameters;
+}
+
+export interface ParameterMeaning {
+	text: string;
+	/** Every value it has with this meaning. */
+	values: string[];
+	/** The tags where it means this, or their prefixes when there are many. */
+	names: string[];
+}
+
+/** This many tags are named one by one. */
+const FEW_TAGS = 12;
+
+/** Every parameter by name, with each thing it can mean. */
+export function parameterMeanings(
+	textOf: (name: string, tag: string) => string
+): { name: string; meanings: ParameterMeaning[] }[] {
+	const found = new Map<string, Map<string, { values: Set<string>; tags: TagType[] }>>();
+	for (const type of tagTypes.filter(countOf)) {
+		for (const { name, values } of parametersOf(type)) {
+			const meanings = found.get(name) ?? new Map();
+			const meaning = meanings.get(textOf(name, type)) ?? { values: new Set(), tags: [] };
+			for (const { value } of values) meaning.values.add(value);
+			meaning.tags.push(type);
+			found.set(name, meanings.set(textOf(name, type), meaning));
+		}
+	}
+	return [...found]
+		.map(([name, meanings]) => ({
+			name,
+			meanings: [...meanings].map(([text, { values, tags }]) => ({
+				text,
+				values: [...values].sort(inOrder),
+				names:
+					tags.length <= FEW_TAGS
+						? tags
+						: [...new Set(tags.map((type) => (prefixOf(type) ? `${prefixOf(type)}-` : type)))]
+			}))
+		}))
+		.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }

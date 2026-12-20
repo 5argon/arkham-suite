@@ -60,7 +60,7 @@ const fieldAliases: Record<string, string[]> = {
 	agility: ['ag', 'foot', 'a'],
 	bonded: ['bo'],
 	/**
-	 * Not arkham.build's: a tag or compound of the tags package (arkham-starter.com), with its details in
+	 * Not arkham.build's: a tag or compound of the tags package (arkham-starter.com), with its parameters in
 	 * braces, `ct == "chaos-bag-add-curse{value:2}"`.
 	 */
 	card_tag: ['ct'],

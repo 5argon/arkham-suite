@@ -1,9 +1,9 @@
 <!--
 @component
 A clickable chip for a tag, with the icon and look of its kind: a base tag, a compound tag, or a prefix
-that many tags share. Its arguments are key/value pills, easy to read apart from the name, and a badge
-can say how many cards have it. It only shows text it is given, so it doesn't need the tags package.
-A page can tell what is hovered by its `data-tag`, the label, and `data-tag-count`, the badge in words.
+that many tags share. Its arguments are key/value pills, easy to read apart from the name, and badges
+can say how many cards have it, and how many tags a prefix has. It only shows text it is given, so it doesn't need the tags package.
+A page can tell what is hovered by its `data-tag`, the label, and `data-tag-count`, the badges in words.
 
 Pass a URL string as `onClick` to render a real <a> anchor (so open-in-new-tab / middle-click
 work); pass a function to render a <button>. Mirrors the Button component's onClick contract.
@@ -30,9 +30,11 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		/** The start of the label that the ones around it share, shown lighter. */
 		shared?: string;
 		args?: CardTagChipArg[];
-		/** Shown as a trailing badge: how many cards have it. */
+		/** How many cards have it, in a badge with a card icon. */
 		count?: number;
-		/** What the badge says in words, for a screen reader: "274 cards". */
+		/** How many tags a prefix has, in a badge with a tag icon. */
+		tagCount?: number;
+		/** What the badges say in words, for a screen reader: "7 tags, 114 cards". */
 		countLabel?: string;
 		/** Draw attention with a ring — e.g. this base tag drives a hovered compound. */
 		emphasized?: boolean;
@@ -53,6 +55,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		shared = '',
 		args = [],
 		count,
+		tagCount,
 		countLabel,
 		emphasized = false,
 		onClick,
@@ -81,12 +84,26 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 
 	const chipClass = $derived(
 		clsx(
-			'inline-flex max-w-full cursor-pointer items-center gap-1.5 border py-1 pr-1.5 pl-2 text-left text-sm transition hover:brightness-105 active:brightness-100 dark:hover:brightness-110',
+			'inline-flex max-w-full flex-wrap cursor-pointer items-center gap-x-1.5 gap-y-1 border py-1 pr-1.5 pl-2 text-left text-sm transition hover:brightness-105 active:brightness-100 dark:hover:brightness-110',
 			looks[kind],
 			emphasized && 'ring-secondary-400 dark:ring-secondary-400 ring-2 ring-offset-1 brightness-105'
 		)
 	);
 </script>
+
+{#snippet badge(icon: FaIconType, number: number)}
+	<span
+		aria-hidden={countLabel ? 'true' : undefined}
+		class={clsx(
+			'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums',
+			highlighted
+				? 'bg-secondary-500/15 text-secondary-700 dark:bg-secondary-400/20 dark:text-secondary-200'
+				: 'bg-primary-500/15 text-primary-600 dark:bg-primary-400/20 dark:text-primary-200'
+		)}
+	>
+		<span class="text-[0.85em] opacity-70"><FaIcon {icon} /></span>{number}
+	</span>
+{/snippet}
 
 {#snippet chipInner()}
 	<FaIcon duotone icon={icons[kind]} />
@@ -106,7 +123,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	{#each args as arg (arg.key)}
 		<span
 			class={clsx(
-				'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs',
+				'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs whitespace-nowrap',
 				highlighted
 					? 'bg-secondary-200/70 dark:bg-secondary-700/60'
 					: 'bg-primary-200/70 dark:bg-primary-700/60'
@@ -131,17 +148,13 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		</span>
 	{/each}
 
-	{#if count !== undefined}
-		<span
-			aria-label={countLabel}
-			class={clsx(
-				'ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums',
-				highlighted
-					? 'bg-secondary-500/15 text-secondary-700 dark:bg-secondary-400/20 dark:text-secondary-200'
-					: 'bg-primary-500/15 text-primary-600 dark:bg-primary-400/20 dark:text-primary-200'
-			)}>{count}</span
-		>
+	{#if tagCount !== undefined}
+		{@render badge(FaIconType.Tag, tagCount)}
 	{/if}
+	{#if count !== undefined}
+		{@render badge(FaIconType.CardViewModeScans, count)}
+	{/if}
+	{#if countLabel}<span class="sr-only">{countLabel}</span>{/if}
 {/snippet}
 
 {#if href !== undefined}

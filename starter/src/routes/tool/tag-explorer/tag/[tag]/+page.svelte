@@ -7,12 +7,12 @@
 	import { argsLabel, cardsWhere, formatArgValue, parseWhere, tagHref } from '$lib/tag-explorer';
 	import { cardsWith } from '$lib/tag-cards';
 	import { searchHref } from '$lib/tag-conditions';
-	import { detailsOf } from '$lib/tag-study';
 	import PlaceHeading from '../../PlaceHeading.svelte';
 	import TagAbout from '../../TagAbout.svelte';
 	import TagCardResults from '../../TagCardResults.svelte';
 	import TagChip from '../../TagChip.svelte';
 	import TagErrorReport from '../../TagErrorReport.svelte';
+	import TagParameters from '../../TagParameters.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -32,21 +32,13 @@
 			.map(([k, v]) => `${k} ≠ ${formatArgValue(v)}`)
 			.join(' · ')
 	);
-	const details = $derived(detailsOf(type));
 	const relatedCompounds = $derived(compoundTagsContaining(type));
 </script>
 
 <PlaceHeading icon={FaIconType.Tag} kind={m.tool_tag_explorer_base_tag()} name={type} />
 <TagAbout id={type} texts={data.texts} />
 
-{#if details.length > 0}
-	<SectionSeparator title={m.tool_tag_explorer_details()} inner />
-	<ul class="text-primary-900 dark:text-primary-100 mt-1 mb-4 text-sm">
-		{#each details as detail (detail.name)}
-			<li><code class="font-semibold">{detail.name}</code>: {detail.holds}</li>
-		{/each}
-	</ul>
-{/if}
+<TagParameters texts={data.texts} {type} {where} />
 
 <div class="mb-3">
 	<Button

@@ -62,7 +62,7 @@ describe('tag search', () => {
 		expect(codes('ct !== "c-draw"').map(identity)).not.toContain(compound[0]);
 	});
 
-	it('asks the details of a tag', () => {
+	it('asks the parameters of a tag', () => {
 		expect(codes('ct == "chaos-bag-add-curse{value:2}"')).toContain('07023');
 		expect(codes('ct == "chaos-bag-add-curse{value:!2}"')).not.toContain('07023');
 		expect(codes('ct == "clue-place-your-location{value:1,fromBank:!true}"')).toContain('03150');
@@ -71,7 +71,7 @@ describe('tag search', () => {
 		expect(upTo).toContain('07193');
 		expect(upTo).not.toContain('07037');
 		expect(codes('ct == "chaos-bag-add-curse{value:<3}"')).not.toContain('07193');
-		expect(readCardTag('chaos-bag-add-curse{comparison:max,value:>=2}').details).toEqual([
+		expect(readCardTag('chaos-bag-add-curse{comparison:max,value:>=2}').parameters).toEqual([
 			{ key: 'comparison', value: 'max' },
 			{ key: 'value', value: '≥ 2' }
 		]);

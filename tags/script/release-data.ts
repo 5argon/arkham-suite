@@ -18,8 +18,8 @@ export interface UpgradeTags {
 export interface Entry {
   tags: string[];
   upgrades: UpgradeTags[];
-  /** The base tags with their details. */
-  details: Tag[];
+  /** The base tags with their parameters. */
+  parameters: Tag[];
   /** The card under the latest taboo list, when the change changes its tags. */
   taboo?: Omit<Entry, "taboo">;
 }
@@ -27,7 +27,7 @@ export interface Entry {
 const idsOf = (tags: readonly Tag[]): string[] =>
   [...new Set([...tags.map((t) => t.type as string), ...resolveCompounds([...tags])])].sort();
 
-/** The ids, upgrades and details of a card's tags. */
+/** The ids, upgrades and parameters of a card's tags. */
 function boxOf(tags: Tag[], upgradesOf: TaggedCard["upgrades"]): Omit<Entry, "taboo"> {
   const printedTags = tags.filter((t) => !t.upgrade);
   const printed = new Set(idsOf(printedTags));
@@ -38,7 +38,7 @@ function boxOf(tags: Tag[], upgradesOf: TaggedCard["upgrades"]): Omit<Entry, "ta
     level: levelOfBoxes(boxes),
     tags: idsOf([...printedTags, ...tags.filter((t) => t.upgrade === name)]).filter((id) => !printed.has(id)),
   }));
-  return { tags: idsOf(tags), upgrades: upgrades.filter((u) => u.tags.length), details: tags };
+  return { tags: idsOf(tags), upgrades: upgrades.filter((u) => u.tags.length), parameters: tags };
 }
 
 function entryOf(card: TaggedCard): Entry {

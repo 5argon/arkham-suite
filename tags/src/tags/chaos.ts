@@ -1,6 +1,6 @@
-import { defineDetails, defineTopic } from "../define.ts";
+import { defineParameters, defineTopic } from "../define.ts";
 
-const chaosBag = defineDetails({
+const chaosBag = defineParameters({
   value: "amount",
   /**
    * `"max"`: you choose how many, and `value` is the most ("up to 3", "1-3": Ríastrad, Scrimshaw Charm), or

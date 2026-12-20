@@ -42,19 +42,19 @@ export type TagType = KeyOf<Groups>;
 
 type Flat<T> = { [K in keyof T]: T[K] };
 type TagIn<G> = G extends unknown ? { [Id in keyof G]: Flat<TagOf<Id, G[Id]>> }[keyof G] : never;
-/** A tag with its details, as a card carries it. */
+/** A tag with its parameters, as a card carries it. */
 export type Tag = TagIn<Groups>;
 
 interface TagPlace {
   topic: TopicId;
   group: TagGroupId;
-  /** The details it takes, as its definition has them. */
-  details: TagSpec;
+  /** The parameters it takes, as its definition has them. */
+  parameters: TagSpec;
 }
 const places = new Map<string, TagPlace>(
   Object.entries(tagTopics).flatMap(([topic, groups]) =>
     Object.entries(groups as TopicSpec).flatMap(([group, tags]) =>
-      Object.entries(tags).map(([id, details]): [string, TagPlace] => [id, { topic: topic as TopicId, group: group as TagGroupId, details }]),
+      Object.entries(tags).map(([id, parameters]): [string, TagPlace] => [id, { topic: topic as TopicId, group: group as TagGroupId, parameters }]),
     ),
   ),
 );
@@ -62,7 +62,7 @@ const places = new Map<string, TagPlace>(
 /** Every tag, in the order of the topics. */
 export const tagTypes = [...places.keys()] as TagType[];
 export const isTagType = (id: string): id is TagType => places.has(id);
-/** Where a tag is defined, and the details it takes. */
+/** Where a tag is defined, and the parameters it takes. */
 export const placeOfTag = (id: TagType): TagPlace => places.get(id)!;
 /** The tags whose names start so, for a compound that takes all of them. */
 export const tagsStarting = (prefix: string): TagType[] => tagTypes.filter((id) => id.startsWith(prefix));

@@ -9,16 +9,16 @@ import { fieldName, tokenizeBuildQl, type BuildQlToken } from './buildql.js';
  * and a missing one (no sanity) makes the sum missing and the comparison false, as on arkham.build.
  * `&` binds before `|`.
  *
- * A `card_tag` value is a tag or compound id, and may ask for details of the tag in braces:
+ * A `card_tag` value is a tag or compound id, and may ask for parameters of the tag in braces:
  * `ct == "chaos-bag-add-curse{value:2}"`, `ct == "cost-free-spend-resource{source:!card}"`, where `!`
  * is "anything but", and `>=`, `<=`, `>`, `<` compare a number: `{comparison:max,value:>=2}`. Like the
  * rest of a query, the case of the letters doesn't matter.
  */
 
-/** A tag of a card as its details: `{ type: "chaos-bag-add-curse", value: 2 }`. */
+/** A tag of a card as its parameters: `{ type: "chaos-bag-add-curse", value: 2 }`. */
 export interface BuildQlTag {
 	type: string;
-	[detail: string]: unknown;
+	[parameter: string]: unknown;
 }
 
 /** How a site reads a field off its cards. */
@@ -26,7 +26,7 @@ export type BuildQlFieldReader<C> =
 	| { kind: 'string' | 'text'; values: (card: C) => readonly string[] }
 	| { kind: 'number'; value: (card: C) => number | null | undefined }
 	| { kind: 'boolean'; value: (card: C) => boolean | null | undefined }
-	/** Tags and compounds, with their details. */
+	/** Tags and compounds, with their parameters. */
 	| { kind: 'tag'; tags: (card: C) => readonly BuildQlTag[] }
 	/** Whether the card is one the investigator of this code can take. */
 	| { kind: 'access'; allows: (card: C, investigator: string) => boolean };
@@ -155,17 +155,17 @@ const fuzzy = (needle: string, haystack: string): boolean =>
 			.join('[^]{0,20}')
 	).test(haystack.toLowerCase());
 
-/** How a detail is compared: equal, anything but (`!`), or a number at least or at most (`>=2`). */
-type DetailComparison = '=' | '!' | '>=' | '<=' | '>' | '<';
+/** How a parameter is compared: equal, anything but (`!`), or a number at least or at most (`>=2`). */
+type ParameterComparison = '=' | '!' | '>=' | '<=' | '>' | '<';
 
-interface AskedDetail {
+interface AskedParameter {
 	key: string;
-	comparison: DetailComparison;
+	comparison: ParameterComparison;
 	value: string;
 }
 
-/** A detail as asked in braces, `value:2`, `source:!card`, `value:>=2`. */
-export function readDetail(pair: string): AskedDetail {
+/** A parameter as asked in braces, `value:2`, `source:!card`, `value:>=2`. */
+export function readParameter(pair: string): AskedParameter {
 	const at = pair.indexOf(':');
 	const key = (at < 0 ? pair : pair.slice(0, at)).trim();
 	const asked = at < 0 ? '' : pair.slice(at + 1).trim();
@@ -173,34 +173,43 @@ export function readDetail(pair: string): AskedDetail {
 	return { key, comparison, value: asked.slice(comparison === '=' ? 0 : comparison.length).trim() };
 }
 
-/** A `card_tag` value: the id, and the details asked of it. */
-function tagNeedle(text: string): { id: string; details: AskedDetail[] } {
+/** A `card_tag` value: the id, and the parameters asked of it. */
+function tagNeedle(text: string): { id: string; parameters: AskedParameter[] } {
 	const m = /^([^{]*)(?:\{(.*)\})?$/.exec(text.trim())!;
-	const details = (m[2] ?? '')
+	const parameters = (m[2] ?? '')
 		.split(',')
-		.map(readDetail)
+		.map(readParameter)
 		.filter((d) => d.key);
-	return { id: m[1].trim().toLowerCase(), details };
+	return { id: m[1].trim().toLowerCase(), parameters };
 }
 
-/** Whether a tag has a detail the way it is asked. A number comparison needs a number. */
-function hasDetail(tag: BuildQlTag, { key, comparison, value }: AskedDetail): boolean {
-	const own = detailOf(tag, key);
-	if (comparison === '=') return own === value.toLowerCase();
-	if (comparison === '!') return own !== value.toLowerCase();
-	const n = Number(own);
-	const wanted = Number(value);
-	if (own === '' || Number.isNaN(n) || Number.isNaN(wanted)) return false;
-	if (comparison === '>=') return n >= wanted;
-	if (comparison === '<=') return n <= wanted;
-	return comparison === '>' ? n > wanted : n < wanted;
-}
-
-/** A detail of a tag as text, its name and value in any case: `frombank` reads `fromBank`. Empty when
- *  the tag doesn't have it. */
-function detailOf(tag: BuildQlTag, key: string): string {
+/** Whether a tag has a parameter the way it is asked. A number comparison needs a number. */
+function hasParameter(tag: BuildQlTag, { key, comparison, value }: AskedParameter): boolean {
 	const name = Object.keys(tag).find((k) => k.toLowerCase() === key.toLowerCase());
-	return name === undefined ? '' : String(tag[name] ?? '').toLowerCase();
+	const own = parameterValues(name === undefined ? undefined : tag[name]).map((v) =>
+		v.toLowerCase()
+	);
+	if (comparison === '=') return own.includes(value.toLowerCase());
+	if (comparison === '!') return !own.includes(value.toLowerCase());
+	const wanted = Number(value);
+	return own.some((text) => {
+		const n = Number(text);
+		if (text === '' || Number.isNaN(n) || Number.isNaN(wanted)) return false;
+		if (comparison === '>=') return n >= wanted;
+		if (comparison === '<=') return n <= wanted;
+		return comparison === '>' ? n > wanted : n < wanted;
+	});
+}
+
+/**
+ * What a parameter of a tag holds, as the texts a query asks: each item of a list, `top 9` for a range of
+ * cards, and an empty text when the tag doesn't have it.
+ */
+export function parameterValues(value: unknown): string[] {
+	if (value === undefined || value === null) return [''];
+	if (Array.isArray(value)) return value.map(String);
+	if (typeof value === 'object') return [Object.values(value).map(String).join(' ')];
+	return [String(value)];
 }
 
 /** Whether one value of a card meets one value of the query. */
@@ -230,12 +239,13 @@ function meets(
 		}
 		case 'tag': {
 			if (typeof want !== 'string') return false;
-			const { id, details } = tagNeedle(want);
+			const { id, parameters } = tagNeedle(want);
 			return reader
 				.tags(card)
 				.some(
 					(t) =>
-						(exact ? t.type === id : t.type.includes(id)) && details.every((d) => hasDetail(t, d))
+						(exact ? t.type === id : t.type.includes(id)) &&
+						parameters.every((d) => hasParameter(t, d))
 				);
 		}
 		case 'access':

@@ -12,17 +12,10 @@ describe('the pages to learn the tags', () => {
 			...categories.flatMap(({ alone }) => alone),
 			...layouts.flatMap((layout) => [
 				...layout.single,
-				...layout.families.flatMap((f) => f.tags),
-				...layout.tables.flatMap((t) => t.rows.flatMap((r) => r.tags.filter((tag) => !!tag)))
+				...layout.longerPrefixes.flatMap((p) => p.tags)
 			])
 		];
 		expect([...shown].sort()).toEqual(tagTypes.filter(countOf).sort());
-	});
-
-	it('have tags in every column of a table', () => {
-		for (const { columns, rows } of layouts.flatMap((layout) => layout.tables)) {
-			for (const i of columns.keys()) expect(rows.some((r) => r.tags[i])).toBe(true);
-		}
 	});
 
 	it('have words for each tag and compound, and link the cards and tags in them', async () => {
