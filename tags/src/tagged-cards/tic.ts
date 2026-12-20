@@ -997,8 +997,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-bag-add-curse", value: 3, comparison: "max" },
-      { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
-      { type: "damage-plus", value: 3 },
+      { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
+      { type: "damage-plus", value: "dynamic" },
     ],
   },
   {

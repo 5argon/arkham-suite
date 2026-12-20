@@ -310,8 +310,6 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-attack", upgrade: "Inscription of Fury" },
       { type: "damage-to-each-enemy", value: 1, ownFight: true, upgrade: "Inscription of Fury" },
       { type: "enemy-engage-target-engaged", upgrade: "Inscription of Fury" },
-      { type: "stats-mod-boost-in-test-combat", value: 7, action: "fight", upgrade: "Ancient Power" },
-      { type: "damage-plus", value: 3, upgrade: "Ancient Power" },
       { type: "uses-replenish", useType: "charge", conditional: false, upgrade: "Saga" },
     ],
     taboo: { change: "Upgrade – <b>Inscription of the Hunt:</b> +1 experience.", same: true },

@@ -116,9 +116,12 @@ hinges on one):
 - Never two identical tags. Two abilities doing the same thing: one tag. A base and a bonus of equal size
   (+1, then +1 more): one tag with the total, and the condition's tag. "N or M **instead**": two tags, one
   for each value.
+- Never work out a total that depends on how many times the player does something. "+2 for each token added" is
+  `"dynamic"`, even when the card caps the tokens at 3: nothing on it says 6. An upgrade that only allows more
+  of the same gets no tag for that (Runic Axe's Ancient Power).
 - The same effect for different skills or actions differs by its detail (`action`).
 - A customizable card is tagged for its upgrades too: `"upgrade": "<name>"` on each tag an upgrade gives. A
-  value it raises is a second tag, beside the printed one.
+  value it prints higher is a second tag, beside the printed one.
 
 ## Judging what moved
 

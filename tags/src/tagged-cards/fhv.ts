@@ -487,7 +487,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-any", value: "dynamic", action: "fight" },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-pump-uses", useType: "charge", valuePerPump: 2 },
-      { type: "damage-plus", value: 3 },
+      { type: "damage-plus", value: "dynamic" },
       { type: "bonded-fetch" },
     ],
   },
@@ -953,7 +953,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-bag-add-curse", value: 3, comparison: "max" },
       { type: "cost-action-exhaust-self" },
-      { type: "gain-resource-you", value: 4 },
+      { type: "gain-resource-you", value: "dynamic" },
     ],
   },
   {
@@ -1308,7 +1308,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-bag-add-curse", value: 3, comparison: "max" },
-      { type: "stats-mod-boost-in-test-combat", value: 6, action: "fight" },
+      { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "uses-support-charge", supportType: "place", conditional: true, replenish: true },
     ],
   },

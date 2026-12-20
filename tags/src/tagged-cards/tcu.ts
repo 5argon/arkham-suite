@@ -1071,7 +1071,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-pump-uses", useType: "charge", valuePerPump: 1 },
-      { type: "damage-plus", value: 2 },
+      { type: "damage-plus", value: "dynamic" },
     ],
   },
   {
