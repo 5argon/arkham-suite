@@ -2,5 +2,6 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"navigation_pagination": "Pagination",
 	"navigation_previous_page": "Previous page",
-	"navigation_next_page": "Next page"
+	"navigation_next_page": "Next page",
+	"navigation_breadcrumb": "Where this page is"
 }

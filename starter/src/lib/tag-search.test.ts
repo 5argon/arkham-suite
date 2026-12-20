@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { cardByCode, tagRepo } from './tag-browser';
-import {
-	askedTags,
-	cardTagValue,
-	printingIdentity as identity,
-	readCardTag,
-	searchCards,
-	searchedCards,
-	withoutTag,
-	withTag
-} from './tag-search';
+import { cardByCode, countedCards, printingIdentity as identity, tagRepo } from './tag-cards';
+import { countOf } from './tag-explorer';
+import { askedTags, readCardTag, searchCards } from './tag-search';
 
 const codes = (query: string): string[] => {
 	const found = searchCards(query);
@@ -19,7 +11,7 @@ const codes = (query: string): string[] => {
 
 describe('tag search', () => {
 	it('looks through every tagged card once', () => {
-		const searched = searchedCards().map((c) => identity(c.code));
+		const searched = countedCards().map((c) => identity(c.code));
 		expect(new Set(searched).size).toBe(searched.length);
 		const missing = tagRepo.cards
 			.filter((c) => c.tags.length > 0 && !searched.includes(identity(c.code)))
@@ -27,8 +19,20 @@ describe('tag search', () => {
 		expect(missing).toEqual([]);
 	});
 
+	it('finds as many cards as the number on a tag says, each once', () => {
+		for (const id of [
+			'c-draw',
+			'c-evade',
+			'chaos-bag-add-curse',
+			'keyword-fast',
+			'cost-discount'
+		]) {
+			expect(codes(`ct == "${id}"`), id).toHaveLength(countOf(id));
+		}
+	});
+
 	it('picks the printing arkham.life counts a card under', () => {
-		const searched = searchedCards().map((c) => c.code);
+		const searched = countedCards().map((c) => c.code);
 		// Premonition from The Circle Undone, not the 2026 Core Set's.
 		expect(searched).toContain('04199');
 		expect(searched).not.toContain('12064');
@@ -46,7 +50,7 @@ describe('tag search', () => {
 		const inCompound = new Set(tagRepo.cardsByCompoundTag('c-draw').map((c) => c.code));
 		const compound = [
 			...new Set(
-				searchedCards()
+				countedCards()
 					.filter((c) =>
 						[c.code, ...(c.bondedCardsCardCodes ?? [])].some((code) => inCompound.has(code))
 					)
@@ -105,15 +109,6 @@ describe('tag search', () => {
 		expect(codes('ia = "04002"')).toContain('09022');
 		// Ethereal Slip is Rogue and Mystic, a secondary class Carson Sinclair may pick.
 		expect(codes('ia = "09001"')).toContain('08108');
-	});
-
-	it('asks a tag without some details', () => {
-		expect(cardTagValue('skill-value-margin-adjust', {}, { on: 'fail' })).toBe(
-			'skill-value-margin-adjust{on:!fail}'
-		);
-		expect(cardTagValue('chaos-bag-add-curse', { value: 2 }, { comparison: 'max' })).toBe(
-			'chaos-bag-add-curse{value:2,comparison:!max}'
-		);
 	});
 
 	it('works numbers out the way arkham.build does', () => {
@@ -202,30 +197,11 @@ describe('tag search', () => {
 		]);
 	});
 
-	it('adds and removes tags in the text of a query', () => {
-		expect(withTag('', 'c-draw')).toBe('ct == "c-draw"');
-		expect(withTag('t == "event" | t == "skill"', 'c-draw')).toBe(
-			'(t == "event" | t == "skill") & ct == "c-draw"'
-		);
-		expect(withTag('t == "event"', 'c-draw', true)).toBe('t == "event" & ct !== "c-draw"');
-
-		const query = 'ia = "01001" & ct ?? ["c-draw", "c-seal"] & ct !== "c-bless"';
-		expect(askedTags(query)).toEqual([
+	it('reads the tags out of a query, for a list linked from arkham.life', () => {
+		expect(askedTags('ia = "01001" & ct ?? ["c-draw", "c-seal"] & ct !== "c-bless"')).toEqual([
 			{ value: 'c-draw', without: false },
 			{ value: 'c-seal', without: false },
 			{ value: 'c-bless', without: true }
 		]);
-		expect(withoutTag(query, { value: 'c-seal', without: false })).toBe(
-			'ia = "01001" & ct ?? ["c-draw"] & ct !== "c-bless"'
-		);
-		expect(withoutTag(query, { value: 'c-bless', without: true })).toBe(
-			'ia = "01001" & ct ?? ["c-draw", "c-seal"]'
-		);
-		expect(withoutTag('ct == "c-draw" & t == "event"', { value: 'c-draw', without: false })).toBe(
-			't == "event"'
-		);
-		expect(withoutTag('t == "event" | (ct == "c-draw")', { value: 'c-draw', without: false })).toBe(
-			't == "event"'
-		);
 	});
 });

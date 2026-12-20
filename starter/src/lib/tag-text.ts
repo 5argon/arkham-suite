@@ -12,8 +12,8 @@ import {
 	type TopicTexts
 } from '@5argon/arkham-tags';
 import { createCardResolver } from '$lib/card-data';
-import { cardByCode, hrefOf } from '$lib/tag-browser';
-import { printedText } from '$lib/tag-search';
+import { hrefOf } from '$lib/tag-explorer';
+import { cardByCode, printedText } from '$lib/tag-cards';
 
 /**
  * The words about the tags, `tags/text/en/<topic>.md`. Read as they are, so an edit shows up in the dev
@@ -25,9 +25,10 @@ const files = import.meta.glob<string>('../../../tags/text/en/*.md', {
 });
 
 export interface TagTexts {
-	topics: TopicTexts;
-	/** What's said about a tag or compound, or about a family of tags (`cost-action-*`). */
-	of: (id: string) => Description | undefined;
+	/** By category, which the tags package calls a topic. */
+	categories: TopicTexts;
+	/** What's said about a tag, a compound tag, a prefix (`cost-`) or a family of tags (`cost-action-*`). */
+	of: (name: string) => Description | undefined;
 	/** The tags and compounds its text names, then those whose texts name it. */
 	lookAlikes: (id: string) => string[];
 	/** The tags and compounds with every word of the search in their name or short description, those
@@ -43,8 +44,10 @@ export async function loadTagTexts(): Promise<TagTexts> {
 		parseTopicText(await load())
 	]);
 	const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
-	const texts = new Map(
-		(Object.keys(tagTopics) as TopicId[]).flatMap((id) => Object.entries(topics[id].tags))
+	const ids = Object.keys(tagTopics) as TopicId[];
+	const texts = new Map(ids.flatMap((id) => Object.entries(topics[id].tags)));
+	const prefixes = new Map(
+		ids.flatMap((id) => Object.entries(topics[id].groups)).map(([id, text]) => [`${id}-`, text])
 	);
 
 	const named = new Map<string, Set<string>>();
@@ -63,8 +66,8 @@ export async function loadTagTexts(): Promise<TagTexts> {
 		.filter(([id]) => isId(id))
 		.map(([id, { short }]) => ({ id, all: `${id} ${plainText(short).toLowerCase()}` }));
 	return {
-		topics,
-		of: (id) => texts.get(id),
+		categories: topics,
+		of: (name) => texts.get(name) ?? prefixes.get(name),
 		lookAlikes: (id) => [...new Set([...(named.get(id) ?? []), ...(naming.get(id) ?? [])])],
 		search: (query) => {
 			const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -82,7 +85,7 @@ export async function loadTagTexts(): Promise<TagTexts> {
  *  tag's page. */
 export function tagTextHtml(markdown: string): string {
 	const linked = markdown.replace(/`([a-z0-9-]+)`/g, (code, id: string) =>
-		isId(id) ? `<a href="${hrefOf(id)}"><code>${id}</code></a>` : code
+		isId(id) ? `<a href="${hrefOf(id)}" data-tag="${id}"><code>${id}</code></a>` : code
 	);
 	const icons = linked.replace(/\[\[[^\]]+\]\]|\[[a-z_]+\](?!\()/g, (markup) =>
 		parseArkhamDbText(markup)

@@ -1,14 +1,16 @@
 <!--
 @component
-A richly-styled, clickable chip for a game-effect tag or compound archetype: an icon, the
-tag name, any arguments rendered as distinct key/value pills (so the argument is easy to
-read apart from the name), and an optional card-count badge. Presentational only — pass
-already-resolved strings; this has no dependency on the tags package.
+A clickable chip for a tag, with the icon and look of its kind: a base tag, a compound tag, or a prefix
+that many tags share. Its arguments are key/value pills, easy to read apart from the name, and a badge
+can say how many cards have it. It only shows text it is given, so it doesn't need the tags package.
+A page can tell what is hovered by its `data-tag`, the label, and `data-tag-count`, the badge in words.
 
 Pass a URL string as `onClick` to render a real <a> anchor (so open-in-new-tab / middle-click
 work); pass a function to render a <button>. Mirrors the Button component's onClick contract.
 -->
 <script lang="ts" module>
+	export type CardTagKind = 'base' | 'compound' | 'prefix';
+
 	export interface CardTagChipArg {
 		/** The argument name, e.g. "value" or "action". */
 		key: string;
@@ -20,16 +22,18 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 <script lang="ts">
 	import clsx from 'clsx';
 	import FaIcon from '../icon/FaIcon.svelte';
-	import type { FaIconType } from '../icon/fa-icon-type.js';
+	import { FaIconType } from '../icon/fa-icon-type.js';
 
 	interface Prop {
 		label: string;
+		kind: CardTagKind;
+		/** The start of the label that the ones around it share, shown lighter. */
+		shared?: string;
 		args?: CardTagChipArg[];
-		icon?: FaIconType;
-		/** Use the secondary (purple) palette — e.g. compound archetypes / conditioned members. */
-		highlighted?: boolean;
-		/** Card count shown as a trailing badge. Omit to hide. */
+		/** Shown as a trailing badge: how many cards have it. */
 		count?: number;
+		/** What the badge says in words, for a screen reader: "274 cards". */
+		countLabel?: string;
 		/** Draw attention with a ring — e.g. this base tag drives a hovered compound. */
 		emphasized?: boolean;
 		/**
@@ -45,10 +49,11 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 
 	const {
 		label,
+		kind,
+		shared = '',
 		args = [],
-		icon,
-		highlighted = false,
 		count,
+		countLabel,
 		emphasized = false,
 		onClick,
 		onMouseEnter,
@@ -59,30 +64,43 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	const href = $derived(typeof onClick === 'string' ? onClick : undefined);
 	const clickHandler = $derived(typeof onClick === 'function' ? onClick : undefined);
 
+	const icons = {
+		base: FaIconType.Tag,
+		compound: FaIconType.Tags,
+		prefix: FaIconType.TagPrefix
+	};
+	const looks = {
+		base: 'rounded border-primary-300 bg-primary-50 shadow-sm dark:border-primary-600 dark:bg-primary-800',
+		compound:
+			'rounded border-secondary-300 bg-secondary-50 shadow-sm dark:border-secondary-600 dark:bg-secondary-900',
+		prefix:
+			'rounded-full border-dashed border-primary-500 bg-primary-200/60 dark:border-primary-400 dark:bg-primary-900/60'
+	};
+	const highlighted = $derived(kind === 'compound');
+	const sharedPart = $derived(label.startsWith(shared) ? shared : '');
+
 	const chipClass = $derived(
 		clsx(
-			'inline-flex cursor-pointer items-center gap-1.5 rounded border py-1 pr-1.5 pl-2 text-sm shadow-sm transition hover:brightness-105 active:brightness-100 dark:hover:brightness-110',
-			highlighted
-				? 'border-secondary-300 bg-secondary-50 dark:border-secondary-600 dark:bg-secondary-900'
-				: 'border-primary-300 bg-primary-50 dark:border-primary-600 dark:bg-primary-800',
+			'inline-flex max-w-full cursor-pointer items-center gap-1.5 border py-1 pr-1.5 pl-2 text-left text-sm transition hover:brightness-105 active:brightness-100 dark:hover:brightness-110',
+			looks[kind],
 			emphasized && 'ring-secondary-400 dark:ring-secondary-400 ring-2 ring-offset-1 brightness-105'
 		)
 	);
 </script>
 
 {#snippet chipInner()}
-	{#if icon !== undefined}
-		<FaIcon duotone {icon} />
-	{/if}
+	<FaIcon duotone icon={icons[kind]} />
 	<span
 		class={clsx(
-			'font-medium',
+			'min-w-0 font-medium wrap-anywhere',
 			highlighted
 				? 'text-secondary-800 dark:text-secondary-100'
 				: 'text-primary-800 dark:text-primary-100'
 		)}
 	>
-		{label}
+		{#if sharedPart}<span class="font-normal opacity-60">{sharedPart}</span>{/if}{label.slice(
+			sharedPart.length
+		)}
 	</span>
 
 	{#each args as arg (arg.key)}
@@ -115,6 +133,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 
 	{#if count !== undefined}
 		<span
+			aria-label={countLabel}
 			class={clsx(
 				'ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums',
 				highlighted
@@ -129,6 +148,8 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	<a
 		{href}
 		{title}
+		data-tag={label}
+		data-tag-count={countLabel}
 		data-sveltekit-noscroll
 		onmouseenter={onMouseEnter}
 		onmouseleave={onMouseLeave}
@@ -140,6 +161,8 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	<button
 		type="button"
 		{title}
+		data-tag={label}
+		data-tag-count={countLabel}
 		onclick={clickHandler}
 		onmouseenter={onMouseEnter}
 		onmouseleave={onMouseLeave}

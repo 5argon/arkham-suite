@@ -76,10 +76,10 @@
 	<!-- Not public yet: only reached by its URL. -->
 	{#if dev}
 		<ThumbnailCardButton
-			description={m.resource_tag_browser_description()}
+			description={m.resource_tag_explorer_description()}
 			imageUrl="image/resource/card.webp"
-			onClick="/tool/tag-browser"
-			title={m.resource_tag_browser_title()}
+			onClick="/tool/tag-explorer"
+			title={m.resource_tag_explorer_title()}
 		/>
 	{/if}
 	<ThumbnailCardButton

@@ -1,5 +1,9 @@
 export { default as ArkhamRuleText } from './ArkhamRuleText.svelte';
-export { default as CardTagChip, type CardTagChipArg } from './CardTagChip.svelte';
+export {
+	default as CardTagChip,
+	type CardTagChipArg,
+	type CardTagKind
+} from './CardTagChip.svelte';
 export { default as ChaosTokenDisplay } from './ChaosTokenDisplay.svelte';
 export { default as EncounterSetDisplay } from './EncounterSetDisplay.svelte';
 export { default as InvestigatorExpansionFormMultiple } from './InvestigatorExpansionFormMultiple.svelte';

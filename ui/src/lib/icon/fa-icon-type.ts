@@ -158,5 +158,9 @@ export enum FaIconType {
 	Photo,
 
 	Tag,
-	Tags
+	Tags,
+	/** Tags whose names start the same. */
+	TagPrefix,
+	/** Tags and prefixes about the same part of the game. */
+	TagCategory
 }

@@ -62,4 +62,5 @@ This site is for beginners, so it is built as if the browser's back button doesn
 
 - Pages never add their own back button. The root layout renders `PageBackButton` on every page except home. It follows where the visitor came from and otherwise walks up through parents.
 - Adding a page: give it a hand-written label and a parent in `src/lib/navigation/back-routes.ts`. A test fails until you do. Write the label for a beginner, it is not derived from the page's title.
+- Pages with several levels, like the Tag Explorer's, also show where they are: their load gives `place` (`src/lib/tag-explorer.ts`), the layout draws it as a `Breadcrumb`, and going up by it counts as going up for the back button.
 - Adding a listing page with choices (filters, tabs, randomized results): make it remember them with `snapshot` from `$app/navigation`, so coming back restores them. A test cannot judge which state is worth keeping, so this one takes diligence.

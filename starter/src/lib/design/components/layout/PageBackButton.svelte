@@ -42,9 +42,10 @@ Pages are named in `$lib/navigation/back-routes`.
 			history.back();
 			return;
 		}
-		// Going up to the parent is the end of a trip back, offering to come back down again would
-		// keep them bouncing between the two pages and never reach home.
-		const isGoingUp = to !== null && addressOf(to.url) === target?.href;
+		// Going up to the parent, or to any level above, is the end of a trip back. Offering to come back
+		// down again would keep them bouncing between the two pages and never reach home.
+		const above = [target?.href, ...(page.data.place?.trail ?? []).map(({ href }) => href)];
+		const isGoingUp = to !== null && above.includes(addressOf(to.url));
 		leaving =
 			from !== null && route !== undefined && !isGoingUp
 				? { href: addressOf(from.url), label: route.label(page.data) }
@@ -70,6 +71,10 @@ Pages are named in `$lib/navigation/back-routes`.
 			if (navigation.to !== null && cameFrom?.href === addressOf(navigation.to.url)) {
 				cameFrom = null;
 			}
+			return;
+		}
+		if (page.state.up) {
+			cameFrom = null;
 			return;
 		}
 		// The first navigation of a client-rendered page has a `from` with no url, despite its type.

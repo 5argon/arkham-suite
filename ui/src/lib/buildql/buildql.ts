@@ -412,13 +412,14 @@ export function asksCardTags(query: string): boolean {
  */
 export function cardSearchUrl(query: string): string {
 	if (!asksCardTags(query)) return buildQlSearchUrl(query);
-	return `${service.arkhamStarterBaseUrl}${tagSearchPath}?${new URLSearchParams({ q: query })}`;
+	const params = new URLSearchParams({ tab: 'search', q: query });
+	return `${service.arkhamStarterBaseUrl}${tagSearchPath}?${params}`;
 }
 
 /**
- * arkham-starter.com's page that runs a query with `card_tag` in it.
+ * arkham-starter.com's page that runs a query with `card_tag` in it, on its search tab.
  */
-export const tagSearchPath = '/tool/tag-browser/search';
+export const tagSearchPath = '/tool/tag-explorer';
 
 interface ChainNode {
 	joiner?: '&' | '|';
