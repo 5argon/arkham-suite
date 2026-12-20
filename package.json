@@ -1,0 +1,30 @@
+{
+    "name": "@5argon/arkham-suite",
+    "private": true,
+    "version": "0.0.1",
+    "scripts": {
+        "build": "tsc -b",
+        "clean": "tsc -b --clean"
+    },
+    "workspaces": [
+        "life",
+        "ui",
+        "kohaku",
+        "campaign-data",
+        "mla",
+        "string",
+        "starter",
+        "icon",
+        "cards-json",
+        "tags",
+        "tsk-solver"
+    ],
+    "packageManager": "yarn@4.18.0",
+    "resolutions": {
+        "esbuild": "0.27.3",
+        "svelte-marked/marked": "^18.1.2"
+    },
+    "devDependencies": {
+        "typescript": "~6.0.3"
+    }
+}

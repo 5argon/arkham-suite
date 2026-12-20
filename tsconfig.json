@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "verbatimModuleSyntax": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./kohaku"
+    },
+    {
+      "path": "./campaign-data"
+    },
+    {
+      "path": "./string"
+    },
+    {
+      "path": "./mla"
+    },
+    {
+      "path": "./tsk-solver"
+    },
+    {
+      "path": "./icon"
+    },
+    {
+      "path": "./tags"
+    },
+    {
+      "path": "./life"
+    },
+    {
+      "path": "./starter"
+    }
+  ]
+}

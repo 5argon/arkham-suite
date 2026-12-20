@@ -1,0 +1,9 @@
+node_modules
+tsconfig.tsbuildinfo
+deno.lock
+.yarn/install-state.gz
+/.idea/
+
+# arkhamcards-convert output: build artifacts and converted personal campaign data
+arkhamcards-convert/out/
+arkhamcards-convert/engine/dist/
