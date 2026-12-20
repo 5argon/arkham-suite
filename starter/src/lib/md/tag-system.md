@@ -1,38 +1,33 @@
-Tags say what player cards do. With them you can find every card that does the same job, without guessing which words its text uses.
+This is an experimental project to assign each card in the game with several "tags" in an attempt to tame the expressive nature of the English language into something more rigid that you can query more equally, at the cost of having to remember each tag's name. I do have to design a good grouping and hierarchy of tags so it is easier to recall the name.
 
-For example, Ward of Protection has the tags `cancel-revelation` and `cost-horror-self`. Open the first one to see the other cards that cancel a Revelation effect, and the second one to see what else asks you to take horror.
+Each tag is a fixed string that refers to something within the card text. You can expect cards that do similar things to have the same tag assigned.
+
+Tags are completely unordered, and most of the time cannot imply the structure or logic of the text box. (Before it came to this point, I tried modelling each card's text as a complete "abstract syntax tree" (AST) and that quickly got out of hand!) You had better think of them as merely "there's this thing somewhere in the effect".
 
 # Base Tags
 
-A Base Tag is one thing that a card's text box does. Its name is the only name it has, and it is built to be read from left to right.
+Each card is explicitly tagged with these. They are organized by:
 
-- **Category**: the part of the game it is about, like "Costs and resources".
-- **Prefix**: how the names of similar tags start. All tags with `cost-` are about what you pay. A prefix can have longer ones in it, like `cost-action-`.
-- **The whole name**: `cost-action-exhaust-self` is an action that you pay for by exhausting the card itself.
+- **Category**: Each tag is in one category for sure. The category is a regular, readable name like "Costs and resources".
+- **Prefix**: The tag's name might be long because tags are prefixed the same if they are going to do similar things. For example, there are several tags that have the `cost-` prefix, and the more specific `cost-action-` still has several tags with it.
 
 # Compound Tags
 
-A Compound Tag puts several Base Tags for the same job together. Its name starts with `c-`.
+Compound Tags are interpreted and opinionated tags. They **cannot be explicitly tagged** on any card. Instead, each one will have a list of Base Tags that belong to it. A card with **any** of the listed Base Tags will automatically get tagged with the Compound Tag. And so you need to learn about what each Compound Tag is made of to make full use of it. (And also get to know all those Base Tags as well.) The convention is that these tags start with `c-`.
 
-For example, `c-draw` has the cards with `deck-draw-you`, `deck-draw-investigator` or `deck-draw-fill-hand`. Start with a Compound Tag when you only know what job you need done.
+This could be simply a big group of similar tags that no longer cares about particulars but is still a little bit smarter than a regular search. For example, `c-draw` gets cards that draw to your or your friend's hand, but not the more unexpected drawing from the encounter deck. `c-ally-support` gets any cards that do something with Ally trait cards or Ally slot cards.
 
 # Parameters
 
-Some tags say more with parameters. `chaos-bag-add-curse` has a `value`, which is how many curse tokens the card adds.
+To prevent an explosion of unique tags, they might have parameters. For example, there is no tag exactly about giving +2 combat. Rather, the "2" would be a parameter, while I might be content with sanctioning "combat" as part of the tag instead of making it a parameter. Therefore, unfortunately, you need to know whether a specific tag supports parameters or not. If it does, you must know the name of each parameter, and the valid values that could be used as a parameter.
 
-- A number can also be `dynamic`. That is an amount that isn't fixed, like X or one for each clue you have.
-- `none` is a card that leaves the parameter out. What that means is on the tag's page, with every value that cards have.
+# Not tagging
 
-In the Search tab, press Parameters next to a tag to ask for them, like a `value` from 2. [All Parameters](/tool/tag-explorer/parameters) explains each one.
-
-# What has no tag
-
-- Weaknesses.
+- Weaknesses: To tag negative effects, it often needs to spawn fresh tags that rarely get used elsewhere. Unless we are tagging campaign cards, I don't see the appeal of tagging weaknesses.
 - Anything outside the text box: class, cost, level, skill icons, slots, health and sanity.
 
-# How cards are counted
+# Details
 
-- Each card counts once, however many times it was printed.
 - A customizable card has the tags of all its upgrades.
-- A card that comes with bonded cards is also found by the tags of those cards.
-- Tags follow the printed card, not the Taboo List.
+- The tags of Bonded cards are also put on a card that could put them into play, as if that card were the Bonded card itself.
+- Tags are maintained for the printed text of the card and the latest taboo version of that card separately.

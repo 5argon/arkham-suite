@@ -1,12 +1,16 @@
 <!--
 @component
-The parameters of a tag: what each means, and every value it has, going to the cards with that value.
+The parameters of a tag: what each means, and every value it has, to narrow the tag's page to. Each value
+added finds fewer cards, and the rest say how many would be left with them too.
 -->
 <script lang="ts">
-	import { SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
+	import { SectionSeparator } from '@5argon/arkham-life-ui';
+	import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 	import type { TagType } from '@5argon/arkham-tags';
+	import { page } from '$app/state';
+	import { refineHere } from '$lib/navigation/go-sideways';
 	import * as m from '$lib/paraglide/messages.js';
-	import { parametersHref, tagHref, tagMatchesWhere } from '$lib/tag-explorer';
+	import { cardsWhere, serializeWhere, withParams } from '$lib/tag-explorer';
 	import { parametersOf } from '$lib/tag-study';
 	import type { TagTexts } from '$lib/tag-text';
 	import ParameterValueChip from './ParameterValueChip.svelte';
@@ -14,17 +18,30 @@ The parameters of a tag: what each means, and every value it has, going to the c
 
 	interface Prop {
 		type: TagType;
-		/** What the page is narrowed to, to mark those values. */
+		/** What the page is narrowed to, and what it leaves out. */
 		where?: Record<string, unknown>;
+		unless?: Record<string, unknown>;
 		texts: TagTexts;
 	}
-	const { type, where, texts }: Prop = $props();
+	const { type, where = {}, unless, texts }: Prop = $props();
 
 	const parameters = $derived(parametersOf(type));
-	const isOn = (name: string, value: string) =>
-		where !== undefined &&
-		name in where &&
-		tagMatchesWhere({ type, [name]: value || undefined } as never, { [name]: where[name] });
+
+	const askedOf = (name: string): string[] => (name in where ? parameterValues(where[name]) : []);
+
+	/** What the page is narrowed to after pressing a value. */
+	function pressed(name: string, value: string): Record<string, unknown> {
+		const asked = askedOf(name);
+		const values = asked.includes(value) ? asked.filter((v) => v !== value) : [...asked, value];
+		const { [name]: _, ...others } = where;
+		if (values.length === 0) return others;
+		return { ...others, [name]: values.length === 1 ? values[0] : values };
+	}
+
+	function narrow(to: Record<string, unknown>) {
+		const isWhole = Object.keys(to).length === 0;
+		refineHere(withParams(page.url, { where: isWhole ? null : serializeWhere(to) }));
+	}
 </script>
 
 {#if parameters.length > 0}
@@ -39,11 +56,13 @@ The parameters of a tag: what each means, and every value it has, going to the c
 					<dd>
 						<TagText markdown={texts.parameter(name, type)} />
 						<div class="mt-1.5 flex flex-wrap gap-1.5">
-							{#each values as { value, cards } (value)}
+							{#each values as { value } (value)}
+								{@const isOn = askedOf(name).includes(value)}
+								{@const next = pressed(name, value)}
 								<ParameterValueChip
-									{cards}
-									href={isOn(name, value) ? tagHref(type) : tagHref(type, { [name]: value })}
-									isOn={isOn(name, value)}
+									cards={cardsWhere(type, isOn ? where : next, unless).length}
+									{isOn}
+									onToggle={() => narrow(next)}
 									{value}
 								/>
 							{/each}
@@ -52,6 +71,5 @@ The parameters of a tag: what each means, and every value it has, going to the c
 				</div>
 			{/each}
 		</dl>
-		<TextButton label={m.tool_tag_explorer_all_parameters()} onClick={parametersHref} />
 	</section>
 {/if}

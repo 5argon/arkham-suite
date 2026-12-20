@@ -18,6 +18,11 @@ describe('the pages to learn the tags', () => {
 		expect([...shown].sort()).toEqual(tagTypes.filter(countOf).sort());
 	});
 
+	it('have the icon of a free triggered ability, however the card data writes it', () => {
+		expect(tagTextHtml('[free]')).toContain('icon-free');
+		expect(tagTextHtml('[fast]')).toBe(tagTextHtml('[free]'));
+	});
+
 	it('have words for each tag and compound, and link the cards and tags in them', async () => {
 		const texts = await loadTagTexts();
 		const without = [...tagTypes, ...compoundTags.map((c) => c.type)].filter(

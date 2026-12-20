@@ -32,6 +32,7 @@ Cards of a Tag Explorer page, each linking to its card page. Grouping and sortin
 	<FlexibleCardDisplay
 		cards={items}
 		defaultViewMode="scans"
+		hideChecklistMode
 		initialSettings={searchParamsToSettings(page.url.searchParams)}
 		onSettingsApply={applySettings}
 		cardHref={(item) => cardHref(item.card.code)}

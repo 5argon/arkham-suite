@@ -497,6 +497,8 @@
 	"tool_tag_explorer_compare": "Compare With",
 	"tool_tag_explorer_no_tags_match": "No tags match \"{query}\".",
 	"tool_tag_explorer_copy_report": "Copy report as Markdown",
+	"tool_tag_explorer_paste_report_in": "Then paste it in the",
+	"tool_tag_explorer_discord_post": "Mythos Busters Discord post",
 	"tool_tag_explorer_report_errors": "Report errors",
 	"tool_tag_explorer_reason": "Reason",
 	"tool_tag_explorer_reason_placeholder": "Why is the tagging wrong, and what should it be?",
@@ -524,7 +526,7 @@
 	"tool_tag_explorer_report_tagging_error": "Report a tagging error",
 	"tool_tag_explorer_card_report_placeholder": "e.g. this should be a self-heal, not an ally heal; missing the 'search' tag; the boost amount is wrong...",
 	"tool_tag_explorer_card_report_intro_before_name": "Describe what's wrong with",
-	"tool_tag_explorer_card_report_intro_after_name": "'s tags, then copy a Markdown report to paste back.",
+	"tool_tag_explorer_card_report_intro_after_name": "'s tags, then copy a Markdown report.",
 	"tool_tag_explorer_card_back_alt": "{name} (back)",
 	"tool_tag_explorer_filtered_to": "Filtered to",
 	"tool_tag_explorer_show_all": "Show all {name} ({count})",
@@ -579,12 +581,10 @@
 	],
 	"tool_tag_explorer_whats": "Introduction to Card Tags",
 	"tool_tag_explorer_parameters": "Parameters",
-	"tool_tag_explorer_all_parameters": "All Parameters",
 	"tool_tag_explorer_value_none": "none",
 	"tool_tag_explorer_value_yes": "yes",
 	"tool_tag_explorer_value_no": "no",
 	"tool_tag_explorer_value_from": "from",
 	"tool_tag_explorer_value_to": "to",
-	"tool_tag_explorer_value_any": "any",
-	"tool_tag_explorer_parameter_tags": "Tags"
+	"tool_tag_explorer_value_any": "any"
 }

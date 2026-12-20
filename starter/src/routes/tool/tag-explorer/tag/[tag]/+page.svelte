@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { Button, FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
+	import { Button, cardTagIcons, FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
 	import { compoundTagsContaining } from '@5argon/arkham-tags';
 	import { page } from '$app/state';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
-	import { argsLabel, cardsWhere, formatArgValue, parseWhere, tagHref } from '$lib/tag-explorer';
+	import { refineHere } from '$lib/navigation/go-sideways';
+	import { argsLabel, cardsWhere, formatArgValue, parseWhere, withParams } from '$lib/tag-explorer';
 	import { cardsWith } from '$lib/tag-cards';
 	import { searchHref } from '$lib/tag-conditions';
 	import PlaceHeading from '../../PlaceHeading.svelte';
@@ -35,10 +36,10 @@
 	const relatedCompounds = $derived(compoundTagsContaining(type));
 </script>
 
-<PlaceHeading icon={FaIconType.Tag} kind={m.tool_tag_explorer_base_tag()} name={type} />
+<PlaceHeading icon={cardTagIcons.base} kind={m.tool_tag_explorer_base_tag()} name={type} />
 <TagAbout id={type} texts={data.texts} />
 
-<TagParameters texts={data.texts} {type} {where} />
+<TagParameters texts={data.texts} {type} {unless} {where} />
 
 <div class="mb-3">
 	<Button
@@ -58,7 +59,7 @@
 		</span>
 		<Button
 			label={m.tool_tag_explorer_show_all({ name: type, count: tagCards.length })}
-			onClick={tagHref(type)}
+			onClick={() => refineHere(withParams(page.url, { where: null, unless: null }))}
 		/>
 	</div>
 {/if}

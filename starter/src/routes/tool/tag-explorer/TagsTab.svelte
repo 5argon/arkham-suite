@@ -47,11 +47,7 @@ Every category with its compound tags and the prefixes of its base tags, or the 
 				class="border-primary-300 dark:border-primary-700 bg-primary-50/60 dark:bg-primary-900/40 rounded-md border p-3"
 			>
 				<h2 class="text-secondary-900 dark:text-secondary-100 text-lg font-semibold">
-					<a
-						class="hover:underline"
-						data-sveltekit-noscroll
-						href={resolve(categoryHref(id) as '/')}
-					>
+					<a class="hover:underline" href={resolve(categoryHref(id) as '/')}>
 						<FaIcon duotone icon={FaIconType.TagCategory} />
 						{text.name}</a
 					>

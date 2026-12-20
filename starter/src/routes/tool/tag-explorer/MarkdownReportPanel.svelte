@@ -1,7 +1,7 @@
 <!--
 @component
 A "report a tagging error" panel: an intro line, optional caller controls, a reason box and a
-button that copies the caller-built Markdown report to the clipboard.
+button that copies the caller-built Markdown report to the clipboard, with a link to where it's pasted.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -29,6 +29,9 @@ button that copies the caller-built Markdown report to the clipboard.
 		children?: Snippet<[() => void]>;
 		class?: string;
 	} = $props();
+
+	/** Where the site's issues are reported, as in its footer. */
+	const DISCORD_POST = 'https://discord.com/channels/225349059689447425/1203293837389209650';
 
 	let reason = $state('');
 	let copied = $state(false);
@@ -63,10 +66,19 @@ button that copies the caller-built Markdown report to the clipboard.
 		></textarea>
 	</label>
 
-	<div class="mt-3">
+	<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
 		<Button
 			label={copied ? m.tool_assembler_copied() : m.tool_tag_explorer_copy_report()}
 			onClick={copy}
 		/>
+		<p class="text-primary-700 dark:text-primary-200 text-sm">
+			{m.tool_tag_explorer_paste_report_in()}
+			<a
+				class="text-secondary-700 dark:text-secondary-300 underline"
+				href={DISCORD_POST}
+				rel="noopener"
+				target="_blank">{m.tool_tag_explorer_discord_post()}</a
+			>
+		</p>
 	</div>
 </div>

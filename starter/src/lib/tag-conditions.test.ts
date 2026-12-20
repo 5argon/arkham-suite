@@ -86,6 +86,22 @@ describe('the search tab', () => {
 		expect(strong).toBeLessThan(fight);
 	});
 
+	it('asks a parameter that holds several words for any of them, a page for all of them', () => {
+		const reveal = 'chaos-reveal-token';
+		const find = (...values: string[]) => every(group('all', tag(reveal, { token: { values } })));
+		const [skull, tablet] = [find('skull'), find('tablet')];
+		expect(find('skull', 'tablet')).toEqual(new Set([...skull, ...tablet]));
+		const withBoth = cardsWhere(reveal, { token: ['skull', 'tablet'] }).map(({ code }) => code);
+		expect(withBoth.length).toBeGreaterThan(0);
+		expect(new Set(withBoth)).toEqual(new Set([...skull].filter((code) => tablet.has(code))));
+		// One tag for each action instead of one with both.
+		const take = (action: string | string[]) =>
+			cardsWhere('action-take-immediate', { action }).map(({ code }) => code);
+		const fightOrEvade = take(['fight', 'evade']);
+		expect(fightOrEvade.length).toBeGreaterThan(0);
+		expect(fightOrEvade).toEqual(take('fight').filter((code) => take('evade').includes(code)));
+	});
+
 	it('finds as many cards for a value as the number beside it says, whatever it holds', () => {
 		for (const type of [
 			'deck-search-you',
@@ -133,6 +149,13 @@ describe('the search tab', () => {
 		]);
 		expect(open('chaos-bag-add-curse', {}, { comparison: 'max' })).toEqual([
 			group('all', tag('chaos-bag-add-curse', { comparison: { values: [''] } }))
+		]);
+		expect(open('chaos-reveal-token', { token: ['skull', 'cultist'] })).toEqual([
+			group(
+				'all',
+				tag('chaos-reveal-token', { token: { values: ['skull'] } }),
+				tag('chaos-reveal-token', { token: { values: ['cultist'] } })
+			)
 		]);
 	});
 });

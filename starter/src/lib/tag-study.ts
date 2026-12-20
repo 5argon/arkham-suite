@@ -1,7 +1,7 @@
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
-import { placeOfTag, tagTypes, type TagGroupId, type TagType } from '@5argon/arkham-tags';
+import { placeOfTag, type TagGroupId, type TagType } from '@5argon/arkham-tags';
 import { cardsWith, tagsOn } from '$lib/tag-cards';
-import { countOf, prefixOf, tagsOfPrefix } from '$lib/tag-explorer';
+import { countOf, tagsOfPrefix } from '$lib/tag-explorer';
 
 /** How the tags of a prefix are laid out to be learned: the ones that start the same together. */
 
@@ -95,44 +95,4 @@ export function parametersOf(type: TagType): TagParameter[] {
 	const parameters = all.filter(({ values }) => values.some(({ value }) => value !== ''));
 	parametersByTag.set(type, parameters);
 	return parameters;
-}
-
-export interface ParameterMeaning {
-	text: string;
-	/** Every value it has with this meaning. */
-	values: string[];
-	/** The tags where it means this, or their prefixes when there are many. */
-	names: string[];
-}
-
-/** This many tags are named one by one. */
-const FEW_TAGS = 12;
-
-/** Every parameter by name, with each thing it can mean. */
-export function parameterMeanings(
-	textOf: (name: string, tag: string) => string
-): { name: string; meanings: ParameterMeaning[] }[] {
-	const found = new Map<string, Map<string, { values: Set<string>; tags: TagType[] }>>();
-	for (const type of tagTypes.filter(countOf)) {
-		for (const { name, values } of parametersOf(type)) {
-			const meanings = found.get(name) ?? new Map();
-			const meaning = meanings.get(textOf(name, type)) ?? { values: new Set(), tags: [] };
-			for (const { value } of values) meaning.values.add(value);
-			meaning.tags.push(type);
-			found.set(name, meanings.set(textOf(name, type), meaning));
-		}
-	}
-	return [...found]
-		.map(([name, meanings]) => ({
-			name,
-			meanings: [...meanings].map(([text, { values, tags }]) => ({
-				text,
-				values: [...values].sort(inOrder),
-				names:
-					tags.length <= FEW_TAGS
-						? tags
-						: [...new Set(tags.map((type) => (prefixOf(type) ? `${prefixOf(type)}-` : type)))]
-			}))
-		}))
-		.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }

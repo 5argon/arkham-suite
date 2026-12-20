@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
+	import { cardTagIcons, SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { countsInWords, countsOfName } from '$lib/tag-explorer';
 	import { studyPrefix } from '$lib/tag-study';
@@ -19,7 +19,7 @@
 </script>
 
 <PlaceHeading
-	icon={FaIconType.TagPrefix}
+	icon={cardTagIcons.prefix}
 	kind={`${m.tool_tag_explorer_prefix()} · ${countsInWords(countsOfName(name))}`}
 	{name}
 />

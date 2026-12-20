@@ -5,9 +5,9 @@ inside with a `data-tag`, its name.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { HoverTooltip } from '@5argon/arkham-life-ui';
+	import { cardTagIcons, FaIcon, HoverTooltip } from '@5argon/arkham-life-ui';
 	import { afterNavigate } from '$app/navigation';
-	import { countsInWords, countsOfName, kindName } from '$lib/tag-explorer';
+	import { countsInWords, countsOfName, kindName, kindOf } from '$lib/tag-explorer';
 	import type { TagTexts } from '$lib/tag-text';
 	import TagText from './TagText.svelte';
 
@@ -51,7 +51,10 @@ inside with a `data-tag`, its name.
 
 <HoverTooltip referenceElement={hovered} visible={hovered !== null && about !== undefined}>
 	<div class="text-primary-900 dark:text-primary-100 max-w-80 py-2 text-sm">
-		<p class="font-semibold wrap-anywhere">{name}</p>
+		<p class="font-semibold wrap-anywhere">
+			<FaIcon duotone icon={cardTagIcons[kindOf(name)]} />
+			{name}
+		</p>
 		<p class="text-primary-700 dark:text-primary-300 mb-1 text-xs">
 			{kindName(name)} · {counts}
 		</p>

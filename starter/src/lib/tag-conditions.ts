@@ -1,6 +1,7 @@
 import { isCompoundTagType, isTagType, type TagType } from '@5argon/arkham-tags';
+import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 
-import { tabHref, tagMatchesWhere, valueName } from '$lib/tag-explorer';
+import { picksOf, tabHref, valueName } from '$lib/tag-explorer';
 import { parametersOf } from '$lib/tag-study';
 
 /**
@@ -115,8 +116,7 @@ function narrowed(
 ): WantedParameter[] {
 	return parametersOf(type).flatMap(({ name, values }) => {
 		if (!(name in where) && !(name in unless)) return [];
-		const fits = (value: string, asked: unknown) =>
-			tagMatchesWhere({ type, [name]: value } as never, { [name]: asked });
+		const fits = (value: string, asked: unknown) => parameterValues(asked).includes(value);
 		const left = values
 			.map(({ value }) => value)
 			.filter((value) => !(name in where) || fits(value, where[name]))
@@ -135,8 +135,10 @@ export function searchHref(
 	where: Record<string, unknown> = {},
 	unless: Record<string, unknown> = {}
 ): string {
-	const tag = { id, parameters: isTagType(id) ? narrowed(id, where, unless) : [] };
-	const written = writeConditions({ fits: 'every', groups: [{ wanted: 'all', tags: [tag] }] });
+	const tags = isTagType(id)
+		? picksOf(where).map((pick) => ({ id, parameters: narrowed(id, pick, unless) }))
+		: [{ id, parameters: [] }];
+	const written = writeConditions({ fits: 'every', groups: [{ wanted: 'all', tags }] });
 	return `${tabHref('search')}&${new URLSearchParams({ [PARAM]: written })}`;
 }
 

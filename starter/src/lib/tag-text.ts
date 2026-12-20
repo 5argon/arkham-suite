@@ -10,7 +10,6 @@ import {
 	plainText,
 	tagTopics,
 	type Description,
-	type ParameterTexts,
 	type TopicId,
 	type TopicTexts
 } from '@5argon/arkham-tags';
@@ -34,7 +33,6 @@ export interface TagTexts {
 	of: (name: string) => Description | undefined;
 	/** What a parameter means on a tag. */
 	parameter: (name: string, tag: string) => string;
-	parameters: ParameterTexts;
 	/** The tags and compounds its text names, then those whose texts name it. */
 	lookAlikes: (id: string) => string[];
 	/** The tags and compounds with every word of the search in their name or short description, those
@@ -76,7 +74,6 @@ export async function loadTagTexts(): Promise<TagTexts> {
 		categories: topics,
 		of: (name) => texts.get(name) ?? prefixes.get(name),
 		parameter: (name, tag) => parameterText(parameters, name, tag) ?? '',
-		parameters,
 		lookAlikes: (id) => [...new Set([...(named.get(id) ?? []), ...(naming.get(id) ?? [])])],
 		search: (query) => {
 			const words = query.toLowerCase().split(/\s+/).filter(Boolean);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
+	import { Button, cardTagIcons, FaIconType, SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
 	import { cardsWhere, memberArgPairs, tagHref } from '$lib/tag-explorer';
@@ -21,7 +21,7 @@
 	const members = $derived(tagRepo.compoundTagMemberUsages(type));
 </script>
 
-<PlaceHeading icon={FaIconType.Tags} kind={m.tool_tag_explorer_compound_tag()} name={type} />
+<PlaceHeading icon={cardTagIcons.compound} kind={m.tool_tag_explorer_compound_tag()} name={type} />
 <TagAbout id={type} texts={data.texts} />
 
 <div class="mb-3">

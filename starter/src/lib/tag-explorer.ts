@@ -59,7 +59,7 @@ export function parseWhere(raw: string | null): Record<string, unknown> | undefi
 
 /** Whether a tag has these parameters. A value may be written as text (`"2"`), and an empty text or null
  *  asks for a tag without the parameter. */
-export function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
+function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
 	const own = tagArguments(tag);
 	return Object.entries(where).every(([name, value]) => {
 		const values = parameterValues(own[name]);
@@ -74,20 +74,29 @@ export function valueName(value: string): string {
 	return value === 'false' ? m.tool_tag_explorer_value_no() : value;
 }
 
-/** The cards with the tag, with these arguments and without those. */
-export const cardsWhere = (
-	type: TagType,
-	where?: Record<string, unknown>,
-	unless?: Record<string, unknown>
-): Card[] =>
-	cardsWith(type).filter((card) =>
-		(tagsOn(card) as Tag[]).some(
-			(tag) =>
-				tag.type === type &&
-				(!where || tagMatchesWhere(tag, where)) &&
-				!(unless && tagMatchesWhere(tag, unless))
-		)
+/** One value for each parameter, every way to pick them: a skull and a tablet `token` are two. */
+export const picksOf = (where: Record<string, unknown>): Record<string, unknown>[] =>
+	Object.entries(where).reduce<Record<string, unknown>[]>(
+		(picks, [name, asked]) =>
+			picks.flatMap((pick) => parameterValues(asked).map((value) => ({ ...pick, [name]: value }))),
+		[{}]
 	);
+
+/** The cards with the tag, with these arguments and without those. Of several values for an argument the
+ *  card needs each, in one tag or in several: a fight and an evade `action` are two tags. */
+export function cardsWhere(
+	type: TagType,
+	where: Record<string, unknown> = {},
+	unless?: Record<string, unknown>
+): Card[] {
+	const picks = picksOf(where);
+	return cardsWith(type).filter((card) => {
+		const tags = (tagsOn(card) as Tag[]).filter(
+			(tag) => tag.type === type && !(unless && tagMatchesWhere(tag, unless))
+		);
+		return picks.every((pick) => tags.some((tag) => tagMatchesWhere(tag, pick)));
+	});
+}
 
 /** `key: value · key: value` for a tag's arguments. */
 export function argsLabel(args: Record<string, unknown>): string {
@@ -154,9 +163,6 @@ const tagsByPrefix = new Map(
 
 /** The tags that some card has, by what their names start with. */
 export const tagsOfPrefix = (prefix: TagGroupId): TagType[] => tagsByPrefix.get(prefix) ?? [];
-
-/** The page that explains every parameter. */
-export const parametersHref = `${tagExplorerHref}/parameters`;
 
 export const isPrefix = (text: string): text is TagGroupId => tagsByPrefix.has(text as TagGroupId);
 
@@ -253,8 +259,6 @@ const categoryCrumb = (id: TopicId, categories: CategoryNames): Crumb => ({
 
 export const placeOfCategory = (id: TopicId, categories: CategoryNames) =>
 	placed('tags', [], categories[id].name, m.tool_tag_explorer_category());
-
-export const placeOfParameters = () => placed('tags', [], m.tool_tag_explorer_parameters());
 
 export const placeOfPrefix = (prefix: TagGroupId, categories: CategoryNames) =>
 	placed(
