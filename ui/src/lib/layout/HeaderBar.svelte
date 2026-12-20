@@ -1,0 +1,250 @@
+<!--
+@component
+The bar at the top of every page: the site's name, its menus, the save indicator and the theme switch.
+-->
+<script module lang="ts">
+	import type { Snippet } from 'svelte';
+	import type { Menu } from '../navigation/menu.js';
+
+	/** Save indicator; the consuming app owns what "save" means and feeds the state here. */
+	interface SaveInfo {
+		/** 'unsaved' shows the Save button; 'saving' shows progress; 'saved' shows a subtle confirmation (no button). */
+		state: 'saved' | 'unsaved' | 'saving';
+		onSave?: () => void;
+		/** Heightened (data-loss) styling for the unsaved state. */
+		escalated?: boolean;
+		/** Extra context shown as a hover tooltip, e.g. "12 changes since last save". */
+		detail?: string;
+	}
+
+	interface Props {
+		siteName: string;
+		iconUrl?: string;
+		/** The app's menus: a menu bar beside the site name, behind one button on a narrow screen. */
+		menus?: Menu[];
+		/** Stays at the top of the screen. Its height is `--header-height`. */
+		sticky?: boolean;
+		theme?: 'light' | 'dark';
+		onThemeChange?: (theme: 'light' | 'dark') => void;
+		/** The save indicator, with a Save button when there is something to save. */
+		save?: SaveInfo;
+		/** The app's own indicator at the right of the bar, before the save indicator, such as a mode
+		 *  that is on and the button that turns it off. */
+		status?: Snippet;
+		/** A page's own tools, drawn as a second row under the bar so they read as part of the app, not
+		 *  the page. They scroll away with the page. */
+		toolbar?: Snippet;
+	}
+</script>
+
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { MediaQuery } from 'svelte/reactivity';
+	import * as m from '../paraglide/messages.js';
+	import HoverTooltip from '../tooltip/HoverTooltip.svelte';
+	import MenuBar from '../navigation/MenuBar.svelte';
+	import MenuSheet from '../navigation/MenuSheet.svelte';
+
+	const {
+		siteName,
+		iconUrl,
+		menus,
+		sticky = false,
+		theme = 'light',
+		onThemeChange,
+		save,
+		status,
+		toolbar
+	}: Props = $props();
+
+	const wide = new MediaQuery('min-width: 48rem', true);
+
+	let themeButton: HTMLButtonElement | null = $state(null);
+	let themeTipVisible = $state(false);
+	const themeLabel = $derived(
+		theme === 'light' ? m.layout_theme_to_dark() : m.layout_theme_to_light()
+	);
+
+	const saveAccent = $derived(
+		save?.escalated
+			? {
+					text: 'text-red-700 dark:text-red-300',
+					button:
+						'bg-red-200 text-red-900 hover:bg-red-300 dark:bg-red-900/50 dark:text-red-100 dark:hover:bg-red-900/70'
+				}
+			: {
+					text: 'text-amber-700 dark:text-amber-300',
+					button:
+						'bg-amber-200 text-amber-900 hover:bg-amber-300 dark:bg-amber-900/50 dark:text-amber-100 dark:hover:bg-amber-900/70'
+				}
+	);
+
+	function toggleTheme() {
+		const newTheme = theme === 'light' ? 'dark' : 'light';
+		onThemeChange?.(newTheme);
+	}
+</script>
+
+<header
+	class={[
+		'bg-primary-200 dark:bg-primary-950 text-primary-800 dark:text-secondary-100 border-secondary-400 dark:border-secondary-700 border-b',
+		sticky ? 'sticky top-0 z-40' : 'relative'
+	]}
+>
+	<div class="bar flex items-stretch gap-1 pr-1 sm:pr-3 {menus ? 'md:pl-3' : 'pl-2 sm:pl-3'}">
+		{#if menus && !wide.current}
+			<MenuSheet {menus} />
+		{/if}
+		<a href={resolve('')} class="flex shrink-0 items-center gap-1.5 sm:mr-2 sm:gap-2">
+			{#if iconUrl}
+				<img src={iconUrl} alt="" class="icon" />
+			{/if}
+			<span class="site-name text-sm font-bold">
+				{siteName.toUpperCase()}
+			</span>
+		</a>
+		{#if menus && wide.current}
+			<MenuBar {menus} />
+		{/if}
+
+		<div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+			{#if status}
+				{@render status()}
+			{/if}
+			{#if save}
+				{#if save.state === 'saving'}
+					<span
+						class="text-primary-500 dark:text-primary-300 flex items-center gap-1.5 text-xs"
+						role="status"
+						aria-live="polite"
+					>
+						<span
+							class="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent"
+							aria-hidden="true"
+						></span>
+						<span class="hidden sm:inline">{m.layout_saving()}</span>
+					</span>
+				{:else if save.state === 'unsaved'}
+					<span
+						class="flex items-center gap-1.5 text-xs font-medium {saveAccent.text}"
+						title={save.detail}
+					>
+						<span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+						<span class="hidden lg:inline">{m.layout_unsaved_changes()}</span>
+					</span>
+					{#if save.onSave}
+						<button
+							onclick={save.onSave}
+							class="cursor-pointer rounded px-2 py-0.5 text-xs font-semibold {saveAccent.button}"
+						>
+							{m.layout_save()}
+						</button>
+					{/if}
+				{:else}
+					<span
+						class="text-primary-500 dark:text-primary-400 flex items-center gap-1 text-xs"
+						title={save.detail}
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<polyline points="20 6 9 17 4 12"></polyline>
+						</svg>
+						<span class="hidden sm:inline">{m.layout_saved()}</span>
+					</span>
+				{/if}
+			{/if}
+			{#if onThemeChange}
+				<button
+					bind:this={themeButton}
+					onclick={() => {
+						themeTipVisible = false;
+						toggleTheme();
+					}}
+					onmouseenter={() => (themeTipVisible = true)}
+					onmouseleave={() => (themeTipVisible = false)}
+					onfocus={() => (themeTipVisible = true)}
+					onblur={() => (themeTipVisible = false)}
+					class="theme-toggle hover:bg-primary-400/30 dark:hover:bg-primary-700/50 flex h-full w-8 cursor-pointer items-center justify-center"
+					aria-label={themeLabel}
+				>
+					{#if theme === 'light'}
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+						</svg>
+					{:else}
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<circle cx="12" cy="12" r="5"></circle>
+							<line x1="12" y1="1" x2="12" y2="3"></line>
+							<line x1="12" y1="21" x2="12" y2="23"></line>
+							<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+							<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+							<line x1="1" y1="12" x2="3" y2="12"></line>
+							<line x1="21" y1="12" x2="23" y2="12"></line>
+							<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+							<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+						</svg>
+					{/if}
+				</button>
+				<HoverTooltip visible={themeTipVisible} referenceElement={themeButton}>
+					<span class="text-primary-900 dark:text-primary-100 text-sm whitespace-nowrap"
+						>{themeLabel}</span
+					>
+				</HoverTooltip>
+			{/if}
+		</div>
+	</div>
+</header>
+
+{#if toolbar}
+	<div
+		class="border-secondary-400/40 dark:border-secondary-600/40 bg-primary-200/50 dark:bg-primary-950/40 text-primary-800 dark:text-secondary-100 flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-1 py-0.5 text-sm sm:px-3"
+	>
+		{@render toolbar()}
+	</div>
+{/if}
+
+<style>
+	:global(:root) {
+		--header-height: 2.125rem;
+	}
+	.bar {
+		height: calc(var(--header-height) - 1px);
+	}
+	.site-name {
+		font-family: 'Heading';
+	}
+	.icon {
+		width: 18px;
+		height: 18px;
+	}
+</style>

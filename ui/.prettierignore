@@ -1,0 +1,11 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated
+/src/lib/paraglide/
+/project.inlang/
+
+# Vendored
+/static/

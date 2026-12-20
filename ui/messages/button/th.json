@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"button_grouping_sorting": "การจัดกลุ่มและเรียงลำดับ",
+	"button_reset": "รีเซ็ต",
+	"button_close": "ปิด"
+}
