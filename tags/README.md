@@ -1,0 +1,74 @@
+# @5argon/arkham-tags
+
+What every Arkham Horror: The Card Game player card does, as tags. Use them to find cards that do the same job as one you know, without searching the card text for words.
+
+Ward of Protection has `cancel-revelation` and `cost-horror-self`, so it is in `c-treachery-handling` and `c-self-harm-horror`, beside the cards that could replace it.
+
+## What a tag is
+
+- **Tag**: one thing the card's text does, close to the card's own words. Some have details, like `heal-horror-you` with `value: 2`. The name starts with its group, and groups belong to a topic, like Enemies and fighting. It has no other name.
+- **Compound**: a group of tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for details (`where`) or leave some out (`unless`).
+- **Read off the text**: `ability-*`, `keyword-*` and most `action-bold-*` tags are added by `src/derived.ts`, never by hand.
+- **No tags**: weaknesses, and anything printed outside the text box (icons, health, level, cost).
+
+## Using the tags
+
+Take the JSON in `json/release`. It needs none of this package's code. Every printing of a card is in it.
+
+| File | What it has |
+| --- | --- |
+| `card-tags.json` | `cards`: each card's tags and compounds. `upgrades`: what each upgrade of a customizable card adds, and the level it takes. `taboo`: cards the latest taboo list changes. |
+| `card-tag-details.json` | Each card's tags with their details |
+| `card-tag-taboo-details.json` | The same under the latest taboo list |
+| `tags.json` | What every tag, compound, group and topic means |
+
+## Changing the tags
+
+The tags are in `src/tagged-cards`, one file per pack. The editor completes tag names, and a wrong one doesn't compile.
+
+| To | Do |
+| --- | --- |
+| Add new cards | `yarn import-cards` lists those without tags, and `yarn import-cards <pack> <codes>` adds them |
+| Retag a card | Edit its pack file |
+| Change a compound | Edit it in `src/compounds/<topic>.ts` |
+| Add a tag | Add it to its group in `src/tags/<topic>.ts`, and describe it in `text/en/<topic>.md` |
+| Describe a tag better | Edit `text/en/<topic>.md`, as below |
+| Take a corrected card text | `yarn sync-text` shows the cards the database words differently now. Check their tags, then `yarn sync-text --write` |
+| Follow a new taboo list | `yarn check-taboo --list` names the cards, and `yarn apply-taboo` writes their new text and tags |
+
+Then, every time:
+
+1. Run `yarn changes`. It writes `changes.md`: each card that joined or left a tag, a compound or an arkham.life widget, as printed and under the taboo list.
+2. Tick the moves that are right. Fix the others and run it again.
+3. Run `yarn release`. It builds, runs `yarn lint-tags`, and stops while a check fails or a move isn't ticked.
+
+A tag on a single card is fine when it belongs to a family, like `uses-starting-key`.
+
+## Writing about the tags
+
+`text/en` has a file for each topic, with everything said about its tags. arkham-starter.com shows them as they are, and while its dev server runs an edit shows up at once.
+
+```md
+### cost-action-spend-ammo
+
+The short description, one paragraph. It is all that lists show (e.g. [.45 Automatic](/card/01016)).
+
+The long one, as many paragraphs as it needs. Link any card like [Flashlight](/card/01087) and readers can hover it. Name other tags in backticks: `cost-action-spend-charge`.
+```
+
+An entry named `### cost-action-*` is about every tag whose name starts so.
+
+`yarn lint-tags` finds a tag without words, a link to the wrong card, an example that doesn't have the tag, and a tag name that doesn't exist.
+
+## Looking things up
+
+| Command | Shows |
+| --- | --- |
+| `yarn roster <tag>` | What a tag or compound means, the rulings on it, and its cards |
+| `yarn precedent <code>` | The tagged cards worded most like a card |
+| `yarn glossary` | Every tag and compound, one line each |
+| `yarn corpus` | Every card with its tags, one line each |
+
+The other commands are for tagging many cards, mostly by agents, and the tagging skill explains them: `yarn agree`, `yarn apply-ops`, `yarn digest`, `yarn suggest` and `yarn wording`.
+
+The rules for choosing tags are in `.claude/skills/tag-cards/SKILL.md`, for people and agents alike. `reference/rulings.json` has the decisions on single tags, and `reference/widgets.json` the reviewed card lists of arkham.life's widgets.

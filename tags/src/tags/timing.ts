@@ -1,0 +1,153 @@
+import { defineDetails, defineTopic } from "../define.ts";
+
+const condition = defineDetails({
+  /** Whether the threshold is an at-least (`min`) or at-most (`max`) gate. */
+  comparison: ["min", "max"],
+  /** The threshold the investigator's current self-state is compared against. */
+  value: "number",
+});
+
+export const timing = defineTopic({
+  timing: {
+    "timing-phase-mythos-begins": { timing: "timing" },
+    "timing-phase-mythos-place-doom": { timing: "timing" },
+    "timing-phase-mythos-check-doom": { timing: "timing" },
+    "timing-phase-mythos-draw-encounter": { timing: "timing" },
+    "timing-phase-mythos-ends": { timing: "timing" },
+    "timing-phase-investigation-begins": { timing: "timing" },
+    "timing-phase-investigation-turn-begins": { timing: "timing" },
+    "timing-phase-investigation-take-action": { timing: "timing" },
+    "timing-phase-investigation-turn-ends": { timing: "timing" },
+    "timing-phase-investigation-ends": { timing: "timing" },
+    "timing-phase-enemy-begins": { timing: "timing" },
+    "timing-phase-enemy-hunter-move": { timing: "timing" },
+    "timing-phase-enemy-attacks": { timing: "timing" },
+    "timing-phase-enemy-ends": { timing: "timing" },
+    "timing-phase-upkeep-begins": { timing: "timing" },
+    "timing-phase-upkeep-reset-actions": { timing: "timing" },
+    "timing-phase-upkeep-ready-cards": { timing: "timing" },
+    "timing-phase-upkeep-draw-resource": { timing: "timing" },
+    "timing-phase-upkeep-check-hand-size": { timing: "timing" },
+    "timing-phase-upkeep-ends": { timing: "timing" },
+    "timing-skill-st1-determine-skill-type": { timing: "timing" },
+    "timing-skill-st2-commit-cards": { timing: "timing" },
+    "timing-skill-st3-reveal-chaos-token": { timing: "timing" },
+    "timing-skill-st4-apply-chaos-effect": { timing: "timing" },
+    "timing-skill-st5-determine-skill-value": { timing: "timing" },
+    "timing-skill-st6-determine-result": { timing: "timing" },
+    "timing-skill-st7-apply-results": { timing: "timing" },
+    "timing-skill-st8-test-ends": { timing: "timing" },
+    "timing-when-enemy-attacks": {},
+    "timing-when-enemy-spawns-your-location": {},
+    "timing-when-enemy-enters-location": {},
+    "timing-when-leaves-play": {},
+    "timing-when-defeated": {},
+    "timing-when-take-damage": {
+      "source?": ["enemy-attack"],
+      /**
+       * Only damage on this card itself counts, "placed on / assigned to / dealt to [this card]" (Guard
+       * Dog, Detective Sherman, Armor of Ardennes): direct damage, which goes on you, never triggers it.
+       */
+      "self?": "yes",
+      /**
+       * What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic
+       * Archaeology Funding): no payoff for being hurt.
+       */
+      "penalty?": "yes",
+    },
+    "timing-when-take-horror": {
+      "source?": ["enemy-attack"],
+      /**
+       * Only horror on this card itself counts (Cloak of Resonance, Guard Dog): direct horror never
+       * triggers it.
+       */
+      "self?": "yes",
+      /**
+       * What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic
+       * Archaeology Funding): no payoff for being hurt.
+       */
+      "penalty?": "yes",
+    },
+    "timing-when-would-fail-test": {},
+    "timing-when-search-deck": {},
+    "timing-after-enemy-attacks": {},
+    "timing-after-enters-play": {},
+    "timing-after-successfully-investigate": {},
+    "timing-after-fail-skill-test": {
+      /** What the trigger does is bad for you (Marcus Sengstacke's horror). */
+      "penalty?": "yes",
+    },
+    "timing-after-engage-enemy": {},
+    "timing-after-evade-enemy": {},
+    "timing-after-successfully-evade-enemy": {},
+    "timing-after-defeat-enemy": {},
+    "timing-after-play-card": {
+      /** The played card's trait, e.g. "Spell", "Item", "Tactic". */
+      "trait?": "text",
+      /** The played card's type, when the trigger keys on type instead of trait. */
+      "cardType?": ["event", "asset", "skill"],
+    },
+    "timing-after-heal-horror": {},
+    "timing-after-heal-damage": {},
+    "timing-after-discover-clue": {},
+    "timing-after-discard-from-hand": {
+      /** Only this card being discarded ("After you discard Moonstone from your hand"). */
+      "self?": "yes",
+    },
+    "timing-after-place-clue": {},
+    "timing-after-draw-card": {},
+    "timing-after-draw-self": {},
+    "timing-after-seal-cancel-ignore-token": {
+      /** Sealing a token is one of the ways (not Jacqueline Fine, who only looks for canceled and ignored). */
+      "seal?": "yes",
+    },
+    "timing-during-your-turn": {},
+    "timing-play-window": {},
+    "timing-game-draw-opening-hands": {},
+    "timing-game-begins": {},
+    "timing-game-ends": {},
+  },
+  duration: {
+    "duration-enemy-phase": {},
+    "duration-next": {
+      /**
+       * The "next" must happen within this window, or the effect lapses; omit when unbounded (The Red
+       * Clock).
+       */
+      "window?": ["turn", "phase", "round"],
+    },
+    "duration-until-end-phase": {},
+    "duration-until-end-round": {},
+    "duration-until-end-turn": {},
+  },
+  phase: {
+    "phase-skip": {},
+    "phase-repeat": {},
+  },
+  condition: {
+    "condition-resource": condition,
+    "condition-sanity": condition,
+    "condition-health": condition,
+    "condition-damage-on-you": { "comparison?": ["min", "max"], "value?": "number" },
+    "condition-horror-on-you": { "comparison?": ["min", "max"], "value?": "number" },
+    "condition-hand-size": condition,
+    "condition-engaged-alone": {},
+    "condition-clue-held": {
+      /** Leave out when it scales. */
+      "comparison?": ["min", "max"],
+      /** Leave out when it scales. */
+      "value?": "number",
+    },
+    "condition-copies": { "zone?": ["in-play", "hand", "discard", "committed"], "of?": ["self", "chosen"] },
+    "condition-failed-tests": {},
+    "condition-actions": {
+      /** Which actions count. */
+      span: ["turn", "round", "phase", "ability"],
+      /** More actions work against you (Take the Initiative loses a [wild] for each). */
+      "penalty?": "yes",
+    },
+    "condition-damage-horror-taken": {},
+    "condition-assets-defeated": {},
+    "condition-additional-tokens-revealed": {},
+  },
+});

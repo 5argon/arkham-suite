@@ -1,0 +1,14 @@
+dist
+node_modules/
+bun.lockb
+
+# Generated JSON export (written by `yarn build`; TS is source of truth)
+json/export/
+
+# Work files for the tagging pass (reproducible)
+# The worklists are written from the typed pack files by `yarn sync-worklists`
+json/untagged/
+changes.md
+reference/_taxonomy-digest.md
+reference/_tag-glossary.md
+reference/_corpus.tsv

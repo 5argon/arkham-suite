@@ -1,0 +1,84 @@
+import { defineDetails, defineTopic } from "../define.ts";
+
+const deckLook = defineDetails({ value: "amount", reorder: "boolean" });
+
+export const cards = defineTopic({
+  deck: {
+    "deck-discard-card-choose": {},
+    "deck-discard-card-random": {},
+    "deck-discard-deck": {},
+    "deck-discard-encounter": {},
+    "deck-draw-you": { value: "amount" },
+    "deck-draw-investigator": { value: "amount" },
+    "deck-draw-fill-hand": { value: "amount" },
+    "deck-draw-encounter": { value: "amount" },
+    "deck-draw-attached": { value: "amount" },
+    "deck-look-you": deckLook,
+    "deck-look-encounter": deckLook,
+    "deck-look-investigator": deckLook,
+    "deck-look-place-bottom": {},
+    "deck-look-take": {},
+    "deck-reveal-encounter": { value: "amount" },
+    "deck-restriction": {},
+    "deck-search-discard": { range: "range" },
+    "deck-search-encounter": { range: "range" },
+    "deck-search-you": { range: "range" },
+    "deck-search-investigator": {
+      range: "range",
+      /**
+       * What it finds is yours, "put it into play under your control" (Flare): no help to the investigator
+       * whose deck it is.
+       */
+      "yours?": "yes",
+    },
+    "deck-search-reaction": {},
+    "deck-shuffle-encounter": {},
+    "deck-shuffle-player": {},
+  },
+  "hand-size": {
+    "hand-size-max-increase": { value: "amount" },
+    "hand-size-opening-increase": { value: "amount" },
+    "hand-size-max-decrease": { value: "amount" },
+    "hand-size-dependent": {
+      /**
+       * "min" = MORE cards is better (Higher Education's 5+, Extensive Research's discount); "max" = more
+       * cards is WORSE (Last Chance loses icons, Feed the Mind's excess horror). Only "min" feeds the Big
+       * Hand compound.
+       */
+      comparison: ["min", "max"],
+    },
+  },
+  "discard-pile": {
+    "discard-pile-to-hand": {},
+    "discard-pile-to-deck": {
+      /**
+       * True when it goes to the BOTTOM of the deck (Copycat, Gift of Nodens) rather than being shuffled
+       * in.
+       */
+      "bottom?": "yes",
+    },
+  },
+  recursion: {
+    "recursion-asset": {},
+    "recursion-event": {},
+    "recursion-skill": {},
+    "recursion-play-from-discard": {},
+    "recursion-self-to-hand": {},
+    "recursion-replay": {},
+  },
+  bonded: {
+    "bonded-card": {},
+    "bonded-fetch": {},
+  },
+  dream: {
+    "dream-remove": { value: "amount" },
+    "dream-move": { value: "amount" },
+    "dream-place": { value: "amount" },
+    "dream-flip-asset": { value: "amount" },
+    "dream-condition": {},
+    "dream-play": {},
+  },
+  "remove-from-game": {
+    "remove-from-game-self": {},
+  },
+});

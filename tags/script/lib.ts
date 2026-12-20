@@ -1,0 +1,206 @@
+/**
+ * Shared helpers for the tags maintenance scripts: package paths, the tagged cards, the words about the
+ * tags, the rulings, and command-line flags.
+ */
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  isTagType,
+  parseTopicText,
+  placeOfTag,
+  tagTopics,
+  type Description,
+  type DetailSpec,
+  type Tag,
+  type TaggedCard,
+  type TopicId,
+  type TopicTexts,
+} from "../src/index.ts";
+import { allTagsOf } from "../src/derived.ts";
+import { listPacks, loadPack } from "./packs.ts";
+import { cardDataDir, referenceDir, root } from "./paths.ts";
+
+export { referenceDir, root, srcDir } from "./paths.ts";
+export const topicIds = Object.keys(tagTopics) as TopicId[];
+
+/** A tag as plain data, its details readable by name. */
+export interface CorpusTag {
+  type: string;
+  upgrade?: string;
+  [detail: string]: unknown;
+}
+
+export interface CorpusCard extends Omit<TaggedCard, "tags"> {
+  tags: CorpusTag[];
+  /** The `src/tagged-cards/<pack>.ts` file the card comes from. */
+  pack: string;
+}
+
+/**
+ * Every tagged card, stamped with its pack. With `derived`, its tags include those read off its text
+ * (`src/derived.ts`), as in the exported JSON; without, they are what its pack file says.
+ */
+export async function loadCorpus({ derived = false } = {}): Promise<CorpusCard[]> {
+  const packs = await Promise.all((await listPacks()).map(async (pack) => ({ pack, cards: await loadPack(pack) })));
+  return packs.flatMap(({ pack, cards }) => cards.map((c) => ({ ...c, tags: (derived ? allTagsOf(c) : c.tags) as CorpusTag[], pack })));
+}
+
+/** The value following `--name` on the command line, or undefined. */
+export function flagValue(argv: string[], name: string): string | undefined {
+  const i = argv.indexOf(name);
+  return i === -1 ? undefined : argv[i + 1];
+}
+
+// ---------- text similarity (TF-IDF cosine over unigrams + bigrams) ----------
+
+/** Card text → tokens: lowercased unigrams + bigrams; traits and icons kept as distinct tokens. */
+export function tokenize(text: string): string[] {
+  const norm = text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, " ") // <b>Forced</b> → forced
+    .replace(/\[\[([^\]]+)\]\]/g, "trait_$1") // [[Monster]] → trait_monster
+    .replace(/\[([a-z_ ]+)\]/g, "icon_$1"); // [action]/[elder_sign] → icon_action…
+  const uni = norm.split(/[^a-z0-9_+]+/).filter((t) => t.length > 1);
+  const grams = [...uni];
+  for (let i = 0; i < uni.length - 1; i++) grams.push(uni[i] + " " + uni[i + 1]);
+  return grams;
+}
+
+export type SparseVec = Map<string, number>;
+
+/** A TF-IDF index over `texts`: the documents' vectors plus a vectorizer for new text. */
+export function tfidfIndex(texts: string[]): { docs: SparseVec[]; vectorize: (text: string) => SparseVec } {
+  const docTokens = texts.map(tokenize);
+  const df = new Map<string, number>();
+  for (const toks of docTokens) for (const t of new Set(toks)) df.set(t, (df.get(t) ?? 0) + 1);
+  const n = texts.length;
+  const idf = (t: string) => Math.log((n + 1) / ((df.get(t) ?? 0) + 1));
+  const vec = (tokens: string[]): SparseVec => {
+    const tf = new Map<string, number>();
+    for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + 1);
+    const v: SparseVec = new Map();
+    for (const [t, f] of tf) v.set(t, (1 + Math.log(f)) * idf(t));
+    return v;
+  };
+  return { docs: docTokens.map(vec), vectorize: (text) => vec(tokenize(text)) };
+}
+
+export function cosine(a: SparseVec, b: SparseVec): number {
+  let dot = 0;
+  const [small, large] = a.size < b.size ? [a, b] : [b, a];
+  for (const [t, w] of small) dot += w * (large.get(t) ?? 0);
+  const norm = (m: SparseVec) => Math.sqrt([...m.values()].reduce((s, w) => s + w * w, 0));
+  return dot / (norm(a) * norm(b) || 1);
+}
+
+// ---------- tags ----------
+
+const WORDS: Record<string, (v: unknown) => boolean> = {
+  amount: (v) => typeof v === "number" || v === "dynamic",
+  number: (v) => typeof v === "number",
+  yes: (v) => v === true,
+  boolean: (v) => typeof v === "boolean",
+  text: (v) => typeof v === "string",
+  texts: (v) => Array.isArray(v) && v.every((x) => typeof x === "string"),
+};
+
+/** A detail's definition as one line: `"card" | "either"`, or its kind. */
+export const detailKind = (spec: DetailSpec): string => (typeof spec === "string" ? spec : spec.map((w) => JSON.stringify(w)).join(" | "));
+/** A tag's details as one line, "" when it takes none. */
+export const detailsLine = (id: string): string =>
+  isTagType(id) ? Object.entries(placeOfTag(id).details).map(([k, spec]) => `${k}: ${detailKind(spec)}`).join("; ") : "";
+
+/**
+ * What is wrong with a tag given as plain data: a name that doesn't exist, a detail it doesn't take or
+ * lacks, a value of the wrong kind. The type check says the same of a pack file, this says it before
+ * anything is written. Throws.
+ */
+export function assertTag(tag: CorpusTag): asserts tag is Tag & CorpusTag {
+  const { type, upgrade: _, ...given } = tag;
+  if (!isTagType(type)) throw new Error(`there is no tag "${type}"`);
+  const { details } = placeOfTag(type);
+  for (const [name, value] of Object.entries(given)) {
+    const spec = details[name] ?? details[`${name}?`];
+    if (!spec) throw new Error(`${type} has no detail "${name}" (it takes: ${detailsLine(type) || "none"})`);
+    const right = typeof spec === "string" ? (WORDS[spec]?.(value) ?? true) : spec.includes(value as string);
+    if (!right) throw new Error(`${type}: ${name} can't be ${JSON.stringify(value)} (${detailKind(spec)})`);
+  }
+  for (const name of Object.keys(details)) if (!name.endsWith("?") && !(name in given)) throw new Error(`${type} needs "${name}"`);
+}
+
+/** Structural equality of two tag objects / argument values. */
+export function sameTag(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every((k) => sameTag((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]));
+}
+
+const NO_WORDS: Description = { short: "", long: "" };
+
+/** The words of `text/en`: by topic, and those of one group, or of one tag or compound. */
+export async function loadTexts(): Promise<{ topics: TopicTexts; group: (id: string) => Description; tag: (id: string) => Description }> {
+  const read = topicIds.map(async (id) => [id, parseTopicText(await readFile(join(root, "text", "en", `${id}.md`), "utf8"))] as const);
+  const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
+  const groups = new Map(Object.values(topics).flatMap((t) => Object.entries(t.groups)));
+  const tags = new Map(Object.values(topics).flatMap((t) => Object.entries(t.tags)));
+  return { topics, group: (id) => groups.get(id) ?? NO_WORDS, tag: (id) => tags.get(id) ?? NO_WORDS };
+}
+
+/** The card database's full text (front and back), by code: `starter`'s copy, made by cards-json's
+ *  `card-text` from the community's data. */
+export async function loadCardText(): Promise<Map<string, { text?: string; back_text?: string }>> {
+  const raw = JSON.parse(await readFile(join(root, "..", "starter", "src", "lib", "server", "data", "card-text.json"), "utf8"));
+  return new Map(Object.entries(raw));
+}
+
+/** The name of every card of the database, by code. */
+export const loadCardNames = async (): Promise<Map<string, string>> =>
+  new Map((JSON.parse(await readFile(join(cardDataDir, "cards.json"), "utf8")) as { code: string; name: string }[]).map((c) => [c.code, c.name]));
+
+/** Text as worded, without markup or the ways two databases write the same thing ([free] and [fast],
+ *  spacing between icons, curly quotes). */
+export const comparableText = (text: string | undefined): string =>
+  (text ?? "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[\[|\]\]/g, "")
+    .replace(/\[free\]/g, "[fast]")
+    .replace(/[“”]/g, '"')
+    .replace(/’/g, "'")
+    .replace(/\]\s*\[/g, "][")
+    .replace(/\]\s*(?=\w)/g, "] ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** The database's wording of a card that `text` was taken from: its front, or for the few tagged with
+ *  both sides, front and back. Undefined when it says the same. */
+export function changedText(text: string, card: { text?: string; back_text?: string } | undefined): string | undefined {
+  if (!card) return undefined;
+  const front = card.text ?? "";
+  const both = card.back_text ? `${front}\n${card.back_text}` : undefined;
+  const now = comparableText(text);
+  if (now === comparableText(front) || (both && now === comparableText(both))) return undefined;
+  return both && now.length > comparableText(front).length + 20 ? both : front;
+}
+
+export interface Ruling {
+  rulings?: string[];
+  notMembers?: { card: string; reason: string; instead?: string }[];
+}
+
+/** The rulings of `reference/rulings.json`: those on everything, and those on a tag or compound, its own
+ *  and any prefix's. */
+export async function loadRulings(): Promise<{ general: string[]; keys: string[]; of: (id: string) => string[] }> {
+  const { _comment, _general, ...byKey } = JSON.parse(await readFile(join(referenceDir, "rulings.json"), "utf8")) as Record<string, Ruling>;
+  const keys = Object.keys(byKey);
+  const matches = (key: string, id: string) => (key.endsWith("*") ? id.startsWith(key.slice(0, -1)) : key === id);
+  return {
+    general: _general.rulings ?? [],
+    keys,
+    of: (id) =>
+      keys.filter((key) => matches(key, id)).flatMap((key) => [
+        ...(byKey[key].rulings ?? []).map((r) => `RULING: ${r}`),
+        ...(byKey[key].notMembers ?? []).map((n) => `NOT A MEMBER: ${n.card}: ${n.reason}${n.instead ? ` → ${n.instead}` : ""}`),
+      ]),
+  };
+}

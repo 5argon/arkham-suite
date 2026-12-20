@@ -1,0 +1,75 @@
+import { defineCompounds } from "../define.ts";
+import { onAResult } from "./on-a-test.ts";
+
+export const clues = defineCompounds({
+  "c-discover-clue": {
+    tags: [
+      "clue-discover-your-location",
+      "clue-discover-connecting-location",
+      "clue-discover-any-location",
+      "clue-additional-this-location",
+      "clue-additional-other-location",
+    ],
+  },
+  "c-needs-clue": {
+    tags: [
+      "action-bold-investigate",
+      "remote-investigate",
+      "location-shroud-reduction",
+      "clue-discover-any-location",
+      "clue-discover-connecting-location",
+      "clue-discover-your-location",
+      "location-clue-exist",
+    ],
+  },
+  "c-clue-consequence": {
+    tags: [
+      { type: "clue-discover-your-location", unless: { noTest: true } },
+      { type: "clue-discover-connecting-location", unless: { noTest: true } },
+      { type: "clue-discover-any-location", unless: { noTest: true } },
+      "clue-additional-this-location",
+      "clue-additional-other-location",
+    ],
+    onlyWith: [
+      ...onAResult,
+    ],
+  },
+  "c-remote-clue": {
+    tags: [
+      "clue-discover-connecting-location",
+      "clue-discover-any-location",
+      "clue-additional-other-location",
+      "remote-investigate",
+    ],
+  },
+  "c-clue-drop": {
+    tags: [
+      { type: "clue-place-your-location", where: { value: 1 }, unless: { fromBank: true } },
+      "cost-free-spend-clue",
+      "cost-reaction-spend-clue",
+    ],
+  },
+  "c-clue-payoff": {
+    tags: [
+      "timing-after-successfully-investigate",
+      "timing-after-discover-clue",
+    ],
+  },
+  "c-off-stat-investigation": {
+    tags: [
+      { type: "stats-mod-use-instead", where: { instead: "intellect" } },
+      { type: "stats-mod-add-stat", where: { action: "investigate" } },
+    ],
+  },
+  "c-mobility": {
+    tags: [
+      "location-move-investigator-self",
+      "location-move-investigator-performer",
+      "location-move-investigator-any",
+      "action-bold-move",
+      { type: "action-take-immediate", where: { action: "move" } },
+      // connecting locations (Open Gate)
+      "location-create-connection",
+    ],
+  },
+});

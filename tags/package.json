@@ -1,0 +1,49 @@
+{
+  "name": "@5argon/arkham-tags",
+  "type": "module",
+  "scripts": {
+    "digest": "node ./script/build-digest.ts && node ./script/build-glossary.ts",
+    "precedent": "node ./script/find-precedent.ts",
+    "lint-tags": "node ./script/lint-tags.ts",
+    "build": "tsc -b && node ./script/export-json.ts",
+    "import-cards": "node ./script/import-cards.ts",
+    "sync-text": "node ./script/sync-text.ts",
+    "wording": "node ./script/wording.ts",
+    "glossary": "node ./script/build-glossary.ts",
+    "corpus": "node ./script/corpus.ts",
+    "roster": "node ./script/roster.ts",
+    "suggest": "node ./script/suggest-tags.ts",
+    "agree": "node ./script/agree.ts",
+    "apply-taboo": "node ./script/apply-taboo-boxes.ts",
+    "apply-ops": "node ./script/apply-tag-ops.ts",
+    "check-taboo": "node ./script/check-taboo.ts",
+    "changes": "yarn build && node ./script/check-taboo.ts && node ./script/changes.ts",
+    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-taboo.ts && node ./script/changes.ts --accept && node ./script/release-json.ts"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cards.json": "./json/export/cards.json",
+    "./card-tags.json": "./json/release/card-tags.json",
+    "./tags.json": "./json/release/tags.json",
+    "./text/*": "./text/*"
+  },
+  "files": [
+    "dist",
+    "json/export/cards.json",
+    "json/release",
+    "text"
+  ],
+  "dependencies": {
+    "@5argon/arkham-kohaku": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "jsdom": "^30.1.3",
+    "typescript": "~6.0.3"
+  }
+}

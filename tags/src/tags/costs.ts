@@ -1,0 +1,123 @@
+import { defineDetails, defineTopic } from "../define.ts";
+
+const costDiscount = defineDetails({
+  /** The amount of discount. Use "dynamic" for a variable (X) amount. */
+  value: "amount",
+});
+
+export const costs = defineTopic({
+  cost: {
+    "cost-action-discard-self": {},
+    "cost-action-exhaust-self": {},
+    "cost-action-multiple": {},
+    "cost-action-spend-resource": {
+      /**
+       * Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card
+       * ("either").
+       */
+      "source?": ["card", "either"],
+      /**
+       * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose how
+       * many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola Santiago's X).
+       * A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+       */
+      value: "amount",
+      "comparison?": ["max"],
+    },
+    "cost-action-spend-secret": {},
+    "cost-action-spend-charge": {},
+    "cost-action-spend-ammo": {},
+    "cost-action-spend-supply": {},
+    "cost-discount": costDiscount,
+    "cost-discount-self": costDiscount,
+    "cost-free-damage-self": {},
+    "cost-free-discard-self": {},
+    "cost-free-exhaust-self": {},
+    "cost-free-spend-charge": {},
+    "cost-free-spend-resource": {
+      /**
+       * Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card
+       * ("either" — the Physical Training family).
+       */
+      "source?": ["card", "either"],
+      /**
+       * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose how
+       * many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola Santiago's X).
+       * A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+       */
+      value: "amount",
+      "comparison?": ["max"],
+    },
+    "cost-free-spend-secret": {},
+    "cost-free-spend-supply": {},
+    "cost-free-horror-self": {},
+    "cost-free-spend-clue": {},
+    "cost-free-spend-offering": {},
+    "cost-free-spend-durability": {},
+    "cost-damage-self": {},
+    "cost-horror-self": {},
+    "cost-discard-card": {
+      /**
+       * Where the discarded cards come from: "from your hand" (Cornered), "an asset you control"
+       * (Sacrifice, Explosive Ward's arcane slots), or "from your hand or play area" (Act of Desperation).
+       */
+      from: ["hand", "play", "either"],
+      /** The discard is up to you, "You may discard" (Uncage the Soul): the card works without it. */
+      "optional?": "yes",
+      /**
+       * It exiles the card instead of discarding it, "Exile a level 0-5 card in your hand" (Burn After
+       * Reading): nothing that answers a discard sees it.
+       */
+      "exile?": "yes",
+    },
+    "cost-add-doom-self": { value: "number" },
+    "cost-alternate-payment": { "traits?": "texts" },
+    "cost-play-spend-action": {},
+    "cost-play-exhaust-self": {},
+    "cost-play-spend-secret": {},
+    "cost-commit-spend-resource": {
+      /** How many resources it spends, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
+      value: "amount",
+      "comparison?": ["max"],
+    },
+    "cost-reaction-damage-self": {},
+    "cost-reaction-discard-self": {},
+    "cost-reaction-exhaust-self": {},
+    "cost-reaction-horror-self": {},
+    "cost-reaction-spend-charge": {},
+    "cost-reaction-spend-resource": {
+      /**
+       * Which resources: your POOL when left out (Zoey's Cross, Lucky Dice), the card's own ("card",
+       * Gregory Gry), or "either".
+       */
+      "source?": ["card", "either"],
+      /**
+       * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose how
+       * many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola Santiago's X).
+       * A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+       */
+      value: "amount",
+      "comparison?": ["max"],
+    },
+    "cost-reaction-spend-clue": {},
+    "cost-reaction-spend-secret": {},
+    "cost-reaction-spend-supply": {},
+    "cost-reaction-spend-ammo": {},
+  },
+  gain: {
+    "gain-aloof": {},
+    "gain-retaliate": {},
+    "gain-alert": {},
+    "gain-fast-other": {},
+    "gain-resource-you": {
+      value: "amount",
+      /**
+       * Gains back exactly what this card made you spend (High Roller: spend 3, and gain 3 if you succeed).
+       * No income, so not Economy; the card wants a pool to spend from and keeps it: Big Money.
+       */
+      "refund?": "yes",
+    },
+    "gain-resource-investigator": { value: "amount" },
+    "gain-resource-move-investigator": {},
+  },
+});

@@ -1,0 +1,72 @@
+import { defineDetails, defineTopic } from "../define.ts";
+
+const actionBold = defineDetails({
+  /**
+   * The icon of the ability the bold action is on, read off the text: "[fast] … <b>Fight.</b>" (Luger P08)
+   * is fast. Without it the action is on no such ability (an event's, a skill's).
+   */
+  "on?": ["action", "fast", "reaction", "free"],
+});
+
+export const actions = defineTopic({
+  ability: {
+    "ability-action": {},
+    "ability-free": {},
+    "ability-reaction": {},
+    "ability-forced": {},
+  },
+  action: {
+    "action-activate-ignoring-cost": {
+      /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
+      "zone?": ["discard"],
+    },
+    "action-activate-from-hand": {
+      /** True when activating discards the card instead of exhausting it. */
+      "discardInstead?": "yes",
+    },
+    "action-additional": {
+      "canOnlyBeUsedTo?": "action",
+      /** Assume 1 action if not specified. */
+      "value?": "number",
+      /**
+       * Who receives the additional action(s): "self" (default) or a chosen "investigator" (e.g. Guidance,
+       * Lifeline). Omit for self.
+       */
+      "target?": ["self", "investigator"],
+    },
+    "action-additional-attack": {},
+    "action-take-immediate": {
+      /** Who takes the immediate action: "self" (default) or a chosen "investigator" (The Stars Are Right). */
+      "target?": ["self", "investigator"],
+      /**
+       * The action it has to be, one tag for each it names (Eon Chart's move, evade or investigate). A card
+       * giving the action has no ability of that action itself, so it carries no action-bold-*.
+       */
+      "action?": "action",
+    },
+    "action-bold-fight": actionBold,
+    "action-bold-engage": actionBold,
+    "action-bold-evade": actionBold,
+    "action-bold-investigate": actionBold,
+    "action-bold-move": actionBold,
+    "action-bold-parley": actionBold,
+    "action-bold-resign": actionBold,
+    "action-lose": {},
+    "action-end-turn": {},
+    "action-support-parley": {},
+  },
+  keyword: {
+    "keyword-fast": {},
+    "keyword-permanent": {},
+    "keyword-exceptional": {},
+    "keyword-myriad": {},
+    "keyword-researched": {},
+    "keyword-starting": {},
+    "keyword-dreaming": { value: "number" },
+    "keyword-reward": {},
+  },
+  aoo: {
+    "aoo-no-provoke": { "action?": "test action" },
+    "aoo-ignore": {},
+  },
+});

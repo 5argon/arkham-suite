@@ -1,0 +1,157 @@
+import { defineCompounds } from "../define.ts";
+import { onAResult } from "./on-a-test.ts";
+
+export const enemies = defineCompounds({
+  "c-needs-enemy": {
+    tags: [
+      "action-bold-fight",
+      "action-bold-evade",
+      "action-bold-engage",
+      "auto-evade",
+      "attach-enemy",
+      "location-your-enemy",
+      "location-connecting-enemy",
+      "damage-to-enemy-your-location",
+      "damage-to-enemy-connecting-location",
+      "damage-to-each-enemy",
+      "damage-to-evaded-enemy",
+      "damage-to-engaged-enemy",
+      "damage-to-attacking-enemy",
+      "enemy-engage-with-you",
+      "enemy-engage-with-you-multiple",
+      "enemy-engage-disengage",
+      "enemy-engage-target-engaged",
+      "enemy-engage-effect",
+      "enemy-evade-multiple",
+      "enemy-target-exhausted",
+      "enemy-target-attacking",
+      "enemy-mitigation-defeat",
+      "enemy-mitigation-back-to-encounter-deck",
+      "enemy-mitigation-discard",
+      "enemy-does-not-ready",
+      "enemy-exhaust",
+      "location-move-enemy-displace",
+      "location-move-enemy-control",
+      "location-move-enemy-to-you",
+      "enemy-value-health",
+      "enemy-value-remaining-health",
+      "enemy-value-fight",
+      "enemy-value-evade",
+      "enemy-value-damage",
+      "enemy-value-horror",
+      "enemy-value-fight-reduction",
+      "enemy-value-evade-reduction",
+      // "during the next fight action you perform" (Snipe)
+      { type: "test-you-perform", where: { action: "fight" } },
+    ],
+  },
+  "c-efficient-damage": {
+    tags: [
+      "damage-plus",
+      // "instead of its standard damage, 1 per point you succeed by" (the Shotguns)
+      "damage-instead-range",
+      "damage-redirect-own-attack",
+      "action-additional-attack",
+    ],
+  },
+  "c-automatic-damage": {
+    tags: [
+      { type: "damage-to-enemy-your-location", unless: { ownFight: true } },
+      { type: "damage-to-each-enemy", unless: { ownFight: true } },
+      { type: "damage-to-enemy-connecting-location", unless: { ownFight: true } },
+      { type: "damage-to-attacking-enemy", unless: { ownFight: true } },
+      { type: "damage-to-engaged-enemy", unless: { ownFight: true } },
+      { type: "damage-to-evaded-enemy", unless: { ownFight: true } },
+      "damage-redirect-attack",
+      { type: "damage-redirect-own-attack", unless: { ownFight: true } },
+      "location-move-damage",
+    ],
+  },
+  "c-multi-enemy": {
+    tags: [
+      "damage-to-each-enemy",
+      "damage-spread",
+      "enemy-evade-multiple",
+      "enemy-engage-with-you-multiple",
+      { type: "enemy-engage-disengage", where: { fromAll: true } },
+    ],
+  },
+  "c-off-stat-combat": {
+    tags: [
+      { type: "stats-mod-use-instead", where: { instead: "combat" } },
+      { type: "stats-mod-use-instead", where: { instead: "agility" } },
+      { type: "stats-mod-add-stat", where: { action: "fight" } },
+      { type: "stats-mod-add-stat", where: { action: "evade" } },
+    ],
+  },
+  "c-evade": {
+    tags: [
+      "action-bold-evade",
+      { type: "action-take-immediate", where: { action: "evade" } },
+      // an extra action only for evading (Finn Edwards)
+      { type: "action-additional", where: { canOnlyBeUsedTo: "evade" } },
+      // boosts for an evasion attempt (Trench Coat, String Along, Flashlight (3)), not any agility boost
+      { type: "stats-mod-boost-passive-agility", where: { action: "evade" } },
+      { type: "stats-mod-boost-passive-any", where: { action: "evade" } },
+      { type: "stats-mod-boost-in-test-any", where: { action: "evade" } },
+      { type: "stats-mod-add-stat", where: { action: "evade" } },
+      { type: "test-difficulty-reduce", where: { action: "evade" } },
+      "auto-evade",
+      "enemy-evade-multiple",
+      "enemy-value-evade-reduction",
+      "enemy-engage-disengage",
+    ],
+  },
+  "c-evade-payoff": {
+    tags: [
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+    ],
+  },
+  "c-evade-consequence": {
+    tags: ["auto-evade"],
+    onlyWith: [
+      ...onAResult,
+    ],
+  },
+  "c-engagement": {
+    tags: [
+      "enemy-engage-with-you",
+      "enemy-engage-with-you-multiple",
+      "timing-after-engage-enemy",
+      "condition-engaged-alone",
+    ],
+  },
+  "c-enemy-control": {
+    tags: [
+      "enemy-mitigation-discard",
+      "enemy-mitigation-defeat",
+      "enemy-mitigation-back-to-encounter-deck",
+      "location-move-enemy-displace",
+      "enemy-cannot-attack",
+      "buff-cannot-attack-you",
+      "buff-cannot-engage-you",
+      // giving an enemy aloof so it won't engage you (Hiding Spot, Blackmail File)
+      "gain-aloof",
+      "enemy-cannot-move",
+      "enemy-cannot-move-into-location",
+      "enemy-does-not-ready",
+      "enemy-exhaust",
+      { type: "encounter-blank-text", where: { target: "enemy" } },
+    ],
+  },
+  "c-attack-mitigation": {
+    tags: [
+      "cancel-attack",
+      "buff-cannot-attack-you",
+      "enemy-cannot-attack",
+      "damage-redirect-attack",
+    ],
+  },
+  "c-thorns": {
+    tags: [
+      "damage-to-attacking-enemy",
+      "enemy-target-attacking",
+    ],
+  },
+});
