@@ -1,0 +1,312 @@
+{
+	"sheet": "tfa-1",
+	"campaign": "tfa",
+	"page": 1,
+	"size": [540, 540],
+	"ink": "#016590",
+	"investigatorBlock": {
+		"bottom": 314
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 43.2,
+			"y": 85.4,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 43.2,
+			"y": 107.2,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 43.2,
+			"y": 128.5,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 74.3,
+			"y": 153.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 135,
+			"y": 153.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 43.2,
+			"y": 171.4,
+			"w": 109.3,
+			"h": 65.5,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.supplies",
+			"kind": "area",
+			"x": 43.2,
+			"y": 252.3,
+			"w": 109.3,
+			"h": 61.7,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 163.5,
+			"y": 85.9,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 163.5,
+			"y": 107.5,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 163.5,
+			"y": 128.7,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 194.6,
+			"y": 154.6,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 252.9,
+			"y": 154.6,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 163.5,
+			"y": 172.1,
+			"w": 106.9,
+			"h": 64.8,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.supplies",
+			"kind": "area",
+			"x": 163.5,
+			"y": 252.3,
+			"w": 106.9,
+			"h": 61.7,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 281.4,
+			"y": 87.2,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 281.4,
+			"y": 108.6,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 281.4,
+			"y": 129,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 312.1,
+			"y": 155.2,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 372.4,
+			"y": 155.2,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 281.4,
+			"y": 172.5,
+			"w": 108.4,
+			"h": 64.4,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.supplies",
+			"kind": "area",
+			"x": 281.4,
+			"y": 252.3,
+			"w": 108.4,
+			"h": 61.7,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 400.8,
+			"y": 87.3,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 400.8,
+			"y": 109.7,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 400.8,
+			"y": 130.6,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 431.3,
+			"y": 156.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 490,
+			"y": 156.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 400.8,
+			"y": 173.3,
+			"w": 109.3,
+			"h": 63.6,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.supplies",
+			"kind": "area",
+			"x": 400.8,
+			"y": 252.3,
+			"w": 109.3,
+			"h": 61.7,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 36,
+			"y": 365.5,
+			"w": 200,
+			"h": 146.5,
+			"size": 8,
+			"line": 13.3,
+			"angle": -2.5
+		},
+		{
+			"id": "section.campaign_notes.2",
+			"kind": "area",
+			"x": 302,
+			"y": 350.9,
+			"w": 224,
+			"h": 106.5,
+			"size": 8,
+			"line": 13.3,
+			"angle": -3
+		},
+		{
+			"id": "count.yigs_fury",
+			"kind": "area",
+			"x": 263,
+			"y": 492,
+			"w": 176,
+			"h": 22,
+			"size": 9,
+			"angle": 1
+		}
+	]
+}

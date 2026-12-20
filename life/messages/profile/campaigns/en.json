@@ -1,0 +1,22 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"campaigns_index_page_title": "Campaigns – arkham.life",
+	"campaigns_plays": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} play",
+				"countPlural=other": "{count} plays"
+			}
+		}
+	],
+	"campaigns_trauma_empty": "No investigator killed, driven insane or devoured.",
+	"campaigns_trauma_killed": "Killed",
+	"campaigns_trauma_insane": "Driven insane",
+	"campaigns_trauma_devoured": "Devoured",
+	"campaigns_trauma_explicit": "Explicit",
+	"campaigns_trauma_limit_reached": "Trauma limit reached",
+	"campaigns_record_wins": "{count}W",
+	"campaigns_record_losses": "{count}L"
+}

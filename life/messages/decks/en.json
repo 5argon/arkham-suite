@@ -1,0 +1,549 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"decks_page_title": "Decks",
+	"decks_page_description": "Every deck contributing to each player's profile, from within the Campaign Archive and also those manually imported here.",
+	"decks_page_pick_player": "Select a player to view the decks.",
+	"decks_page_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck",
+				"countPlural=other": "{count} decks"
+			}
+		}
+	],
+	"decks_page_count_archive": "{count} Campaign-tied",
+	"decks_page_count_detached": "{count} Detached",
+	"decks_page_count_investigator": "{count} Investigator-only",
+	"decks_page_select_deck": "Select",
+	"decks_page_export_selected": "Export selected decks",
+	"decks_page_export_file": "arkham.build Data Export JSON",
+	"decks_export_title": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Export {count} deck",
+				"countPlural=other": "Export {count} decks"
+			}
+		}
+	],
+	"decks_export_zip": ".zip with a .json for each deck",
+	"decks_export_zip_help": "Each .json is in ArkhamDB's deck format, the same as arkham.build's Export JSON, for any tool that reads a single deck. An upgraded deck is a folder with a .json for each version, and the versions are not linked to each other.",
+	"decks_export_zip_file": "Deck JSON files",
+	"decks_export_single": "One .json with every deck",
+	"decks_export_single_help": "The same format as arkham.build's Data Export. Each deck keeps its whole upgrade chain, and you can bring the file back in with Import from arkham.build.",
+	"decks_page_exported": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Exported {count} deck.",
+				"countPlural=other": "Exported {count} decks."
+			}
+		}
+	],
+	"decks_page_export_repeated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck was left out because it shares versions with another.",
+				"countPlural=other": "{count} decks were left out because they share versions with others."
+			}
+		}
+	],
+	"decks_page_add_investigator_help": "This feature is used to add a +1 count to the investigator's usage without any other player cards involved. It is useful when you remember you definitely played someone already but no longer have the deck and can't remember the campaign they were in. If you remember the campaign as well, this same feature is available within the campaign archival page.",
+	"decks_page_add_times": "Plays",
+	"decks_page_add_date": "Played on date",
+	"decks_page_add_date_help": "Optional. An investigator recorded within a campaign can normally use the campaign's date. Now that you are adding them outside of a campaign, you don't have a date for sorting and other useful features so I'm letting you specify it here.",
+	"decks_page_imported": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Imported {count} deck.",
+				"countPlural=other": "Imported {count} decks."
+			}
+		}
+	],
+	"decks_page_nothing_imported": "Nothing new to import.",
+	"decks_page_skipped_in_campaign": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} is already in a campaign.",
+				"countPlural=other": "{count} are already in a campaign."
+			}
+		}
+	],
+	"decks_page_skipped_repeated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} was repeated.",
+				"countPlural=other": "{count} were repeated."
+			}
+		}
+	],
+	"decks_page_failed": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} could not be imported.",
+				"countPlural=other": "{count} could not be imported."
+			}
+		}
+	],
+	"decks_page_added": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Added {count} play.",
+				"countPlural=other": "Added {count} plays."
+			}
+		}
+	],
+	"decks_page_search_placeholder": "Deck or investigator",
+	"decks_page_sort_date": "Date",
+	"decks_page_sort_investigator": "Investigator",
+	"decks_page_sort_xp": "XP",
+	"decks_page_sort_upgrades": "Upgrades",
+	"decks_page_sort_name": "Name",
+	"decks_page_empty": "No decks yet.",
+	"decks_page_no_match": "No deck matches.",
+	"decks_page_source_campaign": "Campaign",
+	"decks_page_source_standalone": "Standalone",
+	"decks_page_no_decklist": "No decklist",
+	"decks_page_undated": "No date",
+	"decks_page_view": "View Deck",
+	"decks_page_edit_campaign": "Edit Campaign",
+	"decks_page_edit_standalone": "Edit Standalone",
+	"decks_page_edit": "Edit",
+	"decks_page_filter_cards": "Cards used",
+	"decks_page_filter_classes": "Class",
+	"decks_page_filter_source": "Recorded in",
+	"decks_page_edit_title": "Detached deck",
+	"decks_page_remove": "Remove",
+	"decks_page_done": "Done",
+	"decks_page_unknown_player": "No player here has this player code.",
+	"decks_page_filter_title": "Filter Decks",
+	"decks_page_import_urls": "Import from URLs",
+	"decks_page_kind": "Show",
+	"decks_page_kind_all": "All",
+	"decks_page_kind_archive": "Campaign-tied decks",
+	"decks_page_kind_detached": "Detached decks",
+	"decks_page_kind_investigator": "Detached investigator-only decks",
+	"decks_page_investigator_only": "Investigator-only deck",
+	"decks_page_source_detached": "Detached deck",
+	"decks_page_skipped_detached": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} is already in this database.",
+				"countPlural=other": "{count} are already in this database."
+			}
+		}
+	],
+	"decks_arkham_build_button": "Import from arkham.build",
+	"decks_arkham_build_page_title": "arkham.life | Import from arkham.build",
+	"decks_arkham_build_title": "Import from arkham.build",
+	"decks_arkham_build_description": "Bring in decks from an arkham.build Data Export JSON, as detached decks.",
+	"decks_arkham_build_choose_file": "Choose file",
+	"decks_arkham_build_other_file": "Choose another file",
+	"decks_arkham_build_help": "How to export from arkham.build",
+	"decks_arkham_build_reading": "Reading the arkham.build Data Export JSON...",
+	"decks_arkham_build_not_export": "This is not an arkham.build Data Export JSON.",
+	"decks_arkham_build_unreadable_file": "The file could not be read: {error}",
+	"decks_arkham_build_file_summary": "{decks} decks with {versions} versions in {file}.",
+	"decks_arkham_build_file_unreadable": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} entry is not a deck and was left out.",
+				"countPlural=other": "{count} entries are not decks and were left out."
+			}
+		}
+	],
+	"decks_arkham_build_date": "Assign each deck's played date to",
+	"decks_arkham_build_date_updated": "Last update date of the deck",
+	"decks_arkham_build_date_today": "Today",
+	"decks_arkham_build_show_detached": "Detached here",
+	"decks_arkham_build_upgrades_yes": "Upgraded",
+	"decks_arkham_build_upgrades_no": "Not upgraded",
+	"decks_arkham_build_kept": "Kept",
+	"decks_arkham_build_kept_arkhamdb": "ArkhamDB",
+	"decks_arkham_build_kept_account": "arkham.build account",
+	"decks_arkham_build_kept_browser": "arkham.build in a browser",
+	"decks_arkham_build_search": "Search",
+	"decks_arkham_build_search_placeholder": "Deck, investigator or tag",
+	"decks_arkham_build_sort_updated": "Last update",
+	"decks_arkham_build_col_player": "Player",
+	"decks_arkham_build_new": "No",
+	"decks_arkham_build_in_standalone": "Standalone",
+	"decks_arkham_build_partial": "{recorded} of {total} versions recorded there",
+	"decks_arkham_build_detached_extra": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Detached deck. The arkham.build Data Export JSON has {count} more version.",
+				"countPlural=other": "Detached deck. The arkham.build Data Export JSON has {count} more versions."
+			}
+		}
+	],
+	"decks_arkham_build_detached_same": "Detached deck, already up to date.",
+	"decks_arkham_build_detached_missing": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Detached deck. Importing is skipped because this database has {count} more version than found in the arkham.build Data Export JSON.",
+				"countPlural=other": "Detached deck. Importing is skipped because this database has {count} more versions than found in the arkham.build Data Export JSON."
+			}
+		}
+	],
+	"decks_arkham_build_unassigned": "No player",
+	"decks_arkham_build_guest": "guest",
+	"decks_arkham_build_problem": "arkham.build: {problem}",
+	"decks_arkham_build_problem_too_few_cards": "too few cards",
+	"decks_arkham_build_problem_too_many_cards": "too many cards",
+	"decks_arkham_build_problem_too_many_copies": "too many copies",
+	"decks_arkham_build_problem_investigator": "investigator rules broken",
+	"decks_arkham_build_problem_other": "not legal",
+	"decks_arkham_build_none_shown": "No deck matches.",
+	"decks_arkham_build_review": "Review import",
+	"decks_arkham_build_confirm_title": "Import these decks?",
+	"decks_arkham_build_confirm_players": "Decks of each player",
+	"decks_arkham_build_confirm_player": "{player}'s decks",
+	"decks_arkham_build_confirm_col_now": "Now",
+	"decks_arkham_build_confirm_col_added": "Added",
+	"decks_arkham_build_confirm_col_updated": "Updated",
+	"decks_arkham_build_confirm_col_after": "After",
+	"decks_arkham_build_confirm_single": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck in the import has no upgrades.",
+				"countPlural=other": "{count} decks in the import have no upgrades."
+			}
+		}
+	],
+	"decks_arkham_build_confirm_problem": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck in the import is not legal on arkham.build.",
+				"countPlural=other": "{count} decks in the import are not legal on arkham.build."
+			}
+		}
+	],
+	"decks_arkham_build_confirm_button": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Import {count} deck",
+				"countPlural=other": "Import {count} decks"
+			}
+		}
+	],
+	"decks_arkham_build_done_added": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck added for \"{player}\".",
+				"countPlural=other": "{count} decks added for \"{player}\"."
+			}
+		}
+	],
+	"decks_arkham_build_done_updated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck updated.",
+				"countPlural=other": "{count} decks updated."
+			}
+		}
+	],
+	"decks_arkham_build_filter_status": "In arkham.life",
+	"decks_arkham_build_filter_upgrades": "Upgrades",
+	"decks_arkham_build_filter_legal": "On arkham.build",
+	"decks_arkham_build_legal": "Legal",
+	"decks_arkham_build_not_legal": "Not legal",
+	"decks_arkham_build_show_them": "Show",
+	"decks_arkham_build_bar_add": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Importing {count} deck",
+				"countPlural=other": "Importing {count} decks"
+			}
+		}
+	],
+	"decks_arkham_build_bar_update": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck to update",
+				"countPlural=other": "{count} decks to update"
+			}
+		}
+	],
+	"decks_arkham_build_bar_none": "Nothing to import",
+	"decks_arkham_build_replace_title": "Read another arkham.build Data Export JSON?",
+	"decks_arkham_build_replace_confirm": "Proceed",
+	"decks_arkham_build_leave_title": "Leave without importing?",
+	"decks_arkham_build_leave_confirm": "Leave",
+	"decks_arkham_build_replace_body": "Everything you changed while reviewing the current arkham.build Data Export JSON will be reset, and the new one starts over from the first step.",
+	"decks_arkham_build_leave_body": "No decks from the arkham.build Data Export JSON will be imported, and everything you changed while reviewing it will be lost.",
+	"decks_arkham_build_step": "{n}. {title}",
+	"decks_arkham_build_step_archive": "Found already in the database",
+	"decks_arkham_build_step_upgrades": "No upgrades or XP",
+	"decks_arkham_build_step_review": "Review",
+	"decks_arkham_build_archive_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "This deck below was found already in the Campaign Archive of this database, so it is going to be skipped in this import. You can select it to import it anyway.",
+				"countPlural=other": "These {count} decks below were found already in the Campaign Archive of this database, so they are going to be skipped in this import. You can select them to import them anyway."
+			}
+		}
+	],
+	"decks_arkham_build_nothing_new_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} detached deck already has every version in this arkham.build Data Export JSON and stays as it is.",
+				"countPlural=other": "{count} detached decks already have every version in this arkham.build Data Export JSON and stay as they are."
+			}
+		}
+	],
+	"decks_arkham_build_continue": "Continue",
+	"decks_arkham_build_upgrades_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "This deck was never upgraded or uses only level 0 cards. It most likely never went through a campaign and is going to be skipped in this import. You can select it to still import it despite that.",
+				"countPlural=other": "These {count} decks were never upgraded or use only level 0 cards. They most likely never went through a campaign and are going to be skipped in this import. You can select what you want to still import despite that."
+			}
+		}
+	],
+	"decks_arkham_build_keep_all": "Keep them all",
+	"decks_arkham_build_keep": "Keep",
+	"decks_arkham_build_listing": "Show",
+	"decks_arkham_build_listing_in": "In the import ({count})",
+	"decks_arkham_build_listing_removed": "Removed ({count})",
+	"decks_arkham_build_remove": "Remove from import",
+	"decks_arkham_build_put_back": "Put back",
+	"decks_arkham_build_remove_selected": "Remove selected ({count})",
+	"decks_arkham_build_put_back_selected": "Put back selected ({count})",
+	"decks_arkham_build_remove_outside": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove the {count} deck outside this filter",
+				"countPlural=other": "Remove the {count} decks outside this filter"
+			}
+		}
+	],
+	"decks_arkham_build_remove_shown": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove the {count} deck shown",
+				"countPlural=other": "Remove all {count} decks shown"
+			}
+		}
+	],
+	"decks_arkham_build_put_back_shown": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Put back the {count} deck shown",
+				"countPlural=other": "Put back all {count} decks shown"
+			}
+		}
+	],
+	"decks_arkham_build_none_removed": "Nothing removed from the import.",
+	"decks_arkham_build_archive_owners": "Already assigned to these players",
+	"decks_arkham_build_archive_owner_all": "All ({count})",
+	"decks_arkham_build_archive_owner_none": "No one",
+	"decks_arkham_build_add_anyway": "Add anyway",
+	"decks_arkham_build_step_tags": "Tags",
+	"decks_arkham_build_tags_body": "These are all unique tags collected from the remaining decks that weren't removed in the previous steps. You can uncheck any tag to remove its decks from the import.",
+	"decks_arkham_build_tag_keep": "Keep the decks tagged {tag}",
+	"decks_arkham_build_tag_none": "No tags",
+	"decks_arkham_build_tags_out": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck will be removed from the import",
+				"countPlural=other": "{count} decks will be removed from the import"
+			}
+		}
+	],
+	"decks_arkham_build_intro_title": "Filtering out unrelated decks",
+	"decks_arkham_build_intro_body": "You want to import only decks that were actually played in a campaign or a standalone, as the database will count everything here towards your profile as played.",
+	"decks_arkham_build_intro_avoid_unplayed": "You must avoid importing other theorycrafted unplayed decks mixed among your exported decks. This wizard will hopefully help you filter out wrong decks. One simple trick is to only consider decks with upgrades, but that will still miss decks played in a standalone, which might have starting XP and look the same as unplayed decks theorycrafted at a certain XP point. If you named or tagged your decks rigorously in arkham.build (e.g. tagged them as \"used-in-arkhamcards\") that'd help a lot here!",
+	"decks_arkham_build_intro_one_player": "Also, every deck imports into one player. So if you had your friend's deck in your ID and don't want it counted toward your profile, that's another thing to look out for.",
+	"decks_arkham_build_intro_start": "Start",
+	"decks_arkham_build_intro_step_archive": "Find decks already imported in the Campaign Archive or here and exclude them from the import. Importing them anyway will likely double up the card usage contribution of those decks.",
+	"decks_arkham_build_intro_step_upgrades": "Decks never upgraded (not in a chain of next / previous decks), or holding only level 0 cards, most likely never went through a campaign, so this step removes those. However, it will also remove decks used in standalone play, as they are never upgraded either. You need to bring them back manually before going to the next step.",
+	"decks_arkham_build_intro_step_tags": "Keep or remove decks by the tags you gave them in arkham.build.",
+	"decks_arkham_build_intro_step_review": "A final look before importing. You can use the sorting and filtering tools.",
+	"decks_player_title": "{name}'s Decks",
+	"decks_player_description": "Every deck currently contributing to {name}'s profile.",
+	"decks_page_move": "Move to Another Player",
+	"decks_page_move_selected": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Move 1 detached deck",
+				"countPlural=other": "Move {count} detached decks"
+			}
+		}
+	],
+	"decks_page_move_title": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Move 1 detached deck to",
+				"countPlural=other": "Move {count} detached decks to"
+			}
+		}
+	],
+	"decks_page_moved": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Moved 1 deck to \"{player}\".",
+				"countPlural=other": "Moved {count} decks to \"{player}\"."
+			}
+		}
+	],
+	"decks_no_player": "No Player",
+	"decks_guests": "Guests",
+	"decks_guests_title": "Decks of Guests",
+	"decks_guests_description": "Campaign decks of guests. They count toward no profile.",
+	"decks_no_player_title": "Decks With No Player",
+	"decks_no_player_description": "Decks in the database belonging to no player. They count toward no profile.",
+	"decks_page_move_to_player": "Move to a Player",
+	"decks_remove_delete": "Delete",
+	"decks_remove_to_no_player": "Move to No Player",
+	"decks_player_remove_choice_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "You can either delete it altogether, or move it to 'No Player'.",
+				"countPlural=other": "You can either delete them altogether, or move them to 'No Player'."
+			}
+		}
+	],
+	"decks_no_player_delete_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Delete this deck?",
+				"countPlural=other": "Delete these {count} decks?"
+			}
+		}
+	],
+	"decks_no_player_delete_selected": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Delete 1 detached deck",
+				"countPlural=other": "Delete {count} detached decks"
+			}
+		}
+	],
+	"decks_page_deleted": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Deleted 1 deck.",
+				"countPlural=other": "Deleted {count} decks."
+			}
+		}
+	],
+	"decks_player_remove_selected": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove 1 detached deck",
+				"countPlural=other": "Remove {count} detached decks"
+			}
+		}
+	],
+	"decks_no_player_delete_ignores_campaign_decks": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "1 of the selected decks is in a campaign or standalone. This page cannot delete that deck and it will be ignored. You must manage it in its Campaign Archive.",
+				"countPlural=other": "{count} of the selected decks are in a campaign or standalone. This page cannot delete those decks and they will be ignored. You must manage them in their Campaign Archive."
+			}
+		}
+	],
+	"decks_player_remove_ignores_campaign_decks": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "1 of the selected decks is in a campaign or standalone. This page cannot remove that deck and it will be ignored. You must manage it in its Campaign Archive.",
+				"countPlural=other": "{count} of the selected decks are in a campaign or standalone. This page cannot remove those decks and they will be ignored. You must manage them in their Campaign Archive."
+			}
+		}
+	],
+	"decks_table_deck": "Deck",
+	"decks_table_player": "Player",
+	"decks_table_investigator": "Investigator",
+	"decks_table_played_in": "Played in",
+	"decks_table_date": "Date",
+	"decks_table_upgrades": "Upgrades",
+	"decks_table_xp": "XP",
+	"decks_table_actions": "Actions",
+	"decks_arkham_build_table_here": "In arkham.life",
+	"decks_arkham_build_table_updated": "Last update",
+	"decks_arkham_build_table_kept": "Kept in",
+	"decks_arkham_build_table_tags": "Tags",
+	"decks_arkham_build_bar_left": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck left for review",
+				"countPlural=other": "{count} decks left for review"
+			}
+		}
+	]
+}

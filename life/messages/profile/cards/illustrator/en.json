@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"cards_illustrator_name": "Illustrator",
+	"cards_illustrator_investigators": "Investigators",
+	"cards_illustrator_cards": "Assets, Events, Skills"
+}

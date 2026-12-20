@@ -1,0 +1,9 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"guides_title": "Guides",
+	"guides_page_title": "arkham.life | Guides",
+	"guides_description": "How it works in details. It is weird, I recommend checking this out when you have time.",
+	"guides_page_title_of": "arkham.life | {page} | Guides",
+	"guides_contents": "Contents",
+	"guides_campaigns_not_open": "Campaign features aren't open for use yet, but this guide is written for when the site is fully featured. You can read about them in the mean time."
+}

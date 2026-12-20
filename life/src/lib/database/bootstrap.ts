@@ -1,0 +1,20 @@
+import { browser } from '$app/env';
+
+import { databaseStore } from './database.svelte';
+import { IndexedDbAdapter } from './indexeddb-adapter';
+
+let initPromise: Promise<void> | null = null;
+
+/** Load the stored database into the store, once per session. No-op during SSR. */
+export function ensureDatabaseLoaded(): Promise<void> {
+	if (!browser) return Promise.resolve();
+	initPromise ??= databaseStore.init(new IndexedDbAdapter());
+	return initPromise;
+}
+
+/** Ask the browser not to evict this origin's storage under disk pressure (best-effort). */
+export async function requestPersistentStorage(): Promise<boolean> {
+	if (!browser || !navigator.storage?.persist) return false;
+	if (await navigator.storage.persisted?.()) return true;
+	return navigator.storage.persist();
+}

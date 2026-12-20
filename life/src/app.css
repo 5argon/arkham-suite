@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+@source '../src';
+@source '../../ui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-primary-50: #f5f5f0;
+	--color-primary-100: #e7e9de;
+	--color-primary-200: #d0d4be;
+	--color-primary-300: #b4bb9b;
+	--color-primary-400: #99a279;
+	--color-primary-500: #7c865c;
+	--color-primary-600: #616947;
+	--color-primary-700: #4b5239;
+	--color-primary-800: #3e4331;
+	--color-primary-900: #363b2c;
+	--color-primary-950: #1b1e15;
+
+	--color-secondary-50: #fffbeb;
+	--color-secondary-100: #fef3c7;
+	--color-secondary-200: #fde68a;
+	--color-secondary-300: #fcd34d;
+	--color-secondary-400: #fbbf24;
+	--color-secondary-500: #f59e0b;
+	--color-secondary-600: #d97706;
+	--color-secondary-700: #b45309;
+	--color-secondary-800: #92400e;
+	--color-secondary-900: #78350f;
+	--color-secondary-950: #451a03;
+
+	--color-guardian-50: #f3f7fc;
+	--color-guardian-100: #e5eef9;
+	--color-guardian-200: #c6ddf1;
+	--color-guardian-300: #94c1e5;
+	--color-guardian-400: #5ca1d6;
+	--color-guardian-500: #3584c2;
+	--color-guardian-600: #2569a4;
+	--color-guardian-700: #1f5485;
+	--color-guardian-800: #1e486e;
+	--color-guardian-900: #1e3d5c;
+	--color-guardian-950: #14283d;
+
+	--color-seeker-50: #fcf8f0;
+	--color-seeker-100: #f7efdd;
+	--color-seeker-200: #eedcba;
+	--color-seeker-300: #e3c38e;
+	--color-seeker-400: #d6a15c;
+	--color-seeker-500: #ce8b41;
+	--color-seeker-600: #c07536;
+	--color-seeker-700: #a05c2e;
+	--color-seeker-800: #804b2c;
+	--color-seeker-900: #683f26;
+	--color-seeker-950: #381e12;
+
+	--color-rogue-50: #f0fbea;
+	--color-rogue-100: #ddf6d1;
+	--color-rogue-200: #bdeea8;
+	--color-rogue-300: #93e175;
+	--color-rogue-400: #7cd65c;
+	--color-rogue-500: #4eb72b;
+	--color-rogue-600: #38921e;
+	--color-rogue-700: #2d6f1c;
+	--color-rogue-800: #28591b;
+	--color-rogue-900: #234c1b;
+	--color-rogue-950: #0f290a;
+
+	--color-mystic-50: #faf5ff;
+	--color-mystic-100: #f2e7ff;
+	--color-mystic-200: #e7d4ff;
+	--color-mystic-300: #d5b2ff;
+	--color-mystic-400: #bb81ff;
+	--color-mystic-500: #a151fb;
+	--color-mystic-600: #8b2eef;
+	--color-mystic-700: #771ed2;
+	--color-mystic-800: #651eab;
+	--color-mystic-900: #4c177d;
+	--color-mystic-950: #370566;
+
+	--color-survivor-50: #fcf4f4;
+	--color-survivor-100: #fae6e6;
+	--color-survivor-200: #f6d2d2;
+	--color-survivor-300: #efb2b2;
+	--color-survivor-400: #e48585;
+	--color-survivor-500: #d65c5c;
+	--color-survivor-600: #c24040;
+	--color-survivor-700: #a23333;
+	--color-survivor-800: #872d2d;
+	--color-survivor-900: #712b2b;
+	--color-survivor-950: #3c1313;
+
+	--color-multiclass-50: #f9f8ed;
+	--color-multiclass-100: #f0edd1;
+	--color-multiclass-200: #dfd79b;
+	--color-multiclass-300: #d2c272;
+	--color-multiclass-400: #c4ab4b;
+	--color-multiclass-500: #b4973e;
+	--color-multiclass-600: #9b7933;
+	--color-multiclass-700: #7c5b2c;
+	--color-multiclass-800: #694b2a;
+	--color-multiclass-900: #5a4029;
+	--color-multiclass-950: #342214;
+
+	--color-neutral-50: #f7f6f5;
+	--color-neutral-100: #ecebe8;
+	--color-neutral-200: #d5d3cd;
+	--color-neutral-300: #bfbcb2;
+	--color-neutral-400: #a49f93;
+	--color-neutral-500: #928a7d;
+	--color-neutral-600: #857c71;
+	--color-neutral-700: #6f675f;
+	--color-neutral-800: #5c5650;
+	--color-neutral-900: #4c4742;
+	--color-neutral-950: #282422;
+}
+
+:root {
+	font-family:
+		'Main',
+		Arial,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		Oxygen,
+		Ubuntu,
+		Cantarell,
+		'Open Sans',
+		'Helvetica Neue',
+		sans-serif;
+	font-size: 18px;
+}
+
+@font-face {
+	font-family: 'Heading';
+	src: url('/font/Meridies Antiqua.otf') format('opentype');
+	font-weight: normal;
+}
+
+@font-face {
+	font-family: 'Main';
+	src: url('/font/Domine-Regular.ttf') format('truetype');
+	font-weight: normal;
+}
+
+@font-face {
+	font-family: 'Main';
+	src: url('/font/Domine-Medium.ttf') format('truetype');
+	font-weight: 500;
+}
+
+@font-face {
+	font-family: 'Main';
+	src: url('/font/Domine-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+}
+
+@font-face {
+	font-family: 'Main';
+	src: url('/font/Domine-Bold.ttf') format('truetype');
+	font-weight: bold;
+}
+
+@font-face {
+	font-family: 'ArkhamNumber';
+	src: url('/font/Bolton.ttf') format('truetype');
+}
+
+/* In-app docs (mdsvex, src/lib/docs/**) typography. Lives here (the Tailwind entry) rather than a
+   component scoped <style> so @apply is processed and svelte-check doesn't flag it. The doc layout
+   (src/lib/docs/_layout.svelte) wraps content in .doc-body; `##` (h2) reproduces SectionSeparator. */
+.doc-body h1 {
+	@apply text-secondary-900 dark:text-secondary-100 mt-6 mb-2 text-2xl font-bold;
+}
+.doc-body h2 {
+	@apply text-secondary-900 dark:text-secondary-100 mt-6 mb-1 text-xl;
+}
+.doc-body h2::after {
+	content: '';
+	@apply border-secondary-800/40 dark:border-secondary-400/20 mt-1 mb-3 block border-b;
+}
+.doc-body h3 {
+	@apply text-secondary-700 dark:text-secondary-300 mt-5 mb-2 text-base font-bold;
+}
+.doc-body p {
+	@apply text-primary-800 dark:text-primary-200 my-3 text-base leading-relaxed;
+}
+.doc-body ul {
+	@apply my-3 list-disc space-y-1 pl-6;
+}
+.doc-body ol {
+	@apply my-3 list-decimal space-y-1 pl-6;
+}
+.doc-body li {
+	@apply text-primary-800 dark:text-primary-200 leading-relaxed;
+}
+.doc-body table {
+	@apply my-4 w-full border-collapse text-sm;
+}
+.doc-body th {
+	@apply border-primary-300 dark:border-primary-600 text-primary-600 dark:text-primary-300 border-b px-2 py-1.5 text-left font-semibold;
+}
+.doc-body td {
+	@apply border-primary-200 dark:border-primary-700 text-primary-800 dark:text-primary-200 border-b px-2 py-1.5 align-top;
+}
+/* Underline the links in prose and lists. */
+.doc-body p a,
+.doc-body li a {
+	@apply text-secondary-700 dark:text-secondary-300 underline;
+}
+.doc-body code {
+	@apply bg-primary-200/60 dark:bg-primary-800/60 rounded px-1 font-mono text-sm;
+}
+.doc-body strong {
+	@apply font-semibold text-black dark:text-white;
+}
+/* Guide headings carry an id (remark-doc-headings): clear the sticky bar when jumped to, and show
+   their `#` self-link on hover. */
+.doc-body h2[id],
+.doc-body h3[id] {
+	@apply scroll-mt-[calc(var(--header-height)+1rem)];
+}
+.doc-body .doc-anchor {
+	@apply text-secondary-500 dark:text-secondary-400 ml-2 no-underline opacity-0;
+}
+.doc-body :is(h2, h3):hover .doc-anchor {
+	@apply opacity-100;
+}
+.doc-body img {
+	@apply border-primary-200 dark:border-primary-700 mx-auto my-4 block max-w-full rounded-lg border;
+	/* A tall picture shrinks instead of filling the screen. */
+	max-height: 36rem;
+}
+/* A phone's screen (`*-phone.webp`) or a small piece of the app (`*-small.webp`) is drawn near its own
+   size, not as wide as the column. */
+.doc-body img:is([src*='-phone.'], [src*='-small.']) {
+	max-width: min(100%, 375px);
+}
+
+/* Coverage awards on a gauge and on the border around them (profile settings). A plain gauge turns
+   gold only at 100% (a colored one keeps its color); a border fades to gold at 75%, is gold at 90% and
+   glows softly at 100%, never thicker. Unlayered, so they win over the utilities. */
+.coverage-fill-100 {
+	background-color: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-400));
+}
+.coverage-ring-90,
+.coverage-ring-100 {
+	border-color: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-200));
+}
+.dark .coverage-ring-90,
+.dark .coverage-ring-100 {
+	border-color: color-mix(in oklab, var(--color-secondary-500) 85%, var(--color-primary-700));
+}
+/* 75%: halfway there, a diagonal from the plain border to the gold one. A gradient can't be a border
+   color, so it is a ring over the border, masked to its width; the border under it goes clear. */
+.coverage-ring-75 {
+	--ring-from: var(--color-primary-200);
+	--ring-to: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-200));
+	position: relative;
+	border-color: transparent;
+}
+.dark .coverage-ring-75 {
+	--ring-from: var(--color-primary-700);
+	--ring-to: color-mix(in oklab, var(--color-secondary-500) 85%, var(--color-primary-700));
+}
+.coverage-ring-75::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	z-index: 1;
+	padding: 1px;
+	border-radius: inherit;
+	background: linear-gradient(to bottom right, var(--ring-from), var(--ring-to));
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+}
+/* A widget frame clips what goes past its padding, so its ring sits just inside. */
+.widget-frame.coverage-ring-75::after {
+	inset: 0;
+}
+.coverage-ring-100 {
+	box-shadow: 0 0 12px -5px color-mix(in oklab, var(--color-secondary-400) 80%, transparent);
+}

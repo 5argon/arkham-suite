@@ -1,0 +1,809 @@
+{
+	"sheet": "tskc-1",
+	"campaign": "tskc",
+	"page": 1,
+	"size": [612, 792],
+	"ink": "#ab1c1a",
+	"investigatorBlock": {
+		"bottom": 258
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 44.5,
+			"y": 90.5,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 44.5,
+			"y": 115.1,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 44.5,
+			"y": 137.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 81.4,
+			"y": 164.7,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 147.2,
+			"y": 164.7,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 44.5,
+			"y": 183.8,
+			"w": 119.8,
+			"h": 74.2,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 175.3,
+			"y": 91.8,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 175.3,
+			"y": 115.4,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 175.3,
+			"y": 138,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 212.8,
+			"y": 166.1,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 278.6,
+			"y": 166.1,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 175.3,
+			"y": 184.5,
+			"w": 119.8,
+			"h": 73.5,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 306.1,
+			"y": 92.1,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 306.1,
+			"y": 116.5,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 306.1,
+			"y": 139.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 343.8,
+			"y": 167.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 408.4,
+			"y": 167.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 306.1,
+			"y": 186.3,
+			"w": 119.8,
+			"h": 71.7,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 436.9,
+			"y": 94.3,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 436.9,
+			"y": 117.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 436.9,
+			"y": 140.6,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 473.4,
+			"y": 167.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 540,
+			"y": 167.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 436.9,
+			"y": 186.6,
+			"w": 119.8,
+			"h": 71.4,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 36,
+			"y": 348,
+			"w": 186,
+			"h": 262,
+			"size": 8,
+			"angle": -6.5
+		},
+		{
+			"id": "item.keys.eye_of_ravens",
+			"kind": "check",
+			"x": 300.1,
+			"y": 332.7,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.eye_of_ravens.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 328.4,
+			"w": 59,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.last_blossom",
+			"kind": "check",
+			"x": 303,
+			"y": 349.9,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.last_blossom.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 346.8,
+			"w": 60,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.light_of_pharos",
+			"kind": "check",
+			"x": 304.1,
+			"y": 366.8,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.light_of_pharos.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 364,
+			"w": 61,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.sable_glass",
+			"kind": "check",
+			"x": 306.7,
+			"y": 384.6,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.sable_glass.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 382,
+			"w": 62,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.weeping_lady",
+			"kind": "check",
+			"x": 307.5,
+			"y": 402.3,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.weeping_lady.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 399.8,
+			"w": 63,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.twisted_antiprism",
+			"kind": "check",
+			"x": 309,
+			"y": 420.7,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.twisted_antiprism.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 417.8,
+			"w": 64,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.shade_reaper",
+			"kind": "check",
+			"x": 310.1,
+			"y": 438.6,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.shade_reaper.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 435.3,
+			"w": 65,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.mirroring_blade",
+			"kind": "check",
+			"x": 310.5,
+			"y": 456.2,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.mirroring_blade.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 453.3,
+			"w": 66,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.bale_engine",
+			"kind": "check",
+			"x": 312.9,
+			"y": 473.9,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.bale_engine.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 470.6,
+			"w": 67,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.ruinous_chime",
+			"kind": "check",
+			"x": 316.4,
+			"y": 491,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.ruinous_chime.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 489.3,
+			"w": 67,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.wellspring_of_fortune",
+			"kind": "check",
+			"x": 320,
+			"y": 509,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.wellspring_of_fortune.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 507,
+			"w": 68,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "grid.time",
+			"kind": "grid",
+			"x": 332.1,
+			"y": 602.35,
+			"dx": 31.78,
+			"dy": 31.77,
+			"n": 35,
+			"cols": 7,
+			"s": 9.5,
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.1",
+			"kind": "text",
+			"x": 342,
+			"y": 624.9,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.2",
+			"kind": "text",
+			"x": 373.7,
+			"y": 626.5,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.3",
+			"kind": "text",
+			"x": 405.5,
+			"y": 628.1,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.4",
+			"kind": "text",
+			"x": 437.2,
+			"y": 629.7,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.5",
+			"kind": "text",
+			"x": 468.9,
+			"y": 631.3,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.6",
+			"kind": "text",
+			"x": 500.7,
+			"y": 632.9,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.7",
+			"kind": "text",
+			"x": 543.4,
+			"y": 635.1,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.8",
+			"kind": "text",
+			"x": 340.4,
+			"y": 656.6,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.9",
+			"kind": "text",
+			"x": 372.1,
+			"y": 658.2,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.10",
+			"kind": "text",
+			"x": 414.8,
+			"y": 660.4,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.11",
+			"kind": "text",
+			"x": 435.6,
+			"y": 661.4,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.12",
+			"kind": "text",
+			"x": 467.3,
+			"y": 663,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.13",
+			"kind": "text",
+			"x": 499.1,
+			"y": 664.6,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.14",
+			"kind": "text",
+			"x": 530.8,
+			"y": 666.3,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.15",
+			"kind": "text",
+			"x": 349.7,
+			"y": 688.9,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.16",
+			"kind": "text",
+			"x": 370.5,
+			"y": 689.9,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.17",
+			"kind": "text",
+			"x": 402.2,
+			"y": 691.6,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.18",
+			"kind": "text",
+			"x": 434,
+			"y": 693.2,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.19",
+			"kind": "text",
+			"x": 465.7,
+			"y": 694.8,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.20",
+			"kind": "text",
+			"x": 508.4,
+			"y": 696.9,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.21",
+			"kind": "text",
+			"x": 529.2,
+			"y": 698,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.22",
+			"kind": "text",
+			"x": 337.2,
+			"y": 720.1,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.23",
+			"kind": "text",
+			"x": 368.9,
+			"y": 721.7,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.24",
+			"kind": "text",
+			"x": 411.6,
+			"y": 723.8,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.25",
+			"kind": "text",
+			"x": 432.4,
+			"y": 724.9,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.26",
+			"kind": "text",
+			"x": 464.1,
+			"y": 726.5,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.27",
+			"kind": "text",
+			"x": 495.8,
+			"y": 728.1,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.28",
+			"kind": "text",
+			"x": 527.6,
+			"y": 729.7,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.29",
+			"kind": "text",
+			"x": 335.5,
+			"y": 751.8,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.30",
+			"kind": "text",
+			"x": 367.3,
+			"y": 753.4,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.31",
+			"kind": "text",
+			"x": 399,
+			"y": 755,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.32",
+			"kind": "text",
+			"x": 430.8,
+			"y": 756.6,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.33",
+			"kind": "text",
+			"x": 462.5,
+			"y": 758.2,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.34",
+			"kind": "text",
+			"x": 494.2,
+			"y": 759.8,
+			"w": 24,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "tskc.time.35",
+			"kind": "text",
+			"x": 537,
+			"y": 762,
+			"w": 14,
+			"size": 12,
+			"align": "center",
+			"angle": 2.9
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 177.2,
+			"y": 645.7,
+			"w": 88,
+			"h": 100,
+			"size": 8,
+			"angle": -18.5
+		}
+	]
+}

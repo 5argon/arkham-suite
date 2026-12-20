@@ -1,0 +1,34 @@
+test-results
+node_modules
+
+# Output
+.output
+.vercel
+/.svelte-kit
+/build
+
+# Generated doc images: source lives in src/lib/docs/**, copied here by the doc-images Vite plugin
+/static/docs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+.dev.vars
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+*storybook.log
+
+# Wrangler local runtime state
+.wrangler/
+
+# Written by widget-cards.test when a widget card list changes
+widget-cards-review.md

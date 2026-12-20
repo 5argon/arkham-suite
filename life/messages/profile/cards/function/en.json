@@ -1,0 +1,22 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"cards_function_name": "Function",
+	"cards_function_both": "Both",
+	"cards_function_heals": "Heals",
+	"cards_function_heals_damage": "Damage",
+	"cards_function_heals_horror": "Horror",
+	"cards_function_tokens": "Tokens",
+	"cards_function_tokens_bless": "Bless",
+	"cards_function_tokens_curse": "Curse",
+	"cards_function_deck": "Deck",
+	"cards_function_deck_investigator": "Investigator",
+	"cards_function_deck_encounter": "Encounter",
+	"cards_function_kind": "Kind",
+	"cards_function_cancels": "Cancel",
+	"cards_function_ignores": "Ignore",
+	"cards_function_reveals_manual": "Manual",
+	"cards_function_reveals_extra": "Extra",
+	"cards_function_reduces": "Reduces",
+	"cards_function_reduces_shroud": "Shroud",
+	"cards_function_reduces_difficulty": "Difficulty"
+}

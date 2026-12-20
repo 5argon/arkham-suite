@@ -1,0 +1,114 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"shared_difficulty": [
+		{
+			"declarations": ["input tier"],
+			"selectors": ["tier"],
+			"match": {
+				"tier=easy": "Easy",
+				"tier=standard": "Standard",
+				"tier=hard": "Hard",
+				"tier=expert": "Expert",
+				"tier=*": "{tier}"
+			}
+		}
+	],
+	"shared_difficulty_abbr": [
+		{
+			"declarations": ["input tier"],
+			"selectors": ["tier"],
+			"match": {
+				"tier=easy": "Easy",
+				"tier=standard": "Std",
+				"tier=hard": "Hard",
+				"tier=expert": "Expert",
+				"tier=*": "{tier}"
+			}
+		}
+	],
+	"shared_class": [
+		{
+			"declarations": ["input class"],
+			"selectors": ["class"],
+			"match": {
+				"class=guardian": "Guardian",
+				"class=seeker": "Seeker",
+				"class=rogue": "Rogue",
+				"class=mystic": "Mystic",
+				"class=survivor": "Survivor",
+				"class=neutral": "Neutral",
+				"class=*": "{class}"
+			}
+		}
+	],
+	"shared_count_time": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} time",
+				"countPlural=other": "{count} times"
+			}
+		}
+	],
+	"shared_entry_name_placeholder": "an investigator",
+	"shared_players": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} player",
+				"countPlural=other": "{count} players"
+			}
+		}
+	],
+	"shared_players_range": "{min}-{max} players",
+	"shared_players_true_solo": "True Solo",
+	"shared_players_multi_handed": "Multi-Handed Solo",
+	"shared_players_x_handed": "{hands}-Handed Solo",
+	"shared_usage_group_by": "Group by",
+	"shared_usage_by_class": "Class",
+	"shared_usage_by_product": "Product",
+	"shared_chapter_one": "Chapter 1",
+	"shared_chapter_two": "Chapter 2",
+	"shared_group_starter_decks": "Investigator Starter Decks",
+	"shared_group_investigator_decks": "Investigator Decks",
+	"shared_group_return_to": "Return-to Boxes",
+	"shared_group_reward_cards": "Reward Cards",
+	"shared_group_parallel_investigators": "Parallel Investigators",
+	"shared_usage_multiclass": "Multi-Class",
+	"shared_resolution_n": "Resolution {n}",
+	"shared_resolution_none": "No resolution was reached",
+	"shared_resolution_none_tail": "No resolution ({tail})",
+	"shared_resolution_short_none": "No",
+	"shared_deck_no_campaign": "Detached deck",
+	"shared_rewards_tier": "{difficulty} ×{plays}",
+	"shared_rewards_tier_first": "first {date}",
+	"shared_outcome": "Outcome",
+	"shared_outcomes": "Outcomes",
+	"shared_outcome_best": "Best win",
+	"shared_outcome_win": "Win",
+	"shared_outcome_special": "Special",
+	"shared_outcome_loss": "Loss",
+	"shared_outcome_none": "No outcome recorded",
+	"shared_simulate_physical_log": "Simulate Physical Log",
+	"shared_physical_log_title": "Campaign Log: {campaign}",
+	"shared_deck_option": [
+		{
+			"declarations": ["input id"],
+			"selectors": ["id"],
+			"match": {
+				"id=blessed": "Blessed",
+				"id=cursed": "Cursed",
+				"id=both": "Blessed and Cursed",
+				"id=improvised": "Improvised",
+				"id=gambit": "Gambit",
+				"id=fortune": "Fortune",
+				"id=*": "{id}"
+			}
+		}
+	],
+	"shared_deck_option_deck_size": "{count} cards",
+	"shared_trauma_mental_count": "{count} mental trauma",
+	"shared_trauma_physical_count": "{count} physical trauma"
+}
