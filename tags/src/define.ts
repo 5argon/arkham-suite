@@ -20,8 +20,8 @@ export interface ParameterKinds {
   range: "all" | { type: "top" | "bottom"; cards: Amount };
 }
 
-/** A kind above, or the list of words it can be. */
-export type ParameterSpec = keyof ParameterKinds | readonly string[];
+/** A kind above, the words it can be one of, or the words it can have several of. */
+export type ParameterSpec = keyof ParameterKinds | readonly string[] | { readonly several: readonly string[] };
 
 /** The parameters a tag takes. One whose name ends in `?` can be left out. */
 export type TagSpec = Readonly<Record<string, ParameterSpec>>;
@@ -35,7 +35,13 @@ export const defineTopic = <const T extends TopicSpec>(groups: T): T => groups;
 /** Parameters that several tags of a topic take. */
 export const defineParameters = <const D extends TagSpec>(parameters: D): D => parameters;
 
-type Held<S> = S extends readonly (infer Word)[] ? Word : S extends keyof ParameterKinds ? ParameterKinds[S] : never;
+type Held<S> = S extends readonly (infer Word)[]
+  ? Word
+  : S extends { readonly several: readonly (infer Word)[] }
+    ? Word[]
+    : S extends keyof ParameterKinds
+      ? ParameterKinds[S]
+      : never;
 
 /** A tag as a card carries it. `upgrade` names the upgrade of a customizable card that gives it. */
 export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
@@ -46,7 +52,8 @@ export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
 
 /**
  * A member narrowed by its parameters: only tags that match every field of `where`, and none that match every
- * field of `unless`. `c-ally-support` takes `ready-asset` only `where: { restrictedToTrait: "Ally" }`.
+ * field of `unless`. `c-ally-support` takes `ready-asset` only `where: { restrictedToTrait: "Ally" }`. A
+ * parameter with several words matches when it has the one asked.
  */
 export interface CompoundMember {
   type: TagType;

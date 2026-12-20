@@ -3,6 +3,7 @@
  *  which skill). An id is a tag, or a compound of them when it starts with `c-`. Lists of cards ask these
  *  ids, never the card text. A card has the tags of the cards bonded to it too. */
 import type { Card } from '@5argon/arkham-kohaku';
+import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 import { queried, type CardFilter } from './card-query';
 import { cardByCode } from '$lib/card-data';
 import cardTags from '$lib/data/card-tags.json';
@@ -147,13 +148,13 @@ export type WantedParameters = Record<
 	ParameterValue | { not: ParameterValue } | { atLeast: number }
 >;
 
-/** Whether a tag has the parameters. */
+/** Whether a tag has the parameters. One that holds several words has each of them. */
 function hasParameters(t: TagWithParameters, parameters: WantedParameters): boolean {
 	return Object.entries(parameters).every(([key, v]) => {
-		const own = t[key];
-		if (typeof v !== 'object') return String(own ?? '') === String(v);
-		if ('not' in v) return String(own ?? '') !== String(v.not);
-		return typeof own === 'number' && own >= v.atLeast;
+		const own = parameterValues(t[key]);
+		if (typeof v !== 'object') return own.includes(String(v));
+		if ('not' in v) return !own.includes(String(v.not));
+		return own.some((value) => value !== '' && Number(value) >= v.atLeast);
 	});
 }
 

@@ -19,7 +19,7 @@ const taggedCards: TaggedCard[] = [
     text: "Carolyn Fern deck only.\n[action]: Test [intellect] (2). If you succeed, heal 1 horror from an investigator or [[Ally]] asset at your location.\n[reaction] After you heal horror from an investigator, exhaust Experimental Psychology: That investigator gets +2 skill value to their next skill test this round.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "test-initiate-intellect", difficulty: 2 },
       { type: "skill-test-condition-successful" },
       { type: "heal-horror-investigator", value: 1 },

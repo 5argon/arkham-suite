@@ -66,7 +66,8 @@ function parametersOf(id: TagType): Record<string, { description: string; values
   const names = Object.keys(placeOfTag(id).parameters).map((key) => key.replace(/\?$/, ""));
   if (names.length === 0) return undefined;
   const tags = [...entries.values()].flatMap(({ parameters }) => parameters).filter((tag) => tag.type === id) as unknown as Record<string, unknown>[];
-  const valuesOf = (name: string) => [...new Map(tags.filter((tag) => name in tag).map((tag) => [JSON.stringify(tag[name]), tag[name]])).values()];
+  const given = (name: string) => tags.filter((tag) => name in tag).flatMap((tag) => tag[name]);
+  const valuesOf = (name: string) => [...new Map(given(name).map((value) => [JSON.stringify(value), value])).values()];
   const inOrder = (a: unknown, b: unknown) => String(a).localeCompare(String(b), "en", { numeric: true });
   return Object.fromEntries(
     names.map((name) => [name, { description: plainText(parameterText(parameterTexts, name, id) ?? ""), values: valuesOf(name).sort(inOrder) }]),

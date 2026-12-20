@@ -164,47 +164,15 @@ Know a chaos token's outcome early: name a token, number, or even/odd before the
 
 Know a chaos token's outcome before it matters: name a token, number, or parity before the test ([Recall the Future](/card/04158), [Crystal Pendulum](/card/60411), [Prescient](/card/60419)), or reveal it before committing cards ([Scrying Mirror](/card/60406)).
 
-### chaos-reveal-token-*
+### chaos-reveal-token
 
-Something happens when the token is revealed.
-
-### chaos-reveal-token-auto-fail
-
-Has an effect keyed to the auto-fail token being revealed, as a bonus or a penalty (e.g. [Baseball Bat](/card/01074)).
-
-### chaos-reveal-token-bless
-
-Has an effect keyed to a bless token being revealed, as a bonus or a penalty (e.g. [Blessed Blade](/card/07018)).
-
-### chaos-reveal-token-cultist
-
-Has an effect keyed to a cultist token being revealed, as a bonus or a penalty (e.g. [Second Sight](/card/12062)).
-
-### chaos-reveal-token-curse
-
-Has an effect keyed to a curse token being revealed, as a bonus or a penalty (e.g. [Armageddon](/card/07117)).
-
-### chaos-reveal-token-elder-sign
-
-Has an effect keyed to an elder sign token being revealed, as a bonus or a penalty (e.g. [.35 Winchester](/card/06195)).
-
-### chaos-reveal-token-elder-thing
-
-Has an effect keyed to an elder thing token being revealed, as a bonus or a penalty (e.g. [Dread Curse of Azathoth](/card/60474)).
-
-### chaos-reveal-token-skull
-
-Has an effect keyed to a skull token being revealed, as a bonus or a penalty (e.g. [Song of the Dead](/card/02112)).
-
-### chaos-reveal-token-tablet
-
-Has an effect keyed to a tablet token being revealed, as a bonus or a penalty (e.g. [Shadowmeld](/card/60461)).
+Has an effect keyed to certain tokens being revealed, as a bonus or a penalty (e.g. [Song of the Dead](/card/02112)).
 
 ### chaos-reveal-token-symbol
 
 Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. [Eldritch Whispers](/card/60471)).
 
-Any token with a symbol, in the card's words: "a symbol token", "a token with a symbol", "if a symbol was revealed" ([Eldritch Whispers](/card/60471), [Read the Signs](/card/10101), [Butterfly Effect](/card/07160)). [bless], [curse] and [frost] are symbol tokens too, so these work with them, while `chaos-reveal-token-bless` and `chaos-reveal-token-curse` are for a card that names one.
+Any token with a symbol, in the card's words: "a symbol token", "a token with a symbol", "if a symbol was revealed" ([Eldritch Whispers](/card/60471), [Read the Signs](/card/10101), [Butterfly Effect](/card/07160)). [bless], [curse] and [frost] are symbol tokens too, so these work with them, while `chaos-reveal-token` is for a card that names them.
 
 ### chaos-reveal-token-modifier
 
@@ -232,63 +200,17 @@ Cancel or ignore a revealed chaos token and reveal a new one in its place, or re
 
 When a chaos token would be revealed, resolve a token sealed on a card instead of drawing from the bag (e.g. [Favor of the Sun](/card/07272)).
 
-### chaos-seal-token-*
+### chaos-seal-token
 
-Seals the token on a card.
+Seal certain tokens, taking them out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
 
-### chaos-seal-token-0
-
-Seal a 0 token, taking it out of the chaos bag (e.g. [Shards of the Void](/card/04310)).
-
-### chaos-seal-token-plus-1
-
-Seal a +1 token, taking it out of the chaos bag (e.g. [Crystalline Elder Sign](/card/04235)).
-
-Seal a "+1" token ([Misdirection](/card/11043) "Seal (+1 or 0)", [Bulwark](/card/11028), [Crystalline Elder Sign](/card/04235)).
-
-### chaos-seal-token-any
-
-Search the chaos bag for tokens of your choice and seal them (e.g. [Protective Incantation](/card/04031)).
-
-Seal token(s) of your CHOICE, searched out of the bag ([Protective Incantation](/card/04031), [Unrelenting](/card/07196)).
-
-### chaos-seal-token-auto-fail
-
-Seal the auto-fail token, taking it out of the chaos bag (e.g. [Seal of the Seventh Sign](/card/04311)).
-
-### chaos-seal-token-cultist
-
-Can seal a cultist token, taking it out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
-
-### chaos-seal-token-elder-sign
-
-Seal an elder sign token, taking it out of the chaos bag (e.g. [The Codex of Ages](/card/04013)).
-
-### chaos-seal-token-elder-thing
-
-Can seal an elder thing token, taking it out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
-
-### chaos-seal-token-skull
-
-Can seal a skull token, taking it out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
-
-### chaos-seal-token-tablet
-
-Can seal a tablet token, taking it out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
-
-### chaos-seal-token-bless
-
-Seal bless tokens from the chaos bag, usually to release or spend them later (e.g. [Shield of Faith](/card/07221)).
-
-### chaos-seal-token-curse
-
-Seal curse tokens, taking them out of the chaos bag until they are released (e.g. [Favor of the Moon](/card/07271)).
+Which ones it can seal, like "Seal (+1 or 0)" on [Misdirection](/card/11043), or tokens of your CHOICE, searched out of the bag ([Protective Incantation](/card/04031), [Unrelenting](/card/07196)).
 
 ### chaos-seal-revealed
 
 Seal a token that was revealed, during a skill test or at random from the bag, rather than one you chose (e.g. [Premonition](/card/04199)).
 
-Seal a token that was REVEALED, during a test ([Dial of Ancients](/card/11046)) or drawn at random from the bag (both Premonitions), rather than one searched out by choice (`chaos-seal-token-any`).
+Seal a token that was REVEALED, during a test ([Dial of Ancients](/card/11046)) or drawn at random from the bag (both Premonitions), rather than one searched out by choice (`chaos-seal-token`).
 
 ### chaos-recycle-token
 

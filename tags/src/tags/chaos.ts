@@ -10,6 +10,9 @@ const chaosBag = defineParameters({
   "comparison?": ["max"],
 });
 
+/** The tokens with a symbol that cards name. */
+const TOKENS = ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign", "bless", "curse"] as const;
+
 export const chaos = defineTopic({
   chaos: {
     "chaos-bag-add-bless": chaosBag,
@@ -29,25 +32,18 @@ export const chaos = defineTopic({
     "chaos-resolve-choose": {},
     "chaos-reveal-before-effect": {},
     "chaos-treat-token-as": {
-      to: ["0", "bless", "curse", "skull", "elder-sign", "auto-fail", "cultist", "tablet", "elder-thing"],
+      to: [...TOKENS, "0"],
     },
     "chaos-resolve-additional": {
       /**
        * The token whose effect it resolves on top of the others, when it names one (Evanescent Ascension:
        * your [elder_sign] effect).
        */
-      "token?": ["bless", "curse", "skull", "elder-sign", "auto-fail", "cultist", "tablet", "elder-thing"],
+      "token?": TOKENS,
     },
     "chaos-symbol-payoff": {},
     "chaos-predict": {},
-    "chaos-reveal-token-auto-fail": {},
-    "chaos-reveal-token-bless": {},
-    "chaos-reveal-token-cultist": {},
-    "chaos-reveal-token-curse": {},
-    "chaos-reveal-token-elder-sign": {},
-    "chaos-reveal-token-elder-thing": {},
-    "chaos-reveal-token-skull": {},
-    "chaos-reveal-token-tablet": {},
+    "chaos-reveal-token": { token: { several: TOKENS } },
     "chaos-reveal-token-symbol": {
       /** The one symbol it leaves out ("a non-[elder_sign] chaos token with a symbol", Nkosi Mabati). */
       "except?": ["elder-sign", "auto-fail"],
@@ -59,17 +55,10 @@ export const chaos = defineTopic({
     "chaos-reveal-manual": {},
     "chaos-reveal-another-instead": {},
     "chaos-reveal-sealed-instead": {},
-    "chaos-seal-token-0": {},
-    "chaos-seal-token-plus-1": {},
-    "chaos-seal-token-any": {},
-    "chaos-seal-token-auto-fail": {},
-    "chaos-seal-token-cultist": {},
-    "chaos-seal-token-elder-sign": {},
-    "chaos-seal-token-elder-thing": {},
-    "chaos-seal-token-skull": {},
-    "chaos-seal-token-tablet": {},
-    "chaos-seal-token-bless": {},
-    "chaos-seal-token-curse": {},
+    "chaos-seal-token": {
+      /** `"any"` is a token of your choice, searched out of the bag. */
+      token: { several: [...TOKENS, "0", "plus-1", "any"] },
+    },
     "chaos-seal-revealed": {},
     "chaos-recycle-token": {},
     "chaos-spend-sealed": {

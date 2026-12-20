@@ -510,7 +510,7 @@
    "why": "Cards that take hits for the team: another investigator's attack, damage or horror, or encounter card (\"Let me handle this!\"), or a teammate's damage moved onto your cards.",
    "lists": [
     {
-     "rule": "lvl >= 0 & ct == \"c-protector-tank\"",
+     "rule": "lvl >= 0 & ct == \"c-tank\"",
      "cards": ["02106", "03021", "03022", "03106", "05109", "05274", "06020", "06110", "06155", "06234", "08021", "09021", "09024", "09037", "09038", "09080", "10061", "11079", "11112", "12016", "12027", "12061", "14002", "60157", "60177", "60473"]
     }
    ]
@@ -2166,12 +2166,12 @@
     {
      "investigator": "02003",
      "parallel": "90084",
-     "rule": "ia = \"02003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
+     "rule": "ia = \"02003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
      "cards": ["01517", "01524", "01534", "01549", "01562", "01577", "01578", "02032", "02189", "03111", "03233", "04196", "06281", "07121", "07152", "07266", "08056", "11054", "11061", "12017", "12035", "12047", "12063", "12076", "14030", "14048", "50005", "50006", "60211", "60216", "60311", "60380", "60383", "60511"]
     },
     {
      "investigator": "05003",
-     "rule": "ia = \"05003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
+     "rule": "ia = \"05003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
      "cards": ["01549", "01577", "01578", "02032", "02189", "03111", "03115", "03233", "04196", "06281", "07121", "07266", "08056", "10120", "10122", "11054", "11061", "11105", "11107", "12047", "12076", "14030", "50005", "50006", "50009", "60311", "60380", "60383", "60511"]
     }
    ]
@@ -2218,7 +2218,7 @@
     {
      "investigator": "02004",
      "parallel": "90049",
-     "rule": "ia = \"02004\" & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\", \"chaos-seal-token-any\", \"chaos-seal-token-auto-fail\", \"chaos-seal-token-cultist\", \"chaos-seal-token-tablet\", \"chaos-seal-token-elder-thing\"] | ct == \"chaos-treat-token-as{to:skull}\")",
+     "rule": "ia = \"02004\" & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"] | ct == \"chaos-treat-token-as{to:skull}\")",
      "cards": ["01571", "04030", "04031", "04032", "04197", "04199", "04310", "04311", "07195", "08091", "08112", "08126", "09023", "09049", "10097", "11039", "11040", "11066", "11067", "11069", "11070", "12068", "52002", "53008", "60421", "60458"]
     }
    ]
@@ -2231,7 +2231,7 @@
     {
      "investigator": "02004",
      "parallel": "90049",
-     "rule": "ia = \"02004\" & lvl >= 0 & ct == \"chaos-symbol-payoff\" & ct == \"chaos-reveal-token-skull\"",
+     "rule": "ia = \"02004\" & lvl >= 0 & ct == \"chaos-symbol-payoff\" & ct == \"chaos-reveal-token{token:skull}\"",
      "cards": ["02029", "02112", "02153", "02269", "05113", "05157", "05158", "05321", "05322", "10091", "10100", "10101", "10102", "12070", "60416", "60423", "60471", "60474"]
     }
    ]
@@ -2317,7 +2317,7 @@
    "lists": [
     {
      "investigator": "03005",
-     "rule": "ia = \"03005\" & lvl >= 0 & t == \"asset\" & ct ?? [\"c-discards-itself\", \"c-discard-self\"]",
+     "rule": "ia = \"03005\" & lvl >= 0 & t == \"asset\" & ct ?? [\"c-discards-itself\", \"c-discard-self-cost\"]",
      "cards": ["01518", "01519", "01527", "01574", "01576", "01586", "02310", "03036", "03037", "04037", "04159", "04236", "04304", "05117", "05191", "06030", "07019", "07189", "07221", "07271", "07272", "08072", "08073", "08080", "08107", "08116", "09113", "09117", "09119", "10108", "10117", "11081", "11082", "11084", "11089", "12074", "12075", "12086", "12088", "52009", "52010", "53011", "60109", "60507", "60509", "60561", "60570", "60574", "60575"]
     }
    ]
@@ -2393,7 +2393,7 @@
     {
      "investigator": "04004",
      "parallel": "90081",
-     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & (ct == \"chaos-treat-token-as{to:elder-sign}\" | ct == \"chaos-resolve-additional{token:elder-sign}\" | (ct == \"chaos-seal-token-elder-sign\" & ct == \"chaos-reveal-sealed-instead\"))",
+     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & (ct == \"chaos-treat-token-as{to:elder-sign}\" | ct == \"chaos-resolve-additional{token:elder-sign}\" | (ct == \"chaos-seal-token{token:elder-sign}\" & ct == \"chaos-reveal-sealed-instead\"))",
      "cards": ["01692", "03312", "07190", "10038", "10133"]
     }
    ]
@@ -2406,7 +2406,7 @@
     {
      "investigator": "04004",
      "parallel": "90081",
-     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\", \"chaos-seal-token-any\", \"chaos-seal-token-auto-fail\", \"chaos-seal-token-skull\", \"chaos-seal-token-cultist\", \"chaos-seal-token-tablet\", \"chaos-seal-token-elder-thing\"] & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
+     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
      "cards": ["01571", "04030", "04031", "04032", "04197", "04199", "04310", "04311", "07196", "07262", "07271", "07272", "08126", "10097", "11046", "11066", "11067", "11069", "11070", "12068", "53008", "60421", "60458"],
      "taboo": ["01571", "04030", "04031", "04197", "04199", "04310", "04311", "07196", "07262", "07271", "07272", "08126", "10097", "11046", "11066", "11067", "11069", "11070", "12068", "53008", "60421", "60458"]
     }
@@ -2445,7 +2445,7 @@
    "lists": [
     {
      "investigator": "04005",
-     "rule": "ia = \"04005\" & lvl >= 0 & ct ?? [\"c-attack-mitigation\", \"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\"] & ct !== \"c-protector-tank\"",
+     "rule": "ia = \"04005\" & lvl >= 0 & ct ?? [\"c-attack-mitigation\", \"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\"] & ct !== \"c-tank\"",
      "cards": ["01582", "01691", "03157", "03314", "04111", "05021", "05315", "08116", "09102", "11071", "12026"]
     }
    ]
@@ -2493,17 +2493,17 @@
    "lists": [
     {
      "investigator": "04005",
-     "rule": "ia = \"04005\" & lvl >= 0 & ct == \"c-protector-tank\"",
+     "rule": "ia = \"04005\" & lvl >= 0 & ct == \"c-tank\"",
      "cards": ["03022", "03106", "06020", "06234", "08021", "11079", "60473"]
     },
     {
      "investigator": "08001",
-     "rule": "ia = \"08001\" & lvl >= 0 & ct == \"c-protector-tank\"",
+     "rule": "ia = \"08001\" & lvl >= 0 & ct == \"c-tank\"",
      "cards": ["03021", "03022", "03106", "05109", "06020", "06110", "06155", "08021", "09024", "12016", "14002", "60157"]
     },
     {
      "investigator": "12001",
-     "rule": "ia = \"12001\" & lvl >= 0 & ct == \"c-protector-tank\"",
+     "rule": "ia = \"12001\" & lvl >= 0 & ct == \"c-tank\"",
      "cards": ["02106", "03021", "03022", "03106", "05109", "05274", "06020", "06110", "06155", "06234", "08021", "09021", "09024", "09037", "09038", "11112", "12016", "12027", "14002", "60157", "60177"]
     }
    ]
@@ -2661,7 +2661,7 @@
   {
    "id": "tonyFightAssets",
    "title": "Fight Action Asset Usage",
-   "why": "His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Luger P08, Garrote Wire, Service Revolver), which takes no action, nor one that resolves another card's Fight (Robert Castaigne).",
+   "why": "His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a free or reaction Fight (Luger P08, Garrote Wire, Service Revolver), which takes no action, nor one that resolves another card's Fight (Robert Castaigne).",
    "lists": [
     {
      "investigator": "06003",
@@ -2871,7 +2871,7 @@
    "lists": [
     {
      "investigator": "05002",
-     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-window\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\" & tr == \"insight\"",
+     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\" & tr == \"insight\"",
      "cards": ["01536", "01538", "01543", "02022", "02105", "03026", "03232", "03265", "03307", "05021", "05318", "07023", "07263", "08034", "08036", "09046", "09047", "09053", "10048", "11041", "12023", "12043", "14021", "14071", "50004", "60215", "60221", "60224", "60226", "60264", "60278"]
     }
    ]
@@ -2883,7 +2883,7 @@
    "lists": [
     {
      "investigator": "08004",
-     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-window\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
      "cards": ["01536", "01538", "01588", "01693", "02022", "02111", "03026", "03033", "03034", "03196", "03239", "03265", "04199", "06029", "06202", "06205", "07023", "07030", "07037", "07308", "08034", "08061", "08066", "09046", "09047", "09086", "09095", "09121", "10048", "10093", "10103", "10129", "11071", "11076", "11096", "14021", "14071", "60215", "60264", "60415", "60416", "60463", "60464", "60465"]
     }
    ]
@@ -3051,7 +3051,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-window\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
      "cards": ["01585", "01588", "01693", "02111", "02270", "03033", "03034", "03038", "03155", "03196", "03239", "03273", "04199", "05281", "06029", "06165", "06202", "06205", "06284", "07030", "07034", "07037", "07230", "07310", "08061", "08066", "09086", "09116", "09121", "10093", "10113", "10124", "10129", "11071", "11076", "11096", "14061", "14071", "54010", "60415", "60416", "60463", "60464", "60465", "60512", "60565"]
     }
    ]
@@ -3809,7 +3809,7 @@
     {
      "investigator": "02001",
      "parallel": "90059",
-     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & (ct == \"chaos-treat-token-as{to:elder-sign}\" | ct == \"chaos-resolve-additional{token:elder-sign}\" | (ct == \"chaos-seal-token-elder-sign\" & ct == \"chaos-reveal-sealed-instead\"))",
+     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & (ct == \"chaos-treat-token-as{to:elder-sign}\" | ct == \"chaos-resolve-additional{token:elder-sign}\" | (ct == \"chaos-seal-token{token:elder-sign}\" & ct == \"chaos-reveal-sealed-instead\"))",
      "cards": ["01692", "07190", "10038", "10133"]
     }
    ]
@@ -3822,7 +3822,7 @@
     {
      "investigator": "02001",
      "parallel": "90059",
-     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\", \"chaos-seal-token-any\", \"chaos-seal-token-auto-fail\", \"chaos-seal-token-skull\", \"chaos-seal-token-cultist\", \"chaos-seal-token-tablet\", \"chaos-seal-token-elder-thing\"] & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
+     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
      "cards": ["03304", "04030", "04031", "04032", "04197", "04199", "07262", "07271", "07272", "08112", "08126", "09023", "09049", "10031", "11039", "11040", "11066", "11067", "11069", "11070", "52002", "60458"],
      "taboo": ["03304", "04030", "04031", "04197", "04199", "07262", "07271", "07272", "08112", "08126", "09023", "09049", "10031", "11039", "11040", "11066", "11067", "11069", "11070", "52002", "60458"]
     }
@@ -4031,8 +4031,8 @@
     {
      "investigator": "09011",
      "rule": "ia = \"09011\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\" & ct ?? [\"cost-action-exhaust-self\", \"cost-action-discard-self\", \"cost-action-spend-resource\"]",
-     "cards": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05116", "05189", "05235", "07029", "07159", "07268", "08118", "08127", "09082", "09083", "09084", "09085", "09096", "09097", "09098", "10068", "11074", "12086", "12088", "14043", "52007"],
-     "taboo": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05235", "07029", "07159", "07268", "08093", "08118", "08127", "09082", "09083", "09084", "09085", "09096", "09097", "09098", "10068", "11074", "12086", "12088", "14043", "52007"]
+     "cards": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05116", "05189", "05235", "07029", "07159", "07268", "08118", "08127", "10068", "11074", "14043", "52007"],
+     "taboo": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05235", "07029", "07159", "07268", "08118", "08127", "10068", "11074", "14043", "52007"]
     }
    ]
   },

@@ -19,7 +19,6 @@ export const cards = defineTopic({
     "deck-look-place-bottom": {},
     "deck-look-take": {},
     "deck-reveal-encounter": { value: "amount" },
-    "deck-restriction": {},
     "deck-search-discard": { range: "range" },
     "deck-search-encounter": { range: "range" },
     "deck-search-you": { range: "range" },
@@ -65,6 +64,13 @@ export const cards = defineTopic({
     "recursion-play-from-discard": {},
     "recursion-self-to-hand": {},
     "recursion-replay": {},
+  },
+  investigator: {
+    "investigator-restriction": {},
+    "investigator-trait-restriction": {
+      /** As printed, "[[Miskatonic]], [[Scholar]] deck only." is both. The investigator needs one of them. */
+      traits: "texts",
+    },
   },
   bonded: {
     "bonded-card": {},

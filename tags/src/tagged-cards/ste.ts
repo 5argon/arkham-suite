@@ -19,7 +19,7 @@ const taggedCards: TaggedCard[] = [
     text: "Stella Clark deck only.\nIf this skill test fails, cancel all effects of the failed test.",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "cancel-failed-test-effects" },
       { type: "skill-test-condition-fail" },
     ],

@@ -2,6 +2,7 @@ import { defineCompounds } from "../define.ts";
 import { onAResult } from "./on-a-test.ts";
 
 export const clues = defineCompounds({
+  /** On arkham.life: Trish Scarborough, who discovers clues at a location with an enemy. */
   "c-discover-clue": {
     tags: [
       "clue-discover-your-location",
@@ -11,6 +12,10 @@ export const clues = defineCompounds({
       "clue-additional-other-location",
     ],
   },
+  /**
+   * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
+   * hunch, the top card of Norman Withers and Patrice Hathaway.
+   */
   "c-needs-clue": {
     tags: [
       "action-bold-investigate",
@@ -22,6 +27,7 @@ export const clues = defineCompounds({
       "location-clue-exist",
     ],
   },
+  /** On arkham.life: Trish Scarborough, whose reaction follows clues discovered as a test's result. */
   "c-clue-consequence": {
     tags: [
       { type: "clue-discover-your-location", unless: { noTest: true } },
@@ -42,6 +48,10 @@ export const clues = defineCompounds({
       "remote-investigate",
     ],
   },
+  /**
+   * On arkham.life: Kate Winthrop, and the parallel Rex Murphy, who places 1 of his clues instead of
+   * adding curse tokens.
+   */
   "c-clue-drop": {
     tags: [
       { type: "clue-place-your-location", where: { value: 1 }, unless: { fromBank: true } },
@@ -61,6 +71,7 @@ export const clues = defineCompounds({
       { type: "stats-mod-add-stat", where: { action: "investigate" } },
     ],
   },
+  /** On arkham.life: Monterey Jack and Ursula Downs, who move around. */
   "c-mobility": {
     tags: [
       "location-move-investigator-self",

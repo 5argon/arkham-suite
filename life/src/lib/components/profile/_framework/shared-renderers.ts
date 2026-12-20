@@ -943,7 +943,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	secretAssets: cardUtilization(hasTag('uses-starting-secret')),
 	ammoAssets: cardUtilization(hasTag('uses-starting-ammo')),
 	supplyAssets: cardUtilization(hasTag('uses-starting-supply')),
-	tankCards: cardUtilization(hasTag('c-protector-tank')),
+	tankCards: cardUtilization(hasTag('c-tank')),
 	mobilityCards: cardUtilization(hasTag('c-mobility')),
 	chargeSupportCards: cardScanUtilization(hasTag('uses-support-charge')),
 	secretSupportCards: cardScanUtilization(hasTag('uses-support-secret')),

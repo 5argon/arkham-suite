@@ -19,7 +19,7 @@ const taggedCards: TaggedCard[] = [
     text: "Nathaniel Cho deck only.\n[reaction] After Randall Cho enters play: Heal 3 damage or search your deck and discard pile for a [[Weapon]] asset, play it <i>(paying its cost)</i>, and shuffle your deck.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "timing-after-enters-play" },
       { type: "heal-damage-you", value: 3 },
       { type: "deck-search-you", range: "all" },

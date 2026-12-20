@@ -111,7 +111,9 @@ describe('card queries', () => {
 			['lacksTag', lacksTag('c-draw', 'c-seal')],
 			['hasTagWhere', hasTagWhere('chaos-bag-add-curse', { value: { not: 2 } })],
 			['hasTagWhere atLeast', hasTagWhere('chaos-bag-add-curse', { value: { atLeast: 3 } })],
-			['lacksTagWhere', lacksTagWhere('uses-replenish', { conditional: false })]
+			['lacksTagWhere', lacksTagWhere('uses-replenish', { conditional: false })],
+			['hasTagWhere several', hasTagWhere('chaos-reveal-token', { token: 'skull' })],
+			['lacksTagWhere several', lacksTagWhere('chaos-reveal-token', { token: 'skull' })]
 		];
 		// A text search only roughly follows the tags of the bold actions and Fast.
 		const exact = [...said, ...made].filter(

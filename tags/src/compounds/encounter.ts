@@ -19,6 +19,7 @@ export const encounter = defineCompounds({
       { type: "cancel-doom", where: { target: "scenario-card" } },
     ],
   },
+  /** On arkham.life: Amina Zidane and Marie Lambeau, who want doom on their cards. */
   "c-doom-play": {
     tags: [
       "cost-add-doom-self",

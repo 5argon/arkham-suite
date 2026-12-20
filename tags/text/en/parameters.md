@@ -1,9 +1,5 @@
 # Parameters
 
-A parameter says more about a tag: how much, which action, where from. The same parameter can mean something else on another tag, so each tag's page explains its own.
-
-A card can leave a parameter out. That has a meaning too, like an action that is not limited to one kind.
-
 ## action
 
 The action it is about. Left out when any action will do.
@@ -222,7 +218,7 @@ Whether the copies are of the card itself (`self`) or of a card you choose (`cho
 
 ## on
 
-The kind of ability that the action is on: an `action`, `fast`, `reaction` or `free` ability. Left out on events and skills.
+The kind of triggered ability that the action is on: `action`, `free` or `reaction`. Left out on events and skills.
 
 ### skill-value-margin-adjust
 
@@ -392,6 +388,14 @@ The token that it names.
 
 Which tokens are counted. `both` compares the bless and curse tokens in the bag.
 
+### chaos-reveal-token
+
+The tokens that it names. A card that names several has all of them here.
+
+### chaos-seal-token
+
+The tokens that it can seal. `plus-1` is the +1 token, and `any` is a token of your choice.
+
 ## tokenName
 
 The kind of token that piles up on it.
@@ -411,6 +415,10 @@ The trait that is limited.
 ## traits
 
 The traits whose cards can be used to pay.
+
+### investigator-trait-restriction
+
+The investigator needs one of these traits.
 
 ## treatAs
 

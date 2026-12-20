@@ -19,7 +19,7 @@ const taggedCards: TaggedCard[] = [
     text: "Subject 5U-21 deck only. Permanent.\nEach time you devour a card, place it facedown beneath Ravenous. You get +1 to each of your skills for each card beneath Ravenous (max +5).\n<b>Forced</b> - If there are 5 or more cards beneath Ravenous: Flip it over.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "stats-mod-boost-passive-any", value: "dynamic" },
     ],
   },
@@ -29,7 +29,7 @@ const taggedCards: TaggedCard[] = [
     text: "Subject 5U-21 deck only.\nFast. Play only during your turn.\nIf Ravenous <i>(Uncontrolled Hunger)</i> is face up, flip it over. Choose and return up to 3 cards you devoured <i>(beneath Ravenous or set-aside)</i> to their owners' hands. For each card returned in this way, heal 1 damage or 1 horror.",
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "timing-during-your-turn" },
       { type: "heal-damage-you", value: "dynamic" },
       { type: "heal-horror-you", value: "dynamic" },

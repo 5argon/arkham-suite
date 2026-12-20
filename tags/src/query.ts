@@ -12,7 +12,8 @@ export function memberMatches(m: TagType | CompoundMember, tag: Tag): boolean {
   if (typeof m === "string") return tag.type === m;
   if (tag.type !== m.type) return false;
   const fields = tag as unknown as Record<string, unknown>;
-  const all = (parameters: Record<string, unknown>) => Object.entries(parameters).every(([k, v]) => fields[k] === v);
+  const holds = (own: unknown, v: unknown) => (Array.isArray(own) ? own.includes(v) : own === v);
+  const all = (parameters: Record<string, unknown>) => Object.entries(parameters).every(([k, v]) => holds(fields[k], v));
   return all(m.where ?? {}) && !(m.unless && all(m.unless));
 }
 

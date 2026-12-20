@@ -16,18 +16,20 @@ export const chaos = defineCompounds({
       "chaos-predict",
       "cancel-chaos",
       "chaos-seal-revealed",
-      "chaos-seal-token-any",
+      { type: "chaos-seal-token", where: { token: "any" } },
       // sealing a BAD token out of the bag (Seal of the Seventh Sign, The Chthonian Stone)
-      "chaos-seal-token-auto-fail",
-      "chaos-seal-token-skull",
-      "chaos-seal-token-cultist",
-      "chaos-seal-token-tablet",
-      "chaos-seal-token-elder-thing",
+      { type: "chaos-seal-token", where: { token: "auto-fail" } },
+      { type: "chaos-seal-token", where: { token: "skull" } },
+      { type: "chaos-seal-token", where: { token: "cultist" } },
+      { type: "chaos-seal-token", where: { token: "tablet" } },
+      { type: "chaos-seal-token", where: { token: "elder-thing" } },
     ],
   },
+  /** On arkham.life: Jacqueline Fine, who reveals and chooses chaos tokens. */
   "c-token-reveal": {
     tags: ["chaos-reveal-manual", "chaos-reveal-more"],
   },
+  /** On arkham.life: Diana Stanley, and Agatha Crane, who wants chaos tokens ignored. */
   "c-ignore-token": {
     tags: [
       "chaos-resolve-choose",
@@ -35,42 +37,41 @@ export const chaos = defineCompounds({
       "chaos-ignore-modifier",
     ],
   },
+  /** On arkham.life: Agatha Crane, who seals chaos tokens. */
   "c-seal": {
     tags: [
-      "chaos-seal-token-0",
-      "chaos-seal-token-plus-1",
-      "chaos-seal-token-any",
-      "chaos-seal-token-auto-fail",
-      "chaos-seal-token-cultist",
-      "chaos-seal-token-elder-sign",
-      "chaos-seal-token-elder-thing",
-      "chaos-seal-token-skull",
-      "chaos-seal-token-tablet",
-      "chaos-seal-token-bless",
-      "chaos-seal-token-curse",
+      "chaos-seal-token",
       "chaos-seal-revealed",
       { type: "chaos-spend-sealed", unless: { implied: true } },
       "chaos-reveal-sealed-instead",
       { type: "timing-after-seal-cancel-ignore-token", where: { seal: true } },
     ],
   },
+  /**
+   * On arkham.life: Sister Mary, Kōhaku Narukami, who keeps bless and curse level, and the parallel
+   * Father Mateo, who seals bless tokens.
+   */
   "c-bless": {
     tags: [
       "chaos-bag-add-bless",
       "chaos-bag-remove-bless",
       "chaos-bag-replace",
-      "chaos-seal-token-bless",
-      "chaos-reveal-token-bless",
+      { type: "chaos-seal-token", where: { token: "bless" } },
+      { type: "chaos-reveal-token", where: { token: "bless" } },
       { type: "chaos-bag-count-condition", unless: { token: "curse" } },
     ],
   },
+  /**
+   * On arkham.life: Kōhaku Narukami, who keeps bless and curse level, and the parallel Jim Culver, who
+   * replenishes a charge after a skull or curse token.
+   */
   "c-curse": {
     tags: [
       "chaos-bag-add-curse",
       "chaos-bag-remove-curse",
       "chaos-bag-replace",
-      "chaos-seal-token-curse",
-      "chaos-reveal-token-curse",
+      { type: "chaos-seal-token", where: { token: "curse" } },
+      { type: "chaos-reveal-token", where: { token: "curse" } },
       { type: "chaos-bag-count-condition", unless: { token: "bless" } },
     ],
   },

@@ -6,9 +6,9 @@ When an ability can be used, how long it lasts, and what has to be true first.
 
 When an ability triggers: game and phase steps, skill test steps, and "when" / "after" windows.
 
-An ordinary "[fast]: +N skill value for this test" is used after the commits, not here: it has only `stats-mod-boost-in-test-*`.
+An ordinary "[free]: +N skill value for this test" is used after the commits, not here: it has only `stats-mod-boost-in-test-*`.
 
-Timing windows, regardless of whether the ability is a fast action, a free triggered ability, a reaction or Forced ([Tetsuo Mori](/card/06155) reacts where [Brother Xavier](/card/02106)'s twins are Forced).
+Timing windows, regardless of whether the ability is action, free or reaction triggered, or Forced ([Tetsuo Mori](/card/06155) reacts where [Brother Xavier](/card/02106)'s twins are Forced).
 
 ### timing-phase-*
 
@@ -288,11 +288,11 @@ Reaction window after you SEAL, CANCEL, or IGNORE a chaos token, the payoff for 
 
 Can only be played or used during your turn, or triggers on something you do during your turn (e.g. [Working a Hunch](/card/01037)).
 
-### timing-play-window
+### timing-play-when
 
 Played only when, after or if something happens, read off the card's "Play when..." (e.g. [Ward of Protection](/card/01065)). Not "Play only during your turn".
 
-Played only in a window, read off the text like Fast: "Play when you draw a non-weakness treachery" ([Ward of Protection](/card/01065)), "Play after...", "Play only if...", "Play only as your first action", "Play during a skill test", "Play immediately after...", "Play this card only after..." ([Honed Instinct](/card/09061)), "Play during your turn only if..." ([End of the Road](/card/09104)). Not "Play only during your turn" (`timing-during-your-turn`) nor "Play during any [fast] window", which any card played from hand can meet.
+Its play instructions name a moment or a condition, read off the text like Fast: "Play when you draw a non-weakness treachery" ([Ward of Protection](/card/01065)), "Play after...", "Play only if...", "Play only as your first action", "Play during a skill test", "Play immediately after...", "Play this card only after..." ([Honed Instinct](/card/09061)), "Play during your turn only if..." ([End of the Road](/card/09104)). Not "Play only during your turn" (`timing-during-your-turn`) nor "Play during any player window", which is the same as when you can use a [free] ability.
 
 ### timing-game-*
 

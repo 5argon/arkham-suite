@@ -11,7 +11,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
       { type: "deck-shuffle-player" },
-      { type: "gain-fast-other" },
+      { type: "play-area-play-from-hand", cardType: "event" },
     ],
   },
   {
@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     text: "Marion Tavares deck only.\nIf this skill test is successful and it is on an event you played, you may return Determined to your hand instead of discarding it.",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "skill-test-condition-successful" },
       { type: "recursion-self-to-hand" },
     ],
@@ -50,7 +50,7 @@ const taggedCards: TaggedCard[] = [
     text: "Lucius Galloway deck only.\nUses (1 inspiration). Replenish this inspiration the first time you discover a clue each round.\n[reaction] After revealing chaos tokens during a skill test, spend 1 inspiration: You get +1 skill value for this skill test. If you succeed by exactly 0, draw 1 card.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "uses-starting-inspiration", value: 1 },
       { type: "uses-replenish", useType: "inspiration", conditional: true },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -109,7 +109,7 @@ const taggedCards: TaggedCard[] = [
     text: "Agatha Crane deck only.\n[reaction] After you succeed at a skill test, if no tokens are sealed here and you did not release a token from Ocula Obscura during this skill test: Seal a non-symbol token revealed during this skill test on Ocula Obscura. (Limit once per phase.)\n<b>Forced</b> - When you would reveal a token from the chaos bag: Resolve the token sealed here instead, then release that token.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "timing-skill-st7-apply-results", timing: "after" },
       { type: "chaos-seal-revealed" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
@@ -142,7 +142,7 @@ const taggedCards: TaggedCard[] = [
     text: "Michael McGlen deck only.\nYou have 2 additional hand slots, which can only be used to hold [[Firearm]] assets.\n[reaction] After you play \"Viola\" Case: Search the top 9 cards of your deck for a [[Firearm]] asset and add it to your hand. Shuffle your deck.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "slot-additional-hand", restrictedToTrait: "Firearm" },
       { type: "timing-after-enters-play" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
@@ -176,7 +176,7 @@ const taggedCards: TaggedCard[] = [
     text: "Gloria Goldberg deck only.\nFast. Play when an investigator at any location draws an encounter card, if there is a copy of that encounter card beneath Gloria Goldberg.\nCancel all of that card's effects and discard both copies of it. Then, draw 1 card.",
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "cancel-encounter-effect" },
       { type: "cancel-revelation" },
       { type: "deck-draw-you", value: 1 },
@@ -209,7 +209,7 @@ const taggedCards: TaggedCard[] = [
     text: "George Barnaby deck only.\nAfter this skill test resolves, you may swap any number of cards beneath George Barnaby with the same number of non-weakness cards in your hand.",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
     ],
   },
   {
@@ -337,7 +337,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "chaos-seal-token-elder-sign" },
+      { type: "chaos-seal-token", token: ["elder-sign", "plus-1"] },
       { type: "timing-when-enemy-attacks" },
       { type: "location-your-investigator" },
       { type: "cost-reaction-exhaust-self" },
@@ -345,7 +345,6 @@ const taggedCards: TaggedCard[] = [
       { type: "ready-asset" },
       { type: "chaos-spend-sealed" },
       { type: "timing-after-defeat-enemy" },
-      { type: "chaos-seal-token-plus-1" },
     ],
   },
   {
@@ -462,7 +461,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-supply", value: 4 },
       { type: "cost-action-spend-supply" },
       { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
-      { type: "stats-mod-boost-in-test-any", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-in-test-agility", value: 1, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "location-your-enemy" },
       { type: "heal-horror-you", value: 1 },
@@ -512,10 +512,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "slot-share", copies: 3 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
-      { type: "chaos-reveal-token-skull" },
-      { type: "chaos-reveal-token-cultist" },
-      { type: "chaos-reveal-token-tablet" },
-      { type: "chaos-reveal-token-elder-thing" },
+      { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "location-your-investigator" },
       { type: "cost-reaction-discard-self" },
       { type: "cancel-chaos" },
@@ -574,7 +571,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "chaos-seal-token-0" },
+      { type: "chaos-seal-token", token: ["0", "plus-1"] },
       { type: "timing-after-discover-clue" },
       { type: "timing-when-enemy-attacks" },
       { type: "location-your-investigator" },
@@ -583,7 +580,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-attack", others: true },
       { type: "location-move-investigator-any" },
       { type: "location-clue-zero" },
-      { type: "chaos-seal-token-plus-1" },
     ],
   },
   {
@@ -753,7 +749,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-connecting-investigator" },
       { type: "cancel-damage" },
       { type: "cancel-horror" },
-      { type: "cost-free-spend-resource", value: 3, comparison: "max" },
+      { type: "cost-effect-spend-resource", value: 3, comparison: "max" },
     ],
   },
   {
@@ -836,7 +832,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "chaos-seal-token-0" },
+      { type: "chaos-seal-token", token: ["0"] },
       { type: "timing-after-engage-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-spend-sealed" },
@@ -942,7 +938,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 9 },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
-      { type: "cost-action-spend-charge" },
+      { type: "cost-effect-spend-charge" },
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
@@ -966,7 +962,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-resolve-choose" },
       { type: "skill-test-condition-successful" },
       { type: "clue-additional-this-location", value: 1 },
-      { type: "cost-action-spend-charge" },
+      { type: "cost-effect-spend-charge" },
     ],
   },
   {
@@ -992,12 +988,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-more" },
       { type: "chaos-ignore-effect" },
-      { type: "chaos-reveal-token-skull" },
-      { type: "chaos-reveal-token-cultist" },
-      { type: "chaos-reveal-token-tablet" },
-      { type: "chaos-reveal-token-elder-thing" },
-      { type: "chaos-reveal-token-auto-fail" },
-      { type: "chaos-reveal-token-elder-sign" },
+      { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
     ],
   },
   {
@@ -1007,10 +998,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "chaos-seal-token-skull" },
-      { type: "chaos-seal-token-cultist" },
-      { type: "chaos-seal-token-tablet" },
-      { type: "chaos-seal-token-elder-thing" },
+      { type: "chaos-seal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "uses-starting-charge", value: 3 },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "discard-from-play-self" },
@@ -1082,7 +1070,10 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
-      { type: "stats-mod-boost-in-test-any", value: 1 },
+      { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
+      { type: "stats-mod-boost-in-test-willpower", value: 1, action: "fight" },
+      { type: "stats-mod-boost-in-test-agility", value: 1, action: "evade" },
+      { type: "stats-mod-boost-in-test-willpower", value: 1, action: "evade" },
     ],
   },
   {
@@ -1430,7 +1421,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Miskatonic", "Scholar"] },
       { type: "timing-during-your-turn" },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "attach-asset" },
@@ -1448,7 +1439,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Artist", "Clairvoyant", "Dreamer", "Performer"] },
       { type: "skill-test-condition-successful" },
       { type: "remove-from-game-self" },
       { type: "cancel-revelation" },
@@ -1462,7 +1453,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Assistant", "Miskatonic", "Scholar"] },
       { type: "skill-test-condition-successful" },
       { type: "commit-benefits-performer" },
       { type: "skill-value-margin-adjust", on: "success" },
@@ -1475,7 +1466,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Drifter", "Hunter", "Wayfarer"] },
       { type: "timing-during-your-turn" },
       { type: "cost-discard-card", from: "hand" },
       { type: "cost-free-exhaust-self" },
@@ -1489,7 +1480,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Blessed", "Cursed", "Sorcerer"] },
       { type: "stats-mod-boost-passive-any", value: 1 },
       { type: "trait-support-spell", cardType: "event" },
       { type: "cost-free-horror-self" },
@@ -1505,7 +1496,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Civic", "Silver Twilight", "Socialite"] },
       { type: "stats-mod-boost-passive-any", value: 1, action: "parley" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
@@ -1519,7 +1510,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Criminal", "Socialite"] },
       { type: "location-your-enemy" },
       { type: "damage-to-enemy-your-location", value: 10 },
       { type: "damage-to-enemy-your-location", value: 5 },
@@ -1534,7 +1525,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Blessed", "Chosen", "Drifter"] },
       { type: "deck-draw-you", value: 2 },
       { type: "clue-discover-your-location", value: 1 },
       { type: "heal-damage-you", value: 1 },
@@ -1548,11 +1539,12 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Criminal", "Entrepreneur", "Socialite"] },
       { type: "commit-max", value: 1 },
       { type: "skill-commit-gain-icon" },
       { type: "stats-mod-pump-resource", valuePerPump: 2 },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
+      { type: "cost-effect-spend-resource", value: 3, comparison: "max" },
     ],
   },
   {
@@ -1562,7 +1554,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Dreamer", "Performer", "Sorcerer"] },
       { type: "timing-phase-investigation-take-action", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "action-take-immediate" },
@@ -1575,7 +1567,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Believer", "Chosen", "Cultist"] },
       { type: "cost-reaction-exhaust-self" },
       { type: "duration-until-end-round" },
       { type: "enemy-non-elite-only" },
@@ -1590,7 +1582,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "location-enemy-exist" },
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Wayfarer"] },
       { type: "stats-mod-boost-passive-willpower", value: 1 },
       { type: "stats-mod-boost-passive-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
@@ -1609,7 +1601,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Criminal", "Drifter", "Entrepreneur"] },
       { type: "cost-free-exhaust-self" },
       { type: "trait-support-tool", cardType: "asset" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
@@ -1625,7 +1617,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Assistant", "Medic", "Warden"] },
       { type: "tank-redirect-damage-horror" },
       { type: "location-your-investigator" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
@@ -1640,7 +1632,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Agency", "Police", "Veteran"] },
       { type: "cancel-attack" },
     ],
   },
@@ -1651,9 +1643,10 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Clairvoyant", "Hunter", "Sorcerer"] },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
-      { type: "stats-mod-boost-in-test-any", value: "dynamic", action: "fight" },
+      { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
+      { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
       { type: "enemy-non-elite-only" },
       { type: "victory-display-add-encounter" },
@@ -1667,17 +1660,14 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Blessed", "Clairvoyant", "Sorcerer"] },
       { type: "stats-mod-add-stat", from: "willpower", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
-      { type: "cost-action-exhaust-self" },
+      { type: "cost-effect-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: "dynamic", ownFight: true },
       { type: "location-your-enemy" },
       { type: "chaos-symbol-payoff" },
-      { type: "chaos-reveal-token-skull" },
-      { type: "chaos-reveal-token-cultist" },
-      { type: "chaos-reveal-token-tablet" },
-      { type: "chaos-reveal-token-elder-thing" },
+      { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
     ],
   },
@@ -1688,7 +1678,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Civic", "Performer", "Socialite"] },
       { type: "location-your-investigator" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "play-area-play-from-hand", trait: "Ally", cardType: "asset" },
@@ -1703,7 +1693,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Assistant", "Reporter", "Scholar"] },
       { type: "uses-starting-secret", value: 4 },
       { type: "stats-mod-boost-passive-intellect", value: 1 },
       { type: "cost-alternate-payment", traits: ["Insight"] },
@@ -1717,7 +1707,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Miskatonic", "Scholar"] },
       { type: "timing-during-your-turn" },
       { type: "cost-free-exhaust-self" },
       { type: "attach-asset" },
@@ -1737,7 +1727,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-shell", value: 1 },
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Hunter", "Veteran", "Warden"] },
       { type: "stats-mod-boost-in-test-combat", value: 5, action: "fight" },
       { type: "damage-plus", value: 3 },
       { type: "cost-action-exhaust-self" },
@@ -1753,7 +1743,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-lead", value: 5 },
       { type: "location-enemy-exist" },
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Police", "Reporter"] },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "damage-to-enemy-your-location", value: 1 },
@@ -1764,7 +1754,7 @@ const taggedCards: TaggedCard[] = [
       text: "[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\nLimit 1 per investigator. Uses (5 leads). If On Their Heels has no leads, discard it.\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.",
       tags: [
         { type: "location-enemy-exist" },
-        { type: "deck-restriction" },
+        { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Police", "Reporter"] },
         { type: "cost-reaction-exhaust-self" },
         { type: "clue-discover-your-location", value: 1 },
         { type: "damage-to-enemy-your-location", value: 1 },
@@ -1780,7 +1770,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Cultist", "Cursed", "Silver Twilight"] },
       { type: "slot-share", copies: 3 },
       { type: "cost-reaction-discard-self" },
       { type: "cancel-revelation" },
@@ -1793,7 +1783,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Cultist", "Cursed", "Silver Twilight"] },
       { type: "slot-share", copies: 3 },
       { type: "cost-reaction-discard-self" },
       { type: "cancel-revelation" },
@@ -1806,7 +1796,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Cultist", "Cursed", "Silver Twilight"] },
       { type: "slot-share", copies: 3 },
       { type: "cost-reaction-discard-self" },
       { type: "cancel-revelation" },
@@ -1819,7 +1809,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Performer", "Sorcerer"] },
       { type: "timing-phase-investigation-begins", timing: "when" },
       { type: "enemy-non-elite-only" },
       { type: "duration-until-end-round" },
@@ -1833,7 +1823,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-trait-restriction", traits: ["Artist", "Believer", "Dreamer", "Sorcerer"] },
       { type: "skill-test-condition-successful" },
       { type: "remove-from-game-self" },
       { type: "play-area-play-ignoring-cost", level: 0 },

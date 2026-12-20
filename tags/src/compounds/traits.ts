@@ -1,6 +1,7 @@
 import { defineCompounds } from "../define.ts";
 
 export const traits = defineCompounds({
+  /** On arkham.life: Leo Anderson's allies. */
   "c-ally-support": {
     tags: [
       "trait-support-ally",

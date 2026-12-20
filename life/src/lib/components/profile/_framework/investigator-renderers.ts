@@ -573,7 +573,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	calvinDefeatPrevention: backGrid('regular', preventsDefeat),
 	calvinSelfHarm: backGrid('regular', hurtsYourself),
 	calvinNearDeath: backGrid('regular', hasTag('c-near-death')),
-	tankingCards: backGrid('regular', hasTag('c-protector-tank')),
+	tankingCards: backGrid('regular', hasTag('c-tank')),
 	healHorrorPayoff: backGrid('regular', hasTag('timing-after-heal-horror')),
 	healDamagePayoff: backGrid('regular', hasTag('timing-after-heal-damage')),
 	mateoElderSign: frontCards('regular', forcesElderSign),

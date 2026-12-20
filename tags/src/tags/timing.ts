@@ -102,7 +102,7 @@ export const timing = defineTopic({
       "seal?": "yes",
     },
     "timing-during-your-turn": {},
-    "timing-play-window": {},
+    "timing-play-when": {},
     "timing-game-draw-opening-hands": {},
     "timing-game-begins": {},
     "timing-game-ends": {},

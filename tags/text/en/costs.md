@@ -6,17 +6,17 @@ What you pay to use an ability or play a card, and where resources come from.
 
 ### c-exhausts
 
-An ability that exhausts the card as its cost (action / reaction / free): the broad exhaust-engine surface.
+Exhausts the card as a cost, before the colon of an ability or after it: the broad exhaust-engine surface.
 
 ### c-spend-resource
 
-Spends resources as a cost: a payoff for a 'big money' economy.
+Spends resources, as a cost or in its effect: a payoff for a 'big money' economy.
 
-### c-discard-self
+### c-discard-self-cost
 
 Discards itself to pay for an ability ([Beat Cop](/card/01018), [Knife](/card/01086), [Stray Cat](/card/01076)): discarding for value. Discarding itself in any way is `c-discards-itself`.
 
-Discards itself as the COST of an ability, from play ([Beat Cop](/card/01018)) or from hand ([Anchor Chain](/card/11081)). Running out of uses (`discard-from-play-self-no-uses`) is not.
+Discards itself as a COST: of an ability, from play ([Beat Cop](/card/01018)) or from hand ([Anchor Chain](/card/11081)), or while the effect resolves ([Broken Bottle](/card/12086)). Running out of uses (`discard-from-play-self-no-uses`) is not.
 
 ### c-self-harm-damage
 
@@ -52,7 +52,7 @@ HAVING many resources: turning them into power, or scaling with them. Gaining th
 
 What an ability costs: exhausting, discarding, spending uses or resources, taking damage or horror. Also discounts.
 
-Costs of a FREE TRIGGERED ABILITY, the [free] icon ([fast] on older printings): what comes before the colon, so "[free] Discard X: ..." is `cost-free-discard-self`. Not the "Fast." KEYWORD, which says when a card can be played and is read off the text (`keyword-fast`).
+Costs of a FREE TRIGGERED ABILITY ([free]): what comes before the colon, so "[free] Discard X: ..." is `cost-free-discard-self`. Not the "Fast." KEYWORD, which says when a card can be played and is read off the text (`keyword-fast`).
 
 ### cost-action-*
 
@@ -64,7 +64,7 @@ An action ability that costs discarding this card (e.g. [Knife](/card/01086)).
 
 ### cost-action-exhaust-self
 
-An action ability that costs exhausting this card, including an optional exhaust written into its effect (e.g. [Burglary](/card/01045)).
+An action ability that costs exhausting this card (e.g. [Burglary](/card/01045)).
 
 ### cost-action-multiple
 
@@ -112,67 +112,67 @@ Makes ITSELF cheaper on a condition, usually from a huge printed cost ([Extensiv
 
 ### cost-free-*
 
-The cost of a [fast] ability, before the colon.
+The cost of a [free] ability, before the colon.
 
 ### cost-free-damage-self
 
-A fast ability that costs taking damage on your investigator (e.g. [Sophie](/card/03009)).
+A free triggered ability that costs taking damage on your investigator (e.g. [Sophie](/card/03009)).
 
 ### cost-free-discard-self
 
-A fast ability that costs discarding this card (e.g. [Stray Cat](/card/01076)).
+A free triggered ability that costs discarding this card (e.g. [Stray Cat](/card/01076)).
 
 ### cost-free-exhaust-self
 
-A fast ability that costs exhausting this card (e.g. [Arcane Initiate](/card/01063)).
+A free triggered ability that costs exhausting this card (e.g. [Arcane Initiate](/card/01063)).
 
 ### cost-free-spend-charge
 
-A fast ability that costs charges (e.g. [Bangle of Jinxes](/card/08075)).
+A free triggered ability that costs charges (e.g. [Bangle of Jinxes](/card/08075)).
 
 ### cost-free-spend-resource
 
-A fast ability that costs resources, from your pool or from the card itself (e.g. [Physical Training](/card/01017)).
+A free triggered ability that costs resources, from your pool or from the card itself (e.g. [Physical Training](/card/01017)).
 
 ### cost-free-spend-secret
 
-A fast ability that costs secrets (e.g. [Eon Chart](/card/08098)).
+A free triggered ability that costs secrets (e.g. [Eon Chart](/card/08098)).
 
 ### cost-free-spend-supply
 
-A fast ability that costs supplies (e.g. [Canteen](/card/60573)).
+A free triggered ability that costs supplies (e.g. [Canteen](/card/60573)).
 
 Spends a supply.
 
 ### cost-free-horror-self
 
-A fast ability that costs taking horror on your investigator (e.g. [Painkillers](/card/02117)).
+A free triggered ability that costs taking horror on your investigator (e.g. [Painkillers](/card/02117)).
 
 Takes horror yourself.
 
 ### cost-free-spend-clue
 
-A fast ability that costs one of your clues, placed on your location (e.g. [Quick Study](/card/04154)).
+A free triggered ability that costs one of your clues, placed on your location (e.g. [Quick Study](/card/04154)).
 
 Spends or places one of your OWN clues.
 
 ### cost-free-spend-offering
 
-A fast ability that costs offerings (e.g. [Wolf Mask](/card/10023)).
+A free triggered ability that costs offerings (e.g. [Wolf Mask](/card/10023)).
 
 Spends an offering ([Jacob Morrison](/card/07309)).
 
 ### cost-free-spend-durability
 
-A fast ability that costs durability (e.g. [Jury-Rig](/card/08074)).
+A free triggered ability that costs durability (e.g. [Jury-Rig](/card/08074)).
 
 ### cost-damage-self
 
-Take damage as an additional cost to play or as an optional price in the effect, not as a fast or reaction cost (e.g. [Blood Eclipse](/card/53001)).
+Take damage as an additional cost to play or as an optional price in the effect, not as the cost of a free or reaction triggered ability (e.g. [Blood Eclipse](/card/53001)).
 
 ### cost-horror-self
 
-Take horror as an additional cost or built-in price of the card's effect, not as a fast or reaction cost (e.g. [Ward of Protection](/card/01065)).
+Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. [Ward of Protection](/card/01065)).
 
 Takes horror yourself in the effect, NOT before the colon of a [free] or [reaction] ability ([Ward of Protection](/card/01065): "Cancel ... you take 1 horror").
 
@@ -180,7 +180,7 @@ Takes horror yourself in the effect, NOT before the colon of a [free] or [reacti
 
 Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. [Cornered](/card/04160)).
 
-Discard OTHER cards as a cost, whatever the ability's icon, from your hand ([action] [Archaic Glyphs](/card/03025), [fast] ["Ashcan" Pete](/card/02005), [reaction] [Wendy Adams](/card/01005)) or an asset you control ([Sacrifice](/card/04234), [Summoned Servitor](/card/09080)). Discarding THIS card is `cost-*-discard-self`.
+Discard OTHER cards as a cost, whatever the ability's icon, from your hand ([action] [Archaic Glyphs](/card/03025), [free] ["Ashcan" Pete](/card/02005), [reaction] [Wendy Adams](/card/01005)) or an asset you control ([Sacrifice](/card/04234), [Summoned Servitor](/card/09080)). Discarding THIS card is `cost-*-discard-self`.
 
 ### cost-add-doom-self
 
@@ -222,6 +222,32 @@ As an additional cost to commit it to a skill test, spend resources from your po
 
 As an ADDITIONAL COST TO COMMIT this card to a skill test, spend resources from your pool (["Watch this!"](/card/03233): "spend up to 3 resources"). A commit cost, not an ability cost: `cost-*-spend-resource` are costs before a colon.
 
+### cost-effect-discard-self
+
+Discards itself while its effect resolves, to get something for it (e.g. [Broken Bottle](/card/12086)).
+
+An additional cost after the colon: "you may discard Broken Bottle to deal +1 damage" ([Broken Bottle](/card/12086), [Ice Pick](/card/08107), [Decoy Trap](/card/60562), [Knight of Swords](/card/54005)). Before the colon of an ability it is `cost-action-discard-self`, `cost-free-discard-self` or `cost-reaction-discard-self`.
+
+### cost-effect-exhaust-self
+
+Exhausts itself while its effect resolves, to get something for it (e.g. [Machete](/card/12020)).
+
+An additional cost after the colon: "you may exhaust Machete to deal +1 damage" ([Machete](/card/12020), [Ceremonial Sickle](/card/09082), [Old Compass](/card/12083)). Before the colon it is `cost-action-exhaust-self`, `cost-free-exhaust-self` or `cost-reaction-exhaust-self`. An effect that ignores costs doesn't skip it.
+
+### cost-effect-spend-charge
+
+Spends charges while its effect resolves, to get something for them (e.g. [Cosmic Flame](/card/12059)).
+
+### cost-effect-spend-secret
+
+Spends secrets while its effect resolves, or turns them into something else (e.g. [Old Book of Lore](/card/06279)).
+
+### cost-effect-spend-resource
+
+Spends resources as part of its effect, not to use an ability (e.g. ["You've had worse..."](/card/11054)).
+
+You may spend resources while the effect resolves, for more of it ([Contingency](/card/60383), ["You've had worse..."](/card/11054), [Friends in Low Places](/card/09060)). Before the colon of an ability it is `cost-action-spend-resource`, `cost-free-spend-resource` or `cost-reaction-spend-resource`. Not what you must pay to keep a card in play ([Hired Muscle](/card/02027)).
+
 ### cost-reaction-*
 
 The cost of a [reaction] ability, before the colon.
@@ -236,7 +262,7 @@ A reaction that costs discarding this card (e.g. [Disc of Itzamna](/card/60207))
 
 ### cost-reaction-exhaust-self
 
-A reaction that costs exhausting this card, including a conditional exhaust written into its effect (e.g. [Rabbit's Foot](/card/01075)).
+A reaction that costs exhausting this card (e.g. [Rabbit's Foot](/card/01075)).
 
 ### cost-reaction-horror-self
 
@@ -294,9 +320,9 @@ An enemy gains ALERT, so it attacks on failed evasions ([Daring](/card/06111)).
 
 ### gain-fast-other
 
-Play another card without spending an action: it gains fast, or you play it through a fast ability or reaction (e.g. [Joey "The Rat" Vigil](/card/02265), [Fence](/card/04108)).
+Another card gains fast, so playing it doesn't cost an action (e.g. [Fence](/card/04108)).
 
-Plays ANOTHER card without an action: it gains FAST ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)), or is played by a fast ability, a reaction or a Fast event ([Joey "The Rat" Vigil](/card/02265), [Farsight](/card/60231), [Dexter Drake](/card/07004), [Marion Tavares](/card/11001), Leading Lady). A card that IS fast is `keyword-fast`.
+Another card gains FAST ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)). Playing a card through a [free] or [reaction] ability, like [Joey "The Rat" Vigil](/card/02265), doesn't make it fast: that is `play-area-play-from-hand`. A card that IS fast is `keyword-fast`.
 
 ### gain-resource-you
 

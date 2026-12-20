@@ -2,6 +2,12 @@ import { defineCompounds } from "../define.ts";
 import { onATest } from "./on-a-test.ts";
 
 export const tests = defineCompounds({
+  /**
+   * On arkham.life: Wilson Richards, who gets +1 skill value on a Tool's test, and Amina Zidane, whose
+   * Word of Weal helps a test on an asset with doom. Left out of the Succeed By cards for an
+   * investigation or an evade (Rex Murphy, Kymani Jones, Lucius Galloway), since its test is another
+   * one.
+   */
   "c-test-initiate": {
     tags: [
       "test-initiate-agility",
@@ -10,6 +16,7 @@ export const tests = defineCompounds({
       "test-initiate-willpower",
     ],
   },
+  /** On arkham.life: Carson Sinclair and Preston Fairmont, whose skills are too low to test with. */
   "c-testless": {
     tags: [
       "clue-discover-your-location",
@@ -30,6 +37,10 @@ export const tests = defineCompounds({
     ],
     notWith: onATest,
   },
+  /**
+   * On arkham.life: Winifred Habbamock, Rex Murphy, who wants to succeed an investigation by 2 or more,
+   * and Kymani Jones and Lucius Galloway, who need a big evade.
+   */
   "c-succeed-by": {
     tags: [
       "skill-value-succeed-by-dynamic",
@@ -47,6 +58,7 @@ export const tests = defineCompounds({
       { type: "skill-value-margin-adjust", unless: { on: "success" } },
     ],
   },
+  /** On arkham.life: Lucius Galloway, who wants to succeed by an exact amount. */
   "c-precision": {
     tags: [
       "skill-value-succeed-by-exactly",
@@ -54,6 +66,7 @@ export const tests = defineCompounds({
       { type: "skill-value-margin-adjust", where: { on: "success" }, unless: { set: true } },
     ],
   },
+  /** On arkham.life: Stella Clark, who wants to fail. */
   "c-fail-forward": {
     tags: [
       { type: "timing-after-fail-skill-test", unless: { penalty: true } },

@@ -19,7 +19,7 @@ const taggedCards: TaggedCard[] = [
     text: "Harvey Walters deck only.\nYour maximum hand size is increased by 2.\n[reaction] After you successfully investigate, exhaust Vault of Knowledge and choose an investigator at your location: That investigator draws 1 card.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "hand-size-max-increase", value: 2 },
       { type: "timing-after-successfully-investigate" },
       { type: "cost-reaction-exhaust-self" },
@@ -403,7 +403,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "timing-during-your-turn" },
       { type: "condition-hand-size", comparison: "min", value: 8 },
-      { type: "gain-fast-other" },
       { type: "play-area-play-from-hand", cardType: "event" },
     ],
   },

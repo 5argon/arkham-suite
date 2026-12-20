@@ -86,7 +86,7 @@ is `timing-when-defeated`, though a defeated card leaves play. Grouping them is 
 card states. It is not a word that appears, nor something you infer.
 
 **Never written by hand**: compounds (`c-*`), and what `src/derived.ts` reads off the text: `ability-*`,
-`action-bold-*`, `keyword-*`, `timing-play-window`, `timing-after-draw-self`. Write an `action-bold-*` only
+`action-bold-*`, `keyword-*`, `timing-play-when`, `timing-after-draw-self`. Write an `action-bold-*` only
 for an ability that performs the action without the bold word (Doppelgänger). A card that has you TAKE an
 action is `action-take-immediate`.
 
@@ -95,7 +95,8 @@ action is `action-take-immediate`.
 
 **Words that mean something in the rules** (`rules.html` has the full reference; check it whenever a tag
 hinges on one):
-- Forced is mandatory. A triggered ability has an icon: [action], [free] (or [fast]), [reaction]. Fast is a
+- Forced is mandatory. A triggered ability has an icon: [action], [free], [reaction]. The card data
+  writes [fast] for [free], and the texts in the pack files have both: the game has no fast icon. Fast is a
   keyword. A timing window says nothing of these, so its tag doesn't either.
 - Weakness and Elite are not traits. A trait is what is printed in the trait line.
 - "Search" is only for text that searches.
@@ -119,7 +120,13 @@ hinges on one):
 - Never work out a total that depends on how many times the player does something. "+2 for each token added" is
   `"dynamic"`, even when the card caps the tokens at 3: nothing on it says 6. An upgrade that only allows more
   of the same gets no tag for that (Runic Axe's Ancient Power).
+- "+N skill value" on the card's own test is a boost of each skill that test can use: "Evade. You may use [willpower]
+  instead of [agility] and get +1 skill value" is `stats-mod-boost-in-test-agility` and `-willpower`, never `-any`.
+  "Either use your [willpower] or get +1 [agility]", then "+1 skill value": willpower 1, agility 1 and agility 2.
+  `-any` is for a test the card doesn't set: Lucky!, String Along, "while attacking".
 - The same effect for different skills or actions differs by its parameter (`action`).
+- A parameter that holds several words (`several of` in `yarn roster`) has all that the text names in one tag:
+  "a [skull], [cultist] or [tablet] token" is `chaos-reveal-token` with `token: ["skull", "cultist", "tablet"]`.
 - A customizable card is tagged for its upgrades too: `"upgrade": "<name>"` on each tag an upgrade gives. A
   value it prints higher is a second tag, beside the printed one.
 

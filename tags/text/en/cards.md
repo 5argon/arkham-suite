@@ -150,10 +150,6 @@ Reveals cards from the encounter deck for everyone to see (e.g. [Antediluvian Hy
 
 REVEAL cards of the encounter deck, seen by everyone, and deal with them ([Antediluvian Hymn](/card/10093), [Nature of the Beast](/card/09111)).
 
-### deck-restriction
-
-Can only go in one specific investigator's deck, or in decks of investigators with certain traits (e.g. [Roland's .38 Special](/card/01006)).
-
 ### deck-search-*
 
 Searches a deck or a discard pile for a card.
@@ -265,6 +261,18 @@ Returns ITSELF to hand instead of being discarded, often when a test succeeds by
 Play an event a second time, or keep replaying it without it going to your discard pile (e.g. [Double, Double](/card/05320)).
 
 Replay an event CARD in place ("play that event again as if it were in your hand": [Dayana Esperence](/card/05279), [Double, Double](/card/05320)). Distinct from `recursion-event` (returns from discard); resolving an ABILITY again is `action-activate-ignoring-cost`.
+
+## investigator
+
+Which investigators can have the card in their deck.
+
+### investigator-restriction
+
+Can only go in the deck of the investigator it names, like a signature card (e.g. [Roland's .38 Special](/card/01006)).
+
+### investigator-trait-restriction
+
+Can only go in the deck of an investigator with a trait it names, which makes it a Specialist card (e.g. [Library Pass](/card/11118)).
 
 ## bonded
 

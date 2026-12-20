@@ -106,8 +106,17 @@ const WORDS: Record<string, (v: unknown) => boolean> = {
   texts: (v) => Array.isArray(v) && v.every((x) => typeof x === "string"),
 };
 
-/** A parameter's definition as one line: `"card" | "either"`, or its kind. */
-export const parameterKind = (spec: ParameterSpec): string => (typeof spec === "string" ? spec : spec.map((w) => JSON.stringify(w)).join(" | "));
+/** A parameter's definition as one line: `"card" | "either"`, `several of "bless" | "curse"`, or its kind. */
+export function parameterKind(spec: ParameterSpec): string {
+  if (typeof spec === "string") return spec;
+  return "several" in spec ? `several of ${parameterKind(spec.several)}` : spec.map((w) => JSON.stringify(w)).join(" | ");
+}
+
+function isValueOf(spec: ParameterSpec, value: unknown): boolean {
+  if (typeof spec === "string") return WORDS[spec]?.(value) ?? true;
+  if (!("several" in spec)) return spec.includes(value as string);
+  return Array.isArray(value) && value.length > 0 && new Set(value).size === value.length && value.every((v) => spec.several.includes(v));
+}
 /** A tag's parameters as one line, "" when it takes none. */
 export const parametersLine = (id: string): string =>
   isTagType(id) ? Object.entries(placeOfTag(id).parameters).map(([k, spec]) => `${k}: ${parameterKind(spec)}`).join("; ") : "";
@@ -124,8 +133,7 @@ export function assertTag(tag: CorpusTag): asserts tag is Tag & CorpusTag {
   for (const [name, value] of Object.entries(given)) {
     const spec = parameters[name] ?? parameters[`${name}?`];
     if (!spec) throw new Error(`${type} has no parameter "${name}" (it takes: ${parametersLine(type) || "none"})`);
-    const right = typeof spec === "string" ? (WORDS[spec]?.(value) ?? true) : spec.includes(value as string);
-    if (!right) throw new Error(`${type}: ${name} can't be ${JSON.stringify(value)} (${parameterKind(spec)})`);
+    if (!isValueOf(spec, value)) throw new Error(`${type}: ${name} can't be ${JSON.stringify(value)} (${parameterKind(spec)})`);
   }
   for (const name of Object.keys(parameters)) if (!name.endsWith("?") && !(name in given)) throw new Error(`${type} needs "${name}"`);
 }

@@ -80,6 +80,17 @@ export const costs = defineTopic({
       value: "amount",
       "comparison?": ["max"],
     },
+    "cost-effect-discard-self": {},
+    "cost-effect-exhaust-self": {},
+    "cost-effect-spend-charge": {},
+    "cost-effect-spend-secret": {},
+    "cost-effect-spend-resource": {
+      /** As on cost-*-spend-resource: the card's own ("card", evidence on Microscope), or "either". */
+      "source?": ["card", "either"],
+      /** How many resources it spends at once, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
+      value: "amount",
+      "comparison?": ["max"],
+    },
     "cost-reaction-damage-self": {},
     "cost-reaction-discard-self": {},
     "cost-reaction-exhaust-self": {},

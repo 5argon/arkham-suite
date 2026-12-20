@@ -2,6 +2,10 @@ import { defineCompounds } from "../define.ts";
 import { tagsStarting } from "../tags/index.ts";
 
 export const assets = defineCompounds({
+  /**
+   * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
+   * hunch, the top card of Norman Withers and Patrice Hathaway.
+   */
   "c-needs-asset": {
     tags: [
       "attach-asset",
@@ -42,15 +46,24 @@ export const assets = defineCompounds({
       "slot-ignore",
     ],
   },
+  /**
+   * On arkham.life: William Yorick, who plays assets again, and Dexter Drake, whose returned asset comes
+   * back full. Left out of Wilson Richards's Ad Hoc assets, which never run dry.
+   */
   "c-uses": {
     tags: tagsStarting("uses-starting-"),
   },
+  /** On arkham.life: Darrell Simmons's evidence. */
   "c-evidence": {
     tags: [
       "uses-starting-evidence",
       { type: "uses-accumulate", where: { tokenName: "evidence" } },
     ],
   },
+  /**
+   * On arkham.life: William Yorick, who plays again what he discards, and Kate Winthrop, whose moved
+   * clue drops when a Science or Tool asset leaves play.
+   */
   "c-discards-itself": {
     tags: [
       "discard-from-play-self",
@@ -58,6 +71,7 @@ export const assets = defineCompounds({
       "cost-action-discard-self",
       "cost-free-discard-self",
       "cost-reaction-discard-self",
+      "cost-effect-discard-self",
     ],
   },
   "c-leaves-play": {

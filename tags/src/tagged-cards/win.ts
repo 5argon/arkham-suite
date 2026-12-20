@@ -21,7 +21,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "test-you-perform" },
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
     ],
   },
   {

@@ -1,6 +1,7 @@
 import { defineCompounds } from "../define.ts";
 
 export const cards = defineCompounds({
+  /** On arkham.life: Harvey Walters's draw engine. */
   "c-draw": {
     tags: [
       "deck-draw-you",
@@ -8,6 +9,7 @@ export const cards = defineCompounds({
       "deck-draw-fill-hand",
     ],
   },
+  /** On arkham.life: Mandy Thompson's searches. */
   "c-deck-search": {
     tags: [
       "deck-search-you",
@@ -18,6 +20,7 @@ export const cards = defineCompounds({
   "c-player-deck-look": {
     tags: ["deck-look-you", "deck-look-investigator"],
   },
+  /** On arkham.life: Harvey Walters and Joe Diamond, who want a big hand. */
   "c-big-hand": {
     tags: [
       { type: "condition-hand-size", where: { comparison: "min" } },
@@ -26,6 +29,7 @@ export const cards = defineCompounds({
       "hand-size-opening-increase",
     ],
   },
+  /** On arkham.life: Patrice Hathaway, whose hand is emptied every upkeep. */
   "c-small-hand": {
     tags: [
       { type: "condition-hand-size", where: { comparison: "max" } },

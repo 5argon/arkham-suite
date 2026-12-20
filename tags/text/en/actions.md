@@ -30,7 +30,7 @@ Parley: parleys, and what works with parleying ([Alessandra Zorzi](/card/10009))
 
 ## ability
 
-Which kinds of ability the card has: action, fast, reaction or forced.
+Which kinds of ability the card has: action, free or reaction triggered, or forced.
 
 ### ability-action
 
@@ -40,9 +40,9 @@ An ability that costs an action ([action]).
 
 ### ability-free
 
-Has a fast ability, used without an action (e.g. [Beat Cop](/card/01018)).
+Has a free triggered ability, used without an action (e.g. [Beat Cop](/card/01018)).
 
-A [fast] (free) triggered ability.
+A [free] triggered ability.
 
 ### ability-reaction
 
@@ -64,9 +64,9 @@ An ability that performs the action, bold on the card ("<b>Fight.</b>"), or with
 
 ### action-activate-ignoring-cost
 
-Resolve an asset's action or fast ability (or resolve one again) without paying its cost, often saving the action (e.g. [Hand-Eye Coordination](/card/10030)).
+Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. [Hand-Eye Coordination](/card/10030)).
 
-Resolves another card's [action] or [fast] ability without paying its cost ([Hand-Eye Coordination](/card/10030), [Dirty Deeds](/card/10080), [Flurry of Blows](/card/10037)), also a Fight ability on a weapon not in play.
+Resolves another card's [action] or [free] ability without paying its cost ([Hand-Eye Coordination](/card/10030), [Dirty Deeds](/card/10080), [Flurry of Blows](/card/10037)), also a Fight ability on a weapon not in play.
 
 ### action-activate-from-hand
 
@@ -146,7 +146,7 @@ The card's keywords, such as fast, permanent, exceptional, myriad or dreaming.
 
 Is fast, so playing it doesn't cost an action (e.g. [Working a Hunch](/card/01037)).
 
-Fast: played without an action.
+Fast: played without an action. A Fast asset is played during a player window on your turn, a Fast event whenever its play instructions say.
 
 ### keyword-permanent
 

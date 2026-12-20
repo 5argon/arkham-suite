@@ -64,7 +64,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
       { type: "stats-mod-boost-in-test-any", value: 3 },
-      { type: "cost-reaction-discard-self" },
+      { type: "cost-effect-discard-self" },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "skill-value-margin-adjust", on: "success" },

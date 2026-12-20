@@ -86,7 +86,9 @@
   "stats-mod-boost-in-test-*": {
     "rulings": [
       "Additive base + conditional bonus with EQUAL increments ('+1; +1 more if …' / 'spend a charge to empower') = ONE tag at the CEILING value plus the condition/cost tags — never two identical tags (Enchanted Blade 05118 = value:2).",
-      "'N, or M instead if …' REPLACEMENT = two tags with the DIFFERENT values (value:1 AND value:2 — Deduction, Fearless, Vicious Blow shape)."
+      "'N, or M instead if …' REPLACEMENT = two tags with the DIFFERENT values (value:1 AND value:2 — Deduction, Fearless, Vicious Blow shape).",
+      "'+N skill value' on the card's OWN test boosts only the skills that test can use, so it is a tag for each of them, never -any (owner, 2026-12-21: Onyx Pentacle was in c-skill-value-boost by mistake). 'You may use [willpower] instead of [agility] and get +1 skill value' (Blur) is agility and willpower; 'this attack uses [agility] instead' (Trusty Bullwhip) is agility alone. 'Either use your [willpower] or get +1 [agility]' and then '+1 skill value' (Onyx Pentacle, Ceremonial Sickle, Dowsing Rod (4)) is willpower 1, agility 1 and agility 2, both values since the first is had without the second.",
+      "-any is for a test the card doesn't set: a boost for any test (Lucky!), an evasion attempt made some other way (String Along), the next attack with another asset (Iron Sights), 'while attacking' (Dirty Fighting). Hyperphysical Shotcaster's Empowered Configuration stays: its forms test any skill."
     ]
   },
   "stats-mod-boost-passive-*": {
@@ -381,6 +383,17 @@
       }
     ]
   },
+  "cost-effect-discard-self": {
+    "rulings": [
+      "The whole cost-effect-* family (2026-12-21, owner): what is paid after the colon, \"you may exhaust Machete to ...\", \"if you succeed, spend 1 or 2 charges\", \"as an additional cost to initiate this ability, you may spend 1 charge\" (Enchanted Blade). The cost-action/free/reaction-* tags are only for what is before the colon, which an effect that ignores costs skips (Word of Woe). Not \"increase its cost by 2\" before the colon (Intel Report), which is cost-reaction-spend-resource. Taking damage after the colon is cost-damage-self (Offering Bowl).",
+      "\"You may discard this to ...\" after the colon (2026-12-21). By the rules (Grimoire 1.034) additional costs can be paid while an effect resolves, so it is a cost, but not the ability's own: cost-action/free/reaction-discard-self is only for a discard before the colon. A discard that buys nothing is the effect itself, discard-from-play-self (Oathsworn's \"Discard Oathsworn instead\", Delay the Inevitable)."
+    ]
+  },
+  "cost-effect-spend-resource": {
+    "rulings": [
+      "Resources spent while an effect resolves, with no ability to pay for (owner, 2026-12-21): Contingency and \"You've had worse...\" had cost-free-spend-resource without a free triggered ability. Also Blood-Rite, Friends in Low Places, Double Down, and Underworld Market, which spends after the colon of its reaction. value is one spending, never a total: 1 on \"for each card, you may spend 1 resource\". Not an upkeep (Hired Muscle, Dark Ritual, Delay the Inevitable)."
+    ]
+  },
   "cost-play-spend-action": {
     "rulings": [
       "Created during tagging (2026-07-17, FHV ingestion), reviewed and kept 2026-12-04: the 'Double' keyword — spend an action as an additional cost to PLAY (11 FHV members). A play cost, distinct from the icon-scoped ability spend-cost families."
@@ -554,9 +567,9 @@
       "Optional action arg scopes the reduction (Fine Clothes = {action:\"parley\"})."
     ]
   },
-  "deck-restriction": {
+  "investigator-*": {
     "rulings": [
-      "Signature '<Investigator> deck only.' cards — 23 were once missing it; the scaffold/lint should catch the 'deck only' line."
+      "Was one tag, deck-restriction, which put signature and Specialist cards together (split by the owner, 2026-12-21). A name before 'deck only' is investigator-restriction, traits are investigator-trait-restriction with all of them in traits. Every card with such a line has one, lint deck-only checks it."
     ]
   },
   "defeat-self": {
@@ -723,14 +736,15 @@
       "\"Treat the modifier as 0\" IS ignoring the modifier (Accursed, Jim Culver 02004, Snipe moved here from chaos-modifier{treatAs:0}, 2026-09-26). chaos-modifier is only for changing a modifier to something else."
     ]
   },
-  "chaos-seal-token-any": {
+  "chaos-seal-token": {
     "rulings": [
-      "A token of your CHOICE searched out of the bag. A random token (both Premonitions) is chaos-seal-revealed."
+      "token: any is a token of your CHOICE searched out of the bag. A random token (both Premonitions) is chaos-seal-revealed."
     ]
   },
-  "chaos-reveal-token-*": {
+  "chaos-reveal-token*": {
     "rulings": [
-      "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries the six scenario / fixed symbol tags but NOT chaos-reveal-token-bless/-curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26).",
+      "The tokens are a parameter, here and on chaos-seal-token, not names like the skills in stats-mod-boost-* (owner, 2026-12-21): one sentence often names four to six of them, so each card has one tag with all its tokens. Bless and curse stay in the names of chaos-bag-add-* and chaos-bag-remove-*, which decks are built around.",
+      "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries chaos-reveal-token with the six scenario / fixed symbols but NOT bless or curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26).",
       "It also carries chaos-reveal-token-symbol (2026-12-05): the words \"a symbol token\", \"a token with a symbol\", \"if a symbol was revealed\", with except for the one symbol it leaves out (Nkosi Mabati's non-[elder_sign]) and penalty when a symbol hurts (Mask of Silenus). [bless], [curse] and [frost] are symbol tokens, so a consumer counting what works with them adds this tag to Bless or Curse; the compounds themselves stay for cards that name the token. Not a non-symbol token (Absolution, Ocula Obscura), nor a list of named symbols (Defiance, The Black Cat).",
       "A token by its modifier is chaos-reveal-token-modifier (2026-12-05): \"a chaos token with a non-negative modifier\" (.35 Winchester under the taboo list) is modifier: non-negative; \"a negative modifier\" (Nautical Prowess) is modifier: negative. [bless] (+2) and [curse] (-2) meet them, so a consumer counting what works with those tokens adds these too."
     ]
@@ -811,7 +825,7 @@
   },
   "cost-free-spend-secret": {
     "rulings": [
-      "Converting a card's uses into resources counts as spending them — Forbidden Knowledge and Ariadne's Twine keep cost-free-spend-secret (players replacing them look among the secret spenders)."
+      "Converting a card's uses into resources counts as spending them. Forbidden Knowledge and Ariadne's Twine do it after the colon, so it is cost-effect-spend-secret (2026-12-21)."
     ]
   },
   "doom-check": {
@@ -821,7 +835,7 @@
   },
   "gain-fast-other": {
     "rulings": [
-      "Widened 2026-09-26 from \"gains fast\" to any play of ANOTHER card without spending an action: through a fast ability (Joey \"The Rat\" Vigil, Farsight, Custom Grip, Dexter Drake 07004), a reaction (Dexter Drake 12010, Marion Tavares), or a Fast event (Leading Lady ×5)."
+      "Only where another card gains the Fast keyword (owner, 2026-12-21: never mix up fast and free). It was widened 2026-09-26 to any play of another card without spending an action, which put 12 cards here that give no Fast: playing a card through a [free] or [reaction] triggered ability (Joey \"The Rat\" Vigil, Farsight, Custom Grip, both Dexter Drakes, Marion Tavares) or through a Fast event (Leading Lady) is play-area-play-from-hand."
     ]
   },
   "auto-evade": {
@@ -931,9 +945,9 @@
       "\"Do not disengage from that enemy\" (ruled 2026-12-05): String Along, Stall for Time. Keeping an evaded or exhausted enemy engaged, for what wants an enemy around."
     ]
   },
-  "timing-play-window": {
+  "timing-play-when": {
     "rulings": [
-      "READ OFF THE TEXT (src/derived.ts, 2026-12-05), like keyword-*: \"Play when…\", \"Play after…\", \"Play only if…\", \"Play only as…\", \"Play during a skill test…\", \"Play immediately after…\". Not \"Play only during your turn\" (timing-during-your-turn), \"Play during any [fast] window\" or \"during any [free] player window\", which a card played from hand at any time meets. A Fast event without it can just be played (Joe Diamond's hunch, Norman Withers's top card)."
+      "READ OFF THE TEXT (src/derived.ts, 2026-12-05), like keyword-*: \"Play when…\", \"Play after…\", \"Play only if…\", \"Play only as…\", \"Play during a skill test…\", \"Play immediately after…\". Not \"Play only during your turn\" (timing-during-your-turn) nor \"Play during any player window\", which is when a [free] ability can be used. By the rules a Fast event is played when its play instructions say: at the when/after they name, or in any player window of the period they name. A Fast asset is played in any player window of your turn. A Fast event without it can just be played (Joe Diamond's hunch, Norman Withers's top card)."
     ]
   },
   "timing-skill-st2-commit-cards": {
@@ -1061,7 +1075,7 @@
   },
   "action-bold-*": {
     "rulings": [
-      "on: the icon of the ability the bold action is on, read off the text with the action ((owner 2026-12-06)): \"[fast] … <b>Fight.</b>\" is fast (Luger P08), \"[action] … <b>Fight.</b>\" is action. An event's or skill's bold action has none. A Fight that an extra action for fighting can pay for is on: action."
+      "on: the kind of triggered ability the bold action is on, read off the text with the action (owner, 2026-12-06): \"[fast] … <b>Fight.</b>\" is free (Luger P08), since the card data's [fast] is the free triggered ability's icon and the game has no fast one (owner, 2026-12-21), \"[action] … <b>Fight.</b>\" is action. An event's or skill's bold action has none. A Fight that an extra action for fighting can pay for is on: action."
     ]
   },
   "remote-move": {

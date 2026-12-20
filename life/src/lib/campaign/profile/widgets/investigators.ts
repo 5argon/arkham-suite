@@ -811,7 +811,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tonyFightAssets',
 				slug: 'fight-action-asset-usage',
 				label: m.widget_fight_action_assets,
-				why: "His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Luger P08, Garrote Wire, Service Revolver), which takes no action, nor one that resolves another card's Fight (Robert Castaigne).",
+				why: "His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a free or reaction Fight (Luger P08, Garrote Wire, Service Revolver), which takes no action, nor one that resolves another card's Fight (Robert Castaigne).",
 				fullWidth: true
 			},
 			{

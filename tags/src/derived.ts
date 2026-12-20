@@ -8,7 +8,7 @@ type BoldActionTag = Extract<TagType, `action-bold-${string}`>;
 /**
  * Tags nobody writes by hand, because the text box always tells: the kinds of ability a card has
  * (`ability-*`), the actions its abilities perform in bold (`action-bold-*`), its keywords
- * (`keyword-*`), its play window (`timing-play-window`) and a reaction to drawing itself
+ * (`keyword-*`), when it can be played (`timing-play-when`) and a reaction to drawing itself
  * (`timing-after-draw-self`). They are added when the JSON is compiled, so a consumer never needs the text itself.
  * A bold action can still be written by hand for an ability that performs one without the bold word
  * (Doppelgänger's "perform an evasion attempt").
@@ -19,7 +19,7 @@ const ability = (icon: string) => new RegExp(`(?:^|\\n|["“])\\s*(?:-\\s*)?\\[(
 
 const ABILITIES: [RegExp, AbilityTag][] = [
   [ability("action"), "ability-action"],
-  // The database writes the free triggered ability's icon both ways.
+  // Both are the icon of the free triggered ability. The card data calls it "fast", the game doesn't.
   [ability("fast|free"), "ability-free"],
   [ability("reaction"), "ability-reaction"],
   [/<b>Forced<\/b>/, "ability-forced"],
@@ -38,10 +38,10 @@ const KEYWORDS: [RegExp, Exclude<KeywordTag, "keyword-dreaming">][] = [
   [keyword("Reward"), "keyword-reward"],
 ];
 
-/** A card played only in a window: "Play when…", "Play after…", "Play only if…", "Play during a skill
+/** A card played only at a moment or under a condition: "Play when…", "Play after…", "Play only if…", "Play during a skill
  *  test", "Play this card only after…" (Honed Instinct), "Play during your turn only if…" (End of the
- *  Road); not "Play only during your turn" nor "Play during any [fast] window". */
-const PLAY_WINDOW =
+ *  Road); not "Play only during your turn" nor "Play during any player window". */
+const PLAY_WHEN =
   /(?:^|\n|[.)] )Play (?:this card )?(?:only |immediately )?(?:when|after|if|as|before|at|during(?! your turn)(?! any)|during your turn only if)\b/;
 
 /** A trigger on drawing the card itself: "After you draw Cryptic Writings during your turn". */
@@ -77,18 +77,18 @@ export function boldActions(text: string): BoldActionTag[] {
   return [...new Set(boldActionsOn(text).map((a) => a.type))];
 }
 
-type AbilityIcon = "action" | "fast" | "reaction" | "free";
-const ABILITY_ICONS: [string, AbilityIcon][] = [
+type AbilityKind = "action" | "free" | "reaction";
+const ABILITY_ICONS: [string, AbilityKind][] = [
   ["[action]", "action"],
-  ["[fast]", "fast"],
-  ["[reaction]", "reaction"],
+  ["[fast]", "free"],
   ["[free]", "free"],
+  ["[reaction]", "reaction"],
 ];
 
-/** The icon of the ability a spot in the text belongs to: the last one before it on its line. */
-function abilityIconAt(text: string, at: number): AbilityIcon | undefined {
+/** The kind of triggered ability a spot in the text belongs to: the last icon before it on its line. */
+function abilityKindAt(text: string, at: number): AbilityKind | undefined {
   const line = text.slice(text.lastIndexOf("\n", at - 1) + 1, at);
-  let found: AbilityIcon | undefined;
+  let found: AbilityKind | undefined;
   let last = -1;
   for (const [icon, on] of ABILITY_ICONS) {
     const i = line.lastIndexOf(icon);
@@ -97,14 +97,14 @@ function abilityIconAt(text: string, at: number): AbilityIcon | undefined {
   return found;
 }
 
-/** The bold actions with the icon of the ability each is on (Luger P08's Fight is on its [fast]
- *  ability), once for each icon. */
-export function boldActionsOn(text: string): { type: BoldActionTag; on?: AbilityIcon }[] {
-  const found = new Map<string, { type: BoldActionTag; on?: AbilityIcon }>();
+/** The bold actions with the kind of triggered ability each is on (Luger P08's Fight is on its free one),
+ *  once for each kind. */
+export function boldActionsOn(text: string): { type: BoldActionTag; on?: AbilityKind }[] {
+  const found = new Map<string, { type: BoldActionTag; on?: AbilityKind }>();
   for (const m of text.matchAll(/<b>([^<]*)<\/b>(?=([^]{0,24}))/g)) {
     if (/^\s*(?:actions?|abilit(?:y|ies))\b/i.test(m[2].replace(/<\/?i>/g, ""))) continue;
     const words = m[1].split(/[/.]/).map((w) => w.trim());
-    const on = abilityIconAt(text, m.index);
+    const on = abilityKindAt(text, m.index);
     for (const [word, type] of BOLD_ACTIONS)
       if (words.includes(word)) found.set(`${type}|${on ?? ""}`, on ? { type, on } : { type });
   }
@@ -122,7 +122,7 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
     for (const action of boldActionsOn(text)) tags.push(action as Tag);
   }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
-  if (cardType !== "investigator" && PLAY_WINDOW.test(text)) tags.push({ type: "timing-play-window" } as Tag);
+  if (cardType !== "investigator" && PLAY_WHEN.test(text)) tags.push({ type: "timing-play-when" } as Tag);
   if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: "timing-after-draw-self" } as Tag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: "keyword-dreaming", value: Number(dreaming[1]) });

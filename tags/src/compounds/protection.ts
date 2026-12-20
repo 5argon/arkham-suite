@@ -1,6 +1,7 @@
 import { defineCompounds } from "../define.ts";
 
 export const protection = defineCompounds({
+  /** On arkham.life: Carson Sinclair and Preston Fairmont, who help the others best. */
   "c-support": {
     tags: [
       "deck-draw-investigator",
@@ -31,6 +32,10 @@ export const protection = defineCompounds({
       { type: "cancel-attack", where: { others: true } },
     ],
   },
+  /**
+   * On arkham.life: Daniela Reyes's healing, and Mark Harrigan, who heals to take more damage. Left out
+   * of what pays back for being hurt (Hank Samson, Isabelle Barnes, Marie Lambeau).
+   */
   "c-heal-damage": {
     tags: [
       "heal-damage-you",
@@ -39,6 +44,10 @@ export const protection = defineCompounds({
       "heal-damage-self",
     ],
   },
+  /**
+   * On arkham.life: Left out of what pays back for being hurt (Hank Samson, Isabelle Barnes, Marie
+   * Lambeau).
+   */
   "c-heal-horror": {
     tags: [
       "heal-horror-you",
@@ -53,6 +62,7 @@ export const protection = defineCompounds({
       "heal-horror-ally",
     ],
   },
+  /** On arkham.life: Calvin Wright, who gets stronger near defeat. */
   "c-near-death": {
     tags: [
       { type: "condition-sanity", where: { comparison: "max" } },
@@ -61,7 +71,11 @@ export const protection = defineCompounds({
       { type: "condition-horror-on-you", unless: { comparison: "max" } },
     ],
   },
-  "c-protector-tank": {
+  /**
+   * On arkham.life: Calvin Wright and Daniela Reyes, who take hits for the team. Left out of what keeps
+   * Calvin alive near defeat.
+   */
+  "c-tank": {
     tags: [
       "tank-redirect-attack",
       "tank-redirect-encounter",
@@ -70,6 +84,10 @@ export const protection = defineCompounds({
       { type: "tank-move-damage-horror", where: { scope: "cross-investigator" } },
     ],
   },
+  /**
+   * On arkham.life: Diana Stanley, whose ability puts a card that cancels beneath her (with her Twilight
+   * Blade's skills).
+   */
   "c-cancel-effect": {
     tags: [
       "cancel-attack",
@@ -84,6 +102,10 @@ export const protection = defineCompounds({
       "cancel-weakness-draw",
     ],
   },
+  /**
+   * On arkham.life: Diana Stanley, whose ability puts a card that ignores beneath her (with her Twilight
+   * Blade's skills).
+   */
   "c-ignore-effect": {
     tags: [
       "ignore-damage",

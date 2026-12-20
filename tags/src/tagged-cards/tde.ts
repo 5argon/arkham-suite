@@ -70,7 +70,7 @@ const taggedCards: TaggedCard[] = [
     text: "Tommy Muldoon deck only. Uses (2 ammo).\nEach resource gained from Tommy Muldoon's [reaction] ability may instead be placed on Becky, as ammo.\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] and deal +1 damage for this attack.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "uses-starting-ammo", value: 2 },
       { type: "uses-self-place", useType: "ammo", conditional: true },
       { type: "cost-action-spend-ammo" },
@@ -93,7 +93,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "deck-search-reaction" },
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "deck-shuffle-player" },
       { type: "deck-draw-you", value: 1 },
@@ -113,7 +113,7 @@ const taggedCards: TaggedCard[] = [
     text: "Permanent. Tony Morgan deck only. Uses (6 bounties).\n[reaction]: After an enemy enters play: Move 1-3 bounties from Bounty Contracts to that enemy, to a maximum of that enemy's health.\n<b>Forced</b> - After you defeat an enemy with 1 or more bounties on it: Move its bounties to your resource pool, as resources.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "timing-after-defeat-enemy" },
       { type: "gain-resource-you", value: "dynamic" },
     ],
@@ -124,7 +124,7 @@ const taggedCards: TaggedCard[] = [
     text: "Tony Morgan deck only. Uses (3 ammo).\n[reaction] After you play Tony's .38 Long Colt: Play another Tony's .38 Long Colt from your hand, at no cost.\n[action] Spend 1 ammo: <b>Fight.</b> You get +1 [combat] for each bounty on the attacked enemy. This attack deals +1 damage. If this attack defeats an enemy with 1 or more bounties on it, place 1 bounty on Bounty Contracts.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "uses-starting-ammo", value: 3 },
       { type: "play-area-play-from-hand", self: true },
       { type: "play-area-play-ignoring-cost", self: true },
@@ -148,7 +148,7 @@ const taggedCards: TaggedCard[] = [
     text: "Luke Robinson deck only. Uses (3 charges).\n[fast] Exhaust Gate Box and spend 1 charge: Disengage from each enemy engaged with you, search your bonded cards for Dream-Gate <i>(Wondrous Journey)</i>, put it into play, and move to it.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
@@ -172,7 +172,7 @@ const taggedCards: TaggedCard[] = [
     text: "Patrice Hathaway deck only.\n[fast] Choose and discard 1 card from your hand and exhaust Patrice's Violin: Choose an investigator at your location to either gain 1 resource or draw 1 card.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "cost-discard-card", from: "hand" },
       { type: "cost-free-exhaust-self" },
       { type: "location-your-investigator" },
@@ -752,7 +752,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-ammo", value: 5 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
-      { type: "chaos-reveal-token-elder-sign" },
+      { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "chaos-symbol-payoff" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "damage-plus", value: 2 },
@@ -1123,10 +1123,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-symbol-payoff" },
       { type: "bonded-card" },
-      { type: "chaos-reveal-token-skull" },
-      { type: "chaos-reveal-token-cultist" },
-      { type: "chaos-reveal-token-tablet" },
-      { type: "chaos-reveal-token-elder-thing" },
+      { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "cost-reaction-spend-charge" },
       { type: "cancel-chaos" },
       { type: "heal-damage-you", value: 1 },
@@ -1161,7 +1158,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-investigator", range: { type: "top", cards: 3 } },
       { type: "deck-draw-investigator", value: 1 },
       { type: "deck-shuffle-player" },
-      { type: "cost-action-spend-secret" },
+      { type: "cost-effect-spend-secret" },
       { type: "cost-discount", value: 2 },
     ],
   },
@@ -1242,9 +1239,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
-      { type: "chaos-reveal-token-tablet" },
-      { type: "chaos-reveal-token-elder-thing" },
-      { type: "chaos-reveal-token-elder-sign" },
+      { type: "chaos-reveal-token", token: ["tablet", "elder-thing", "elder-sign"] },
       { type: "chaos-symbol-payoff" },
       { type: "heal-damage-self", value: "dynamic" },
       { type: "heal-horror-self", value: "dynamic" },
@@ -1301,7 +1296,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-item", cardType: "asset" },
       { type: "cost-discard-card", from: "play" },
       { type: "gain-resource-you", value: 2 },
-      { type: "gain-fast-other" },
+      { type: "play-area-play-from-hand", trait: "Item", cardType: "asset" },
     ],
   },
   {
@@ -1361,7 +1356,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-enters-play" },
       { type: "bonded-fetch" },
-      { type: "chaos-reveal-token-auto-fail" },
+      { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "deck-shuffle-player" },
       { type: "cancel-chaos" },

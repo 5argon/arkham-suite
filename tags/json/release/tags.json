@@ -56,7 +56,7 @@
  "groups": {
   "ability": {
    "topic": "actions",
-   "description": "Which kinds of ability the card has: action, fast, reaction or forced."
+   "description": "Which kinds of ability the card has: action, free or reaction triggered, or forced."
   },
   "action": {
    "topic": "actions",
@@ -182,6 +182,10 @@
    "topic": "protection",
    "description": "Ignoring part of an effect, in those words, so it resolves without that part for you (e.g. Deny Existence)."
   },
+  "investigator": {
+   "topic": "cards",
+   "description": "Which investigators can have the card in their deck."
+  },
   "keyword": {
    "topic": "actions",
    "description": "The card's keywords, such as fast, permanent, exceptional, myriad or dreaming."
@@ -282,7 +286,7 @@
   },
   "ability-free": {
    "group": "ability",
-   "description": "Has a fast ability, used without an action (e.g. Beat Cop)."
+   "description": "Has a free triggered ability, used without an action (e.g. Beat Cop)."
   },
   "ability-reaction": {
    "group": "ability",
@@ -302,7 +306,7 @@
   },
   "action-activate-ignoring-cost": {
    "group": "action",
-   "description": "Resolve an asset's action or fast ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination).",
+   "description": "Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination).",
    "parameters": {
     "zone": {
      "description": "Where the card is.",
@@ -351,7 +355,7 @@
    "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": []
     }
    }
@@ -361,10 +365,10 @@
    "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
-      "fast",
+      "free",
       "reaction"
      ]
     }
@@ -375,10 +379,10 @@
    "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
-      "fast",
+      "free",
       "reaction"
      ]
     }
@@ -389,10 +393,10 @@
    "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
-      "fast",
+      "free",
       "reaction"
      ]
     }
@@ -403,10 +407,9 @@
    "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
-      "fast",
       "free"
      ]
     }
@@ -417,7 +420,7 @@
    "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action"
      ]
@@ -429,7 +432,7 @@
    "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word.",
    "parameters": {
     "on": {
-     "description": "The kind of ability that the action is on: an action, fast, reaction or free ability. Left out on events and skills.",
+     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": []
     }
    }
@@ -917,29 +920,24 @@
    "group": "chaos",
    "description": "When a chaos token would be revealed, resolve a token sealed on a card instead of drawing from the bag (e.g. Favor of the Sun)."
   },
-  "chaos-reveal-token-auto-fail": {
+  "chaos-reveal-token": {
    "group": "chaos",
-   "description": "Has an effect keyed to the auto-fail token being revealed, as a bonus or a penalty (e.g. Baseball Bat)."
-  },
-  "chaos-reveal-token-bless": {
-   "group": "chaos",
-   "description": "Has an effect keyed to a bless token being revealed, as a bonus or a penalty (e.g. Blessed Blade)."
-  },
-  "chaos-reveal-token-cultist": {
-   "group": "chaos",
-   "description": "Has an effect keyed to a cultist token being revealed, as a bonus or a penalty (e.g. Second Sight)."
-  },
-  "chaos-reveal-token-curse": {
-   "group": "chaos",
-   "description": "Has an effect keyed to a curse token being revealed, as a bonus or a penalty (e.g. Armageddon)."
-  },
-  "chaos-reveal-token-elder-sign": {
-   "group": "chaos",
-   "description": "Has an effect keyed to an elder sign token being revealed, as a bonus or a penalty (e.g. .35 Winchester)."
-  },
-  "chaos-reveal-token-elder-thing": {
-   "group": "chaos",
-   "description": "Has an effect keyed to an elder thing token being revealed, as a bonus or a penalty (e.g. Dread Curse of Azathoth)."
+   "description": "Has an effect keyed to certain tokens being revealed, as a bonus or a penalty (e.g. Song of the Dead).",
+   "parameters": {
+    "token": {
+     "description": "The tokens that it names. A card that names several has all of them here.",
+     "values": [
+      "auto-fail",
+      "bless",
+      "cultist",
+      "curse",
+      "elder-sign",
+      "elder-thing",
+      "skull",
+      "tablet"
+     ]
+    }
+   }
   },
   "chaos-reveal-token-modifier": {
    "group": "chaos",
@@ -952,10 +950,6 @@
      ]
     }
    }
-  },
-  "chaos-reveal-token-skull": {
-   "group": "chaos",
-   "description": "Has an effect keyed to a skull token being revealed, as a bonus or a penalty (e.g. Song of the Dead)."
   },
   "chaos-reveal-token-symbol": {
    "group": "chaos",
@@ -976,57 +970,31 @@
     }
    }
   },
-  "chaos-reveal-token-tablet": {
-   "group": "chaos",
-   "description": "Has an effect keyed to a tablet token being revealed, as a bonus or a penalty (e.g. Shadowmeld)."
-  },
   "chaos-seal-revealed": {
    "group": "chaos",
    "description": "Seal a token that was revealed, during a skill test or at random from the bag, rather than one you chose (e.g. Premonition)."
   },
-  "chaos-seal-token-0": {
+  "chaos-seal-token": {
    "group": "chaos",
-   "description": "Seal a 0 token, taking it out of the chaos bag (e.g. Shards of the Void)."
-  },
-  "chaos-seal-token-any": {
-   "group": "chaos",
-   "description": "Search the chaos bag for tokens of your choice and seal them (e.g. Protective Incantation)."
-  },
-  "chaos-seal-token-auto-fail": {
-   "group": "chaos",
-   "description": "Seal the auto-fail token, taking it out of the chaos bag (e.g. Seal of the Seventh Sign)."
-  },
-  "chaos-seal-token-bless": {
-   "group": "chaos",
-   "description": "Seal bless tokens from the chaos bag, usually to release or spend them later (e.g. Shield of Faith)."
-  },
-  "chaos-seal-token-cultist": {
-   "group": "chaos",
-   "description": "Can seal a cultist token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
-  },
-  "chaos-seal-token-curse": {
-   "group": "chaos",
-   "description": "Seal curse tokens, taking them out of the chaos bag until they are released (e.g. Favor of the Moon)."
-  },
-  "chaos-seal-token-elder-sign": {
-   "group": "chaos",
-   "description": "Seal an elder sign token, taking it out of the chaos bag (e.g. The Codex of Ages)."
-  },
-  "chaos-seal-token-elder-thing": {
-   "group": "chaos",
-   "description": "Can seal an elder thing token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
-  },
-  "chaos-seal-token-plus-1": {
-   "group": "chaos",
-   "description": "Seal a +1 token, taking it out of the chaos bag (e.g. Crystalline Elder Sign)."
-  },
-  "chaos-seal-token-skull": {
-   "group": "chaos",
-   "description": "Can seal a skull token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
-  },
-  "chaos-seal-token-tablet": {
-   "group": "chaos",
-   "description": "Can seal a tablet token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
+   "description": "Seal certain tokens, taking them out of the chaos bag (e.g. The Chthonian Stone).",
+   "parameters": {
+    "token": {
+     "description": "The tokens that it can seal. plus-1 is the +1 token, and any is a token of your choice.",
+     "values": [
+      "0",
+      "any",
+      "auto-fail",
+      "bless",
+      "cultist",
+      "curse",
+      "elder-sign",
+      "elder-thing",
+      "plus-1",
+      "skull",
+      "tablet"
+     ]
+    }
+   }
   },
   "chaos-spend-sealed": {
    "group": "chaos",
@@ -1476,7 +1444,7 @@
   },
   "cost-action-exhaust-self": {
    "group": "cost",
-   "description": "An action ability that costs exhausting this card, including an optional exhaust written into its effect (e.g. Burglary)."
+   "description": "An action ability that costs exhausting this card (e.g. Burglary)."
   },
   "cost-action-multiple": {
    "group": "cost",
@@ -1496,18 +1464,14 @@
    "parameters": {
     "source": {
      "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
-     "values": [
-      "card"
-     ]
+     "values": []
     },
     "value": {
      "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
      "values": [
       1,
       2,
-      3,
-      5,
-      "dynamic"
+      5
      ]
     },
     "comparison": {
@@ -1545,40 +1509,22 @@
     "traits": {
      "description": "The traits whose cards can be used to pay.",
      "values": [
-      [
-       "Armor",
-       "Firearm",
-       "Melee"
-      ],
-      [
-       "Charm",
-       "Tactic",
-       "Tome"
-      ],
-      [
-       "Favor",
-       "Relic",
-       "Ritual"
-      ],
-      [
-       "Fortune",
-       "Spell",
-       "Spirit"
-      ],
-      [
-       "Insight"
-      ],
-      [
-       "Insight",
-       "Tool",
-       "Trick"
-      ],
-      [
-       "Item"
-      ],
-      [
-       "Spell"
-      ]
+      "Armor",
+      "Charm",
+      "Favor",
+      "Firearm",
+      "Fortune",
+      "Insight",
+      "Item",
+      "Melee",
+      "Relic",
+      "Ritual",
+      "Spell",
+      "Spirit",
+      "Tactic",
+      "Tome",
+      "Tool",
+      "Trick"
      ]
     }
    }
@@ -1603,7 +1549,7 @@
   },
   "cost-damage-self": {
    "group": "cost",
-   "description": "Take damage as an additional cost to play or as an optional price in the effect, not as a fast or reaction cost (e.g. Blood Eclipse)."
+   "description": "Take damage as an additional cost to play or as an optional price in the effect, not as the cost of a free or reaction triggered ability (e.g. Blood Eclipse)."
   },
   "cost-discard-card": {
    "group": "cost",
@@ -1660,41 +1606,84 @@
     }
    }
   },
+  "cost-effect-discard-self": {
+   "group": "cost",
+   "description": "Discards itself while its effect resolves, to get something for it (e.g. Broken Bottle)."
+  },
+  "cost-effect-exhaust-self": {
+   "group": "cost",
+   "description": "Exhausts itself while its effect resolves, to get something for it (e.g. Machete)."
+  },
+  "cost-effect-spend-charge": {
+   "group": "cost",
+   "description": "Spends charges while its effect resolves, to get something for them (e.g. Cosmic Flame)."
+  },
+  "cost-effect-spend-resource": {
+   "group": "cost",
+   "description": "Spends resources as part of its effect, not to use an ability (e.g. \"You've had worse...\").",
+   "parameters": {
+    "source": {
+     "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
+     "values": [
+      "card"
+     ]
+    },
+    "value": {
+     "description": "How many resources one use costs. dynamic with a comparison of max is any number that you choose. Without it, the game sets the number.",
+     "values": [
+      1,
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "comparison": {
+     "description": "max is \"up to\" that many, so you choose. Left out when the card or the game sets the amount.",
+     "values": [
+      "max"
+     ]
+    }
+   }
+  },
+  "cost-effect-spend-secret": {
+   "group": "cost",
+   "description": "Spends secrets while its effect resolves, or turns them into something else (e.g. Old Book of Lore)."
+  },
   "cost-free-damage-self": {
    "group": "cost",
-   "description": "A fast ability that costs taking damage on your investigator (e.g. Sophie)."
+   "description": "A free triggered ability that costs taking damage on your investigator (e.g. Sophie)."
   },
   "cost-free-discard-self": {
    "group": "cost",
-   "description": "A fast ability that costs discarding this card (e.g. Stray Cat)."
+   "description": "A free triggered ability that costs discarding this card (e.g. Stray Cat)."
   },
   "cost-free-exhaust-self": {
    "group": "cost",
-   "description": "A fast ability that costs exhausting this card (e.g. Arcane Initiate)."
+   "description": "A free triggered ability that costs exhausting this card (e.g. Arcane Initiate)."
   },
   "cost-free-horror-self": {
    "group": "cost",
-   "description": "A fast ability that costs taking horror on your investigator (e.g. Painkillers)."
+   "description": "A free triggered ability that costs taking horror on your investigator (e.g. Painkillers)."
   },
   "cost-free-spend-charge": {
    "group": "cost",
-   "description": "A fast ability that costs charges (e.g. Bangle of Jinxes)."
+   "description": "A free triggered ability that costs charges (e.g. Bangle of Jinxes)."
   },
   "cost-free-spend-clue": {
    "group": "cost",
-   "description": "A fast ability that costs one of your clues, placed on your location (e.g. Quick Study)."
+   "description": "A free triggered ability that costs one of your clues, placed on your location (e.g. Quick Study)."
   },
   "cost-free-spend-durability": {
    "group": "cost",
-   "description": "A fast ability that costs durability (e.g. Jury-Rig)."
+   "description": "A free triggered ability that costs durability (e.g. Jury-Rig)."
   },
   "cost-free-spend-offering": {
    "group": "cost",
-   "description": "A fast ability that costs offerings (e.g. Wolf Mask)."
+   "description": "A free triggered ability that costs offerings (e.g. Wolf Mask)."
   },
   "cost-free-spend-resource": {
    "group": "cost",
-   "description": "A fast ability that costs resources, from your pool or from the card itself (e.g. Physical Training).",
+   "description": "A free triggered ability that costs resources, from your pool or from the card itself (e.g. Physical Training).",
    "parameters": {
     "source": {
      "description": "card spends the resources on this card, and either lets you use those or your own. Left out when you spend your own.",
@@ -1722,15 +1711,15 @@
   },
   "cost-free-spend-secret": {
    "group": "cost",
-   "description": "A fast ability that costs secrets (e.g. Eon Chart)."
+   "description": "A free triggered ability that costs secrets (e.g. Eon Chart)."
   },
   "cost-free-spend-supply": {
    "group": "cost",
-   "description": "A fast ability that costs supplies (e.g. Canteen)."
+   "description": "A free triggered ability that costs supplies (e.g. Canteen)."
   },
   "cost-horror-self": {
    "group": "cost",
-   "description": "Take horror as an additional cost or built-in price of the card's effect, not as a fast or reaction cost (e.g. Ward of Protection)."
+   "description": "Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. Ward of Protection)."
   },
   "cost-play-exhaust-self": {
    "group": "cost",
@@ -1754,7 +1743,7 @@
   },
   "cost-reaction-exhaust-self": {
    "group": "cost",
-   "description": "A reaction that costs exhausting this card, including a conditional exhaust written into its effect (e.g. Rabbit's Foot)."
+   "description": "A reaction that costs exhausting this card (e.g. Rabbit's Foot)."
   },
   "cost-reaction-horror-self": {
    "group": "cost",
@@ -2193,10 +2182,6 @@
      ]
     }
    }
-  },
-  "deck-restriction": {
-   "group": "deck",
-   "description": "Can only go in one specific investigator's deck, or in decks of investigators with certain traits (e.g. Roland's .38 Special)."
   },
   "deck-reveal-encounter": {
    "group": "deck",
@@ -2725,7 +2710,7 @@
   },
   "gain-fast-other": {
    "group": "gain",
-   "description": "Play another card without spending an action: it gains fast, or you play it through a fast ability or reaction (e.g. Joey \"The Rat\" Vigil, Fence)."
+   "description": "Another card gains fast, so playing it doesn't cost an action (e.g. Fence)."
   },
   "gain-resource-investigator": {
    "group": "gain",
@@ -3007,6 +2992,49 @@
   "ignore-weakness-draw": {
    "group": "ignore",
    "description": "Send a drawn weakness back without resolving it (e.g. All In)."
+  },
+  "investigator-restriction": {
+   "group": "investigator",
+   "description": "Can only go in the deck of the investigator it names, like a signature card (e.g. Roland's .38 Special)."
+  },
+  "investigator-trait-restriction": {
+   "group": "investigator",
+   "description": "Can only go in the deck of an investigator with a trait it names, which makes it a Specialist card (e.g. Library Pass).",
+   "parameters": {
+    "traits": {
+     "description": "The investigator needs one of these traits.",
+     "values": [
+      "Agency",
+      "Artist",
+      "Assistant",
+      "Believer",
+      "Blessed",
+      "Chosen",
+      "Civic",
+      "Clairvoyant",
+      "Criminal",
+      "Cultist",
+      "Cursed",
+      "Detective",
+      "Dreamer",
+      "Drifter",
+      "Entrepreneur",
+      "Hunter",
+      "Medic",
+      "Miskatonic",
+      "Performer",
+      "Police",
+      "Reporter",
+      "Scholar",
+      "Silver Twilight",
+      "Socialite",
+      "Sorcerer",
+      "Veteran",
+      "Warden",
+      "Wayfarer"
+     ]
+    }
+   }
   },
   "keyword-dreaming": {
    "group": "keyword",
@@ -3926,6 +3954,7 @@
       1,
       2,
       3,
+      4,
       "dynamic"
      ]
     },
@@ -3933,7 +3962,8 @@
      "description": "Only for tests of this action. Left out when it works on any test.",
      "values": [
       "evade",
-      "fight"
+      "fight",
+      "investigate"
      ]
     }
    }
@@ -4000,6 +4030,7 @@
     "action": {
      "description": "Only for tests of this action. Left out when it works on any test.",
      "values": [
+      "evade",
       "fight",
       "investigate",
       "parley"
@@ -4758,7 +4789,7 @@
     }
    }
   },
-  "timing-play-window": {
+  "timing-play-when": {
    "group": "timing",
    "description": "Played only when, after or if something happens, read off the card's \"Play when...\" (e.g. Ward of Protection). Not \"Play only during your turn\"."
   },
@@ -6069,10 +6100,16 @@
      "tag": "chaos-bag-replace"
     },
     {
-     "tag": "chaos-seal-token-bless"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "bless"
+     }
     },
     {
-     "tag": "chaos-reveal-token-bless"
+     "tag": "chaos-reveal-token",
+     "where": {
+      "token": "bless"
+     }
     },
     {
      "tag": "chaos-bag-count-condition",
@@ -6162,22 +6199,40 @@
      "tag": "chaos-seal-revealed"
     },
     {
-     "tag": "chaos-seal-token-any"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "any"
+     }
     },
     {
-     "tag": "chaos-seal-token-auto-fail"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "auto-fail"
+     }
     },
     {
-     "tag": "chaos-seal-token-skull"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "skull"
+     }
     },
     {
-     "tag": "chaos-seal-token-cultist"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "cultist"
+     }
     },
     {
-     "tag": "chaos-seal-token-tablet"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "tablet"
+     }
     },
     {
-     "tag": "chaos-seal-token-elder-thing"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "elder-thing"
+     }
     }
    ]
   },
@@ -6318,10 +6373,16 @@
      "tag": "chaos-bag-replace"
     },
     {
-     "tag": "chaos-seal-token-curse"
+     "tag": "chaos-seal-token",
+     "where": {
+      "token": "curse"
+     }
     },
     {
-     "tag": "chaos-reveal-token-curse"
+     "tag": "chaos-reveal-token",
+     "where": {
+      "token": "curse"
+     }
     },
     {
      "tag": "chaos-bag-count-condition",
@@ -6385,7 +6446,7 @@
     }
    ]
   },
-  "c-discard-self": {
+  "c-discard-self-cost": {
    "topic": "costs",
    "description": "Discards itself to pay for an ability (Beat Cop, Knife, Stray Cat): discarding for value. Discarding itself in any way is c-discards-itself.",
    "members": [
@@ -6397,6 +6458,9 @@
     },
     {
      "tag": "cost-action-discard-self"
+    },
+    {
+     "tag": "cost-effect-discard-self"
     },
     {
      "tag": "action-activate-from-hand",
@@ -6424,6 +6488,9 @@
     },
     {
      "tag": "cost-reaction-discard-self"
+    },
+    {
+     "tag": "cost-effect-discard-self"
     }
    ]
   },
@@ -6777,7 +6844,7 @@
   },
   "c-exhausts": {
    "topic": "costs",
-   "description": "An ability that exhausts the card as its cost (action / reaction / free): the broad exhaust-engine surface.",
+   "description": "Exhausts the card as a cost, before the colon of an ability or after it: the broad exhaust-engine surface.",
    "members": [
     {
      "tag": "cost-action-exhaust-self"
@@ -6787,6 +6854,9 @@
     },
     {
      "tag": "cost-free-exhaust-self"
+    },
+    {
+     "tag": "cost-effect-exhaust-self"
     }
    ]
   },
@@ -7468,27 +7538,6 @@
     }
    ]
   },
-  "c-protector-tank": {
-   "topic": "protection",
-   "description": "Take hits for the team: redirect attacks, encounter cards, or damage/horror onto yourself, or move a teammate's damage onto your cards.",
-   "members": [
-    {
-     "tag": "tank-redirect-attack"
-    },
-    {
-     "tag": "tank-redirect-encounter"
-    },
-    {
-     "tag": "tank-redirect-damage-horror"
-    },
-    {
-     "tag": "tank-move-damage-horror",
-     "where": {
-      "scope": "cross-investigator"
-     }
-    }
-   ]
-  },
   "c-remote-clue": {
    "topic": "clues",
    "description": "Gathers clues from a location other than your own: investigate or discover at a connecting, revealed, or any location (Seeking Answers, In the Know).",
@@ -7512,37 +7561,7 @@
    "description": "Seals chaos tokens, spends or reveals sealed ones, or pays off sealing.",
    "members": [
     {
-     "tag": "chaos-seal-token-0"
-    },
-    {
-     "tag": "chaos-seal-token-plus-1"
-    },
-    {
-     "tag": "chaos-seal-token-any"
-    },
-    {
-     "tag": "chaos-seal-token-auto-fail"
-    },
-    {
-     "tag": "chaos-seal-token-cultist"
-    },
-    {
-     "tag": "chaos-seal-token-elder-sign"
-    },
-    {
-     "tag": "chaos-seal-token-elder-thing"
-    },
-    {
-     "tag": "chaos-seal-token-skull"
-    },
-    {
-     "tag": "chaos-seal-token-tablet"
-    },
-    {
-     "tag": "chaos-seal-token-bless"
-    },
-    {
-     "tag": "chaos-seal-token-curse"
+     "tag": "chaos-seal-token"
     },
     {
      "tag": "chaos-seal-revealed"
@@ -7650,7 +7669,7 @@
   },
   "c-spend-resource": {
    "topic": "costs",
-   "description": "Spends resources as a cost: a payoff for a 'big money' economy.",
+   "description": "Spends resources, as a cost or in its effect: a payoff for a 'big money' economy.",
    "members": [
     {
      "tag": "cost-free-spend-resource"
@@ -7663,6 +7682,9 @@
     },
     {
      "tag": "cost-commit-spend-resource"
+    },
+    {
+     "tag": "cost-effect-spend-resource"
     }
    ]
   },
@@ -7773,6 +7795,27 @@
      "tag": "cancel-attack",
      "where": {
       "others": true
+     }
+    }
+   ]
+  },
+  "c-tank": {
+   "topic": "protection",
+   "description": "Take hits for the team: redirect attacks, encounter cards, or damage/horror onto yourself, or move a teammate's damage onto your cards.",
+   "members": [
+    {
+     "tag": "tank-redirect-attack"
+    },
+    {
+     "tag": "tank-redirect-encounter"
+    },
+    {
+     "tag": "tank-redirect-damage-horror"
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "cross-investigator"
      }
     }
    ]

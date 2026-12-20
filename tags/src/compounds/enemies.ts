@@ -2,6 +2,10 @@ import { defineCompounds } from "../define.ts";
 import { onAResult } from "./on-a-test.ts";
 
 export const enemies = defineCompounds({
+  /**
+   * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
+   * hunch, the top card of Norman Withers and Patrice Hathaway.
+   */
   "c-needs-enemy": {
     tags: [
       "action-bold-fight",
@@ -54,6 +58,7 @@ export const enemies = defineCompounds({
       "action-additional-attack",
     ],
   },
+  /** On arkham.life: Nathaniel Cho's events, which damage without an attack of their own. */
   "c-automatic-damage": {
     tags: [
       { type: "damage-to-enemy-your-location", unless: { ownFight: true } },
@@ -102,12 +107,17 @@ export const enemies = defineCompounds({
       "enemy-engage-disengage",
     ],
   },
+  /** On arkham.life: Lucius Galloway, who evades a lot. */
   "c-evade-payoff": {
     tags: [
       "timing-after-evade-enemy",
       "timing-after-successfully-evade-enemy",
     ],
   },
+  /**
+   * On arkham.life: Finn Edwards, Rita Young and Trish Scarborough, whose reactions follow an evade:
+   * this counts an evade a test gives.
+   */
   "c-evade-consequence": {
     tags: ["auto-evade"],
     onlyWith: [
@@ -140,6 +150,10 @@ export const enemies = defineCompounds({
       { type: "encounter-blank-text", where: { target: "enemy" } },
     ],
   },
+  /**
+   * On arkham.life: Calvin Wright near defeat, with cancel-damage and cancel-horror: what keeps him
+   * alive without healing him.
+   */
   "c-attack-mitigation": {
     tags: [
       "cancel-attack",
@@ -148,6 +162,7 @@ export const enemies = defineCompounds({
       "damage-redirect-attack",
     ],
   },
+  /** On arkham.life: Daniela Reyes and Hank Samson, who want to be attacked. */
   "c-thorns": {
     tags: [
       "damage-to-attacking-enemy",

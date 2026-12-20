@@ -173,7 +173,7 @@ export const isNotFast: CardFilter = queried(
 /** With an [action] ability. Its BuildQL is the icon itself, which the tag is read off at the start of
  *  an ability, and leaves out a card that only names it ("an [action] ability", "its [action] cost":
  *  Quickdraw Holster, Sign Magick). The tag says only that an [action]
- *  ability exists: for the icon a bold action is on, ask its `on` (Luger P08's Fight is on [fast]). In a
+ *  ability exists: for the icon a bold action is on, ask its `on` (Luger P08's Fight is on a free one). In a
  *  query that asks the tags anyway it says the tag. */
 export const hasActionAbility: CardFilter = queried(
 	hasTag('ability-action'),
@@ -288,7 +288,7 @@ export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-e
 
 /** A Fight that costs an action, which an extra action only for fighting can be spent on: an asset's
  *  [action] Fight, or a Fight on no icon of its own (an upgrade's form, Hyperphysical Shotcaster) on a card
- *  with an [action] ability. Not a [fast] or reaction Fight (Luger P08, Garrote Wire, Service Revolver,
+ *  with an [action] ability. Not a free or reaction triggered Fight (Luger P08, Garrote Wire, Service Revolver,
  *  Obscure). */
 export const fightAssetForAction = allOf(
 	ofCardType(CardType.Asset),
@@ -473,7 +473,7 @@ const playedFromHand = anyOf(
 export const isUnconditionalEvent = allOf(
 	ofCardType(CardType.Event),
 	playedFromHand,
-	lacksTag('timing-play-window', 'c-needs-enemy', 'c-needs-clue', 'c-needs-asset'),
+	lacksTag('timing-play-when', 'c-needs-enemy', 'c-needs-clue', 'c-needs-asset'),
 	lacksTagWhere('discard-treachery-in-play', { choice: '' }),
 	lacksTagWhere('play-area-play-from-other-zone', { only: true })
 );
@@ -567,8 +567,8 @@ const pumpsOwnResources = allOf(
 	lacksTag('cost-alternate-payment')
 );
 
-/** Spends a lot of resources from your pool: an ability, or committing a card, that spends 3 or more at
- *  once, or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"'s up to 3), not with
+/** Spends a lot of resources from your pool: an ability, committing a card, or an effect that spends 3 or more
+ *  at once, or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"'s up to 3), not with
  *  tokens on the card (evidence), nor one that gains it all back (High Roller); a stat pumped
  *  with them (Streetwise); or an event costing 5 or more (Name Your Price). */
 export const isBigSpending = anyOf(
@@ -578,7 +578,8 @@ export const isBigSpending = anyOf(
 				'cost-free-spend-resource',
 				'cost-reaction-spend-resource',
 				'cost-action-spend-resource',
-				'cost-commit-spend-resource'
+				'cost-commit-spend-resource',
+				'cost-effect-spend-resource'
 			],
 			{ source: { not: 'card' }, value: { atLeast: 3 } },
 			{ source: { not: 'card' }, value: 'dynamic' }
@@ -664,14 +665,19 @@ const SEALABLE = ['auto-fail', 'skull', 'cultist', 'tablet', 'elder-thing'] as c
  *  also one resolving a sealed token instead (Favor of the Sun), which can't be a skull. Not one that
  *  only cancels or ignores a token, nor one that only knows it ahead (Crystal Pendulum). */
 const manipulatesTokens = (sought: 'skull' | 'elder-sign'): CardFilter =>
-	hasTag(
-		'chaos-reveal-more',
-		'chaos-reveal-another-instead',
-		...(sought === 'elder-sign' ? ['chaos-reveal-sealed-instead'] : []),
-		'chaos-resolve-choose',
-		'chaos-seal-revealed',
-		'chaos-seal-token-any',
-		...SEALABLE.filter((token) => token !== sought).map((token) => `chaos-seal-token-${token}`)
+	anyOf(
+		hasTag(
+			'chaos-reveal-more',
+			'chaos-reveal-another-instead',
+			...(sought === 'elder-sign' ? ['chaos-reveal-sealed-instead'] : []),
+			'chaos-resolve-choose',
+			'chaos-seal-revealed'
+		),
+		hasTagWhere(
+			'chaos-seal-token',
+			{ token: 'any' },
+			...SEALABLE.filter((token) => token !== sought).map((token) => ({ token }))
+		)
 	);
 
 /** Turns up a skull more often (Olive McBride, Premonition), or treats a token as one (Curse of Aeons). */
@@ -691,7 +697,7 @@ export const findsElderSign = allOf(
  *  Candles). */
 export const isSkullPayoff = allOf(
 	hasTag('chaos-symbol-payoff'),
-	hasTag('chaos-reveal-token-skull')
+	hasTagWhere('chaos-reveal-token', { token: 'skull' })
 );
 
 /** An asset with an ability that exhausts it (Duke, Olive McBride), for one that readies it. Not one
@@ -745,7 +751,7 @@ export const isExpendableAsset = allOf(
  *  uses run out (Schoffner's Catalogue, Hunter's Instinct), or after its effect. */
 export const isSelfDiscardingAsset = allOf(
 	ofCardType(CardType.Asset),
-	hasTag('c-discards-itself', 'c-discard-self')
+	hasTag('c-discards-itself', 'c-discard-self-cost')
 );
 
 /** An ally worth its price: health and sanity together at least twice its cost (Guard Dog's 6 for 3), a
@@ -766,7 +772,10 @@ export const isValueAlly: CardFilter = allOf(
 export const forcesElderSign = anyOf(
 	hasTagWhere('chaos-treat-token-as', { to: 'elder-sign' }),
 	hasTagWhere('chaos-resolve-additional', { token: 'elder-sign' }),
-	allOf(hasTag('chaos-seal-token-elder-sign'), hasTag('chaos-reveal-sealed-instead'))
+	allOf(
+		hasTagWhere('chaos-seal-token', { token: 'elder-sign' }),
+		hasTag('chaos-reveal-sealed-instead')
+	)
 );
 
 /** An asset, ally or not, with 2 or more health or 2 or more sanity (Bulletproof Vest, Key of Ys). */
@@ -778,7 +787,7 @@ export const isToughAsset = allOf(ofCardType(CardType.Asset), anyOf(hasHealth(2)
  *  me!"). */
 export const preventsDefeat = allOf(
 	hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror', 'ignore-damage', 'ignore-horror'),
-	lacksTag('c-protector-tank')
+	lacksTag('c-tank')
 );
 
 /** Deals you damage or horror: as a cost (Ward of Protection, Smoking Pipe), or on a chaos token. */

@@ -7,7 +7,7 @@ const taggedCards: TaggedCard[] = [
     text: "Jenny Barnes deck only. Replacement.\n[fast] Spend up to 3 resources and exhaust Green Man Medallion: Place those resources on it, as offerings.\n[reaction] When you resign or the game ends: For every 6 offerings on Green Man Medallion, reduce the experience cost of the next card you purchase before the next scenario by 1.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "cost-free-spend-resource", value: 3, comparison: "max" },
       { type: "cost-free-exhaust-self" },
       { type: "uses-accumulate", tokenName: "offering" },
@@ -29,7 +29,7 @@ const taggedCards: TaggedCard[] = [
     text: "Roland Banks deck only. Replacement.\nFast. Play only during your turn.\nEither place 1 clue <i>(from the token bank)</i> on your location, or discover 1 clue at your location. Remove Mysteries Remain from the game.",
     cardType: "event",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "timing-during-your-turn" },
       { type: "clue-place-your-location", value: 1, fromBank: true },
       { type: "clue-discover-your-location", value: 1 },
@@ -50,7 +50,7 @@ const taggedCards: TaggedCard[] = [
     text: "Norman Withers deck only. Replacement.\n[action]: Reveal the top card of the encounter deck.\n[fast] Exhaust Split the Angle and discard the top card of your deck: Discard the top card of the encounter deck.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "deck-look-encounter", value: 1, reorder: false },
       { type: "cost-free-exhaust-self" },
       { type: "deck-discard-deck" },
@@ -85,7 +85,7 @@ const taggedCards: TaggedCard[] = [
     text: "Carolyn Fern deck only. Replacement.\nFoolishness enters play with 3 horror on him. Horror on him may be healed as if it were on Carolyn Fern. While Foolishness has no horror on him, you get +1 to all skills.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "stats-mod-boost-passive-any", value: 1 },
     ],
   },
@@ -104,7 +104,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "chaos-reveal-token-modifier", modifier: "negative" },
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "deck-draw-you", value: 1 },
       { type: "skill-commit-gain-icon" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -124,7 +124,7 @@ const taggedCards: TaggedCard[] = [
     text: "Dexter Drake deck only. Replacement.\n[fast] Exhaust Molly Maxwell and deal her 1 horror: Name any trait. One at a time, reveal cards from the top of your deck until an asset with the named trait is revealed. Draw that asset. Shuffle each other revealed card back into your deck.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-shuffle-player" },
       { type: "deck-draw-you", value: 1 },
@@ -144,7 +144,7 @@ const taggedCards: TaggedCard[] = [
     text: "Gloria Goldberg deck only. Replacement.\n[reaction] When an investigator fights, attempts to evade, or initiates a skill test on an encounter card, discard an encounter card that shares a [[Trait]] with that encounter card from beneath Gloria Goldberg: Reduce the difficulty of this skill test by 2.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "test-difficulty-reduce", value: 2 },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-on-treachery" },
@@ -178,7 +178,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-phase-mythos-check-doom", timing: "before" },
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "doom-prevent-advance" },
       { type: "duration-until-end-phase" },
       { type: "remove-from-game-self" },

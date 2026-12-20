@@ -34,11 +34,11 @@ Better the more hurt you are: with little health or sanity left, or scaling with
 
 Near death: better the more hurt you are, with little health or sanity left ([Desperate Search](/card/03117), [Sacrificial Doll](/card/60458)), or scaling with the damage or horror on you ([Fight or Flight](/card/03155), [Rough](/card/60572)).
 
-### c-protector-tank
+### c-tank
 
 Take hits for the team: redirect attacks, encounter cards, or damage/horror onto yourself, or move a teammate's damage onto your cards.
 
-Takes attacks, encounter cards, damage or horror meant for others.
+Takes attacks, encounter cards, damage or horror meant for others. A card that only moves what hits you to your own cards ([Tommy Muldoon](/card/06001)) has a `tank-` tag and isn't in this.
 
 ### c-cancel-effect
 

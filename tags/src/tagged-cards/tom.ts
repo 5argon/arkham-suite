@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     text: "Tommy Muldoon deck only. Uses (2 ammo).\n[action] Spend 1 ammo: <b>Fight</b> ([combat]). You get +2 [combat] and deal +1 damage for this attack.\n[reaction] When you trigger the above [action] ability, exhaust Becky: This attack ignores the aloof and retaliate keywords.",
     cardType: "asset",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "uses-starting-ammo", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -153,7 +153,6 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "cost-free-discard-self" },
       { type: "play-area-to-hand" },
-      { type: "gain-fast-other" },
       { type: "play-area-play-from-hand", trait: "Firearm", cardType: "asset", later: true },
     ],
   },

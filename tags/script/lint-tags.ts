@@ -158,9 +158,11 @@ for (const c of corpus) {
       report("ERROR", "trait-restriction-args", c, `enemy-trait-restriction trait '${trait}' — use enemy-non-elite-only, enemy-elite-reduced-effect or enemy-non-weakness-only`);
   }
 
-  // deck-restriction: signature 'X deck only.' line
-  if (/deck only\./i.test(text) && !has(c, typeEq("deck-restriction")))
-    report("WARN", "deck-restriction", c, "'deck only.' in text but no deck-restriction tag");
+  // "Roland Banks deck only." names an investigator, "[[Miskatonic]], [[Scholar]] deck only." traits
+  const deckOnly = /^(.*) deck only\./m.exec(text);
+  const restriction = deckOnly?.[1].includes("[[") ? "investigator-trait-restriction" : "investigator-restriction";
+  if (deckOnly && !has(c, typeEq(restriction)))
+    report("WARN", "deck-only", c, `'deck only.' in text but no ${restriction} tag`);
 
   // chaos-downside: reveal-window cards with a symbol penalty need a chaos-downside-* tag
   if (
@@ -267,7 +269,7 @@ if (!onlyPack) {
       if (!parameterText(texts, name, id)) wrong(`says nothing of "${name}" (${id})`);
     }
   }
-  for (const [name, { on }] of Object.entries(texts.parameters)) {
+  for (const [name, { on }] of Object.entries(texts)) {
     // Any tag of a customizable card can name the upgrade that gives it.
     if (!taking.has(name) && name !== "upgrade") wrong(`explains "${name}", which no tag takes`);
     for (const pattern of Object.keys(on)) {

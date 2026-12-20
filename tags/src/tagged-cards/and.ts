@@ -18,7 +18,7 @@ const taggedCards: TaggedCard[] = [
     text: "André Patel deck only.\nWhile this card is committed to an attack or an evasion, it gains [wild] [wild].",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "commit-during-attack" },
       { type: "commit-during-evade" },
       { type: "skill-commit-gain-icon" },
@@ -30,7 +30,7 @@ const taggedCards: TaggedCard[] = [
     text: "André Patel deck only.\nWhile this card is committed to a skill test on a scenario card, it gains [wild] [wild].",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "skill-commit-gain-icon" },
     ],
   },
@@ -40,7 +40,7 @@ const taggedCards: TaggedCard[] = [
     text: "André Patel deck only.\nWhile this card is committed to an investigation or parley, it gains [wild] [wild].",
     cardType: "skill",
     tags: [
-      { type: "deck-restriction" },
+      { type: "investigator-restriction" },
       { type: "commit-during-basic-action", action: "investigate" },
       { type: "commit-during-basic-action", action: "parley" },
       { type: "skill-commit-gain-icon" },
@@ -155,7 +155,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "enemy-non-elite-only" },
       { type: "auto-evade" },
-      { type: "cost-action-exhaust-self" },
+      { type: "cost-effect-exhaust-self" },
     ],
   },
   {
@@ -420,7 +420,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
-      { type: "cost-free-spend-resource", value: 3 },
+      { type: "cost-effect-spend-resource", value: 3 },
     ],
   },
   {
