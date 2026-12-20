@@ -1,0 +1,70 @@
+export enum ChaosToken {
+	TokenP1,
+	Token0,
+	TokenM1,
+	TokenM2,
+	TokenM3,
+	TokenM4,
+	TokenM5,
+	TokenM6,
+	TokenM7,
+	TokenM8,
+	TokenSkull,
+	TokenCultist,
+	TokenTablet,
+	TokenElderThing,
+	TokenAutofail,
+	TokenElderSign,
+	TokenFrost,
+    TokenBless,
+    TokenCurse,
+    TokenBlood
+}
+
+/** ArkhamCards' ids for the symbols and signed numbers for the rest. */
+export const chaosTokenCode: Record<ChaosToken, string> = {
+	[ChaosToken.TokenP1]: '+1',
+	[ChaosToken.Token0]: '0',
+	[ChaosToken.TokenM1]: '-1',
+	[ChaosToken.TokenM2]: '-2',
+	[ChaosToken.TokenM3]: '-3',
+	[ChaosToken.TokenM4]: '-4',
+	[ChaosToken.TokenM5]: '-5',
+	[ChaosToken.TokenM6]: '-6',
+	[ChaosToken.TokenM7]: '-7',
+	[ChaosToken.TokenM8]: '-8',
+	[ChaosToken.TokenSkull]: 'skull',
+	[ChaosToken.TokenCultist]: 'cultist',
+	[ChaosToken.TokenTablet]: 'tablet',
+	[ChaosToken.TokenElderThing]: 'elder_thing',
+	[ChaosToken.TokenAutofail]: 'auto_fail',
+	[ChaosToken.TokenElderSign]: 'elder_sign',
+	[ChaosToken.TokenFrost]: 'frost',
+	[ChaosToken.TokenBless]: 'bless',
+	[ChaosToken.TokenCurse]: 'curse',
+	[ChaosToken.TokenBlood]: 'blood'
+};
+
+/** The order on the printed sheet. */
+export const chaosTokenOrder: ChaosToken[] = [
+	ChaosToken.TokenP1,
+	ChaosToken.Token0,
+	ChaosToken.TokenM1,
+	ChaosToken.TokenM2,
+	ChaosToken.TokenM3,
+	ChaosToken.TokenM4,
+	ChaosToken.TokenM5,
+	ChaosToken.TokenM6,
+	ChaosToken.TokenM7,
+	ChaosToken.TokenM8,
+	ChaosToken.TokenSkull,
+	ChaosToken.TokenCultist,
+	ChaosToken.TokenTablet,
+	ChaosToken.TokenElderThing,
+	ChaosToken.TokenAutofail,
+	ChaosToken.TokenElderSign,
+	ChaosToken.TokenFrost,
+	ChaosToken.TokenBless,
+	ChaosToken.TokenCurse,
+	ChaosToken.TokenBlood
+];
