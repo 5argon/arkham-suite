@@ -1,0 +1,25 @@
+{
+  "name": "@5argon/arkham-string",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "import": "bun run ./messages/import.ts",
+    "paraglide": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
+    "build": "tsc -b",
+    "format": "prettier --write \"**/*.{ts,json}\""
+  },
+  "peerDependencies": {
+    "@5argon/arkham-kohaku": "workspace:*"
+  },
+  "devDependencies": {
+    "@inlang/paraglide-js": "2.29.3",
+    "@types/node": "^26.6.6",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ]
+}
