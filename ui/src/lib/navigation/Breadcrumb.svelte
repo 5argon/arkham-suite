@@ -34,11 +34,7 @@ Where a page is: the levels above it from the top, each a link, then the page it
 	<ol class="text-primary-900 dark:text-primary-100 text-sm leading-relaxed">
 		{#each trail as { name, href, kind } (href)}
 			<li class="inline">
-				<a
-					class="text-secondary-700 dark:text-secondary-300 hover:underline"
-					{href}
-					data-sveltekit-noscroll
-				>
+				<a class="text-secondary-700 dark:text-secondary-300 hover:underline" {href}>
 					{@render named(kind, name)}
 				</a>
 				<span class="text-primary-500 dark:text-primary-400 mx-1 text-xs">

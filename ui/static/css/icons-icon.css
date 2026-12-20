@@ -267,6 +267,8 @@
 .icon-reaction:before {
   content: "\75";
 }
+/* Deck descriptions use both names, as ArkhamDB does. */
+.icon-fast:before,
 .icon-free:before {
   content: "\76";
 }

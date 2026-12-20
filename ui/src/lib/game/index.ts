@@ -1,6 +1,7 @@
 export { default as ArkhamRuleText } from './ArkhamRuleText.svelte';
 export {
 	default as CardTagChip,
+	cardTagIcons,
 	type CardTagChipArg,
 	type CardTagKind
 } from './CardTagChip.svelte';

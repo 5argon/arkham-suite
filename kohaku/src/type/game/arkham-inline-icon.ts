@@ -2,6 +2,8 @@
 export type ArkhamInlineIcon =
   | '[reaction]'
   | '[action]'
+  | '[free]'
+  /** The same icon, as the community's card data writes it. The game has no "fast" icon. */
   | '[fast]'
   | '[elder_sign]'
   | '[skull]'

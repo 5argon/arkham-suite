@@ -9,10 +9,19 @@ Pass a URL string as `onClick` to render a real <a> anchor (so open-in-new-tab /
 work); pass a function to render a <button>. Mirrors the Button component's onClick contract.
 -->
 <script lang="ts" module>
+	import { FaIconType } from '../icon/fa-icon-type.js';
+
 	export type CardTagKind = 'base' | 'compound' | 'prefix';
 
+	/** The icon of each kind, wherever a tag is named. */
+	export const cardTagIcons: Record<CardTagKind, FaIconType> = {
+		base: FaIconType.Tag,
+		compound: FaIconType.Tags,
+		prefix: FaIconType.TagPrefix
+	};
+
 	export interface CardTagChipArg {
-		/** The argument name, e.g. "value" or "action". */
+		/** The argument name as a search asks it, e.g. "value" or "cardType". */
 		key: string;
 		/** The already-formatted argument value, e.g. "1" or "fight". */
 		value: string;
@@ -22,7 +31,6 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 <script lang="ts">
 	import clsx from 'clsx';
 	import FaIcon from '../icon/FaIcon.svelte';
-	import { FaIconType } from '../icon/fa-icon-type.js';
 
 	interface Prop {
 		label: string;
@@ -39,8 +47,8 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		/** Draw attention with a ring — e.g. this base tag drives a hovered compound. */
 		emphasized?: boolean;
 		/**
-		 * A URL string renders a real <a> anchor (open-in-new-tab / middle-click work; in-app URLs
-		 * get SPA navigation without a scroll reset); a function renders a <button>.
+		 * A URL string renders a real <a> anchor (open-in-new-tab / middle-click work); a function
+		 * renders a <button>.
 		 */
 		onClick?: string | (() => void);
 		onMouseEnter?: () => void;
@@ -67,11 +75,6 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	const href = $derived(typeof onClick === 'string' ? onClick : undefined);
 	const clickHandler = $derived(typeof onClick === 'function' ? onClick : undefined);
 
-	const icons = {
-		base: FaIconType.Tag,
-		compound: FaIconType.Tags,
-		prefix: FaIconType.TagPrefix
-	};
 	const looks = {
 		base: 'rounded border-primary-300 bg-primary-50 shadow-sm dark:border-primary-600 dark:bg-primary-800',
 		compound:
@@ -106,7 +109,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 {/snippet}
 
 {#snippet chipInner()}
-	<FaIcon duotone icon={icons[kind]} />
+	<FaIcon duotone icon={cardTagIcons[kind]} />
 	<span
 		class={clsx(
 			'min-w-0 font-medium wrap-anywhere',
@@ -123,7 +126,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	{#each args as arg (arg.key)}
 		<span
 			class={clsx(
-				'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs whitespace-nowrap',
+				'inline-flex max-w-full items-baseline gap-1 rounded px-1.5 py-0.5 text-xs',
 				highlighted
 					? 'bg-secondary-200/70 dark:bg-secondary-700/60'
 					: 'bg-primary-200/70 dark:bg-primary-700/60'
@@ -131,7 +134,7 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		>
 			<span
 				class={clsx(
-					'tracking-wide uppercase opacity-60',
+					'opacity-60',
 					highlighted
 						? 'text-secondary-900 dark:text-secondary-200'
 						: 'text-primary-900 dark:text-primary-200'
@@ -163,7 +166,6 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 		{title}
 		data-tag={label}
 		data-tag-count={countLabel}
-		data-sveltekit-noscroll
 		onmouseenter={onMouseEnter}
 		onmouseleave={onMouseLeave}
 		class={chipClass}

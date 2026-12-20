@@ -13,6 +13,7 @@ export type IconLoader = () => Promise<{ default: Component }>;
 export const inlineIcons: Record<ArkhamInlineIcon, IconLoader> = {
   '[reaction]': () => import("../individual/svelte/Reaction1.svelte"),
   '[action]': () => import("../individual/svelte/Action1.svelte"),
+  '[free]': () => import("../individual/svelte/Free1.svelte"),
   '[fast]': () => import("../individual/svelte/Free1.svelte"),
   '[elder_sign]': () => import("../individual/svelte/ElderSign1.svelte"),
   '[skull]': () => import("../individual/svelte/Skull1.svelte"),

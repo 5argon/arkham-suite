@@ -9,6 +9,8 @@ import type { ArkhamInlineIcon } from '@5argon/arkham-kohaku';
 const inlineIconClass: Record<ArkhamInlineIcon, string> = {
 	'[reaction]': 'icon-reaction',
 	'[action]': 'icon-action',
+	'[free]': 'icon-free',
+	// The community's card data calls the same icon this.
 	'[fast]': 'icon-free',
 	'[elder_sign]': 'icon-elder_sign',
 	'[skull]': 'icon-skull',
