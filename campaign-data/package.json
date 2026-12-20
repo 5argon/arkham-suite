@@ -1,0 +1,23 @@
+{
+  "name": "@5argon/arkham-campaign-data",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "generate": "node tools/generate.mjs",
+    "validate": "node tools/validate.mjs --all",
+    "prepare": "npm run build"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@5argon/arkham-kohaku": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~6.0.3"
+  }
+}

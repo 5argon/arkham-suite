@@ -1,0 +1,1161 @@
+{
+  "code": "tdea",
+  "name": "The Dream-Quest",
+  "kind": "campaign",
+  "scenarios": [
+    "tde_prologue",
+    "beyond_the_gates_of_sleep",
+    "the_black_cat",
+    "the_search_for_kadath",
+    "the_oneironauts",
+    "dark_side_of_the_moon",
+    "the_great_ones",
+    "where_gods_dwell",
+    "tde_epilogue"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "tde_prologue",
+      "type": "interlude"
+    },
+    {
+      "id": "beyond_the_gates_of_sleep",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.strayed_from_the_path",
+            "hidden.drifter_dream"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cats_collected_their_tribute"
+          ],
+          "possible": [
+            "hidden.drifter_dream"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.parleyed_with_zoogs"
+          ],
+          "possible": [
+            "hidden.drifter_dream"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 13
+    },
+    {
+      "id": "the_black_cat",
+      "type": "interlude"
+    },
+    {
+      "id": "the_search_for_kadath",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_resigned",
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution_resigned": {
+          "always": [
+            "campaign_notes.randolph_eluded_capture",
+            "campaign_notes.virgil_was_captured",
+            "hidden.someone_escaped"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        },
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.randolph_was_captured",
+            "campaign_notes.virgil_was_captured",
+            "hidden.everyone_captured"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.randolph_eluded_capture",
+            "campaign_notes.virgil_was_captured",
+            "hidden.someone_escaped"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_resigned": "neutral",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 18,
+      "choices": [
+        {
+          "id": "route_1",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_2",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_3",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_4",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "the_oneironauts",
+      "type": "interlude"
+    },
+    {
+      "id": "dark_side_of_the_moon",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.carried_to_the_cold_wastes",
+            "campaign_notes.randolph_did_not_survive_the_voyage"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.randolph_survived_the_voyage",
+            "campaign_notes.travelled_to_the_cold_wastes"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "captured",
+            "options": [
+              {
+                "id": "captured"
+              },
+              {
+                "id": "eluded"
+              }
+            ]
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 10
+    },
+    {
+      "id": "the_great_ones",
+      "type": "interlude"
+    },
+    {
+      "id": "where_gods_dwell",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.nyarlathoteps_invasion_has_begun"
+          ],
+          "possible": [
+            "hidden.grand_design"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.dreamers_escaped_nyarlathoteps_grasp"
+          ],
+          "possible": [
+            "campaign_notes.dreamers_awoke",
+            "campaign_notes.dreamers_stayed_in_dreamlands_forever",
+            "campaign_notes.dreamers_traveled_beneath_the_monastery",
+            "hidden.grand_design"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dreamers_banished_nyarlathotep"
+          ],
+          "possible": [
+            "campaign_notes.dreamers_awoke",
+            "campaign_notes.dreamers_stayed_in_dreamlands_forever",
+            "campaign_notes.dreamers_traveled_beneath_the_monastery",
+            "hidden.grand_design"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 14
+    },
+    {
+      "id": "tde_epilogue",
+      "type": "epilogue"
+    }
+  ],
+  "startingChaosBag": {
+    "easy": {
+      "0": 3,
+      "+1": 2,
+      "-1": 2,
+      "-2": 2,
+      "cultist": 1,
+      "tablet": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "standard": {
+      "0": 2,
+      "+1": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 1,
+      "-4": 1,
+      "cultist": 1,
+      "tablet": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "hard": {
+      "0": 2,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 1,
+      "-5": 1,
+      "cultist": 1,
+      "tablet": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "expert": {
+      "0": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 1,
+      "-4": 2,
+      "-5": 1,
+      "-6": 1,
+      "-8": 1,
+      "cultist": 1,
+      "tablet": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    }
+  },
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "evidence_of_kadath",
+      "type": "count"
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "interconnected_campaign",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "campaign",
+      "hidden": true
+    },
+    {
+      "id": "half_campaign",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "campaign",
+      "hidden": true
+    },
+    {
+      "id": "drifter_dream",
+      "section": "hidden",
+      "kind": "cards",
+      "scenario": "beyond_the_gates_of_sleep",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "saved_by_randolph_carter",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "cats_collected_their_tribute",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "parleyed_with_zoogs",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "strayed_from_the_path",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "forced_way_into_temple",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "oriab",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "minar",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "forbidden_lands",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "timeless_realm",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "broken_the_law_of_ulthar",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "the_search_for_kadath",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "virgil_was_captured",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "randolph_eluded_capture",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "randolph_was_captured",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "captured",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "the_search_for_kadath",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "someone_escaped",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "everyone_captured",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_search_for_kadath",
+      "hidden": true
+    },
+    {
+      "id": "carried_to_the_cold_wastes",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "randolph_did_not_survive_the_voyage",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "travelled_to_the_cold_wastes",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "randolph_survived_the_voyage",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "dreamers_grow_weaker",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "black_cat_has_a_hunch",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat",
+      "crossOut": true
+    },
+    {
+      "id": "black_cat_delivered_news",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "black_cat_at_your_side",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat",
+      "crossOut": true
+    },
+    {
+      "id": "black_cat_shared_knowledge_of_the_dreamlands",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "black_cat_warned_the_others",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "threaten_black_cat",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "you_asked_for_it",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_black_cat"
+    },
+    {
+      "id": "black_cat_is_searching_for_the_truth",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones",
+      "crossOut": true
+    },
+    {
+      "id": "black_cat_spoke_of_nyarlathotep",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones"
+    },
+    {
+      "id": "black_cat_spoke_of_atlach_nacha",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones"
+    },
+    {
+      "id": "possess_silver_key",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones"
+    },
+    {
+      "id": "black_cat_knows_the_truth",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones"
+    },
+    {
+      "id": "black_cat_at_your_side_2",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_great_ones"
+    },
+    {
+      "id": "dreamers_know_of_another_path",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_oneironauts"
+    },
+    {
+      "id": "grand_design",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "hidden": true
+    },
+    {
+      "id": "nyarlathoteps_invasion_has_begun",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "outcome": "loss"
+    },
+    {
+      "id": "dreamers_escaped_nyarlathoteps_grasp",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell"
+    },
+    {
+      "id": "dreamers_banished_nyarlathotep",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "outcome": "win",
+      "outcomeQuality": "best"
+    },
+    {
+      "id": "dreamers_awoke",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "outcome": "win"
+    },
+    {
+      "id": "dreamers_stayed_in_dreamlands_forever",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "outcome": "win"
+    },
+    {
+      "id": "dreamers_traveled_beneath_the_monastery",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_the_gods_dwell",
+      "outcome": "special"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "follow_orders",
+      "type": "binary",
+      "family": "tdea",
+      "infer": {
+        "type": "logAbsent",
+        "key": "campaign_notes.strayed_from_the_path"
+      },
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "so_cute",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "id": "losing_my_religion",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "cat_killer",
+      "type": "binary",
+      "family": "tdea",
+      "infer": {
+        "type": "log",
+        "key": "campaign_notes.broken_the_law_of_ulthar"
+      },
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "id": "spy",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "moon_lizard",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "id": "barkham",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "dark_side_of_the_moon",
+      "needsCards": [
+        "02014",
+        "08127",
+        "06032"
+      ],
+      "needsAnyCard": true
+    },
+    {
+      "id": "high_priest",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "id": "hidden_nylar",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "id": "final_form",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "id": "dont_tell",
+      "type": "binary",
+      "family": "tdea",
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "id": "line_in_the_sand",
+      "type": "binary",
+      "family": "tdea",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
+      },
+      "lineInTheSand": true
+    },
+    {
+      "id": "dreamlands_expertise",
+      "type": "binary",
+      "family": "tdea",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
+      },
+      "expertise": true
+    },
+    {
+      "id": "beware_black_cat",
+      "type": "binary",
+      "family": "tdea",
+      "infer": {
+        "type": "log",
+        "key": "campaign_notes.threaten_black_cat"
+      }
+    },
+    {
+      "id": "reunited",
+      "type": "binary",
+      "family": "tdea",
+      "requires": {
+        "type": "anyOf",
+        "of": [
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.nyarlathoteps_invasion_has_begun"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.returned_to_reality"
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.dreamers_awoke"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.returned_to_reality"
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.dreamers_stayed_in_dreamlands_forever"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.still_in_the_dreamlands"
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.dreamers_traveled_beneath_the_monastery"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.never_escaped"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "specialInteractions": [
+    {
+      "id": "guardian",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "faction",
+        "factions": [
+          "guardian"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "seeker",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "faction",
+        "factions": [
+          "seeker"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "rogue",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "faction",
+        "factions": [
+          "rogue"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "mystic",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "faction",
+        "factions": [
+          "mystic"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "survivor",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "faction",
+        "factions": [
+          "survivor"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "criminal",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "criminal"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "drifter",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "drifter"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "hunter",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "hunter"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "medic",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "medic",
+          "assistant"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "miskatonic",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "miskatonic",
+          "scholar"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "veteran",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "veteran"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "wayfarer",
+      "scenario": "beyond_the_gates_of_sleep",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "wayfarer"
+        ]
+      },
+      "scope": "each",
+      "optional": true
+    },
+    {
+      "id": "check_luke_robinson",
+      "scenario": "the_search_for_kadath",
+      "match": {
+        "kind": "code",
+        "codes": [
+          "06004"
+        ]
+      },
+      "scope": "any"
+    }
+  ],
+  "validators": [
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.cats_collected_their_tribute",
+        "campaign_notes.parleyed_with_zoogs"
+      ],
+      "scenario": "beyond_the_gates_of_sleep"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.randolph_eluded_capture",
+        "campaign_notes.randolph_was_captured"
+      ],
+      "scenario": "the_search_for_kadath"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.carried_to_the_cold_wastes",
+        "campaign_notes.travelled_to_the_cold_wastes"
+      ],
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.randolph_did_not_survive_the_voyage",
+        "campaign_notes.randolph_survived_the_voyage"
+      ],
+      "scenario": "dark_side_of_the_moon"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.nyarlathoteps_invasion_has_begun",
+        "campaign_notes.dreamers_escaped_nyarlathoteps_grasp",
+        "campaign_notes.dreamers_banished_nyarlathotep"
+      ],
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.dreamers_awoke",
+        "campaign_notes.dreamers_stayed_in_dreamlands_forever",
+        "campaign_notes.dreamers_traveled_beneath_the_monastery"
+      ],
+      "scenario": "where_gods_dwell"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.black_cat_delivered_news",
+        "campaign_notes.black_cat_shared_knowledge_of_the_dreamlands",
+        "campaign_notes.black_cat_warned_the_others",
+        "campaign_notes.threaten_black_cat"
+      ],
+      "scenario": "the_black_cat"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.black_cat_spoke_of_nyarlathotep",
+        "campaign_notes.black_cat_spoke_of_atlach_nacha"
+      ],
+      "scenario": "the_great_ones"
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "06059"
+      ],
+      "scenarios": [
+        "beyond_the_gates_of_sleep"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "06233"
+      ],
+      "scenarios": [
+        "dark_side_of_the_moon"
+      ],
+      "log": [
+        "campaign_notes.carried_to_the_cold_wastes",
+        "campaign_notes.randolph_did_not_survive_the_voyage"
+      ]
+    },
+    {
+      "codes": [
+        "06189"
+      ],
+      "scenarios": [
+        "the_great_ones"
+      ],
+      "log": [
+        "campaign_notes.possess_silver_key"
+      ]
+    }
+  ]
+}

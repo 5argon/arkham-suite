@@ -1,0 +1,1843 @@
+{
+  "code": "tic",
+  "name": "The Innsmouth Conspiracy",
+  "kind": "campaign",
+  "scenarios": [
+    "the_pit_of_despair",
+    "puzzle_pieces",
+    "the_vanishing_of_elina_harper",
+    "the_syzygy",
+    "in_too_deep",
+    "devil_reef",
+    "beneath_the_waves",
+    "horror_in_high_gear",
+    "a_light_in_the_fog",
+    "the_lair_of_dagon",
+    "hidden_truths",
+    "into_the_maelstrom",
+    "tic_epilogue"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "the_pit_of_despair",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "hidden.flashback_1",
+            "hidden.flashback_2",
+            "hidden.flashback_3",
+            "hidden.flashback_4",
+            "memories_recovered.battle_with_a_horrifying_devil",
+            "memories_recovered.decision_to_stick_together",
+            "memories_recovered.encounter_with_a_secret_cult",
+            "memories_recovered.meeting_with_thomas_dawson"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.flashback_1",
+            "hidden.flashback_2",
+            "hidden.flashback_3",
+            "hidden.flashback_4",
+            "memories_recovered.battle_with_a_horrifying_devil",
+            "memories_recovered.decision_to_stick_together",
+            "memories_recovered.encounter_with_a_secret_cult",
+            "memories_recovered.meeting_with_thomas_dawson"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 6
+    },
+    {
+      "id": "puzzle_pieces",
+      "type": "interlude"
+    },
+    {
+      "id": "the_vanishing_of_elina_harper",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.mission_failed"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.mission_failed"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R6": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        },
+        "R7": {
+          "always": [
+            "campaign_notes.mission_succeeded"
+          ],
+          "possible": [
+            "campaign_notes.allen_out_for_blood",
+            "campaign_notes.burnham_out_for_blood",
+            "campaign_notes.friendly_out_for_blood",
+            "campaign_notes.gilman_out_for_blood",
+            "campaign_notes.little_out_for_blood",
+            "campaign_notes.marsh_out_for_blood",
+            "hidden.accuse_allen",
+            "hidden.accuse_burnham",
+            "hidden.accuse_friendly",
+            "hidden.accuse_gilman",
+            "hidden.accuse_house_on_water_street",
+            "hidden.accuse_little",
+            "hidden.accuse_marsh",
+            "hidden.accuse_new_church_green",
+            "hidden.accuse_order_of_dagon",
+            "hidden.accuse_prison",
+            "hidden.accuse_sawbone_alley",
+            "hidden.accuse_slums",
+            "hidden.the_accusation"
+          ]
+        }
+      },
+      "maxXp": 7,
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "the_syzygy",
+      "type": "interlude"
+    },
+    {
+      "id": "in_too_deep",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "campaign_notes.innsmouth_was_consumed_by_the_rising_tide",
+            "campaign_notes.made_it_safely_to_their_vehicles",
+            "hidden.flashback_5",
+            "hidden.flashback_6",
+            "hidden.flashback_7",
+            "hidden.flashback_8",
+            "memories_recovered.a_deal_with_joe_sargent",
+            "memories_recovered.a_followed_lead",
+            "memories_recovered.a_jailbreak",
+            "memories_recovered.an_intervention"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.innsmouth_was_consumed_by_the_rising_tide",
+            "campaign_notes.made_it_safely_to_their_vehicles",
+            "hidden.flashback_5",
+            "hidden.flashback_6",
+            "hidden.flashback_7",
+            "hidden.flashback_8",
+            "memories_recovered.a_deal_with_joe_sargent",
+            "memories_recovered.a_followed_lead",
+            "memories_recovered.a_jailbreak",
+            "memories_recovered.an_intervention"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 6
+    },
+    {
+      "id": "devil_reef",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.terror_of_devil_reef_is_dead",
+            "campaign_notes.terror_of_devil_reef_is_still_alive",
+            "campaign_notes.tide_has_grown_stronger",
+            "hidden.flashback_10",
+            "hidden.flashback_11",
+            "hidden.flashback_9",
+            "memories_recovered.discovery_of_a_mystical_relic",
+            "memories_recovered.discovery_of_a_strange_idol",
+            "memories_recovered.discovery_of_an_unholy_mantle"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.terror_of_devil_reef_is_dead",
+            "campaign_notes.terror_of_devil_reef_is_still_alive",
+            "campaign_notes.tide_has_grown_stronger",
+            "hidden.flashback_10",
+            "hidden.flashback_11",
+            "hidden.flashback_9",
+            "memories_recovered.discovery_of_a_mystical_relic",
+            "memories_recovered.discovery_of_a_strange_idol",
+            "memories_recovered.discovery_of_an_unholy_mantle"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 12
+    },
+    {
+      "id": "beneath_the_waves",
+      "type": "interlude"
+    },
+    {
+      "id": "horror_in_high_gear",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.reached_falcon_point_after_sunrise"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.reached_falcon_point_before_sunrise"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 9
+    },
+    {
+      "id": "a_light_in_the_fog",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionEffects": {
+        "no_resolution_defeated": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all",
+              "conditional": true
+            }
+          ],
+          "result": "lose"
+        },
+        "R3": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "campaign_notes.possess_a_map_of_yhanthlei",
+            "campaign_notes.possess_the_key_to_yhanthlei",
+            "hidden.flashback_12",
+            "hidden.flashback_13",
+            "memories_recovered.conversation_with_mr_moore",
+            "memories_recovered.lifecycle_of_a_deep_one"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.possess_a_map_of_yhanthlei",
+            "campaign_notes.possess_the_key_to_yhanthlei",
+            "campaign_notes.possesses_a_diving_suit",
+            "hidden.flashback_12",
+            "hidden.flashback_13",
+            "memories_recovered.conversation_with_mr_moore",
+            "memories_recovered.lifecycle_of_a_deep_one"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.possess_a_map_of_yhanthlei",
+            "campaign_notes.possess_the_key_to_yhanthlei",
+            "hidden.flashback_12",
+            "hidden.flashback_13",
+            "memories_recovered.conversation_with_mr_moore",
+            "memories_recovered.lifecycle_of_a_deep_one"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.flashback_12",
+            "hidden.flashback_13",
+            "memories_recovered.conversation_with_mr_moore",
+            "memories_recovered.lifecycle_of_a_deep_one"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "no_resolution_defeated": "loss"
+      },
+      "maxXp": 7
+    },
+    {
+      "id": "the_lair_of_dagon",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.dagon_has_awakened"
+          ],
+          "possible": [
+            "campaign_notes.dagon_still_slumbers",
+            "campaign_notes.gatekeeper_has_been_defeated",
+            "campaign_notes.orders_ritual_was_disrupted"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.dagon_has_awakened",
+            "campaign_notes.dagon_still_slumbers",
+            "campaign_notes.gatekeeper_has_been_defeated",
+            "campaign_notes.orders_ritual_was_disrupted"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 7
+    },
+    {
+      "id": "hidden_truths",
+      "type": "interlude"
+    },
+    {
+      "id": "into_the_maelstrom",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R8"
+      ],
+      "resolutionEffects": {
+        "no_resolution": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        },
+        "R8": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.deep_ones_have_flooded_the_earth"
+          ],
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.flashback_14",
+            "memories_recovered.stinging_betrayal"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.escaped_yhanthlei"
+          ],
+          "possible": [
+            "campaign_notes.agent_harpers_mission_is_complete",
+            "campaign_notes.agent_harpers_mission_is_complete_at_what_cost",
+            "campaign_notes.flood_has_begun",
+            "campaign_notes.plot_of_the_deep_ones_was_thwarted",
+            "campaign_notes.riches_of_the_deep_are_destroyed_at_what_cost",
+            "campaign_notes.riches_of_the_deep_are_lost_forever",
+            "hidden.act_2_setup",
+            "hidden.flashback_14",
+            "memories_recovered.stinging_betrayal"
+          ]
+        },
+        "R8": {
+          "always": [
+            "campaign_notes.deep_ones_have_flooded_the_earth"
+          ],
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.flashback_14",
+            "memories_recovered.stinging_betrayal"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "true_entries",
+            "number": {
+              "min": 0,
+              "max": 4
+            }
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R8": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 7
+    },
+    {
+      "id": "tic_epilogue",
+      "type": "epilogue"
+    }
+  ],
+  "startingChaosBag": {
+    "easy": {
+      "0": 3,
+      "+1": 2,
+      "-1": 3,
+      "-2": 2,
+      "skull": 2,
+      "cultist": 2,
+      "tablet": 2,
+      "elder_thing": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "standard": {
+      "0": 2,
+      "+1": 1,
+      "-1": 3,
+      "-2": 2,
+      "-3": 1,
+      "-4": 1,
+      "skull": 2,
+      "cultist": 2,
+      "tablet": 2,
+      "elder_thing": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "hard": {
+      "0": 3,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 1,
+      "-5": 1,
+      "skull": 2,
+      "cultist": 2,
+      "tablet": 2,
+      "elder_thing": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "expert": {
+      "0": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 2,
+      "-5": 1,
+      "-6": 1,
+      "-8": 1,
+      "skull": 2,
+      "cultist": 2,
+      "tablet": 2,
+      "elder_thing": 2,
+      "auto_fail": 1,
+      "elder_sign": 1
+    }
+  },
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "memories_recovered",
+      "type": "notes"
+    },
+    {
+      "id": "possible_suspects",
+      "type": "checklist"
+    },
+    {
+      "id": "possible_hideouts",
+      "type": "checklist"
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "flashback_1",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_pit_of_despair",
+      "hidden": true
+    },
+    {
+      "id": "flashback_2",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_pit_of_despair",
+      "hidden": true
+    },
+    {
+      "id": "flashback_3",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_pit_of_despair",
+      "hidden": true
+    },
+    {
+      "id": "flashback_4",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_pit_of_despair",
+      "hidden": true
+    },
+    {
+      "id": "meeting_with_thomas_dawson",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "the_pit_of_despair"
+    },
+    {
+      "id": "battle_with_a_horrifying_devil",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "the_pit_of_despair"
+    },
+    {
+      "id": "decision_to_stick_together",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "the_pit_of_despair"
+    },
+    {
+      "id": "encounter_with_a_secret_cult",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "the_pit_of_despair"
+    },
+    {
+      "id": "the_accusation",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "burnham_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "burnham",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "gilman_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "gilman",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "little_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "little",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "marsh_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "marsh",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "allen_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "allen",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "friendly_out_for_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "friendly",
+      "section": "possible_suspects",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "innsmouth_jail",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "shoreward_slums",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "sawbone_alley",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "house_on_water_street",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "order_of_dagon",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "new_church_green",
+      "section": "possible_hideouts",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "crossOut": true,
+      "decorate": "circle"
+    },
+    {
+      "id": "accuse_burnham",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_gilman",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_little",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_marsh",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_allen",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_friendly",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_prison",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_slums",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_sawbone_alley",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_house_on_water_street",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_order_of_dagon",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "accuse_new_church_green",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper",
+      "hidden": true
+    },
+    {
+      "id": "correct_guesses",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "the_vanishing_of_elina_harper",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "mission_failed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "mission_succeeded",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "id": "flashback_5",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "in_too_deep",
+      "hidden": true
+    },
+    {
+      "id": "flashback_6",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "in_too_deep",
+      "hidden": true
+    },
+    {
+      "id": "flashback_7",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "in_too_deep",
+      "hidden": true
+    },
+    {
+      "id": "flashback_8",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "in_too_deep",
+      "hidden": true
+    },
+    {
+      "id": "a_deal_with_joe_sargent",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "a_followed_lead",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "an_intervention",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "a_jailbreak",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "made_it_safely_to_their_vehicles",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "innsmouth_was_consumed_by_the_rising_tide",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "tide_has_grown_stronger",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "flashback_9",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "devil_reef",
+      "hidden": true
+    },
+    {
+      "id": "flashback_10",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "devil_reef",
+      "hidden": true
+    },
+    {
+      "id": "flashback_11",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "devil_reef",
+      "hidden": true
+    },
+    {
+      "id": "discovery_of_a_strange_idol",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "discovery_of_an_unholy_mantle",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "discovery_of_a_mystical_relic",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "terror_of_devil_reef_is_still_alive",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "terror_of_devil_reef_is_dead",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "devil_reef"
+    },
+    {
+      "id": "idol_brought_to_the_lighthouse",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beneath_the_waves"
+    },
+    {
+      "id": "mantle_brought_to_the_lighthouse",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beneath_the_waves"
+    },
+    {
+      "id": "headdress_brought_to_the_lighthouse",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "beneath_the_waves"
+    },
+    {
+      "id": "reached_falcon_point_after_sunrise",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "horror_in_high_gear"
+    },
+    {
+      "id": "reached_falcon_point_before_sunrise",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "horror_in_high_gear"
+    },
+    {
+      "id": "flashback_12",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog",
+      "hidden": true
+    },
+    {
+      "id": "flashback_13",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog",
+      "hidden": true
+    },
+    {
+      "id": "conversation_with_mr_moore",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog"
+    },
+    {
+      "id": "lifecycle_of_a_deep_one",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog"
+    },
+    {
+      "id": "possesses_a_diving_suit",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "a_light_in_the_fog",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "possess_a_map_of_yhanthlei",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog"
+    },
+    {
+      "id": "possess_the_key_to_yhanthlei",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "a_light_in_the_fog"
+    },
+    {
+      "id": "dagon_has_awakened",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_lair_of_dagon"
+    },
+    {
+      "id": "gatekeeper_has_been_defeated",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_lair_of_dagon"
+    },
+    {
+      "id": "orders_ritual_was_disrupted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_lair_of_dagon"
+    },
+    {
+      "id": "dagon_still_slumbers",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_lair_of_dagon"
+    },
+    {
+      "id": "guardian_of_yhanthlei_is_dispatched",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "hidden_truths"
+    },
+    {
+      "id": "gateway_to_yhanthlei_recognizes_you_as_its_rightful_keeper",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "hidden_truths"
+    },
+    {
+      "id": "flashback_14",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "hidden": true
+    },
+    {
+      "id": "act_2_setup",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "hidden": true
+    },
+    {
+      "id": "stinging_betrayal",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "into_the_maelstrom"
+    },
+    {
+      "id": "escaped_yhanthlei",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom"
+    },
+    {
+      "id": "flood_has_begun",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom"
+    },
+    {
+      "id": "plot_of_the_deep_ones_was_thwarted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "win"
+    },
+    {
+      "id": "agent_harpers_mission_is_complete",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "win",
+      "outcomeQuality": "best"
+    },
+    {
+      "id": "agent_harpers_mission_is_complete_at_what_cost",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "win"
+    },
+    {
+      "id": "riches_of_the_deep_are_lost_forever",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "win",
+      "outcomeQuality": "best"
+    },
+    {
+      "id": "riches_of_the_deep_are_destroyed_at_what_cost",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "win"
+    },
+    {
+      "id": "deep_ones_have_flooded_the_earth",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "into_the_maelstrom",
+      "outcome": "loss"
+    },
+    {
+      "id": "horrific_truth",
+      "section": "memories_recovered",
+      "kind": "note",
+      "scenario": "tic_epilogue"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "die_already",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "the_pit_of_despair"
+    },
+    {
+      "id": "elementary",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "the_vanishing_of_elina_harper",
+      "infer": {
+        "type": "logCount",
+        "key": "hidden.correct_guesses",
+        "min": 2
+      }
+    },
+    {
+      "id": "no_break_stride",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "in_too_deep"
+    },
+    {
+      "id": "speeding_ticket",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "horror_in_high_gear"
+    },
+    {
+      "id": "locked_in_here",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "a_light_in_the_fog"
+    },
+    {
+      "id": "fish_out_of_water",
+      "type": "binary",
+      "family": "tic",
+      "scenario": "into_the_maelstrom"
+    },
+    {
+      "id": "dont_wake_daddy",
+      "type": "binary",
+      "family": "tic",
+      "acrossScenarios": "rule"
+    },
+    {
+      "id": "gone_fishing",
+      "type": "count",
+      "max": 20,
+      "family": "tic",
+      "acrossScenarios": "tally"
+    },
+    {
+      "id": "full_build",
+      "type": "binary",
+      "family": "tic"
+    },
+    {
+      "id": "wake_up",
+      "type": "list",
+      "items": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen"
+      ],
+      "family": "tic",
+      "itemInfer": {
+        "one": {
+          "type": "log",
+          "key": "memories_recovered.meeting_with_thomas_dawson"
+        },
+        "two": {
+          "type": "log",
+          "key": "memories_recovered.battle_with_a_horrifying_devil"
+        },
+        "three": {
+          "type": "log",
+          "key": "memories_recovered.decision_to_stick_together"
+        },
+        "four": {
+          "type": "log",
+          "key": "memories_recovered.encounter_with_a_secret_cult"
+        },
+        "five": {
+          "type": "log",
+          "key": "memories_recovered.a_deal_with_joe_sargent"
+        },
+        "six": {
+          "type": "log",
+          "key": "memories_recovered.a_followed_lead"
+        },
+        "seven": {
+          "type": "log",
+          "key": "memories_recovered.an_intervention"
+        },
+        "eight": {
+          "type": "log",
+          "key": "memories_recovered.a_jailbreak"
+        },
+        "nine": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_a_strange_idol"
+        },
+        "ten": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_an_unholy_mantle"
+        },
+        "eleven": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_a_mystical_relic"
+        },
+        "twelve": {
+          "type": "log",
+          "key": "memories_recovered.conversation_with_mr_moore"
+        },
+        "thirteen": {
+          "type": "log",
+          "key": "memories_recovered.lifecycle_of_a_deep_one"
+        },
+        "fourteen": {
+          "type": "log",
+          "key": "memories_recovered.stinging_betrayal"
+        },
+        "fifteen": {
+          "type": "anyOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "memories_recovered.horrific_truth"
+            },
+            {
+              "type": "allOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "memories_recovered.meeting_with_thomas_dawson"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.battle_with_a_horrifying_devil"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.decision_to_stick_together"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.encounter_with_a_secret_cult"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_deal_with_joe_sargent"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_followed_lead"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.an_intervention"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_jailbreak"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_a_strange_idol"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_an_unholy_mantle"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_a_mystical_relic"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.conversation_with_mr_moore"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.lifecycle_of_a_deep_one"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.stinging_betrayal"
+                },
+                {
+                  "type": "anyOf",
+                  "of": [
+                    {
+                      "type": "log",
+                      "key": "campaign_notes.agent_harpers_mission_is_complete"
+                    },
+                    {
+                      "type": "log",
+                      "key": "campaign_notes.riches_of_the_deep_are_lost_forever"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "acrossCampaigns": true
+    },
+    {
+      "id": "bigger_fish",
+      "type": "binary",
+      "family": "tic",
+      "acrossScenarios": "rule"
+    },
+    {
+      "id": "line_in_the_sand",
+      "type": "binary",
+      "family": "tic",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
+      },
+      "lineInTheSand": true
+    },
+    {
+      "id": "expertise",
+      "type": "binary",
+      "family": "tic",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
+      },
+      "expertise": true
+    }
+  ],
+  "validators": [
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.terror_of_devil_reef_is_still_alive",
+        "campaign_notes.terror_of_devil_reef_is_dead"
+      ],
+      "scenario": "devil_reef"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.dagon_still_slumbers",
+        "campaign_notes.dagon_has_awakened"
+      ],
+      "scenario": "the_lair_of_dagon"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.mission_failed",
+        "campaign_notes.mission_succeeded"
+      ],
+      "scenario": "the_vanishing_of_elina_harper"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.reached_falcon_point_after_sunrise",
+        "campaign_notes.reached_falcon_point_before_sunrise"
+      ],
+      "scenario": "horror_in_high_gear"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.plot_of_the_deep_ones_was_thwarted",
+        "campaign_notes.flood_has_begun",
+        "campaign_notes.deep_ones_have_flooded_the_earth"
+      ],
+      "scenario": "into_the_maelstrom"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.agent_harpers_mission_is_complete",
+        "campaign_notes.riches_of_the_deep_are_lost_forever",
+        "campaign_notes.agent_harpers_mission_is_complete_at_what_cost",
+        "campaign_notes.riches_of_the_deep_are_destroyed_at_what_cost"
+      ],
+      "scenario": "into_the_maelstrom"
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "07083"
+      ],
+      "scenarios": [
+        "the_syzygy"
+      ],
+      "log": [
+        "campaign_notes.mission_succeeded"
+      ]
+    },
+    {
+      "codes": [
+        "07151"
+      ],
+      "scenarios": [
+        "in_too_deep"
+      ],
+      "log": [
+        "memories_recovered.a_followed_lead"
+      ]
+    },
+    {
+      "codes": [
+        "07179"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_a_strange_idol",
+        "campaign_notes.idol_brought_to_the_lighthouse"
+      ]
+    },
+    {
+      "codes": [
+        "07180"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_an_unholy_mantle",
+        "campaign_notes.mantle_brought_to_the_lighthouse"
+      ]
+    },
+    {
+      "codes": [
+        "07181"
+      ],
+      "scenarios": [
+        "a_light_in_the_fog"
+      ],
+      "log": [
+        "memories_recovered.discovery_of_a_mystical_relic",
+        "campaign_notes.headdress_brought_to_the_lighthouse"
+      ]
+    }
+  ]
+}

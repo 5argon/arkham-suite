@@ -1,0 +1,518 @@
+{
+  "code": "tfa",
+  "name": "The Forgotten Age",
+  "sections": {
+    "campaign_notes": "Campaign Notes",
+    "yigs_fury": "Yig's Fury",
+    "supplies": "Supplies",
+    "hidden": "Hidden"
+  },
+  "scenarioNames": {
+    "tfa_prologue": "Prologue",
+    "the_untamed_wilds": "The Untamed Wilds",
+    "tfa_interlude1": "Restless Nights",
+    "the_doom_of_eztli": "The Doom of Eztli",
+    "tfa_interlude2": "Expedition's End",
+    "threads_of_fate": "Threads of Fate",
+    "the_boundary_beyond": "The Boundary Beyond",
+    "tfa_interlude3": "The Jungle Beckons",
+    "heart_of_the_elders_part_1": "Heart of the Elders, Part 1",
+    "heart_of_the_elders_part_2": "Heart of the Elders, Part 2",
+    "the_city_of_archives": "The City of Archives",
+    "tfa_interlude4": "Those Held Captive",
+    "the_depths_of_yoth": "The Depths of Yoth",
+    "tfa_interlude5": "The Darkness",
+    "shattered_aeons": "Shattered Aeons",
+    "tfa_epilogue": "Epilogue",
+    "turn_back_time": "Turn Back Time"
+  },
+  "entries": {
+    "campaign_notes.wait_for_additional_supplies": {
+      "text": "the investigators were forced to wait for additional supplies."
+    },
+    "campaign_notes.ichtaca_observed_progress": {
+      "text": "Ichtaca observed your progress with keen interest."
+    },
+    "campaign_notes.earned_ichtacas_trust": {
+      "text": "the investigators have earned Ichtaca’s trust."
+    },
+    "campaign_notes.alejandro_followed_to_ruins": {
+      "text": "Alejandro followed the investigators into the ruins."
+    },
+    "campaign_notes.ichtaca_is_wary": {
+      "text": "Ichtaca is wary of the investigators."
+    },
+    "campaign_notes.alejandro_remained_at_camp": {
+      "text": "Alejandro chose to remain at camp."
+    },
+    "campaign_notes.cleared_path_to_temple": {
+      "text": "the investigators cleared a path to the Eztli ruins."
+    },
+    "campaign_notes.investigators_recovered_relic": {
+      "text": "the investigators recovered the Relic of Ages."
+    },
+    "campaign_notes.harbinger_alive": {
+      "text": "the Harbinger is still alive (#X# damage)."
+    },
+    "campaign_notes.alejandro_recovered_relic": {
+      "text": "Alejandro recovered the Relic of Ages."
+    },
+    "campaign_notes.gave_relic_to_alejandro": {
+      "text": "the investigators gave custody of the relic to Alejandro."
+    },
+    "campaign_notes.gave_relic_to_harlan": {
+      "text": "the investigators gave custody of the relic to Harlan Earnstone."
+    },
+    "campaign_notes.forging_own_path": {
+      "text": "you are forging your own path."
+    },
+    "campaign_notes.found_missing_relic": {
+      "text": "the investigators found the missing relic."
+    },
+    "campaign_notes.relic_is_missing": {
+      "text": "the relic is missing."
+    },
+    "campaign_notes.rescued_alejandro": {
+      "text": "the investigators rescued Alejandro."
+    },
+    "campaign_notes.alejandro_is_missing": {
+      "text": "Alejandro is missing."
+    },
+    "campaign_notes.forged_bond_with_ichtaca": {
+      "text": "the investigators forged a bond with Ichtaca."
+    },
+    "campaign_notes.ichtaca_in_the_dark": {
+      "text": "Ichtaca is in the dark."
+    },
+    "campaign_notes.paths_known": {
+      "text": "#X# paths are known to you."
+    },
+    "campaign_notes.ichtaca_has_confidence": {
+      "text": "Ichtaca has confidence in you."
+    },
+    "campaign_notes.jungle_watches": {
+      "text": "the jungle watches (#name# x#X#)."
+    },
+    "campaign_notes.cooperated_with_yithians": {
+      "text": "the investigators cooperated with the Yithians."
+    },
+    "campaign_notes.resisted_captivity": {
+      "text": "the investigators resisted captivity."
+    },
+    "campaign_notes.had_memories_expunged": {
+      "text": "the investigators had their memories expunged."
+    },
+    "campaign_notes.process_was_perfected": {
+      "text": "the process was perfected."
+    },
+    "campaign_notes.process_was_successful": {
+      "text": "the process was successful."
+    },
+    "campaign_notes.process_backfired": {
+      "text": "the process backfired."
+    },
+    "campaign_notes.process_backfired_spectacularly": {
+      "text": "the process backfired spectacularly."
+    },
+    "campaign_notes.ichtaca_set_against": {
+      "text": "Ichtaca is set against you."
+    },
+    "campaign_notes.fell_into_depths": {
+      "text": "the investigators fell into the depths."
+    },
+    "campaign_notes.nexus_is_near": {
+      "text": "the nexus is near."
+    },
+    "campaign_notes.mended_tear_in_time": {
+      "text": "the investigators mended the tear in time."
+    },
+    "campaign_notes.investigators_saved_serpents": {
+      "text": "the investigators saved the civilization of the Serpents."
+    },
+    "campaign_notes.investigators_saved_yithians": {
+      "text": "the investigators saved the civilization of the Yithians."
+    },
+    "campaign_notes.fabric_of_time_unwoven": {
+      "text": "the fabric of time is unwoven."
+    },
+    "campaign_notes.turned_back_time": {
+      "text": "the investigators turned back time."
+    },
+    "campaign_notes.earned_alejandros_trust": {
+      "text": "the investigators have earned Alejandro’s trust."
+    },
+    "campaign_notes.alejandro_on_his_own": {
+      "text": "Alejandro is continuing his research on his own."
+    },
+    "campaign_notes.mapped_way_forward": {
+      "text": "the investigators mapped out the way forward."
+    },
+    "campaign_notes.ichtacas_faith_restored": {
+      "text": "Ichtaca’s faith is restored."
+    },
+    "campaign_notes.braziers_are_lit": {
+      "text": "the braziers are lit."
+    },
+    "campaign_notes.braziers_remain_unlit": {
+      "text": "the braziers remain unlit."
+    },
+    "campaign_notes.alejandro_set_against": {
+      "text": "Alejandro is set against you."
+    },
+    "campaign_notes.alejandro_remembers_everything": {
+      "text": "Alejandro remembers everything."
+    },
+    "campaign_notes.sealed_relic_of_ages_forever": {
+      "text": "the investigators sealed the Relic of Ages forever."
+    }
+  },
+  "achievements": {
+    "why_did_it_have_to_be_snakes": {
+      "title": "Why Did It Have to Be Snakes?",
+      "text": "Defeat twenty [[Serpent]] enemies."
+    },
+    "hope_for_humanity": {
+      "title": "Hope for Humanity",
+      "text": "Restore Ichtaca’s faith in humanity in “The Boundary Beyond.”"
+    },
+    "scenario_5_what": {
+      "title": "Scenario 5-What?",
+      "text": "Skip “Heart of the Elders, Part 1.”"
+    },
+    "i_remember_everything": {
+      "title": "I Remember Everything",
+      "text": "Restore Alejandro’s memories in “The City of Archives.”"
+    },
+    "patricide": {
+      "title": "Patricide",
+      "text": "Defeat Yig in “The Depths of Yoth.”"
+    },
+    "hes_got_a_point": {
+      "title": "He's Got a Point",
+      "text": "Side with Alejandro in “Shattered Aeons.”"
+    },
+    "valusia_sounds_great": {
+      "title": "Valusia Sounds Great",
+      "text": "Side with Ichtaca in “Shattered Aeons.”"
+    },
+    "built_up_an_immunity": {
+      "title": "I’ve Built Up An Immunity",
+      "text": "Win <i>The Forgotten Age</i> campaign without ever becoming poisoned."
+    },
+    "we_have_an_understanding": {
+      "title": "We Have an Understanding",
+      "text": "Win <i>The Forgotten Age</i> campaign without ever dealing any damage to the Harbinger of Valusia."
+    },
+    "who_needs_any_of_this_junk": {
+      "title": "Who Needs Any of This Junk?",
+      "text": "Win <i>The Forgotten Age</i> campaign without purchasing any supplies."
+    },
+    "dont_tread_on_me": {
+      "title": "Don’t Tread on Me",
+      "text": "Win <i>The Forgotten Age</i> campaign with no tally marks recorded under Yig’s Fury in your Campaign Log"
+    },
+    "bane_of_yig": {
+      "title": "Bane of Yig",
+      "text": "Win <i>The Forgotten Age</i> campaign with 25+ tally marks recorded under Yig’s Fury in your Campaign Log."
+    },
+    "if_i_could_turn_back_time": {
+      "title": "If I Could Turn Back Time",
+      "text": "Forge your own path, unlock Scenario IX, and win <i>The Forgotten Age</i> campaign."
+    },
+    "yoth_expertise": {
+      "title": "Yoth Expertise",
+      "text": "Win <i>The Forgotten Age</i> campaign on Expert difficulty"
+    }
+  },
+  "items": {
+    "provisions": "Provisions",
+    "medicine": "Medicine",
+    "rope": "Rope",
+    "blanket": "Blanket",
+    "canteen": "Canteen",
+    "torches": "Torches",
+    "compass": "Compass",
+    "map": "Map",
+    "binoculars": "Binoculars",
+    "chalk": "Chalk",
+    "pendant": "Pendant",
+    "gasoline": "Gasoline",
+    "pocketknife": "Pocketknife",
+    "pickaxe": "Pickaxe"
+  },
+  "scenarioChoices": {
+    "the_untamed_wilds.poisoned": {
+      "label": "Investigators who gained the Poisoned weakness"
+    },
+    "the_doom_of_eztli.retries": {
+      "label": "Times you replayed The Doom of Eztli"
+    },
+    "the_doom_of_eztli.harbinger_damage": {
+      "label": "Damage on the Harbinger of Valusia"
+    },
+    "the_doom_of_eztli.poisoned": {
+      "label": "Investigators who gained the Poisoned weakness"
+    },
+    "threads_of_fate.ichtaca_conversation": {
+      "label": "When Ichtaca confronted you",
+      "options": {
+        "stop_her": "“You're not going anywhere until you tell me what is going on.”",
+        "let_her_leave": "“Have it your way.”"
+      }
+    },
+    "heart_of_the_elders_part_1.consult": {
+      "label": "Whom you consulted",
+      "options": {
+        "ichtaca": "Let's consult with Ichtaca.",
+        "alejandro": "Let's consult with Alejandro.",
+        "journal": "Let's consult the expedition journal.",
+        "nothing": "I wish we knew more about this…"
+      }
+    },
+    "heart_of_the_elders_part_1.poisoned": {
+      "label": "Investigators who gained the Poisoned weakness"
+    },
+    "heart_of_the_elders_part_2.harbinger_damage": {
+      "label": "Damage on the Harbinger of Valusia"
+    },
+    "heart_of_the_elders_part_2.poisoned": {
+      "label": "Investigators who gained the Poisoned weakness"
+    },
+    "the_city_of_archives.yithian_aftermath": {
+      "label": "Investigators who must use the Body of a Yithian for the remainder of the campaign"
+    },
+    "the_depths_of_yoth.final_depth": {
+      "label": "Final depth reached"
+    },
+    "the_untamed_wilds.supplies_bought_start": {
+      "label": "Supplies purchased at the start of the campaign"
+    },
+    "threads_of_fate.supplies_bought": {
+      "label": "Supplies purchased"
+    },
+    "heart_of_the_elders_part_1.retries": {
+      "label": "Times you replayed Heart of the Elders, Part 1"
+    },
+    "threads_of_fate.act_ab": {
+      "label": "Which stage of the act “a/b” deck was in play?",
+      "options": {
+        "act_1": "Act 1a",
+        "act_2": "Act 2a",
+        "act_3": "Act 3a",
+        "completed": "Act 3b was completed."
+      }
+    },
+    "threads_of_fate.act_cd": {
+      "label": "Which stage of the act “c/d” deck was in play?",
+      "options": {
+        "act_1": "Act 1c",
+        "act_2": "Act 2c",
+        "act_3": "Act 3c",
+        "completed": "Act 3d was completed."
+      }
+    },
+    "threads_of_fate.act_ef": {
+      "label": "Which stage of the act “e/f” deck was in play?",
+      "options": {
+        "act_1": "Act 1e",
+        "act_2": "Act 2e",
+        "act_3": "Act 3e",
+        "completed": "Act 3f was completed."
+      }
+    }
+  },
+  "specialInteractions": {
+    "expedition_leader": {
+      "text": "Becomes lead investigator for Scenarios I–II."
+    }
+  },
+  "standaloneChoices": {
+    "threads_of_fate.custody": {
+      "label": "Either (choose one):",
+      "options": {
+        "alejandro": "The investigators gave custody of the relic to Alejandro.",
+        "harlan": "The investigators gave custody of the relic to Harlan Earnstone."
+      }
+    },
+    "heart_of_the_elders_part_1.paths_known": {
+      "label": "When playing Heart of the Elders, Part 1, the investigators may choose how many paths are known to you (choose a number between 0 and 5). The more paths are known to you, the quicker and easier the scenario will be.",
+      "notes": [
+        "For a quick and simple experience, choose 4 or 5.",
+        "For an average experience, choose 2 or 3.",
+        "For the ultimate challenge, choose 0 or 1."
+      ]
+    },
+    "the_depths_of_yoth.yigs_fury": {
+      "label": "The investigators may choose how many tally marks are under \"Yig's Fury.\" The lower the number chosen, the safer and easier the scenario will be.",
+      "notes": [
+        "For a safer and easier experience, choose 0 or 5.",
+        "For an average experience, choose 10 or 14.",
+        "For a more brutal experience, choose 17 or 20.",
+        "For the ultimate challenge, choose 21 or higher."
+      ]
+    },
+    "shattered_aeons.set_against": {
+      "label": "The investigators may decide (choose one):",
+      "options": {
+        "ichtaca": "Ichtaca is set against you. Add 3 [tablet] tokens to the chaos bag.",
+        "alejandro": "Alejandro is set against you. Add 3 [cultist] tokens to the chaos bag.",
+        "both": "Ichtaca is set against you. Alejandro is set against you. Add 2 [elder_thing] tokens to the chaos bag. Choose this option for the ultimate challenge."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "the_doom_of_eztli": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators cleared a path to the Eztli ruins."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "threads_of_fate": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign].",
+            "items": [
+              "Do not alter the contents of the chaos bag during the intro."
+            ]
+          },
+          {
+            "text": "Either (choose one):",
+            "items": [
+              "The investigators gave custody of the relic to Alejandro.",
+              "The investigators gave custody of the relic to Harlan Earnstone."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_boundary_beyond": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Skip each of the \"Check Campaign Log\" and \"Check your supplies\" sections in this scenario's introduction."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "heart_of_the_elders_part_1": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "When playing Heart of the Elders, Part 1, the investigators may choose how many paths are known to you (choose a number between 0 and 5). The more paths are known to you, the quicker and easier the scenario will be.",
+            "items": [
+              "For a quick and simple experience, choose 4 or 5.",
+              "For an average experience, choose 2 or 3.",
+              "For the ultimate challenge, choose 0 or 1."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_city_of_archives": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_depths_of_yoth": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign].",
+            "items": [
+              "Do not alter the contents of the chaos bag during the intro."
+            ]
+          },
+          {
+            "text": "You are not forging your own path."
+          },
+          {
+            "text": "Ichtaca's faith is not restored."
+          },
+          {
+            "text": "The relic is missing."
+          },
+          {
+            "text": "The investigators may choose how many tally marks are under \"Yig's Fury.\" The lower the number chosen, the safer and easier the scenario will be.",
+            "items": [
+              "For a safer and easier experience, choose 0 or 5.",
+              "For an average experience, choose 10 or 14.",
+              "For a more brutal experience, choose 17 or 20.",
+              "For the ultimate challenge, choose 21 or higher."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          },
+          {
+            "text": "This scenario is unwinnable in Standalone Mode. Your goal is to continue playing for as long as you can. Once each investigator has been defeated, the current depth level will determine how well you performed."
+          }
+        ]
+      }
+    ],
+    "shattered_aeons": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -4, -5, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The braziers are lit."
+          },
+          {
+            "text": "The relic is missing."
+          },
+          {
+            "text": "The investigators may decide (choose one):",
+            "items": [
+              "Ichtaca is set against you. Add 3 [tablet] tokens to the chaos bag.",
+              "Alejandro is set against you. Add 3 [cultist] tokens to the chaos bag.",
+              "Ichtaca is set against you. Alejandro is set against you. Add 2 [elder_thing] tokens to the chaos bag. Choose this option for the ultimate challenge."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ]
+  }
+}

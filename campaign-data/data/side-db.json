@@ -1,0 +1,5667 @@
+{
+  "code": "side",
+  "name": "Side Scenarios",
+  "kind": "campaign",
+  "scenarios": [
+    "the_midwinter_gala",
+    "curse_of_the_rougarou",
+    "carnevale_of_horrors",
+    "the_eternal_slumber",
+    "the_nights_usurper",
+    "murder_at_the_excelsior_hotel",
+    "blob_that_ate_everything",
+    "blob_that_ate_everything_else",
+    "read_or_die",
+    "all_or_nothing",
+    "bad_blood",
+    "by_the_book",
+    "red_tide_rising",
+    "laid_to_rest",
+    "relics_of_the_past",
+    "enthralling_encore",
+    "the_labyrinths_of_lunacy",
+    "war_of_the_outer_gods",
+    "meddling_of_meowlathotep",
+    "machinations_through_time",
+    "consternation_on_the_constellation",
+    "the_symphony_of_erich_zann",
+    "the_colour_out_of_space",
+    "jennys_choice",
+    "the_fall_of_the_house_of_usher",
+    "against_the_wendigo",
+    "fortune_and_folly_part_1",
+    "the_black_stone",
+    "too_noble",
+    "something_big",
+    "unscrupulous_investments",
+    "anything_once",
+    "mysterious_benefits",
+    "legions_of_fire",
+    "when_the_world_screamed",
+    "film_fatale",
+    "the_turning_gear",
+    "traces_to_nowhere",
+    "where_theres_smoke_theres_fire"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "the_midwinter_gala",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.tmg_calculate_score",
+            "hidden.tmg_fabeled_jewel",
+            "hidden.tmg_score_tally_spellbound",
+            "hidden.tmg_side_story_mode"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.tmg_calculate_score",
+            "hidden.tmg_fabeled_jewel",
+            "hidden.tmg_score_tally_spellbound",
+            "hidden.tmg_side_story_mode"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 3,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "choose_faction",
+          "options": [
+            "foundation",
+            "university",
+            "syndicate",
+            "lodge",
+            "locals"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "choose_one_guest",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "71017",
+              "71018",
+              "71019",
+              "71023",
+              "71024",
+              "71025",
+              "71029",
+              "71030",
+              "71031",
+              "71035",
+              "71036",
+              "71037",
+              "71041",
+              "71042",
+              "71043"
+            ]
+          },
+          "after": "resolution"
+        },
+        {
+          "id": "score",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 99,
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "curse_of_the_rougarou",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.rougarou_continues_to_haunt_the_bayou"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.rougarou_continues_to_haunt_the_bayou"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.rougarou_destroyed_and_curse_is_lifted"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.rougarou_escaped_and_embrace_curse"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 2,
+            "-6": 1,
+            "-8": 1,
+            "skull": 3,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
+    },
+    {
+      "id": "carnevale_of_horrors",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.coh_many_were_sacrificed_to_cnidathqua"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.coh_sun_banished_cnidathqua"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.coh_cnidathqua_retreated"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "choose_masks",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "82025",
+              "82024",
+              "82023",
+              "82026"
+            ]
+          },
+          "after": "victory"
+        },
+        {
+          "id": "ask_innocent_revelers_saved",
+          "options": [
+            "none",
+            "one_or_two",
+            "three"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "ask_innocent_revelers_killed",
+          "options": [
+            "none",
+            "one_or_more"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "the_eternal_slumber",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tes_brotherhood_schemes_continue"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tes_curse_of_slumber_lifted"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tes_aware_of_xzharahs_plan"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 3,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "the_nights_usurper",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tnu_the_abyss_was_saved"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.tnu_joined_xzharah"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 3,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
+    },
+    {
+      "id": "murder_at_the_excelsior_hotel",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.meh_excelsior_claims_another_victim"
+          ],
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "no_resolution": {
+          "always": [
+            "campaign_notes.meh_fled_scene_of_the_crime"
+          ],
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.meh_excelsior_is_quiet_for_now"
+          ],
+          "possible": [
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 2,
+            "-2": 1,
+            "-3": 2,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "no_resolution": "loss",
+        "no_resolution_defeated": "loss"
+      },
+      "choices": [
+        {
+          "id": "choose_inspector_monroe",
+          "options": [
+            "tell_truth",
+            "lie"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "check_police_on_your_side",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "choose_lead_assets",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "84028",
+              "84031",
+              "84034",
+              "84037",
+              "84040"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blob_that_ate_everything",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "earn_assets",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "85029",
+              "85030",
+              "85031",
+              "85032"
+            ]
+          },
+          "after": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "blob_that_ate_everything_else",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "earn_assets",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "85029",
+              "85030",
+              "85031",
+              "85032",
+              "89019",
+              "89020",
+              "89021"
+            ]
+          },
+          "after": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "read_or_die",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_daisy_tomes",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 30,
+          "after": "resolution"
+        },
+        {
+          "id": "daisy_good_swap",
+          "options": [
+            "tote_bag",
+            "necronomicon",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "daisy_bad_swap",
+          "options": [
+            "necronomicon",
+            "tote_bag"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "all_or_nothing",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_act2_resources",
+          "options": [
+            "resources_10",
+            "resources_20",
+            "resources_30",
+            "resource_40",
+            "resource_50",
+            "resource_60"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "skids_good_swap",
+          "options": [
+            "tote_bag",
+            "necronomicon",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "skids_bad_swap",
+          "options": [
+            "necronomicon",
+            "tote_bag"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "bad_blood",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_agnes_memories",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 9,
+          "after": "resolution"
+        },
+        {
+          "id": "agnes_good_swap",
+          "options": [
+            "heirloom",
+            "dark_memory",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "agnes_bad_swap",
+          "options": [
+            "dark_memory",
+            "heirloom"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "by_the_book",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "win"
+      },
+      "choices": [
+        {
+          "id": "ask_cultist_enemies",
+          "options": [
+            "0_3",
+            "4_5",
+            "6_7",
+            "8_9",
+            "10"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "ask_mr_grey",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "roland_good_swap",
+          "options": [
+            "gun",
+            "crime",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "roland_bad_swap",
+          "options": [
+            "necronomicon",
+            "tote_bag"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "red_tide_rising",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_resigned",
+        "no_resolution_defeated",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution_resigned": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_victory_cards",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 15,
+          "after": "resolution"
+        },
+        {
+          "id": "wendy_good_swap",
+          "options": [
+            "amulet",
+            "abandoned",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "wendy_bad_swap",
+          "options": [
+            "abandoned",
+            "amulet"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "laid_to_rest",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution_defeated": "loss"
+      },
+      "choices": [
+        {
+          "id": "jim_good_swap",
+          "options": [
+            "trumpet",
+            "final",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "jim_bad_swap",
+          "options": [
+            "final",
+            "trumpet"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "relics_of_the_past",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 2,
+            "-4": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "choices": [
+        {
+          "id": "earn_jack_xp",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 4,
+          "after": "resolution"
+        },
+        {
+          "id": "jack_good_swap",
+          "options": [
+            "gun",
+            "crime",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "victory"
+        },
+        {
+          "id": "jack_bad_swap",
+          "options": [
+            "necronomicon",
+            "tote_bag"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "enthralling_encore",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_defeated",
+        "R1"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 3,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 3,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 3,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution_defeated": "loss"
+      },
+      "choices": [
+        {
+          "id": "choose_reward_card",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "01001",
+              "01002",
+              "01003",
+              "01004",
+              "01005",
+              "02001",
+              "02002",
+              "02003",
+              "02004",
+              "02005",
+              "03006",
+              "04004",
+              "08007"
+            ]
+          },
+          "after": "victory"
+        },
+        {
+          "id": "choose_punishment_card",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "01001",
+              "01002",
+              "01003",
+              "01004",
+              "01005",
+              "02001",
+              "02002",
+              "02003",
+              "02004",
+              "02005",
+              "03006",
+              "04004",
+              "08007"
+            ]
+          },
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "the_labyrinths_of_lunacy",
+      "type": "story",
+      "victoryDisplay": false,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 3,
+            "-2": 3,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "win"
+      },
+      "choices": [
+        {
+          "id": "ask_epic_multiplayer",
+          "options": [
+            "epic_multiplayer",
+            "single_group"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "ask_group",
+          "options": [
+            "group_a",
+            "group_b",
+            "group_c"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "war_of_the_outer_gods",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "resolutionEffects": {
+        "no_resolution": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all",
+              "conditional": true
+            }
+          ],
+          "result": "lose"
+        },
+        "R5": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        },
+        "R6": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        },
+        "R7": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "win",
+        "R5": "loss",
+        "R6": "loss",
+        "R7": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_faction_in_lead",
+          "options": [
+            "red",
+            "blue",
+            "green"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
+    },
+    {
+      "id": "meddling_of_meowlathotep",
+      "type": "story",
+      "victoryDisplay": false,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "loss"
+      },
+      "choices": [
+        {
+          "id": "start_location",
+          "options": [
+            "slobbertown",
+            "snoutside",
+            "beasttown",
+            "tailside"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "machinations_through_time",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 4,
+            "+1": 3,
+            "-1": 3,
+            "-2": 2,
+            "skull": 1,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 3,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "R4": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_edwin_bennet_in_play",
+          "options": [
+            "asset",
+            "enemy",
+            "neither"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "ask_assets_in_play",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "87014",
+              "87023",
+              "87032"
+            ]
+          },
+          "after": "resolution"
+        },
+        {
+          "id": "machination",
+          "options": [
+            "bitter_rivalry",
+            "redeem_a_former_colleague",
+            "uneasy_alliance"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "plot",
+          "options": [
+            "anomalies_in_spacetime",
+            "mob_troubles",
+            "unspeakable_abomination"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "consternation_on_the_constellation",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.constellation_was_lost_to_the_depths",
+            "campaign_notes.ritual_at_sea_was_completed"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.constellation_was_saved",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.constellation_was_saved",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.constellation_was_lost_to_the_depths",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "the_symphony_of_erich_zann",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zez_all_is_quiet"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zez_all_is_quiet"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 2,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 2,
+            "-2": 1,
+            "-3": 2,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "the_colour_out_of_space",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zcos_abandoned_the_people_of_eastwick"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zcos_fended_off_an_alien_entity"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zcos_slaughtered_the_people_of_eastwick"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 2,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "jennys_choice",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution_resigned",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "R4": {
+          "possible": [
+            "hidden.zjc_killed_jenny"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "hard"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "the_fall_of_the_house_of_usher",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zhu_house_of_usher_has_fallen"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zhu_house_of_usher_has_fallen"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zhu_avenged_the_house_of_usher"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "against_the_wendigo",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.atw_defeated_the_wendigo"
+          ],
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 3,
+            "-2": 2,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-7": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "fortune_and_folly_part_1",
+      "type": "story",
+      "victoryDisplay": false,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_skip_part_1",
+          "options": [
+            "skip",
+            "no"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "completed_tasks",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 8,
+          "after": "victory"
+        },
+        {
+          "id": "ask_isamara_in_play",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "the_black_stone",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zbs_the_monolith_broods_in_silence"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zbs_have_seen_and_understood"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zbs_the_monolith_broods_in_silence"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "too_noble",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.testsuo_made_a_noble_sacrifice",
+            "campaign_notes.tetsuos_investigation_has_failed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tetsuos_investigation_has_failed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.testsuo_made_a_noble_sacrifice"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.purged_the_police_station"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.saved_the_mutated_officer"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "something_big",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.dr_maleson_was_lost_between_dimensions",
+            "campaign_notes.dr_malesons_experiment_was_a_failure"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.dr_malesons_experiment_was_a_failure"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dr_maleson_was_lost_between_dimensions"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.gathered_samples_from_another_earth"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.observed_the_aftereffects_of_the_shift"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "unscrupulous_investments",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.dario_was_turned_into_solid_gold",
+            "campaign_notes.darios_investment_didnt_pay_off"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.darios_investment_didnt_pay_off"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dario_was_turned_into_solid_gold"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_the_gilded_spirit"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.repaired_the_golden_artifact"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "anything_once",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.olive_has_sworn_off_blood_magic",
+            "campaign_notes.olive_paid_the_price_for_her_curiosity"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.olive_has_sworn_off_blood_magic"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.olive_paid_the_price_for_her_curiosity"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.halted_the_blood_ceremony"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.used_the_sorcrerers_magic_against_them"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "mysterious_benefits",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.madame_labranche_has_lost_her_fortune",
+            "campaign_notes.madame_labranche_has_settled_accounts"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.madame_labranche_has_lost_her_fortune"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.madame_labranche_has_settled_accounts"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_shax"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.renewed_the_labranches_pact"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 1,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "legions_of_fire",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist",
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.zlf_ignis_spirit_has_been_crushed"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.zlf_slain_the_eldrich_god"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "when_the_world_screamed",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.drill_broke_down"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.drill_broke_down"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.world_screamed"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 3,
+            "+1": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "film_fatale",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R1": {
+          "always": [
+            "hidden.film_fatale_no_andre"
+          ],
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 3,
+            "-2": 1,
+            "-3": 1,
+            "-4": 1,
+            "-6": 1,
+            "skull": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "win",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_which_props",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "72005",
+              "72006",
+              "72007"
+            ]
+          }
+        },
+        {
+          "id": "ask_made_their_call_time",
+          "options": [
+            "cheat",
+            "no"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "ask_andre_patel",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "the_turning_gear",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.coterie_turning_gear",
+            "campaign_notes.other_turning_gear",
+            "hidden.gear_emp_mixed_success"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cell_slowed_gear"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_slowed_gear"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.other_turning_gear"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.coterie_turning_gear"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "hard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 3,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "traces_to_nowhere",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_solve_the_case"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.saved_lina_husserl"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.stopped_eugene_peel"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.stopped_albrecht_husserl"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.the_culprit_is_still_at_large"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "0": 3,
+            "+1": 2,
+            "-1": 2,
+            "-2": 1,
+            "-3": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "hard": {
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 1,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "-7": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "neutral",
+        "no_resolution": "loss"
+      },
+      "choices": [
+        {
+          "id": "ask_control_aziza",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ]
+    },
+    {
+      "id": "where_theres_smoke_theres_fire",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "expert"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.investigators_severed_elokoss_connection"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_severed_elokoss_connection"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.arkham_burned_to_ash"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.most_of_arkham_burned"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.half_of_arkham_burned"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "R4": "loss",
+        "R5": "win"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true,
+      "items": [
+        {
+          "id": "84028",
+          "code": "84028"
+        },
+        {
+          "id": "84034",
+          "code": "84034"
+        },
+        {
+          "id": "84031",
+          "code": "84031"
+        },
+        {
+          "id": "84037",
+          "code": "84037"
+        },
+        {
+          "id": "84040",
+          "code": "84040"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "tmg_side_story_mode",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_midwinter_gala",
+      "hidden": true
+    },
+    {
+      "id": "tmg_fabeled_jewel",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_midwinter_gala",
+      "hidden": true
+    },
+    {
+      "id": "tmg_calculate_score",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_midwinter_gala",
+      "hidden": true
+    },
+    {
+      "id": "tmg_score_tally",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "the_midwinter_gala",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "tmg_score_tally_spellbound",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_midwinter_gala",
+      "hidden": true
+    },
+    {
+      "id": "rougarou_destroyed_and_curse_is_lifted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "curse_of_the_rougarou"
+    },
+    {
+      "id": "rougarou_escaped_and_embrace_curse",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "curse_of_the_rougarou"
+    },
+    {
+      "id": "rougarou_continues_to_haunt_the_bayou",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "curse_of_the_rougarou"
+    },
+    {
+      "id": "coh_many_were_sacrificed_to_cnidathqua",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "carnevale_of_horrors"
+    },
+    {
+      "id": "coh_sun_banished_cnidathqua",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "carnevale_of_horrors"
+    },
+    {
+      "id": "coh_cnidathqua_retreated",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "carnevale_of_horrors"
+    },
+    {
+      "id": "tes_dreamers_in_the_abyss",
+      "section": "campaign_notes",
+      "kind": "count",
+      "scenario": "the_eternal_slumber",
+      "param": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "tes_escaped_brotherhood",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "the_eternal_slumber",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "repeatable": true,
+      "cardFilter": {
+        "codes": [
+          "83031a",
+          "83032a",
+          "83033a",
+          "83034a",
+          "83035a",
+          "83036a"
+        ]
+      }
+    },
+    {
+      "id": "tes_brotherhood_schemes_continue",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_eternal_slumber"
+    },
+    {
+      "id": "tes_aware_of_xzharahs_plan",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_eternal_slumber"
+    },
+    {
+      "id": "tes_curse_of_slumber_lifted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_eternal_slumber"
+    },
+    {
+      "id": "tes_taken_by_the_abyss",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_eternal_slumber",
+      "crossOut": true
+    },
+    {
+      "id": "tnu_day_of_reckoning_is_coming",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_nights_usurper"
+    },
+    {
+      "id": "tnu_the_abyss_was_saved",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_nights_usurper"
+    },
+    {
+      "id": "tnu_taken_by_the_abyss",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_nights_usurper",
+      "crossOut": true
+    },
+    {
+      "id": "tnu_joined_xzharah",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_nights_usurper"
+    },
+    {
+      "id": "meh_excelsior_claims_another_victim",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true
+    },
+    {
+      "id": "meh_fled_scene_of_the_crime",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true
+    },
+    {
+      "id": "meh_excelsior_is_quiet_for_now",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel"
+    },
+    {
+      "id": "meh_the_truth",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_did_not_cover_up",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_have_clues",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_no_innocents_killed",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_did_cover_up",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_police_dont_believe_you",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_police_are_on_your_side",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel",
+      "crossOut": true,
+      "hidden": true
+    },
+    {
+      "id": "meh_murders_continue_unsolved",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "murder_at_the_excelsior_hotel"
+    },
+    {
+      "id": "blob_devoured_universe",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blob_that_ate_everything",
+      "outcome": "loss"
+    },
+    {
+      "id": "blob_contained",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blob_that_ate_everything"
+    },
+    {
+      "id": "epic_multiplayer",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "group_a",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "group_b",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "group_c",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "act_2_setup",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "act_3_setup",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_labyrinths_of_lunacy",
+      "hidden": true
+    },
+    {
+      "id": "coc_swap_chaos_bag",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "ritual_at_sea_was_completed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation"
+    },
+    {
+      "id": "constellation_was_lost_to_the_depths",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation"
+    },
+    {
+      "id": "ritual_at_sea_was_halted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation"
+    },
+    {
+      "id": "constellation_was_saved",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation"
+    },
+    {
+      "id": "coc_bridge",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "coc_engine_room",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "coc_galley",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "coc_library",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "coc_passenger_cabins",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "consternation_on_the_constellation",
+      "hidden": true
+    },
+    {
+      "id": "zez_all_is_quiet",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_symphony_of_erich_zann"
+    },
+    {
+      "id": "zcos_abandoned_the_people_of_eastwick",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_colour_out_of_space"
+    },
+    {
+      "id": "zcos_fended_off_an_alien_entity",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_colour_out_of_space"
+    },
+    {
+      "id": "zcos_slaughtered_the_people_of_eastwick",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_colour_out_of_space"
+    },
+    {
+      "id": "zjc_killed_jenny",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "jennys_choice",
+      "hidden": true
+    },
+    {
+      "id": "zhu_house_of_usher_has_fallen",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_fall_of_the_house_of_usher"
+    },
+    {
+      "id": "zhu_avenged_the_house_of_usher",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_fall_of_the_house_of_usher"
+    },
+    {
+      "id": "atw_added_tablet",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "against_the_wendigo",
+      "hidden": true
+    },
+    {
+      "id": "atw_discovered_the_fate_of_the_students",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_have_enough_evidence",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_sarcee_are_hunting",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_saved_charlie",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_saved_the_gold_prospector",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_found_the_gold",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_bernards_fate",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_norman_alive",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo",
+      "crossOut": true
+    },
+    {
+      "id": "atw_norman_dead",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_normans_fate",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_sylvias_fate",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_custodian_of_knowledge",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_defeated_the_wendigo",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "atw_wendigo_still_roams",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "against_the_wendigo"
+    },
+    {
+      "id": "fof_skip_part_1",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_part_1",
+      "hidden": true
+    },
+    {
+      "id": "fof_play_part_1",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_part_1",
+      "hidden": true
+    },
+    {
+      "id": "zbs_have_seen_and_understood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_black_stone"
+    },
+    {
+      "id": "zbs_the_monolith_broods_in_silence",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_black_stone"
+    },
+    {
+      "id": "testsuo_made_a_noble_sacrifice",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "too_noble"
+    },
+    {
+      "id": "tetsuos_investigation_has_failed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "too_noble"
+    },
+    {
+      "id": "saved_the_mutated_officer",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "too_noble"
+    },
+    {
+      "id": "purged_the_police_station",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "too_noble"
+    },
+    {
+      "id": "dr_malesons_experiment_was_a_failure",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "something_big"
+    },
+    {
+      "id": "dr_maleson_was_lost_between_dimensions",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "something_big"
+    },
+    {
+      "id": "observed_the_aftereffects_of_the_shift",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "something_big"
+    },
+    {
+      "id": "gathered_samples_from_another_earth",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "something_big"
+    },
+    {
+      "id": "darios_investment_didnt_pay_off",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "unscrupulous_investments"
+    },
+    {
+      "id": "dario_was_turned_into_solid_gold",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "unscrupulous_investments"
+    },
+    {
+      "id": "banished_the_gilded_spirit",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "unscrupulous_investments"
+    },
+    {
+      "id": "repaired_the_golden_artifact",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "unscrupulous_investments"
+    },
+    {
+      "id": "olive_has_sworn_off_blood_magic",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "anything_once"
+    },
+    {
+      "id": "olive_paid_the_price_for_her_curiosity",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "anything_once"
+    },
+    {
+      "id": "halted_the_blood_ceremony",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "anything_once"
+    },
+    {
+      "id": "used_the_sorcrerers_magic_against_them",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "anything_once"
+    },
+    {
+      "id": "madame_labranche_has_lost_her_fortune",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "mysterious_benefits"
+    },
+    {
+      "id": "madame_labranche_has_settled_accounts",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "mysterious_benefits"
+    },
+    {
+      "id": "banished_shax",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "mysterious_benefits"
+    },
+    {
+      "id": "renewed_the_labranches_pact",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "mysterious_benefits"
+    },
+    {
+      "id": "zlf_explosion",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "legions_of_fire",
+      "hidden": true
+    },
+    {
+      "id": "zlf_at_vatican_location",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "legions_of_fire",
+      "hidden": true
+    },
+    {
+      "id": "zlf_italy_has_ceased_to_exist",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "legions_of_fire"
+    },
+    {
+      "id": "zlf_ignis_destroy_humanity",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "legions_of_fire"
+    },
+    {
+      "id": "zlf_ignis_spirit_has_been_crushed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "legions_of_fire"
+    },
+    {
+      "id": "zlf_slain_the_eldrich_god",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "legions_of_fire"
+    },
+    {
+      "id": "wtws_epic_multiplayer",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "when_the_world_screamed",
+      "hidden": true
+    },
+    {
+      "id": "drill_broke_down",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "when_the_world_screamed"
+    },
+    {
+      "id": "world_screamed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "when_the_world_screamed"
+    },
+    {
+      "id": "always_true",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_swap_chaos_bag",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_take_two",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_telescope",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_staff",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_cape",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_act_2_telescope",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_act_2_staff",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_act_2_cape",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "film_fatale_no_andre",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "film_fatale",
+      "hidden": true
+    },
+    {
+      "id": "gear_emp_mixed_success",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_turning_gear",
+      "hidden": true
+    },
+    {
+      "id": "cell_slowed_gear",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_turning_gear"
+    },
+    {
+      "id": "investigators_slowed_gear",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_turning_gear"
+    },
+    {
+      "id": "other_turning_gear",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_turning_gear"
+    },
+    {
+      "id": "coterie_turning_gear",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_turning_gear"
+    },
+    {
+      "id": "traces_to_nowhere_a",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_b",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_c",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_f",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_i",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_j",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_d_first",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_d",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_e",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_albrecht_is_the_culprit",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_g_first",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_g",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_h",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_lina_opened_the_door",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "traces_to_nowhere_eurgene_is_not_what_he_seems",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "traces_to_nowhere",
+      "hidden": true
+    },
+    {
+      "id": "failed_to_solve_the_case",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "traces_to_nowhere"
+    },
+    {
+      "id": "saved_lina_husserl",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "traces_to_nowhere"
+    },
+    {
+      "id": "stopped_eugene_peel",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "traces_to_nowhere"
+    },
+    {
+      "id": "stopped_albrecht_husserl",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "traces_to_nowhere"
+    },
+    {
+      "id": "the_culprit_is_still_at_large",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "traces_to_nowhere"
+    },
+    {
+      "id": "continue_fortune_and_folly_part_2",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_stashed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "repeatable": true,
+      "cardFilter": {
+        "types": [
+          "asset"
+        ]
+      }
+    },
+    {
+      "id": "fof_alarm_level",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "repeatable": true,
+      "cardFilter": {
+        "types": [
+          "investigator"
+        ]
+      }
+    },
+    {
+      "id": "fof_wellspring_clues",
+      "section": "campaign_notes",
+      "kind": "count",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "fof_found_a_vent",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_impersonated_a_high_roller",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_convinced_isamara",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_obtained_an_uniform",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_stole_keys",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_cleaned_out_the_house",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_found_a_vent",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_impersonated_a_high_roller",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_convinced_isamara",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_obtained_an_uniform",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_stole_keys",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_cleaned_out_the_house",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_need_time_to_rest",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint",
+      "hidden": true
+    },
+    {
+      "id": "fof_need_time_to_rest",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_checkpoint"
+    },
+    {
+      "id": "fof_the_face",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_muscle",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_thief",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_grifter",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_face_practiced",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_muscle_practiced",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_thief_practiced",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_the_grifter_practiced",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "fortune_and_folly_checkpoint",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "fof_heist_tasks",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "fortune_and_folly_part_2",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "cell_meddled_in_abarrans_affairs",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "fortune_and_folly_part_2"
+    },
+    {
+      "id": "investigators_severed_elokoss_connection",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "arkham_burned_to_ash",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "most_of_arkham_burned",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "half_of_arkham_burned",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    }
+  ],
+  "achievements": [],
+  "storyCards": [
+    {
+      "codes": [
+        "71017"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71018"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71019"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71023"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71024"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71025"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71029"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71030"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71031"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71035"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71036"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71037"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71041"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71042"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "71043"
+      ],
+      "scenarios": [
+        "the_midwinter_gala"
+      ]
+    },
+    {
+      "codes": [
+        "81019"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ],
+      "log": [
+        "campaign_notes.rougarou_destroyed_and_curse_is_lifted"
+      ]
+    },
+    {
+      "codes": [
+        "81029"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ]
+    },
+    {
+      "codes": [
+        "81030"
+      ],
+      "scenarios": [
+        "curse_of_the_rougarou"
+      ],
+      "log": [
+        "campaign_notes.rougarou_escaped_and_embrace_curse"
+      ]
+    },
+    {
+      "codes": [
+        "82022"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ]
+    },
+    {
+      "codes": [
+        "82023"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "82024"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "82025"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "82026"
+      ],
+      "scenarios": [
+        "carnevale_of_horrors"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "83055"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ]
+    },
+    {
+      "codes": [
+        "83056"
+      ],
+      "scenarios": [
+        "the_eternal_slumber"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "83057"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "83058"
+      ],
+      "scenarios": [
+        "the_nights_usurper"
+      ]
+    },
+    {
+      "codes": [
+        "84006"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "84007"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ]
+    },
+    {
+      "codes": [
+        "84008"
+      ],
+      "scenarios": [
+        "murder_at_the_excelsior_hotel"
+      ]
+    },
+    {
+      "codes": [
+        "85029"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "85030"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "85031"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "85032"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything",
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89019"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89020"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ]
+    },
+    {
+      "codes": [
+        "89021"
+      ],
+      "scenarios": [
+        "blob_that_ate_everything_else"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "86051"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "86052"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ]
+    },
+    {
+      "codes": [
+        "86053"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ]
+    },
+    {
+      "codes": [
+        "86054"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "86055"
+      ],
+      "scenarios": [
+        "war_of_the_outer_gods"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "87014"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ]
+    },
+    {
+      "codes": [
+        "87023"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ]
+    },
+    {
+      "codes": [
+        "87032"
+      ],
+      "scenarios": [
+        "machinations_through_time"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "72024"
+      ],
+      "scenarios": [
+        "film_fatale"
+      ]
+    },
+    {
+      "codes": [
+        "88043"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ],
+      "canLeave": [
+        "fhv"
+      ]
+    },
+    {
+      "codes": [
+        "88044"
+      ],
+      "scenarios": [
+        "fortune_and_folly_part_1"
+      ]
+    }
+  ]
+}

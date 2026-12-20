@@ -1,0 +1,1209 @@
+{
+  "code": "dwl",
+  "name": "The Dunwich Legacy",
+  "kind": "campaign",
+  "scenarios": [
+    "dwl_prologue",
+    "extracurricular_activity",
+    "the_house_always_wins",
+    "armitages_fate",
+    "the_miskatonic_museum",
+    "essex_county_express",
+    "blood_on_the_altar",
+    "dwl_interlude2",
+    "undimensioned_and_unseen",
+    "where_doom_awaits",
+    "lost_in_time_and_space",
+    "dwl_epilogue"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "dwl_prologue",
+      "type": "interlude"
+    },
+    {
+      "id": "extracurricular_activity",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.failed_to_save_students",
+            "campaign_notes.warren_rice_rescued"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.students_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.experiment_defeated"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 8
+    },
+    {
+      "id": "the_house_always_wins",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.bone_to_pick",
+            "campaign_notes.francis_morgan_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.naomi_has_back"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 5
+    },
+    {
+      "id": "armitages_fate",
+      "type": "interlude"
+    },
+    {
+      "id": "the_miskatonic_museum",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_recover_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.destroyed_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.took_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 5,
+      "choices": [
+        {
+          "id": "approach",
+          "options": [
+            "broke_in",
+            "spoke_to_adam"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "the_essex_county_express",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 4
+    },
+    {
+      "id": "blood_on_the_altar",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ritual_completed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.killed_silas_bishop"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.restored_silas_bishop"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_silas_bishop"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "scores": [
+          {
+            "id": "saved",
+            "min": 0,
+            "max": 5
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 2
+    },
+    {
+      "id": "dwl_interlude2",
+      "type": "interlude"
+    },
+    {
+      "id": "undimensioned_and_unseen",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.no_brood_escaped"
+          ],
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "scores": [
+          {
+            "id": "brood_slain",
+            "min": 0
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 5,
+      "choices": [
+        {
+          "id": "randomized_weakness",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "subtypes": [
+              "basicweakness"
+            ],
+            "traits": [
+              "Madness",
+              "Injury",
+              "Pact"
+            ]
+          }
+        },
+        {
+          "id": "randomized_weakness_investigator",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "where_doom_awaits",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionEffects": {
+        "no_resolution": {
+          "trauma": [
+            {
+              "insane": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        },
+        "R2": {
+          "trauma": [
+            {
+              "insane": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.entered_the_gate"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
+      "maxXp": 6
+    },
+    {
+      "id": "lost_in_time_and_space",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R3"
+      ],
+      "resolutionEffects": {
+        "no_resolution": {
+          "trauma": [
+            {
+              "insane": true,
+              "target": "all",
+              "conditional": true
+            }
+          ],
+          "result": "mixed"
+        },
+        "R3": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "win"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.yog_sothoth_became_one_with_reality"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.closed_tear"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.yog_sothoth_fled"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 3,
+      "choices": [
+        {
+          "id": "final_act",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "act_4"
+          ],
+          "control": "radio"
+        }
+      ]
+    },
+    {
+      "id": "dwl_epilogue",
+      "type": "epilogue"
+    }
+  ],
+  "startingChaosBag": {
+    "easy": {
+      "0": 3,
+      "+1": 2,
+      "-1": 3,
+      "-2": 2,
+      "skull": 2,
+      "cultist": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "standard": {
+      "0": 2,
+      "+1": 1,
+      "-1": 3,
+      "-2": 2,
+      "-3": 1,
+      "-4": 1,
+      "skull": 2,
+      "cultist": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "hard": {
+      "0": 3,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 1,
+      "-5": 1,
+      "skull": 2,
+      "cultist": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "expert": {
+      "0": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 2,
+      "-5": 1,
+      "-6": 1,
+      "-8": 1,
+      "skull": 2,
+      "cultist": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    }
+  },
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "sacrificed",
+      "type": "cards",
+      "cardFilter": {
+        "traits": [
+          "Ally"
+        ]
+      }
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "warren_rice_kidnapped",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "students_rescued",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "experiment_defeated",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "unconscious_for_several_hours",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "warren_rice_rescued",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "failed_to_save_students",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "bone_to_pick",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_house_always_wins"
+    },
+    {
+      "id": "francis_morgan_kidnapped",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_house_always_wins"
+    },
+    {
+      "id": "naomi_has_back",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_house_always_wins"
+    },
+    {
+      "id": "francis_morgan_rescued",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_house_always_wins"
+    },
+    {
+      "id": "henry_armitage_kidnapped",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "armitages_fate"
+    },
+    {
+      "id": "henry_armitage_rescued",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "armitages_fate"
+    },
+    {
+      "id": "failed_to_recover_necronomicon",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "id": "destroyed_necronomicon",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "id": "took_necronomicon",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "id": "tmm_add_chaos_token",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_miskatonic_museum",
+      "hidden": true
+    },
+    {
+      "id": "investigators_delayed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_essex_county_express"
+    },
+    {
+      "id": "necronomicon_stolen",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_essex_county_express"
+    },
+    {
+      "id": "ritual_completed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "id": "killed_silas_bishop",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "id": "restored_silas_bishop",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "id": "banished_silas_bishop",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "id": "henry_armitage_survived",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "id": "calmed_townsfolk",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "id": "warned_townsfolk",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "id": "brood_escaped",
+      "section": "campaign_notes",
+      "kind": "count",
+      "scenario": "undimensioned_and_unseen",
+      "param": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "no_brood_escaped",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "id": "entered_the_gate",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_doom_awaits"
+    },
+    {
+      "id": "yog_sothoth_escaped",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_doom_awaits",
+      "outcome": "loss"
+    },
+    {
+      "id": "closed_tear",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "lost_in_time_and_space",
+      "outcome": "win"
+    },
+    {
+      "id": "yog_sothoth_fled",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "lost_in_time_and_space",
+      "outcome": "win",
+      "outcomeQuality": "best"
+    },
+    {
+      "id": "yog_sothoth_became_one_with_reality",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "lost_in_time_and_space",
+      "outcome": "loss"
+    },
+    {
+      "id": "warren_rice_survived",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "survivors"
+    },
+    {
+      "id": "francis_morgan_survived",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "survivors"
+    },
+    {
+      "id": "zebulon_whateley_survived",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "survivors"
+    },
+    {
+      "id": "earl_sawyer_survived",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "survivors"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "what_is_this_stuff",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "id": "no_void_for_you",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "id": "first_rule_of_arkham",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "infer": {
+        "type": "log",
+        "key": "campaign_notes.destroyed_necronomicon"
+      },
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "id": "all_aboard",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "scenario": "the_essex_county_express"
+    },
+    {
+      "id": "gangs_all_here",
+      "type": "list",
+      "family": "dwl",
+      "from": "rtdwl",
+      "items": [
+        "armitage",
+        "morgan",
+        "rice",
+        "whateley",
+        "sawyer"
+      ],
+      "itemInfer": {
+        "armitage": {
+          "type": "log",
+          "key": "campaign_notes.henry_armitage_survived"
+        },
+        "morgan": {
+          "type": "log",
+          "key": "campaign_notes.francis_morgan_survived"
+        },
+        "rice": {
+          "type": "log",
+          "key": "campaign_notes.warren_rice_survived"
+        },
+        "whateley": {
+          "type": "log",
+          "key": "campaign_notes.zebulon_whateley_survived"
+        },
+        "sawyer": {
+          "type": "log",
+          "key": "campaign_notes.earl_sawyer_survived"
+        }
+      },
+      "acrossCampaigns": true
+    },
+    {
+      "id": "no_brood_left_behind",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "infer": {
+        "type": "log",
+        "key": "campaign_notes.no_brood_escaped"
+      },
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "id": "eureka",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "needsCards": [
+        "02021"
+      ],
+      "impliedBy": {
+        "type": "deckHas",
+        "cards": [
+          "02262",
+          "02263",
+          "02264",
+          "51004"
+        ]
+      }
+    },
+    {
+      "id": "beyond_what_veil",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl"
+    },
+    {
+      "id": "here_we_go_again",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl"
+    },
+    {
+      "id": "bird_hunting",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl"
+    },
+    {
+      "id": "they_arent_getting_away_with_this",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "needsCards": [
+        "02005",
+        "02014"
+      ]
+    },
+    {
+      "id": "tabula_rasa",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "chaosToken",
+            "token": "tablet",
+            "max": 0
+          },
+          {
+            "type": "chaosToken",
+            "token": "elder_thing",
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dwl_line_in_the_sand",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
+      },
+      "lineInTheSand": true
+    },
+    {
+      "id": "dunwich_expertise",
+      "type": "binary",
+      "family": "dwl",
+      "from": "rtdwl",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
+      },
+      "expertise": true
+    }
+  ],
+  "validators": [
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.failed_to_recover_necronomicon",
+        "campaign_notes.destroyed_necronomicon",
+        "campaign_notes.took_necronomicon"
+      ],
+      "scenario": "the_miskatonic_museum"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.killed_silas_bishop",
+        "campaign_notes.restored_silas_bishop",
+        "campaign_notes.banished_silas_bishop"
+      ],
+      "scenario": "blood_on_the_altar"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.students_rescued",
+        "campaign_notes.failed_to_save_students"
+      ],
+      "scenario": "extracurricular_activity"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.calmed_townsfolk",
+        "campaign_notes.warned_townsfolk"
+      ],
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.no_brood_escaped",
+        "campaign_notes.brood_escaped"
+      ],
+      "scenario": "undimensioned_and_unseen"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.entered_the_gate",
+        "campaign_notes.yog_sothoth_escaped"
+      ],
+      "scenario": "where_doom_awaits"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.closed_tear",
+        "campaign_notes.yog_sothoth_fled",
+        "campaign_notes.yog_sothoth_became_one_with_reality"
+      ],
+      "scenario": "lost_in_time_and_space"
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "02040"
+      ],
+      "scenarios": [
+        "armitages_fate",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02061"
+      ],
+      "scenarios": [
+        "extracurricular_activity",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02080"
+      ],
+      "scenarios": [
+        "the_house_always_wins",
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "02140"
+      ],
+      "scenarios": [
+        "the_miskatonic_museum"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.took_necronomicon"
+      ]
+    },
+    {
+      "codes": [
+        "02178"
+      ],
+      "scenarios": [
+        "the_essex_county_express"
+      ]
+    },
+    {
+      "codes": [
+        "02217"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "log": [
+        "campaign_notes.zebulon_whateley_survived"
+      ]
+    },
+    {
+      "codes": [
+        "02218"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "log": [
+        "campaign_notes.earl_sawyer_survived"
+      ]
+    },
+    {
+      "codes": [
+        "02219"
+      ],
+      "scenarios": [
+        "dwl_interlude2"
+      ],
+      "canLeave": true
+    }
+  ]
+}

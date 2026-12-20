@@ -1,0 +1,2249 @@
+{
+  "code": "tdc",
+  "name": "The Drowned City",
+  "kind": "campaign",
+  "scenarios": [
+    "tdc_prologue",
+    "one_last_job",
+    "an_offer_you_cant_refuse"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "tdc_prologue",
+      "type": "interlude"
+    },
+    {
+      "id": "one_last_job",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ruby_won_the_bet"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_alien_language",
+            "glyphs.tdc_rune_a"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.ruby_lost_the_bet"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_alien_language",
+            "glyphs.tdc_rune_a"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "task_assignment",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "11753a",
+              "11754a",
+              "11755a",
+              "11756a",
+              "11757a",
+              "11758a",
+              "11759a",
+              "11760a"
+            ]
+          }
+        },
+        {
+          "id": "task_assignment_investigator",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          }
+        }
+      ],
+      "maxXp": 8
+    },
+    {
+      "id": "an_offer_you_cant_refuse",
+      "type": "interlude"
+    },
+    {
+      "id": "expedition_to_ryleh",
+      "type": "interlude"
+    },
+    {
+      "id": "the_western_wall",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "version",
+            "options": [
+              {
+                "id": "v1"
+              },
+              {
+                "id": "v2",
+                "chaosBag": {
+                  "standard": {
+                    "+1": 1,
+                    "0": 2,
+                    "-1": 2,
+                    "-2": 2,
+                    "-3": 1,
+                    "-4": 1,
+                    "skull": 2,
+                    "tablet": 3,
+                    "elder_thing": 3,
+                    "auto_fail": 1,
+                    "elder_sign": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "maxXp": 6
+    },
+    {
+      "id": "the_drowned_quarter",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "artifacts_earned.barrier_node"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.the_power_was_diverted"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 1
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 2,
+                  "elder_thing": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "maxXp": 6
+    },
+    {
+      "id": "the_apiary",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.pilgrims_were_saved"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.pilgrims_were_devoured"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.exterminated_the_alien_parasites"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 1
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 1,
+                  "elder_thing": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 10
+    },
+    {
+      "id": "the_grand_vault",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "maxXp": 8
+    },
+    {
+      "id": "court_of_the_ancients",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 2,
+                  "elder_thing": 1
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "maxXp": 9
+    },
+    {
+      "id": "obsidian_canyons",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.obsidian_claw",
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.obsidian_claw",
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 2,
+                  "elder_thing": 1
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "maxXp": 10
+    },
+    {
+      "id": "sepulchre_of_the_sleeper",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.did_not_confront_the_nightmare"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.halted_cthulhus_awakening"
+          ],
+          "possible": [
+            "campaign_notes.did_not_confront_the_nightmare"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "elder_thing": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "expedition",
+            "options": [
+              {
+                "id": "west",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "east",
+                "add": {
+                  "tablet": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "neutral"
+      },
+      "maxXp": 9
+    },
+    {
+      "id": "the_awakening",
+      "type": "interlude"
+    },
+    {
+      "id": "return_to_arkham",
+      "type": "interlude"
+    },
+    {
+      "id": "the_doom_of_arkham",
+      "type": "interlude"
+    },
+    {
+      "id": "the_doom_of_arkham_part_1",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.clah_horror",
+            "flooded_neighborhoods.downtown",
+            "flooded_neighborhoods.easttown",
+            "flooded_neighborhoods.miskatonic_university",
+            "flooded_neighborhoods.northside",
+            "flooded_neighborhoods.rivertown",
+            "flooded_neighborhoods.southside",
+            "flooded_neighborhoods.st_marys_hospital",
+            "hidden.kept_barrier_node",
+            "hidden.kept_grisly_mask",
+            "hidden.kept_obsidian_claw",
+            "hidden.kept_shard",
+            "hidden.kept_tidal_tablet"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.clah_horror",
+            "flooded_neighborhoods.downtown",
+            "flooded_neighborhoods.easttown",
+            "flooded_neighborhoods.miskatonic_university",
+            "flooded_neighborhoods.northside",
+            "flooded_neighborhoods.rivertown",
+            "flooded_neighborhoods.southside",
+            "flooded_neighborhoods.st_marys_hospital",
+            "hidden.kept_barrier_node",
+            "hidden.kept_grisly_mask",
+            "hidden.kept_obsidian_claw",
+            "hidden.kept_shard",
+            "hidden.kept_tidal_tablet"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-5": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "artifacts",
+            "number": {
+              "min": 1,
+              "max": 5
+            }
+          }
+        ]
+      },
+      "maxXp": 4
+    },
+    {
+      "id": "the_doom_of_arkham_part_2",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionEffects": {
+        "no_resolution": {
+          "trauma": [
+            {
+              "killed": true,
+              "target": "all"
+            }
+          ],
+          "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cthulhu_was_driven_away"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.cthulhu_was_banished"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      },
+      "maxXp": 16
+    },
+    {
+      "id": "tdc_epilogue",
+      "type": "epilogue"
+    }
+  ],
+  "startingChaosBag": {
+    "easy": {
+      "0": 3,
+      "+1": 2,
+      "-1": 3,
+      "-2": 2,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "standard": {
+      "0": 2,
+      "+1": 1,
+      "-1": 3,
+      "-2": 2,
+      "-3": 1,
+      "-4": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "hard": {
+      "0": 3,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 1,
+      "-5": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "expert": {
+      "0": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 2,
+      "-5": 1,
+      "-6": 1,
+      "-8": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    }
+  },
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "glyphs",
+      "type": "glyphs",
+      "items": [
+        {
+          "id": "tdc_rune_a"
+        },
+        {
+          "id": "tdc_rune_b"
+        },
+        {
+          "id": "tdc_rune_c"
+        },
+        {
+          "id": "tdc_rune_d"
+        },
+        {
+          "id": "tdc_rune_e"
+        },
+        {
+          "id": "tdc_rune_f"
+        },
+        {
+          "id": "tdc_rune_g"
+        },
+        {
+          "id": "tdc_rune_h"
+        },
+        {
+          "id": "tdc_rune_i"
+        },
+        {
+          "id": "tdc_rune_j"
+        },
+        {
+          "id": "tdc_rune_k"
+        },
+        {
+          "id": "tdc_rune_l"
+        },
+        {
+          "id": "tdc_rune_m"
+        },
+        {
+          "id": "tdc_rune_n"
+        },
+        {
+          "id": "tdc_rune_o"
+        },
+        {
+          "id": "tdc_rune_p"
+        },
+        {
+          "id": "tdc_rune_q"
+        },
+        {
+          "id": "tdc_rune_r"
+        },
+        {
+          "id": "tdc_rune_s"
+        },
+        {
+          "id": "tdc_rune_t"
+        },
+        {
+          "id": "tdc_rune_u"
+        },
+        {
+          "id": "tdc_rune_v"
+        },
+        {
+          "id": "tdc_rune_w"
+        },
+        {
+          "id": "tdc_rune_x"
+        },
+        {
+          "id": "tdc_rune_y"
+        },
+        {
+          "id": "tdc_rune_z"
+        }
+      ]
+    },
+    {
+      "id": "task_progress",
+      "type": "investigatorCount",
+      "perInvestigator": true
+    },
+    {
+      "id": "artifacts_earned",
+      "type": "checklist"
+    },
+    {
+      "id": "locations",
+      "type": "notes"
+    },
+    {
+      "id": "flooded_neighborhoods",
+      "type": "notes"
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "discovered_an_alien_language",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "one_last_job"
+    },
+    {
+      "id": "ruby_won_the_bet",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "one_last_job"
+    },
+    {
+      "id": "ruby_lost_the_bet",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "one_last_job"
+    },
+    {
+      "id": "tdc_rune_a",
+      "section": "glyphs",
+      "kind": "note",
+      "scenario": "one_last_job"
+    },
+    {
+      "id": "tasks_active",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_no_place_like_home",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_walk_in_faith",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_toe_the_line",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_good_money",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_prove_your_worth",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_do_no_harm",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_dreams_of_destruction",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "picked_plumb_the_depths",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "03_an_offer_you_cant_refuse",
+      "hidden": true
+    },
+    {
+      "id": "expedition_headed_west",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh"
+    },
+    {
+      "id": "expedition_headed_east",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh"
+    },
+    {
+      "id": "the_western_wall",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "the_drowned_quarter",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "the_apiary",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "the_grand_vault",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "court_of_the_ancients",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "obsidian_canyons",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh",
+      "crossOut": true
+    },
+    {
+      "id": "sepulchre_of_the_sleeper",
+      "section": "locations",
+      "kind": "note",
+      "scenario": "04_expedition_to_ryleh"
+    },
+    {
+      "id": "the_creature_was_defeated",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_western_wall"
+    },
+    {
+      "id": "expedition_helped_pilgrim",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_western_wall"
+    },
+    {
+      "id": "expedition_abandoned_pilgrim",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_western_wall"
+    },
+    {
+      "id": "barrier_node",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "the_drowned_quarter",
+      "crossOut": true
+    },
+    {
+      "id": "the_power_was_diverted",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_drowned_quarter"
+    },
+    {
+      "id": "tdc_lost_pilgrims",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_apiary",
+      "hidden": true
+    },
+    {
+      "id": "tdc_hive_mind",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_apiary",
+      "hidden": true
+    },
+    {
+      "id": "grisly_mask",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "the_apiary",
+      "crossOut": true
+    },
+    {
+      "id": "pilgrims_were_saved",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "pilgrims_were_devoured",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "exterminated_the_alien_parasites",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "tdc_rune_s",
+      "section": "glyphs",
+      "kind": "note",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "tdc_vault_core",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_grand_vault",
+      "hidden": true
+    },
+    {
+      "id": "the_inner_sanctum_was_unsealed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_grand_vault"
+    },
+    {
+      "id": "tidal_tablet",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "the_grand_vault",
+      "crossOut": true
+    },
+    {
+      "id": "tdc_good_money_extra_resources",
+      "section": "hidden",
+      "kind": "cards",
+      "scenario": "the_grand_vault",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "tdc_good_money_no_upkeep",
+      "section": "hidden",
+      "kind": "cards",
+      "scenario": "the_grand_vault",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "shard",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "court_of_the_ancients",
+      "crossOut": true
+    },
+    {
+      "id": "tdc_helped_with_the_ropes",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "obsidian_canyons",
+      "hidden": true
+    },
+    {
+      "id": "obsidian_claw",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "obsidian_canyons",
+      "crossOut": true
+    },
+    {
+      "id": "did_not_confront_the_nightmare",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "sepulchre_of_the_sleeper"
+    },
+    {
+      "id": "halted_cthulhus_awakening",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "sepulchre_of_the_sleeper",
+      "outcome": "win",
+      "outcomeQuality": "best"
+    },
+    {
+      "id": "tasks_done",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "13_return_to_arkham",
+      "hidden": true
+    },
+    {
+      "id": "walk_in_faith_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "good_money_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "dreams_of_destruction_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "no_place_like_home_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "do_no_harm_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "toe_the_line_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "prove_your_worth_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "plumb_the_depths_succeed",
+      "section": "campaign_notes",
+      "kind": "cards",
+      "scenario": "13_return_to_arkham",
+      "param": {
+        "type": "cards",
+        "cards": {
+          "mode": "choice"
+        }
+      }
+    },
+    {
+      "id": "kept_barrier_node",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "hidden": true
+    },
+    {
+      "id": "kept_obsidian_claw",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "hidden": true
+    },
+    {
+      "id": "kept_shard",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "hidden": true
+    },
+    {
+      "id": "kept_tidal_tablet",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "hidden": true
+    },
+    {
+      "id": "kept_grisly_mask",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "hidden": true
+    },
+    {
+      "id": "clah_horror",
+      "section": "artifacts_earned",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "downtown",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "easttown",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "miskatonic_university",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "northside",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "rivertown",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "southside",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "st_marys_hospital",
+      "section": "flooded_neighborhoods",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "stood_together",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "your_allies_have_a_plan",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham"
+    },
+    {
+      "id": "cthulhu_annihilated_the_city_of_arkham",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "outcome": "loss"
+    },
+    {
+      "id": "cthulhu_was_driven_away",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "outcome": "win"
+    },
+    {
+      "id": "cthulhu_was_banished",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "outcome": "win"
+    },
+    {
+      "id": "cthulhu_was_banished_but_arkham_was_destroyed",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "the_doom_of_arkham",
+      "outcome": "win"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "one_first_last_job",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "anyOf",
+        "of": [
+          {
+            "type": "log",
+            "key": "campaign_notes.halted_cthulhus_awakening"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.cthulhu_was_driven_away"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.cthulhu_was_banished"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season_two",
+      "type": "binary",
+      "family": "tdc",
+      "impliedBy": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "difficulty",
+            "is": [
+              "hard",
+              "expert"
+            ]
+          },
+          {
+            "type": "partySize",
+            "min": 4,
+            "max": 4
+          },
+          {
+            "type": "investigatorCampaigns",
+            "min": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "cliff",
+      "type": "binary",
+      "family": "tdc",
+      "acrossScenarios": "rule"
+    },
+    {
+      "id": "coup",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "one_last_job"
+    },
+    {
+      "id": "search",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "the_western_wall"
+    },
+    {
+      "id": "tidal_flip",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "the_drowned_quarter"
+    },
+    {
+      "id": "acolyte",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "kill_the_adds",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "the_apiary"
+    },
+    {
+      "id": "deep_end",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "the_grand_vault"
+    },
+    {
+      "id": "sorry",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "court_of_the_ancients"
+    },
+    {
+      "id": "sky_rider",
+      "type": "binary",
+      "family": "tdc",
+      "scenario": "obsidian_canyons"
+    },
+    {
+      "id": "skip_to_the_end",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "log",
+        "key": "campaign_notes.halted_cthulhus_awakening"
+      },
+      "scenario": "sepulchre_of_the_sleeper"
+    },
+    {
+      "id": "alien_dropout",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.halted_cthulhus_awakening"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_driven_away"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_banished"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+              }
+            ]
+          },
+          {
+            "type": "sectionCount",
+            "section": "glyphs",
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "alien_grad",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "sectionCount",
+        "section": "glyphs",
+        "min": 26
+      }
+    },
+    {
+      "id": "empty_handed",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "resolution",
+                "scenario": "sepulchre_of_the_sleeper",
+                "is": "no_resolution"
+              },
+              {
+                "type": "resolution",
+                "scenario": "the_doom_of_arkham_part_1"
+              },
+              {
+                "type": "resolution",
+                "scenario": "the_doom_of_arkham_part_2"
+              }
+            ]
+          },
+          {
+            "type": "sectionCount",
+            "section": "artifacts_earned",
+            "items": [
+              "barrier_node",
+              "grisly_mask",
+              "tidal_tablet",
+              "shard",
+              "obsidian_claw"
+            ],
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "stay_dead",
+      "type": "count",
+      "max": 20,
+      "family": "tdc",
+      "acrossScenarios": "tally"
+    },
+    {
+      "id": "powers_combined",
+      "type": "list",
+      "items": [
+        "barrier_node",
+        "obsidian_claw",
+        "shard",
+        "mask",
+        "tablet",
+        "horror"
+      ],
+      "family": "tdc",
+      "itemInfer": {
+        "barrier_node": {
+          "type": "log",
+          "key": "artifacts_earned.barrier_node"
+        },
+        "obsidian_claw": {
+          "type": "log",
+          "key": "artifacts_earned.obsidian_claw"
+        },
+        "shard": {
+          "type": "log",
+          "key": "artifacts_earned.shard"
+        },
+        "mask": {
+          "type": "log",
+          "key": "artifacts_earned.grisly_mask"
+        },
+        "tablet": {
+          "type": "log",
+          "key": "artifacts_earned.tidal_tablet"
+        },
+        "horror": {
+          "type": "log",
+          "key": "artifacts_earned.clah_horror"
+        }
+      },
+      "acrossCampaigns": true
+    },
+    {
+      "id": "obligations",
+      "type": "list",
+      "items": [
+        "walk_in_faith",
+        "toe_the_line",
+        "good_money",
+        "prove_your_worth",
+        "dreams_of_destruction",
+        "do_no_harm",
+        "no_place_like_home",
+        "plumb_the_depths"
+      ],
+      "family": "tdc",
+      "acrossCampaigns": true,
+      "itemInfer": {
+        "walk_in_faith": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.walk_in_faith_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "toe_the_line": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.toe_the_line_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "good_money": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.good_money_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "prove_your_worth": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.prove_your_worth_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "dreams_of_destruction": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.dreams_of_destruction_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "do_no_harm": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.do_no_harm_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "no_place_like_home": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.no_place_like_home_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "plumb_the_depths": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.plumb_the_depths_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line_in_the_sand",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
+      },
+      "lineInTheSand": true
+    },
+    {
+      "id": "expertise",
+      "type": "binary",
+      "family": "tdc",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
+      },
+      "expertise": true
+    }
+  ],
+  "specialInteractions": [
+    {
+      "id": "check_wendy_adams",
+      "scenario": "one_last_job",
+      "match": {
+        "kind": "code",
+        "codes": [
+          "01005",
+          "01505",
+          "90037"
+        ]
+      },
+      "scope": "any"
+    },
+    {
+      "id": "check_detective",
+      "scenario": "an_offer_you_cant_refuse",
+      "match": {
+        "kind": "trait",
+        "traits": [
+          "Agency",
+          "Detective",
+          "Criminal"
+        ]
+      },
+      "scope": "any"
+    },
+    {
+      "id": "check_ursula",
+      "scenario": "the_apiary",
+      "match": {
+        "kind": "code",
+        "codes": [
+          "04002"
+        ]
+      },
+      "scope": "any"
+    }
+  ],
+  "validators": [
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.expedition_headed_west",
+        "campaign_notes.expedition_headed_east"
+      ],
+      "scenario": "expedition_to_ryleh"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.ruby_won_the_bet",
+        "campaign_notes.ruby_lost_the_bet"
+      ],
+      "scenario": "one_last_job"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.pilgrims_were_saved",
+        "campaign_notes.pilgrims_were_devoured",
+        "campaign_notes.exterminated_the_alien_parasites"
+      ],
+      "scenario": "the_apiary"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "artifacts_earned.barrier_node",
+        "campaign_notes.the_power_was_diverted"
+      ],
+      "scenario": "the_drowned_quarter"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.stood_together",
+        "campaign_notes.your_allies_have_a_plan"
+      ],
+      "scenario": "the_doom_of_arkham_part_2"
+    },
+    {
+      "type": "mutuallyExclusive",
+      "entries": [
+        "campaign_notes.cthulhu_annihilated_the_city_of_arkham",
+        "campaign_notes.cthulhu_was_driven_away",
+        "campaign_notes.cthulhu_was_banished",
+        "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+      ],
+      "scenario": "the_doom_of_arkham_part_2"
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "11753a",
+        "11753b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11754a",
+        "11754b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11755a",
+        "11755b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11756a",
+        "11756b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11757a",
+        "11757b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11758a",
+        "11758b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11759a",
+        "11759b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11760a",
+        "11760b"
+      ],
+      "scenarios": [
+        "an_offer_you_cant_refuse",
+        "return_to_arkham"
+      ],
+      "canLeave": true
+    },
+    {
+      "codes": [
+        "11766"
+      ],
+      "scenarios": [
+        "expedition_to_ryleh"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.expedition_headed_west"
+      ]
+    },
+    {
+      "codes": [
+        "11765"
+      ],
+      "scenarios": [
+        "expedition_to_ryleh"
+      ],
+      "canLeave": true,
+      "log": [
+        "campaign_notes.expedition_headed_east"
+      ]
+    },
+    {
+      "codes": [
+        "11535"
+      ],
+      "scenarios": [
+        "the_western_wall"
+      ],
+      "log": [
+        "campaign_notes.expedition_helped_pilgrim"
+      ]
+    },
+    {
+      "codes": [
+        "11583"
+      ],
+      "scenarios": [
+        "the_apiary"
+      ]
+    },
+    {
+      "codes": [
+        "11687"
+      ],
+      "scenarios": [
+        "the_doom_of_arkham_part_1"
+      ]
+    }
+  ]
+}

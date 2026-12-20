@@ -1,0 +1,6 @@
+dist/
+node_modules/
+# A local copy of ArkhamCards' data, kept only to read from
+references/
+*.log
+*.tsbuildinfo

@@ -1,0 +1,574 @@
+{
+  "code": "rtptc",
+  "name": "Return to The Path to Carcosa",
+  "sections": {
+    "campaign_notes": "Campaign Notes",
+    "chasing_the_stranger": "Chasing the Stranger",
+    "vips_interviewed": "VIPs Interviewed",
+    "vips_slain": "VIPs Slain",
+    "doubt": "Doubt",
+    "conviction": "Conviction",
+    "hidden": "Hidden"
+  },
+  "scenarioNames": {
+    "ptc_prologue": "Prologue",
+    "curtain_call": "Curtain Call",
+    "the_last_king": "The Last King",
+    "return_to_curtain_call": "Return to Curtain Call",
+    "return_to_the_last_king": "Return to The Last King",
+    "ptc_interlude1": "Lunacy's Reward",
+    "ptc_interlude1_reprint": "Reality's Shadow",
+    "echoes_of_the_past": "Echoes of the Past",
+    "the_unspeakable_oath": "The Unspeakable Oath",
+    "ptc_interlude2": "Lost Soul",
+    "a_phantom_of_truth": "A Phantom of Truth",
+    "the_pallid_mask": "The Pallid Mask",
+    "black_stars_rise": "Black Stars Rise",
+    "dim_carcosa": "Dim Carcosa",
+    "ptc_epilogue": "Epilogue"
+  },
+  "items": {
+    "03066b": "Jordan Perry",
+    "03069b": "Ashleigh Clarke",
+    "03068b": "Sebastien Moreau",
+    "03065b": "Constance Dumaine",
+    "03067b": "Ishimaru Haruko",
+    "03076a": "Constance Dumaine",
+    "03077": "Jordan Perry",
+    "03078": "Ishimaru Haruko",
+    "03079": "Sebastien Moreau",
+    "03080": "Ashleigh Clarke"
+  },
+  "entries": {
+    "campaign_notes.stranger_is_on_to_you": {
+      "text": "the Stranger is on to you."
+    },
+    "campaign_notes.tried_to_warn_police": {
+      "text": "you tried to warn the police."
+    },
+    "campaign_notes.police_are_suspicious": {
+      "text": "the police are suspicious of you."
+    },
+    "campaign_notes.chose_not_to_warn_police": {
+      "text": "you chose not to go to the police."
+    },
+    "campaign_notes.did_not_escape_gaze": {
+      "text": "you did not escape the gaze of the phantom."
+    },
+    "campaign_notes.found_nigels_home": {
+      "text": "you found Nigel's home."
+    },
+    "campaign_notes.found_nigel_engram": {
+      "text": "you found Nigel Engram."
+    },
+    "campaign_notes.unable_to_find_nigel": {
+      "text": "you were unable to find Nigel."
+    },
+    "campaign_notes.opened_path_below": {
+      "text": "you opened the path below."
+    },
+    "campaign_notes.opened_path_above": {
+      "text": "you opened the path above."
+    },
+    "campaign_notes.carcosa_merged": {
+      "text": "the realm of Carcosa merged with our own, and Hastur rules over them both."
+    },
+    "campaign_notes.prevented_hasturs_escape": {
+      "text": "the investigators prevented Hastur from escaping his prison."
+    },
+    "campaign_notes.possessed": {
+      "text": "#name# was possessed."
+    },
+    "campaign_notes.hastur_has_you": {
+      "text": "Hastur has you in his grasp."
+    },
+    "campaign_notes.took_onyx_clasp": {
+      "text": "you took the onyx clasp."
+    },
+    "campaign_notes.destroyed_the_oathspeaker": {
+      "text": "you destroyed the oathspeaker."
+    },
+    "campaign_notes.left_onyx_clasp": {
+      "text": "you left the onyx clasp behind."
+    },
+    "campaign_notes.followers_of_sign_found_way": {
+      "text": "the followers of the sign have found the way forward."
+    },
+    "campaign_notes.ignored_daniels_warning": {
+      "text": "you ignored Daniel’s warning."
+    },
+    "campaign_notes.heeded_daniels_warning": {
+      "text": "you heeded Daniel’s warning."
+    },
+    "campaign_notes.fled_dinner_party": {
+      "text": "you fled the dinner party."
+    },
+    "campaign_notes.intruded_on_secret_meeting": {
+      "text": "you intruded on a secret meeting."
+    },
+    "campaign_notes.slayed_the_monsters": {
+      "text": "you slayed the monsters at the dinner party."
+    },
+    "campaign_notes.entered_catacombs": {
+      "text": "you entered the catacombs on your own."
+    },
+    "campaign_notes.awoke_inside_catacombs": {
+      "text": "you awoke inside the catacombs."
+    },
+    "campaign_notes.know_site_of_gate": {
+      "text": "you know the site of the gate."
+    },
+    "campaign_notes.read_act_2": {
+      "text": "#name# read Act 2 of The King in Yellow."
+    },
+    "campaign_notes.attacked_as_you_escaped_arkham": {
+      "text": "the investigators were attacked as they escaped the Asylum."
+    },
+    "campaign_notes.escaped_the_asylum": {
+      "text": "the investigators escaped the Asylum."
+    },
+    "campaign_notes.king_claimed_victims": {
+      "text": "the King claimed its victims."
+    }
+  },
+  "achievements": {
+    "fair_warning": {
+      "title": "Fair Warning",
+      "text": "Defeat the Royal Emissary three times during a single playthrough of “Curtain Call.”"
+    },
+    "first_steps": {
+      "title": "First Steps",
+      "text": "Interview the following VIPs in “The Last King”:",
+      "items": {
+        "constance": "Constance Dumaine",
+        "jordan": "Jordan Perry",
+        "haruko": "Ishimaru Haruko",
+        "sebastien": "Sebastien Moreau",
+        "ashleigh": "Ashleigh Clarke"
+      },
+      "summary": "Interview all 5 VIPs in “The Last King.”"
+    },
+    "crashing_the_party": {
+      "title": "Crashing the Party",
+      "text": "Defeat the [[Lunatic]] version of Dianne Devine in “The Last King.”"
+    },
+    "for_prying_eyes": {
+      "title": "For Prying Eyes",
+      "text": "Add the Hidden Library to the victory display in “Echoes of the Past.”"
+    },
+    "cuckoos_nest": {
+      "title": "The Cuckoo's Nest",
+      "text": "Resign with Daniel Chesterfield under an investigator’s control in “The Unspeakable Oath.”"
+    },
+    "take_a_look_at_this": {
+      "title": "Take A Look At This!",
+      "text": "Parley with the Host of Insanity in “The Unspeakable Oath.”"
+    },
+    "path_of_death": {
+      "title": "The Path of Death",
+      "text": "Use your Clasp of Black Onyx to find a shortcut in “The Pallid Mask.”"
+    },
+    "guessing_game": {
+      "title": "Guessing Game",
+      "text": "Advance to the final agenda of one agenda deck before advacing the first agenda of the other agenda deck in “Black Stars Rise.”"
+    },
+    "hastur_made_me_do_it": {
+      "title": "Hastur Made Me Do It",
+      "text": "Defeat Hastur in “Dim Carcosa” while a Possession treachery is in your hand."
+    },
+    "say_my_name": {
+      "title": "Say My Name",
+      "text": "After you have <i>heeded Daniel’s warning</i>, speak the name of HASTUR aloud seven or more times during a single scenario (or its setup)."
+    },
+    "get_back_here": {
+      "title": "Get Back Here",
+      "text": "Win <i>The Path to Carcosa</i> campaign having never ended a scenario with The Man in the Pallid Mask in play"
+    },
+    "path_is_false": {
+      "title": "The Path is False",
+      "text": "Win <i>The Path to Carcosa</i> campaign with <b>8 Doubt</b>."
+    },
+    "path_is_real": {
+      "title": "The Path is Real",
+      "text": "Win <i>The Path to Carcosa</i> campaign with <b>8 Conviction</b>."
+    },
+    "path_is_mine": {
+      "title": "The Path is Mine",
+      "text": "Win <i>The Path to Carcosa</i> campaign with less than <b>2 Doubt</b> and <b>Conviction</b> in total."
+    },
+    "ptc_line_in_the_sand": {
+      "title": "Line in the Sand",
+      "text": "Win <i>The Path to Carcosa</i> campaign with at least three Ultimatums active."
+    },
+    "carcosa_expertise": {
+      "title": "Carcosa Expertise",
+      "text": "Win <i>The Path to Carcosa</i> campaign on Expert difficulty."
+    }
+  },
+  "specialInteractions": {
+    "check_lola_hayes": {
+      "text": "If Lola Hayes was chosen as an investigator for this campaign:"
+    }
+  },
+  "scenarioChoices": {
+    "return_to_curtain_call.act_2b": {
+      "label": "Act 2b advanced",
+      "options": {
+        "a_city_aflame": "A City Aflame (+2 cultist)",
+        "the_path_is_mine": "The Path is Mine (+2 tablet)",
+        "the_shores_of_hali": "The Shores of Hali (+2 elder thing)",
+        "alaran_mists": "Alaran Mists (+1 cultist, +1 tablet)",
+        "under_the_city": "Under the City (+1 cultist, +1 elder thing)",
+        "here_is_my_reply": "Here Is My Reply (+1 tablet, +1 elder thing)"
+      }
+    },
+    "return_to_the_last_king.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "return_to_the_last_king.slain_vips": {
+      "label": "VIPs slain at the party"
+    },
+    "echoes_of_the_past.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "echoes_of_the_past.slew_vip": {
+      "label": "Slew Sebastien Moreau here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "the_unspeakable_oath.daniel_fate": {
+      "label": "Lost Soul - Daniel's fate",
+      "options": {
+        "survived": "If an investigator resigned with the asset version of Daniel Chesterfield under their control.",
+        "possessed": "If the enemy version of Daniel Chesterfield was in play when the scenario ended.",
+        "neither": "If neither of the above are true."
+      }
+    },
+    "the_unspeakable_oath.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "the_unspeakable_oath.insane_investigators": {
+      "label": "Investigators who went insane"
+    },
+    "the_unspeakable_oath.slew_vip": {
+      "label": "Slew Constance Dumaine here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "a_phantom_of_truth.doubt_conviction": {
+      "label": "Doubt / Conviction (the vision)",
+      "options": {
+        "conviction": "“How could any of this be beautiful to you?” (+1 Conviction)",
+        "doubt": "“What exactly am I looking at?” (+1 Doubt)"
+      }
+    },
+    "a_phantom_of_truth.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "a_phantom_of_truth.slew_vip": {
+      "label": "Slew Jordan Perry here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "the_pallid_mask.doubt_conviction": {
+      "label": "Doubt / Conviction (how Act 2 advanced)",
+      "options": {
+        "conviction": "2 Conviction",
+        "doubt": "2 Doubt"
+      }
+    },
+    "the_pallid_mask.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "the_pallid_mask.randomized_weakness": {
+      "label": "Random basic weakness added (read Act 2)"
+    },
+    "the_pallid_mask.randomized_weakness_investigator": {
+      "label": "Investigator who drew each (same order as above)"
+    },
+    "the_pallid_mask.slew_vip": {
+      "label": "Slew Ishimaru Haruko here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "black_stars_rise.randomized_weakness": {
+      "label": "Random basic weakness added"
+    },
+    "black_stars_rise.randomized_weakness_investigator": {
+      "label": "Investigator who drew each (same order as above)"
+    },
+    "black_stars_rise.doubt_conviction": {
+      "label": "Doubt / Conviction",
+      "options": {
+        "conviction": "Conviction",
+        "doubt": "Doubt"
+      }
+    },
+    "black_stars_rise.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    },
+    "black_stars_rise.slew_vip": {
+      "label": "Slew Ashleigh Clarke here?",
+      "options": {
+        "slain": "Slain here"
+      }
+    },
+    "dim_carcosa.hastur_version": {
+      "label": "Hastur version"
+    },
+    "dim_carcosa.stranger_defeats": {
+      "label": "Stranger defeated (this scenario)"
+    }
+  },
+  "standaloneChoices": {
+    "return_to_the_last_king.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "echoes_of_the_past.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "the_unspeakable_oath.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "a_phantom_of_truth.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "a_phantom_of_truth.doubt": {
+      "label": "During setup, choose one: Doubt or Conviction.",
+      "options": {
+        "doubt": "Doubt",
+        "conviction": "Conviction"
+      },
+      "notes": [
+        "If Doubt is chosen, for the remainder of this scenario, you are considered to have more Doubt than Conviction.",
+        "If Conviction is chosen, for the remainder of this scenario, you are considered to have more Conviction than Doubt."
+      ]
+    },
+    "the_pallid_mask.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "black_stars_rise.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "dim_carcosa.doubt": {
+      "label": "During setup, choose one: Doubt, Conviction, or neither.",
+      "options": {
+        "doubt": "Doubt",
+        "conviction": "Conviction",
+        "neither": "Neither"
+      },
+      "notes": [
+        "If Doubt is chosen, for the remainder of this scenario, you are considered to have 8 Doubt and 0 Conviction.",
+        "If Conviction is chosen, for the remainder of this scenario, you are considered to have 8 Conviction and 0 Doubt.",
+        "If neither is chosen, for the remainder of this scenario, you are considered to have 0 Conviction and 0 Doubt."
+      ]
+    },
+    "dim_carcosa.path": {
+      "label": "Randomly choose one of the following options:",
+      "options": {
+        "below": "You opened the path below. Add 2 [tablet] tokens to the chaos bag.",
+        "above": "You opened the path above. Add 2 [elder_thing] tokens to the chaos bag."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "return_to_the_last_king": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          }
+        ]
+      }
+    ],
+    "echoes_of_the_past": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "Sebastien Moreau is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "You did not flee the dinner party."
+          }
+        ]
+      }
+    ],
+    "the_unspeakable_oath": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "Constance Dumaine is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "You did not take the onyx clasp."
+          },
+          {
+            "text": "Do not read Interlude II - Lost Soul."
+          }
+        ]
+      }
+    ],
+    "a_phantom_of_truth": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "During setup, choose one: Doubt or Conviction.",
+            "items": [
+              "If Doubt is chosen, for the remainder of this scenario, you are considered to have more Doubt than Conviction.",
+              "If Conviction is chosen, for the remainder of this scenario, you are considered to have more Conviction than Doubt."
+            ]
+          },
+          {
+            "text": "Throughout the setup of this scenario, there will be several references to events in your campaign log. None of these events happened. Additionally, there are no tally marks under \"Chasing the Stranger,\" and Jordan Perry is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "Do not take the Lost Soul weakness as instructed during this scenario's introduction."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to his or her deck."
+          }
+        ]
+      }
+    ],
+    "the_pallid_mask": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "You found Nigel's abode / entered the catacombs on your own."
+          },
+          {
+            "text": "Ishimaru Haruko is not listed under VIPs Interviewed or VIPs Slain."
+          }
+        ]
+      }
+    ],
+    "black_stars_rise": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "Do not take any additional weaknesses as instructed in this Setup."
+          },
+          {
+            "text": "Ashleigh Clarke is not listed under VIPs Interviewed or VIPs Slain."
+          }
+        ]
+      }
+    ],
+    "dim_carcosa": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [skull], [cultist], [cultist], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "During setup, choose one: Doubt, Conviction, or neither.",
+            "items": [
+              "If Doubt is chosen, for the remainder of this scenario, you are considered to have 8 Doubt and 0 Conviction.",
+              "If Conviction is chosen, for the remainder of this scenario, you are considered to have 8 Conviction and 0 Doubt.",
+              "If neither is chosen, for the remainder of this scenario, you are considered to have 0 Conviction and 0 Doubt."
+            ]
+          },
+          {
+            "text": "Randomly choose one of the following options:",
+            "items": [
+              "You opened the path below. Add 2 [tablet] tokens to the chaos bag.",
+              "You opened the path above. Add 2 [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "There are no tally marks under \"Chasing the Stranger.\""
+          },
+          {
+            "text": "Do not read the campaign epilogue, even if you win the scenario."
+          }
+        ]
+      }
+    ]
+  }
+}

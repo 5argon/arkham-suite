@@ -1,0 +1,855 @@
+{
+  "code": "cob",
+  "name": "Children of Blood",
+  "kind": "campaign",
+  "scenarios": [
+    "cob_prologue",
+    "river_of_blood",
+    "new_horizons",
+    "friends_in_low_places",
+    "blood_money",
+    "cob_epilogue"
+  ],
+  "scenarioMeta": [
+    {
+      "id": "cob_prologue",
+      "type": "interlude"
+    },
+    {
+      "id": "river_of_blood",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_stop_julia_stern"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.spared_julia_stern"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.killed_julia_stern"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.failed_to_stop_julia_stern"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss"
+      },
+      "maxXp": 11
+    },
+    {
+      "id": "new_horizons",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.did_not_complete_their_search",
+            "campaign_notes.left_zburamoarte_alive"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.completed_their_search",
+            "campaign_notes.left_zburamoarte_alive"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.completed_their_search",
+            "campaign_notes.defeated_zburamoarte"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.left_to_the_cults_mercy"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "+1": 1,
+            "0": 3,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 2
+          },
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 3
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 5
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 5
+          }
+        },
+        "choices": [
+          {
+            "id": "version",
+            "options": [
+              {
+                "id": "v1"
+              },
+              {
+                "id": "v2"
+              }
+            ]
+          }
+        ]
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "neutral",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss"
+      },
+      "choices": [
+        {
+          "id": "choose_setup",
+          "options": [
+            "day",
+            "night"
+          ],
+          "control": "radio"
+        }
+      ],
+      "maxXp": 10
+    },
+    {
+      "id": "friends_in_low_places",
+      "type": "interlude"
+    },
+    {
+      "id": "blood_money",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "no_resolution",
+        "R1",
+        "R2"
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_stop_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.stopped_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.failed_to_stop_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "easy",
+          "standard",
+          "hard",
+          "expert"
+        ],
+        "chaosBag": {
+          "easy": {
+            "+1": 1,
+            "0": 3,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 3
+          },
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 4
+          },
+          "hard": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 6
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "-5": 1,
+            "-6": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1,
+            "blood": 6
+          }
+        }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "loss"
+      },
+      "choices": [
+        {
+          "id": "check_chosen_of_zburamoarte",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "control": "radio",
+          "after": "victory"
+        }
+      ],
+      "maxXp": 16
+    },
+    {
+      "id": "cob_epilogue",
+      "type": "epilogue"
+    }
+  ],
+  "startingChaosBag": {
+    "easy": {
+      "0": 3,
+      "+1": 2,
+      "-1": 3,
+      "-2": 2,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "standard": {
+      "0": 2,
+      "+1": 1,
+      "-1": 3,
+      "-2": 2,
+      "-3": 1,
+      "-4": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1
+    },
+    "hard": {
+      "0": 3,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 1,
+      "-5": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1,
+      "blood": 1
+    },
+    "expert": {
+      "0": 1,
+      "-1": 2,
+      "-2": 2,
+      "-3": 2,
+      "-4": 2,
+      "-5": 1,
+      "-6": 1,
+      "-8": 1,
+      "skull": 2,
+      "tablet": 1,
+      "elder_thing": 1,
+      "auto_fail": 1,
+      "elder_sign": 1,
+      "blood": 2
+    }
+  },
+  "sections": [
+    {
+      "id": "campaign_notes",
+      "type": "notes"
+    },
+    {
+      "id": "hidden",
+      "type": "notes",
+      "hidden": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "failed_to_stop_julia_stern",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "02_river_of_blood"
+    },
+    {
+      "id": "spared_julia_stern",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "02_river_of_blood"
+    },
+    {
+      "id": "killed_julia_stern",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "02_river_of_blood"
+    },
+    {
+      "id": "left_zburamoarte_alive",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "03_new_horizons"
+    },
+    {
+      "id": "defeated_zburamoarte",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "03_new_horizons"
+    },
+    {
+      "id": "left_to_the_cults_mercy",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "03_new_horizons"
+    },
+    {
+      "id": "did_not_complete_their_search",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "03_new_horizons"
+    },
+    {
+      "id": "completed_their_search",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "03_new_horizons"
+    },
+    {
+      "id": "codex_b_started",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "05_blood_money",
+      "hidden": true
+    },
+    {
+      "id": "priscilla_done",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "05_blood_money",
+      "hidden": true
+    },
+    {
+      "id": "failed_to_stop_the_children_of_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "05_blood_money",
+      "outcome": "loss"
+    },
+    {
+      "id": "stopped_the_children_of_blood",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "05_blood_money",
+      "outcome": "win"
+    },
+    {
+      "id": "hard_or_expert",
+      "section": "hidden",
+      "kind": "note",
+      "scenario": "campaign",
+      "hidden": true
+    }
+  ],
+  "achievements": [
+    {
+      "id": "hide_and_seek",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "river_of_blood"
+    },
+    {
+      "id": "friendly_neighborhood_investigator",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "river_of_blood"
+    },
+    {
+      "id": "trophy_collector",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "river_of_blood",
+      "infer": {
+        "type": "storyCard",
+        "cards": [
+          "13030"
+        ]
+      }
+    },
+    {
+      "id": "no_meat_slab_unhooked",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "new_horizons"
+    },
+    {
+      "id": "filing_paperwork",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "new_horizons",
+      "infer": {
+        "type": "storyCard",
+        "cards": [
+          "13066",
+          "13067"
+        ]
+      }
+    },
+    {
+      "id": "thatll_learn_him",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "new_horizons"
+    },
+    {
+      "id": "safety_inspector",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "new_horizons"
+    },
+    {
+      "id": "thanks_for_your_vote",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "blood_money",
+      "infer": {
+        "type": "storyCard",
+        "cards": [
+          "13105"
+        ]
+      }
+    },
+    {
+      "id": "hell_hath_no_fury",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "blood_money"
+    },
+    {
+      "id": "look_out_below",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "blood_money"
+    },
+    {
+      "id": "a_party_everyone_can_enjoy",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "blood_money"
+    },
+    {
+      "id": "if_you_cant_beat_them",
+      "type": "binary",
+      "family": "cob",
+      "scenario": "blood_money"
+    },
+    {
+      "id": "you_got_red_on_you",
+      "type": "binary",
+      "family": "cob"
+    },
+    {
+      "id": "dont_forget_your_ppe",
+      "type": "binary",
+      "family": "cob",
+      "infer": {
+        "type": "chaosToken",
+        "token": "blood",
+        "max": 0
+      }
+    },
+    {
+      "id": "bathed_in_blood",
+      "type": "binary",
+      "family": "cob",
+      "infer": {
+        "type": "chaosToken",
+        "token": "blood",
+        "min": 12
+      }
+    },
+    {
+      "id": "and_all_i_got",
+      "type": "binary",
+      "family": "cob",
+      "infer": {
+        "type": "anyOf",
+        "of": [
+          {
+            "type": "scenarioChoice",
+            "scenario": "blood_money",
+            "choice": "check_chosen_of_zburamoarte",
+            "is": "yes"
+          },
+          {
+            "type": "allOf",
+            "of": [
+              {
+                "type": "resolution",
+                "scenario": "blood_money",
+                "is": [
+                  "R1",
+                  "R2"
+                ]
+              },
+              {
+                "type": "storyCard",
+                "cards": [
+                  "13118"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "scenario": "blood_money"
+    },
+    {
+      "id": "its_part_of_my_backstory",
+      "type": "list",
+      "items": [
+        "daniela",
+        "Miguel"
+      ],
+      "family": "cob",
+      "itemInfer": {
+        "daniela": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "investigator",
+              "cards": [
+                "08001",
+                "12001"
+              ]
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        },
+        "Miguel": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "investigator",
+              "cards": [
+                "60551"
+              ]
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "itemsByHand": true,
+      "acrossCampaigns": true,
+      "needsCards": [
+        "08001",
+        "60551"
+      ]
+    },
+    {
+      "id": "waterfront_wet_work",
+      "type": "list",
+      "items": [
+        "easy",
+        "standard",
+        "hard",
+        "expert"
+      ],
+      "family": "cob",
+      "itemInfer": {
+        "easy": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "difficulty",
+              "is": "easy"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        },
+        "standard": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "difficulty",
+              "is": "standard"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        },
+        "hard": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "difficulty",
+              "is": "hard"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        },
+        "expert": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "difficulty",
+              "is": "expert"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.stopped_the_children_of_blood"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.failed_to_stop_the_children_of_blood"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "acrossCampaigns": true
+    }
+  ],
+  "storyCards": [
+    {
+      "codes": [
+        "13029"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13030"
+      ],
+      "scenarios": [
+        "river_of_blood"
+      ]
+    },
+    {
+      "codes": [
+        "13066"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13067"
+      ],
+      "scenarios": [
+        "new_horizons"
+      ]
+    },
+    {
+      "codes": [
+        "13105"
+      ],
+      "scenarios": [
+        "friends_in_low_places"
+      ]
+    },
+    {
+      "codes": [
+        "13118"
+      ],
+      "scenarios": [
+        "river_of_blood",
+        "new_horizons",
+        "blood_money"
+      ]
+    }
+  ]
+}

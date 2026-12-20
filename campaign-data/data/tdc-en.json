@@ -1,0 +1,596 @@
+{
+  "code": "tdc",
+  "name": "The Drowned City",
+  "sections": {
+    "campaign_notes": "Campaign Notes",
+    "glyphs": "Alien Glyphs",
+    "task_progress": "Task progress",
+    "artifacts_earned": "Artifacts Earned",
+    "locations": "Locations of R'lyeh",
+    "flooded_neighborhoods": "Flooded Neighborhoods",
+    "hidden": "Hidden"
+  },
+  "scenarioNames": {
+    "tdc_prologue": "Prologue",
+    "one_last_job": "One Last Job",
+    "an_offer_you_cant_refuse": "An Offer You Can't Refuse",
+    "expedition_to_ryleh": "Expedition to R'lyeh",
+    "the_western_wall": "The Western Wall",
+    "the_drowned_quarter": "The Drowned Quarter",
+    "the_apiary": "The Apiary",
+    "the_grand_vault": "The Grand Vault",
+    "court_of_the_ancients": "Court of the Ancients",
+    "obsidian_canyons": "Obsidian Canyons",
+    "sepulchre_of_the_sleeper": "Sepulchre of the Sleeper",
+    "the_awakening": "The Awakening",
+    "return_to_arkham": "Return to Arkham",
+    "the_doom_of_arkham": "The Doom of Arkham",
+    "the_doom_of_arkham_part_1": "The Doom of Arkham: Part I",
+    "the_doom_of_arkham_part_2": "The Doom of Arkham: Part II",
+    "tdc_epilogue": "Epilogue"
+  },
+  "entries": {
+    "campaign_notes.discovered_an_alien_language": {
+      "text": "the investigators discovered an alien language."
+    },
+    "campaign_notes.ruby_won_the_bet": {
+      "text": "Ruby won the bet."
+    },
+    "campaign_notes.ruby_lost_the_bet": {
+      "text": "Ruby lost the bet."
+    },
+    "glyphs.tdc_rune_a": {
+      "text": "Depths"
+    },
+    "campaign_notes.expedition_headed_west": {
+      "text": "the expedition headed west."
+    },
+    "campaign_notes.expedition_headed_east": {
+      "text": "the expedition headed east."
+    },
+    "locations.the_western_wall": {
+      "text": "The Western Wall"
+    },
+    "locations.the_drowned_quarter": {
+      "text": "The Drowned Quarter"
+    },
+    "locations.the_apiary": {
+      "text": "The Apiary"
+    },
+    "locations.the_grand_vault": {
+      "text": "The Grand Vault"
+    },
+    "locations.court_of_the_ancients": {
+      "text": "Court of the Ancients"
+    },
+    "locations.obsidian_canyons": {
+      "text": "Obsidian Canyons"
+    },
+    "locations.sepulchre_of_the_sleeper": {
+      "text": "Sepulchre of the Sleeper"
+    },
+    "campaign_notes.the_creature_was_defeated": {
+      "text": "the creature was defeated."
+    },
+    "campaign_notes.expedition_helped_pilgrim": {
+      "text": "the expedition helped the pilgrim."
+    },
+    "campaign_notes.expedition_abandoned_pilgrim": {
+      "text": "the expedition left the pilgrim behind."
+    },
+    "artifacts_earned.barrier_node": {
+      "text": "Barrier Node"
+    },
+    "campaign_notes.the_power_was_diverted": {
+      "text": "the power was diverted."
+    },
+    "artifacts_earned.grisly_mask": {
+      "text": "Grisly Mask"
+    },
+    "campaign_notes.pilgrims_were_saved": {
+      "text": "the pilgrims were saved."
+    },
+    "campaign_notes.pilgrims_were_devoured": {
+      "text": "the pilgrims were devoured."
+    },
+    "campaign_notes.exterminated_the_alien_parasites": {
+      "text": "the investigators exterminated the alien parasites."
+    },
+    "glyphs.tdc_rune_s": {
+      "text": "Machine"
+    },
+    "campaign_notes.the_inner_sanctum_was_unsealed": {
+      "text": "the inner sanctum was unsealed."
+    },
+    "artifacts_earned.tidal_tablet": {
+      "text": "Tidal Tablet"
+    },
+    "artifacts_earned.shard": {
+      "text": "Shard of Y'ch'lecht"
+    },
+    "artifacts_earned.obsidian_claw": {
+      "text": "Obsidian Claw"
+    },
+    "campaign_notes.did_not_confront_the_nightmare": {
+      "text": "the investigators did not confront the nightmare."
+    },
+    "campaign_notes.halted_cthulhus_awakening": {
+      "text": "the investigators halted Cthulhu's awakening."
+    },
+    "campaign_notes.walk_in_faith_succeed": {
+      "text": "#name# is strong in their faith."
+    },
+    "campaign_notes.good_money_succeed": {
+      "text": "#name# made bank."
+    },
+    "campaign_notes.dreams_of_destruction_succeed": {
+      "text": "#name# understands the future."
+    },
+    "campaign_notes.no_place_like_home_succeed": {
+      "text": "#name# found her true home."
+    },
+    "campaign_notes.do_no_harm_succeed": {
+      "text": "#name# swore an oath to protect others."
+    },
+    "campaign_notes.toe_the_line_succeed": {
+      "text": "#name# found new work."
+    },
+    "campaign_notes.prove_your_worth_succeed": {
+      "text": "#name# pulled their weight."
+    },
+    "campaign_notes.plumb_the_depths_succeed": {
+      "text": "#name# learned the secret truth."
+    },
+    "artifacts_earned.clah_horror": {
+      "text": "Horror in Clay"
+    },
+    "flooded_neighborhoods.downtown": {
+      "text": "Downtown"
+    },
+    "flooded_neighborhoods.easttown": {
+      "text": "Easttown"
+    },
+    "flooded_neighborhoods.miskatonic_university": {
+      "text": "Miskatonic University"
+    },
+    "flooded_neighborhoods.northside": {
+      "text": "Northside"
+    },
+    "flooded_neighborhoods.rivertown": {
+      "text": "Rivertown"
+    },
+    "flooded_neighborhoods.southside": {
+      "text": "Southside"
+    },
+    "flooded_neighborhoods.st_marys_hospital": {
+      "text": "St. Mary's Hospital"
+    },
+    "campaign_notes.stood_together": {
+      "text": "the investigators stood together."
+    },
+    "campaign_notes.your_allies_have_a_plan": {
+      "text": "your allies have a plan."
+    },
+    "campaign_notes.cthulhu_annihilated_the_city_of_arkham": {
+      "text": "Cthulhu annihilated the city of Arkham."
+    },
+    "campaign_notes.cthulhu_was_driven_away": {
+      "text": "Cthulhu was driven away."
+    },
+    "campaign_notes.cthulhu_was_banished": {
+      "text": "Cthulhu was banished."
+    },
+    "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed": {
+      "text": "Cthulhu was banished, but Arkham was destroyed."
+    }
+  },
+  "achievements": {
+    "one_first_last_job": {
+      "title": "One First Last Job",
+      "text": "Complete <i>The Drowned City</i> campaign once on any difficulty."
+    },
+    "season_two": {
+      "title": "Season Two",
+      "text": "Play through the campaign on hard or expert mode using 4 investigators from 4 different previous campaigns."
+    },
+    "cliff": {
+      "title": "Cliff Diver",
+      "text": "Complete the campaign without ever bringing a diving suit along."
+    },
+    "coup": {
+      "title": "This is a Coup",
+      "text": "Defeat both Naomi O’Bannion and Sadie Sheldon in <i>One Last Job</i> using only the act 3a parley ability."
+    },
+    "search": {
+      "title": "Thorough Search",
+      "text": "End <i>The Western Wall</i> with every location revealed."
+    },
+    "tidal_flip": {
+      "title": "Tidal Flip Minigame",
+      "text": "Complete <i>The Drowned Quarter</i> with each location revealed and not flooded."
+    },
+    "acolyte": {
+      "title": "No Acolyte Left Behind",
+      "text": "Rescue 5 cultists in <i>The Apiary</i>."
+    },
+    "kill_the_adds": {
+      "title": "Kill the Adds",
+      "text": "Defeat Mother in <i>The Apiary</i> using only her <b>Forced</b> effect."
+    },
+    "deep_end": {
+      "title": "In The Deep End",
+      "text": "Escape <i>The Grand Vault</i> with the Tidal Tablet after every eligible location has been fully flooded."
+    },
+    "sorry": {
+      "title": "Sorry, Didn’t See You There",
+      "text": "Beat <i>Court of the Ancients</i> without moving the Great Lift after the Colossal Tyrant spawns."
+    },
+    "sky_rider": {
+      "title": "Sky Rider",
+      "text": "End your turn in open sky at least 5 times during a single game of <i>Obsidian Canyons</i>."
+    },
+    "skip_to_the_end": {
+      "title": "Skip to the End",
+      "text": "Defeat Cthulhu in <i>Sepulchre of the Sleeper</i>."
+    },
+    "alien_dropout": {
+      "title": "Alien School Dropout",
+      "text": "Complete the campaign without translating a single alien glyph."
+    },
+    "alien_grad": {
+      "title": "Alien School Graduate",
+      "text": "Translate all 26 alien glyphs during a single playthrough of <i>The Drowned City</i> campaign."
+    },
+    "empty_handed": {
+      "title": "Empty Handed",
+      "text": "Return from R'lyeh without having collected any [[Artifact]] story assets."
+    },
+    "stay_dead": {
+      "title": "WHY. WON’T. YOU. STAY. DEAD?!",
+      "text": "Add The Inescapable to the victory display at least 20 times during a single campaign."
+    },
+    "powers_combined": {
+      "title": "With Your Powers Combined…",
+      "text": "Finish <i>The Drowned City</i> campaign having earned the following artifacts:",
+      "items": {
+        "barrier_node": "Barrier Node",
+        "obsidian_claw": "Obsidian Claw",
+        "shard": "Shard of Y'ch'lecht",
+        "mask": "Grisly \"Mask\"",
+        "tablet": "Tidal Tablet",
+        "horror": "Horror in Clay"
+      },
+      "summary": "Finish The Drowned City campaign having earned all 6 artifacts."
+    },
+    "obligations": {
+      "title": "Obligations",
+      "text": "Finish <i>The Drowned City</i> campaign with the following tasks completed:",
+      "items": {
+        "walk_in_faith": "Walk in Faith",
+        "toe_the_line": "Toe the Line",
+        "good_money": "Good Money",
+        "prove_your_worth": "Prove Your Worth",
+        "dreams_of_destruction": "Dreams of Destruction",
+        "do_no_harm": "Do No Harm",
+        "no_place_like_home": "No Place Like Home",
+        "plumb_the_depths": "Plumb the Depths"
+      },
+      "summary": "Finish The Drowned City campaign with all tasks completed."
+    },
+    "line_in_the_sand": {
+      "title": "Line in the Sand",
+      "text": "Win <i>The Drowned City</i> campaign with at least three Ultimatums active."
+    },
+    "expertise": {
+      "title": "R’lyeh Expertise",
+      "text": "Win <i>The Drowned City</i> campaign on Expert difficulty."
+    }
+  },
+  "specialInteractions": {
+    "check_wendy_adams": {
+      "text": "Andy mentions Wendy's father."
+    },
+    "check_detective": {
+      "text": "Reads the relic as stolen."
+    },
+    "check_ursula": {
+      "text": "Ursula recalls her Amazon expedition."
+    }
+  },
+  "items": {
+    "tdc_rune_a": "Depths",
+    "tdc_rune_b": "Plant",
+    "tdc_rune_c": "Elder Thing",
+    "tdc_rune_d": "Wave",
+    "tdc_rune_e": "Darkness",
+    "tdc_rune_f": "Stars",
+    "tdc_rune_g": "Life",
+    "tdc_rune_h": "Y'ch'lecht",
+    "tdc_rune_i": "Cthulhu",
+    "tdc_rune_j": "Sleep",
+    "tdc_rune_k": "Dreams",
+    "tdc_rune_l": "Arm",
+    "tdc_rune_m": "Earth",
+    "tdc_rune_n": "Doom",
+    "tdc_rune_o": "Power",
+    "tdc_rune_p": "Weather",
+    "tdc_rune_q": "Hand",
+    "tdc_rune_r": "Time",
+    "tdc_rune_s": "Machine",
+    "tdc_rune_t": "Air",
+    "tdc_rune_u": "Daughters",
+    "tdc_rune_v": "Stranger",
+    "tdc_rune_w": "Parasite",
+    "tdc_rune_x": "Sum",
+    "tdc_rune_y": "Knowledge",
+    "tdc_rune_z": "City"
+  },
+  "scenarioChoices": {
+    "one_last_job.task_assignment": {
+      "label": "Which side task each investigator took"
+    },
+    "one_last_job.task_assignment_investigator": {
+      "label": "Task holder"
+    }
+  },
+  "standaloneChoices": {
+    "the_western_wall.version": {
+      "label": "The investigators may choose which version of the scenario to play.",
+      "options": {
+        "v1": "Version I (Western Expedition)",
+        "v2": "Version II (Eastern Expedition)"
+      }
+    },
+    "the_drowned_quarter.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet], [elder_thing] tokens to the chaos bag."
+      ]
+    },
+    "the_apiary.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+        "If the expedition headed east, add [tablet], [elder_thing] tokens to the chaos bag."
+      ]
+    },
+    "the_grand_vault.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+      ]
+    },
+    "court_of_the_ancients.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+        "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+      ]
+    },
+    "obsidian_canyons.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+        "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+      ]
+    },
+    "sepulchre_of_the_sleeper.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+      ]
+    },
+    "the_doom_of_arkham_part_1.artifacts": {
+      "label": "During setup, choose a number between 1 and 5 and gather that many Artifact story assets from among each scenario encounter set in this campaign except for the Horror in Clay Artifact asset. These artifacts are listed under \"Artifacts Earned.\""
+    }
+  },
+  "standaloneInstructions": {
+    "the_western_wall": [
+      {
+        "version": "v1",
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "The investigators may choose which version of the scenario to play."
+          },
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      },
+      {
+        "version": "v2",
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "The investigators may choose which version of the scenario to play."
+          },
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [tablet], [tablet], [tablet], [elder_thing], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_drowned_quarter": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet], [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_apiary": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+              "If the expedition headed east, add [tablet], [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_grand_vault": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [elder_thing], [auto_fail], [elder_sign]:"
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The power was diverted."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "court_of_the_ancients": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+              "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "obsidian_canyons": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+              "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "sepulchre_of_the_sleeper": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [elder_thing], [elder_thing], [elder_sign], [auto_fail]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The investigators have earned all five Artifact story assets (Barrier Node, Grisly \"Mask,\" Obsidian Claw, Shard of Y'ch'lecht, and Tidal Tablet) and all 26 glyphs have been translated."
+          }
+        ]
+      }
+    ],
+    "the_doom_of_arkham_part_1": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -3, -5, [skull], [skull], [tablet], [tablet], [cultist], [cultist], [elder_thing], [elder_thing], [elder_thing], [elder_sign], [auto_fail]."
+          },
+          {
+            "text": "During setup, choose a number between 1 and 5 and gather that many Artifact story assets from among each scenario encounter set in this campaign except for the Horror in Clay Artifact asset. These artifacts are listed under \"Artifacts Earned.\""
+          }
+        ]
+      }
+    ]
+  }
+}
