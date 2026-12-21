@@ -131,7 +131,8 @@ work); pass a function to render a <button>. Mirrors the Button component's onCl
 	</span>
 
 	{#each args as arg (arg.key)}
-		<span
+		<!-- eslint-disable-next-line svelte/no-useless-mustaches -- a space before each, which a plain space at the start of the block would lose, so they stand apart and the chip can wrap between them like words -->
+		{' '}<span
 			class={clsx(
 				'inline-flex max-w-full items-baseline gap-1 rounded px-1.5 py-0.5 align-middle text-xs leading-tight',
 				highlighted
