@@ -84,7 +84,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
     ],
   },
   {
@@ -432,7 +432,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
       { type: "cost-reaction-exhaust-self" },

@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "stats-mod-boost-passive-any", value: "dynamic" },
+      { type: "stats-mod-boost-constant-any", value: "dynamic" },
       { type: "ability-forced" },
       { type: "keyword-permanent" },
     ],

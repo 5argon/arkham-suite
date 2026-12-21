@@ -2,6 +2,14 @@
 
 When an ability can be used, how long it lasts, and what has to be true first.
 
+## Compounds
+
+### c-lasting-effect
+
+Stays in effect for a while: until the end of the turn, phase, round or game, or until your next test (e.g. [Mind over Matter](/card/01036)).
+
+A lasting effect, as the rulebook calls it (1.089): it outlasts the ability that made it. "For this test" is one too by the rulebook, but nearly every test effect is, so it is left out.
+
 ## timing
 
 When an ability triggers: game and phase steps, skill test steps, and "when" / "after" windows.
@@ -319,6 +327,10 @@ Triggers when the game ends (or when you resign or are eliminated), often costin
 ## duration
 
 How long an effect lasts: until the end of the turn, phase, or round, or until the next time something happens.
+
+### duration-until-end-game
+
+The effect lasts until the end of the game (e.g. [Transfiguration](/card/11076)).
 
 ### duration-enemy-phase
 

@@ -325,7 +325,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-enemy" },
-      { type: "stats-mod-boost-passive-combat", value: 1, action: "fight" },
+      { type: "stats-mod-boost-constant-combat", value: 1, action: "fight" },
       { type: "cost-reaction-discard-self" },
       { type: "damage-plus", value: 1, attack: "any" },
       { type: "damage-to-enemy-your-location", value: 1 },
@@ -341,7 +341,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "aoo-no-provoke" },
       { type: "timing-after-discover-clue" },
       { type: "cost-reaction-exhaust-self" },
@@ -438,7 +438,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
       { type: "skill-value-succeed-by-exactly", value: 3 },
       { type: "uses-accumulate", tokenName: "evidence" },
@@ -755,7 +755,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-discard-card", from: "hand" },
       { type: "cost-action-exhaust-self" },
       { type: "trait-support-firearm", cardType: "asset" },
@@ -933,7 +933,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "action-trigger-ignoring-cost" },
@@ -1111,6 +1111,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-during-your-turn" },
       { type: "attach-investigator" },
+      { type: "control-transfer-asset" },
       { type: "attach-asset" },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
@@ -1152,7 +1153,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "deck-reveal-encounter", value: 1 },
       { type: "keyword-exceptional" },
     ],
@@ -1217,6 +1218,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "as-if", alters: ["card"] },
+      { type: "duration-until-end-game" },
     ],
   },
   {
@@ -1326,7 +1328,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-discard-from-hand" },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
       { type: "timing-during-your-turn" },
@@ -1629,7 +1631,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-trait-restriction", traits: ["Blessed", "Cursed", "Sorcerer"] },
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "trait-support-spell", cardType: "event" },
       { type: "cost-free-self-horror" },
       { type: "chaos-reveal-more" },
@@ -1646,7 +1648,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-trait-restriction", traits: ["Civic", "Silver Twilight", "Socialite"] },
-      { type: "stats-mod-boost-passive-any", value: 1, action: "parley" },
+      { type: "stats-mod-boost-constant-any", value: 1, action: "parley" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
       { type: "action-support-parley" },
@@ -1736,8 +1738,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-enemy-exist" },
       { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Wayfarer"] },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "target-enemy-connecting-location" },
       { type: "location-move-investigator-self", alongside: true },
@@ -1854,7 +1856,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-trait-restriction", traits: ["Assistant", "Reporter", "Scholar"] },
       { type: "uses-starting-secret", value: 4 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-pay-for", traits: ["Insight"] },
       { type: "trait-support-insight", cardType: "event" },
     ],

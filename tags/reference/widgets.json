@@ -88,7 +88,7 @@
    "why": "Assets with a skill bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).",
    "lists": [
     {
-     "rule": "lvl >= 0 & t == \"asset\" & ct ?? [\"stats-mod-boost-passive-combat{action:}\", \"stats-mod-boost-passive-agility{action:}\", \"stats-mod-boost-passive-intellect{action:}\", \"stats-mod-boost-passive-willpower{action:}\", \"stats-mod-boost-passive-any{action:}\"]",
+     "rule": "lvl >= 0 & t == \"asset\" & ct ?? [\"stats-mod-boost-constant-combat{action:}\", \"stats-mod-boost-constant-agility{action:}\", \"stats-mod-boost-constant-intellect{action:}\", \"stats-mod-boost-constant-willpower{action:}\", \"stats-mod-boost-constant-any{action:}\"]",
      "cards": ["01518", "01527", "01528", "01533", "01555", "01559", "02027", "02033", "02035", "02106", "02232", "02234", "03112", "03151", "03269", "03315", "04023", "04025", "04196", "04235", "04275", "05023", "05027", "05031", "05035", "05036", "05151", "05154", "05236", "06118", "06203", "06281", "07220", "07262", "07265", "07267", "08027", "08032", "08035", "08040", "08045", "08056", "08057", "08069", "08081", "08086", "08099", "09033", "09037", "09043", "09079", "09092", "10052", "10127", "11027", "11033", "11051", "11062", "11073", "11083", "11103", "11110", "11117", "12018", "12030", "12046", "12060", "13093a", "51001", "60107", "60128", "60177", "60206", "60213", "60223", "60309", "60411", "60457", "60479", "60508", "60527", "60555"]
     }
    ]
@@ -395,6 +395,17 @@
     {
      "rule": "lvl >= 0 & tr == \"supply\"",
      "cards": ["01526", "01588", "01693", "02109", "03239", "04193", "09023", "09121", "10109", "11089", "14033", "51005", "60175", "60565", "60570"]
+    }
+   ]
+  },
+  {
+   "id": "lastingEffectCards",
+   "title": "Lasting Effect Card Usage",
+   "why": "Cards that leave something in effect for a while: until the end of the turn, phase, round or game, or until your next test (Mind over Matter, Ace in the Hole). Not an effect for this test only, which nearly every test effect is.",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"c-lasting-effect\"",
+     "cards": ["01527", "01536", "01542", "01566", "01568", "01569", "01585", "01688", "02156", "02185", "02228", "02266", "03022", "03024", "03028", "03108", "03155", "03265", "03266", "03267", "03314", "04155", "04195", "04306", "04307", "04308", "05040", "05157", "05281", "05321", "05323", "06115", "06164", "06196", "06329", "07152", "07194", "07225", "07263", "08019", "08021", "08034", "08053", "08058", "08087", "08109", "09029", "09041", "09051", "09053", "09055", "09058", "09060", "09061", "09079", "09088", "09106", "10022", "10035", "10064", "10100", "10108", "11076", "11091", "11109", "11124", "12088", "50008", "52005", "54010", "60163", "60173", "60208", "60226", "60365", "60483", "60512", "60515", "60522"]
     }
    ]
   },
@@ -4442,7 +4453,7 @@
     {
      "investigator": "03006",
      "parallel": "90087",
-     "rule": "ia = \"03006\" & lvl >= 0 & t == \"asset\" & ct ?? [\"stats-mod-boost-passive-combat{action:}\", \"stats-mod-boost-passive-agility{action:}\", \"stats-mod-boost-passive-intellect{action:}\", \"stats-mod-boost-passive-willpower{action:}\", \"stats-mod-boost-passive-any{action:}\"]",
+     "rule": "ia = \"03006\" & lvl >= 0 & t == \"asset\" & ct ?? [\"stats-mod-boost-constant-combat{action:}\", \"stats-mod-boost-constant-agility{action:}\", \"stats-mod-boost-constant-intellect{action:}\", \"stats-mod-boost-constant-willpower{action:}\", \"stats-mod-boost-constant-any{action:}\"]",
      "cards": ["01518", "01527", "01528", "01533", "01555", "01559", "02027", "02033", "02035", "02106", "02232", "02234", "03112", "03151", "03269", "03315", "04023", "04025", "04196", "04235", "04275", "05023", "05027", "05031", "05035", "05036", "05151", "05154", "05236", "06118", "06203", "06281", "07220", "07265", "07267", "08027", "08032", "08035", "08040", "08056", "08057", "08069", "08081", "08099", "09033", "09037", "09043", "09079", "09092", "10052", "11027", "11033", "11051", "11073", "11083", "12018", "12030", "12046", "12060", "13093a", "51001", "60107", "60128", "60177", "60206", "60213", "60223", "60309", "60411", "60457", "60508", "60527", "60555"]
     }
    ]

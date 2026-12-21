@@ -2540,6 +2540,10 @@
     }
    }
   },
+  "duration-until-end-game": {
+   "prefix": "duration",
+   "description": "The effect lasts until the end of the game (e.g. Transfiguration)."
+  },
   "duration-until-end-phase": {
    "prefix": "duration",
    "description": "The effect lasts until the end of the phase (e.g. Encyclopedia)."
@@ -3974,6 +3978,105 @@
     }
    }
   },
+  "stats-mod-boost-constant-agility": {
+   "prefix": "stats-mod",
+   "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade"
+     ]
+    }
+   }
+  },
+  "stats-mod-boost-constant-any": {
+   "prefix": "stats-mod",
+   "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "parley"
+     ]
+    }
+   }
+  },
+  "stats-mod-boost-constant-combat": {
+   "prefix": "stats-mod",
+   "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "fight"
+     ]
+    }
+   }
+  },
+  "stats-mod-boost-constant-intellect": {
+   "prefix": "stats-mod",
+   "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": [
+      "investigate"
+     ]
+    }
+   }
+  },
+  "stats-mod-boost-constant-willpower": {
+   "prefix": "stats-mod",
+   "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary).",
+   "parameters": {
+    "value": {
+     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2,
+      "dynamic"
+     ]
+    },
+    "action": {
+     "description": "Only for tests of this action. Left out when it works on any test.",
+     "values": []
+    }
+   }
+  },
   "stats-mod-boost-in-test-agility": {
    "prefix": "stats-mod",
    "description": "Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. Hard Knocks).",
@@ -4152,105 +4255,6 @@
     "value": {
      "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
      "values": [
-      "dynamic"
-     ]
-    },
-    "action": {
-     "description": "Only for tests of this action. Left out when it works on any test.",
-     "values": []
-    }
-   }
-  },
-  "stats-mod-boost-passive-agility": {
-   "prefix": "stats-mod",
-   "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar).",
-   "parameters": {
-    "value": {
-     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1,
-      "dynamic"
-     ]
-    },
-    "action": {
-     "description": "Only for tests of this action. Left out when it works on any test.",
-     "values": [
-      "evade"
-     ]
-    }
-   }
-  },
-  "stats-mod-boost-passive-any": {
-   "prefix": "stats-mod",
-   "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys).",
-   "parameters": {
-    "value": {
-     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1,
-      2,
-      "dynamic"
-     ]
-    },
-    "action": {
-     "description": "Only for tests of this action. Left out when it works on any test.",
-     "values": [
-      "evade",
-      "fight",
-      "parley"
-     ]
-    }
-   }
-  },
-  "stats-mod-boost-passive-combat": {
-   "prefix": "stats-mod",
-   "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop).",
-   "parameters": {
-    "value": {
-     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1,
-      2,
-      "dynamic"
-     ]
-    },
-    "action": {
-     "description": "Only for tests of this action. Left out when it works on any test.",
-     "values": [
-      "fight"
-     ]
-    }
-   }
-  },
-  "stats-mod-boost-passive-intellect": {
-   "prefix": "stats-mod",
-   "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass).",
-   "parameters": {
-    "value": {
-     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1,
-      2,
-      "dynamic"
-     ]
-    },
-    "action": {
-     "description": "Only for tests of this action. Left out when it works on any test.",
-     "values": [
-      "investigate"
-     ]
-    }
-   }
-  },
-  "stats-mod-boost-passive-willpower": {
-   "prefix": "stats-mod",
-   "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary).",
-   "parameters": {
-    "value": {
-     "description": "How much is added to the skill value. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1,
-      2,
       "dynamic"
      ]
     },
@@ -7851,7 +7855,7 @@
      "tag": "stats-mod-boost-in-test-agility"
     },
     {
-     "tag": "stats-mod-boost-passive-agility"
+     "tag": "stats-mod-boost-constant-agility"
     },
     {
      "tag": "stats-mod-boost-lasting-agility"
@@ -8310,7 +8314,7 @@
      "tag": "stats-mod-boost-in-test-combat"
     },
     {
-     "tag": "stats-mod-boost-passive-combat"
+     "tag": "stats-mod-boost-constant-combat"
     },
     {
      "tag": "stats-mod-boost-lasting-combat"
@@ -8338,6 +8342,27 @@
      "where": {
       "other": true
      }
+    }
+   ]
+  },
+  "c-constant-boost": {
+   "category": "tests",
+   "description": "An always-on (or conditional) skill boost while the card is in play, with nothing to pay for each test.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-constant-combat"
+    },
+    {
+     "tag": "stats-mod-boost-constant-agility"
+    },
+    {
+     "tag": "stats-mod-boost-constant-intellect"
+    },
+    {
+     "tag": "stats-mod-boost-constant-willpower"
+    },
+    {
+     "tag": "stats-mod-boost-constant-any"
     }
    ]
   },
@@ -9006,13 +9031,13 @@
      }
     },
     {
-     "tag": "stats-mod-boost-passive-agility",
+     "tag": "stats-mod-boost-constant-agility",
      "where": {
       "action": "evade"
      }
     },
     {
-     "tag": "stats-mod-boost-passive-any",
+     "tag": "stats-mod-boost-constant-any",
      "where": {
       "action": "evade"
      }
@@ -9207,13 +9232,13 @@
      }
     },
     {
-     "tag": "stats-mod-boost-passive-combat",
+     "tag": "stats-mod-boost-constant-combat",
      "where": {
       "action": "fight"
      }
     },
     {
-     "tag": "stats-mod-boost-passive-any",
+     "tag": "stats-mod-boost-constant-any",
      "where": {
       "action": "fight"
      }
@@ -9390,7 +9415,7 @@
      "tag": "stats-mod-boost-in-test-intellect"
     },
     {
-     "tag": "stats-mod-boost-passive-intellect"
+     "tag": "stats-mod-boost-constant-intellect"
     },
     {
      "tag": "stats-mod-boost-lasting-intellect"
@@ -9453,7 +9478,7 @@
      }
     },
     {
-     "tag": "stats-mod-boost-passive-intellect",
+     "tag": "stats-mod-boost-constant-intellect",
      "where": {
       "action": "investigate"
      }
@@ -9481,6 +9506,42 @@
     },
     {
      "tag": "clue-discover-additional-any-location"
+    }
+   ]
+  },
+  "c-lasting-effect": {
+   "category": "timing",
+   "description": "Stays in effect for a while: until the end of the turn, phase, round or game, or until your next test (e.g. Mind over Matter).",
+   "members": [
+    {
+     "tag": "duration-until-end-turn"
+    },
+    {
+     "tag": "duration-until-end-phase"
+    },
+    {
+     "tag": "duration-until-end-round"
+    },
+    {
+     "tag": "duration-until-end-game"
+    },
+    {
+     "tag": "duration-enemy-phase"
+    },
+    {
+     "tag": "duration-next"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-any"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-agility"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-combat"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-intellect"
     }
    ]
   },
@@ -9643,27 +9704,6 @@
     }
    ]
   },
-  "c-passive-boost": {
-   "category": "tests",
-   "description": "An always-on (or conditional) skill boost while the card is in play, with nothing to pay for each test.",
-   "members": [
-    {
-     "tag": "stats-mod-boost-passive-combat"
-    },
-    {
-     "tag": "stats-mod-boost-passive-agility"
-    },
-    {
-     "tag": "stats-mod-boost-passive-intellect"
-    },
-    {
-     "tag": "stats-mod-boost-passive-willpower"
-    },
-    {
-     "tag": "stats-mod-boost-passive-any"
-    }
-   ]
-  },
   "c-player-deck-look": {
    "category": "cards",
    "description": "Look at / reorder the top of a player deck: yours or an ally's.",
@@ -9810,7 +9850,7 @@
      "tag": "stats-mod-boost-in-test-any"
     },
     {
-     "tag": "stats-mod-boost-passive-any"
+     "tag": "stats-mod-boost-constant-any"
     },
     {
      "tag": "stats-mod-boost-lasting-any"
@@ -10260,7 +10300,7 @@
      "tag": "stats-mod-boost-in-test-willpower"
     },
     {
-     "tag": "stats-mod-boost-passive-willpower"
+     "tag": "stats-mod-boost-constant-willpower"
     },
     {
      "tag": "stats-mod-boost-lasting-willpower"

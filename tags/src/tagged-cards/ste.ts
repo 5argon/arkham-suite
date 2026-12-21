@@ -11,6 +11,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
+      { type: "duration-until-end-round" },
     ],
   },
   {
@@ -97,7 +98,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-skill-st6-determine-result", timing: "when" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "timing-when-would-fail-test" },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
@@ -379,8 +380,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-skill-st6-determine-result", timing: "when" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-when-would-fail-test" },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },

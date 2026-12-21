@@ -104,8 +104,8 @@ export const enemies = defineCompounds({
       { type: "stats-mod-boost-in-test-intellect", where: { action: "fight" } },
       { type: "stats-mod-boost-in-test-willpower", where: { action: "fight" } },
       { type: "stats-mod-boost-in-test-any", where: { action: "fight" } },
-      { type: "stats-mod-boost-passive-combat", where: { action: "fight" } },
-      { type: "stats-mod-boost-passive-any", where: { action: "fight" } },
+      { type: "stats-mod-boost-constant-combat", where: { action: "fight" } },
+      { type: "stats-mod-boost-constant-any", where: { action: "fight" } },
       { type: "stats-mod-boost-lasting-any", where: { action: "fight" } },
       { type: "stats-mod-add-stat", where: { action: "fight" } },
       "enemy-value-fight-reduction",
@@ -119,8 +119,8 @@ export const enemies = defineCompounds({
       // an extra action only for evading (Finn Edwards)
       { type: "action-additional", where: { canOnlyBeUsedTo: "evade" } },
       // boosts for an evasion attempt (Trench Coat, String Along, Flashlight (3)), not any agility boost
-      { type: "stats-mod-boost-passive-agility", where: { action: "evade" } },
-      { type: "stats-mod-boost-passive-any", where: { action: "evade" } },
+      { type: "stats-mod-boost-constant-agility", where: { action: "evade" } },
+      { type: "stats-mod-boost-constant-any", where: { action: "evade" } },
       { type: "stats-mod-boost-in-test-any", where: { action: "evade" } },
       { type: "stats-mod-add-stat", where: { action: "evade" } },
       { type: "test-difficulty-reduce", where: { action: "evade" } },

@@ -229,7 +229,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
@@ -398,7 +398,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-successfully-investigate" },
       { type: "skill-value-succeed-by-exactly", value: 1 },
       { type: "skill-value-succeed-by-exactly", value: 3 },
@@ -462,7 +462,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 1, action: "investigate" },
       { type: "keyword-fast" },
     ],
   },
@@ -627,7 +627,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-during-your-turn" },
       { type: "cost-free-exhaust-self" },
       { type: "location-move-investigator-self" },
@@ -832,7 +832,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
       { type: "cost-reaction-exhaust-self" },

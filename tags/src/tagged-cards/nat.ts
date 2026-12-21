@@ -55,7 +55,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1, action: "fight" },
+      { type: "stats-mod-boost-constant-combat", value: 1, action: "fight" },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
@@ -88,7 +88,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
@@ -359,7 +359,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 2, action: "fight" },
+      { type: "stats-mod-boost-constant-combat", value: 2, action: "fight" },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
@@ -375,8 +375,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },

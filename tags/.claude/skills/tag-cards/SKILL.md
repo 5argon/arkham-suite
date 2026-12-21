@@ -73,7 +73,7 @@ Almost every mistake here came from matching a word on the card to a word in a t
 | "place 1 of **your** clues on your location:" | `clue-place-your-location`, a benefit | `cost-reaction-spend-clue`, a cost |
 | "Move that investigator **to** a connecting location" | `target-investigator-connecting-location`, one who is there | a `location-move-investigator-*` |
 | "an enemy engaged with **another** investigator" | `enemy-engage-with-you` | `target-enemy-engaged-with-another` |
-| a boost that ends with the round | `stats-mod-boost-passive-*` | `stats-mod-boost-lasting-*` with a `duration-*` |
+| a boost that ends with the round | `stats-mod-boost-constant-*` | `stats-mod-boost-lasting-*` with a `duration-*` |
 
 ## Rules of the tags
 

@@ -107,6 +107,8 @@ const WHY: Record<string, string> = {
 	investigateEvents: 'Events with a bold Investigate.',
 	parleyEvents: 'Events with a bold Parley.',
 	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.',
+	lastingEffectCards:
+		'Cards that leave something in effect for a while: until the end of the turn, phase, round or game, or until your next test (Mind over Matter, Ace in the Hole). Not an effect for this test only, which nearly every test effect is.',
 	asIfCards:
 		'Cards that say "as if": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).'
 };
@@ -908,6 +910,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'playerCards',
 		['cardsHome', 'cardsTraits'],
 		'cardsTraits',
+		wide
+	),
+	def(
+		'lastingEffectCards',
+		'lasting-effect-card-usage',
+		m.widget_lasting_effect_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
 		wide
 	),
 	def(

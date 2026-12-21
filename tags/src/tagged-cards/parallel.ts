@@ -7,7 +7,7 @@ const taggedCards: TaggedCard[] = [
     text: "You get +1 [willpower] and +1 sanity for each [[Tome]] asset you control.\n[fast]: One at a time, resolve an [action] ability on each [[Tome]] asset you control, ignoring their [action] cost. (Limit once per game.)\n[elder_sign] effect: +1. You may return a [[Tome]] asset from your discard pile to your hand.",
     cardType: "investigator",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: "dynamic" },
+      { type: "stats-mod-boost-constant-willpower", value: "dynamic" },
       { type: "buff-investigator-sanity", value: "dynamic" },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "action-trigger-ignoring-cost" },
@@ -117,7 +117,9 @@ const taggedCards: TaggedCard[] = [
     name: "Roland Banks",
     text: "At deck creation, choose 3 different Directive assets to add to your deck.\n[fast]: Flip a Directive asset facedown <i>(ignoring its permanent keyword)</i>. (Limit once per game.)\n[elder_sign] effect: +2. Choose a Directive asset. You may ignore its regulation ability this round.",
     cardType: "investigator",
-    tags: [],
+    tags: [
+      { type: "duration-until-end-round" },
+    ],
   },
   {
     code: "90025",
@@ -512,7 +514,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "chaos-seal-token", token: ["elder-sign", "bless"] },
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "chaos-reveal-sealed-instead" },
       { type: "chaos-spend-sealed" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },

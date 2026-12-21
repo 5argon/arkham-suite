@@ -273,7 +273,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 1, action: "investigate" },
       { type: "location-clue-zero" },
       { type: "play-area-to-hand", self: true },
       { type: "ability-free" },

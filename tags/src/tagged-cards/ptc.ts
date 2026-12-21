@@ -566,6 +566,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "target-investigator-your-location" },
       { type: "action-additional", value: 1, target: "investigator" },
+      { type: "duration-until-end-round" },
     ],
   },
   {
@@ -757,8 +758,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-resource", comparison: "min", value: 10 },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "location-enemy-zero" },
       { type: "cost-action-exhaust-self" },
       { type: "gain-resource-you", value: 2 },
@@ -911,6 +912,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1008,7 +1010,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "doom-check" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-add-doom-self", value: 1 },
       { type: "gain-resource-you", value: "dynamic" },
@@ -1023,8 +1025,8 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-reaction-discard-self" },
       { type: "heal-horror-you", value: 2 },
       { type: "timing-when-would-be-defeated" },
@@ -1414,7 +1416,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 2, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 2, action: "investigate" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "condition-clue-held", comparison: "max", value: 0 },
       { type: "timing-after-discover-clue" },
@@ -1557,7 +1559,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-any", value: "dynamic" },
+      { type: "stats-mod-boost-constant-any", value: "dynamic" },
       { type: "timing-when-take-horror" },
       { type: "timing-when-leaves-play" },
       { type: "deck-discard-deck" },
@@ -1567,7 +1569,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card gains the Exceptional keyword.",
       text: "Exceptional.\nYou get +1 to each of your skills for each horror on Key of Ys.\n<b>Forced</b> - When any amount of horror would be placed on you: Place 1 of that horror on Key of Ys.\n<b>Forced</b> - When Key of Ys leaves play: Discard the top 10 cards of your deck.",
       tags: [
-        { type: "stats-mod-boost-passive-any", value: "dynamic" },
+        { type: "stats-mod-boost-constant-any", value: "dynamic" },
         { type: "timing-when-take-horror" },
         { type: "timing-when-leaves-play" },
         { type: "deck-discard-deck" },

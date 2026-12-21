@@ -308,7 +308,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-during-your-turn" },
       { type: "attach-asset" },
       { type: "trait-support-firearm", cardType: "asset" },
-      { type: "stats-mod-boost-passive-any", value: 1, action: "fight" },
+      { type: "stats-mod-boost-constant-any", value: 1, action: "fight" },
       { type: "keyword-fast" },
     ],
   },
@@ -370,7 +370,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
       { type: "timing-when-take-damage", self: true },

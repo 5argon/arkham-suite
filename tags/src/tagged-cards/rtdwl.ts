@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "slot-additional-hand", restrictedToTrait: "Weapon" },
       { type: "trait-support-weapon", cardType: "asset" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
     ],
   },
   {

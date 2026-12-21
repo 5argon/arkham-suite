@@ -65,8 +65,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "condition-hand-size", comparison: "min", value: 5 },
       { type: "hand-size-dependent", comparison: "min" },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
     ],
   },
   {
@@ -169,7 +169,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "trait-support-relic", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },
@@ -301,8 +301,8 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "trait-support-relic", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },

@@ -20,8 +20,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-game-begins" },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "target-enemy-your-location" },

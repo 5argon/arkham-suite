@@ -164,7 +164,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-predict" },
       { type: "skill-value-succeed-by-exactly", value: "dynamic" },

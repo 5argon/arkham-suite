@@ -50,7 +50,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-after-fail-skill-test" },
       { type: "cost-reaction-exhaust-self" },
       { type: "test-repeat-failed" },

@@ -109,7 +109,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "target-investigator-your-location" },

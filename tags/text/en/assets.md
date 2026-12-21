@@ -168,7 +168,7 @@ Works on an asset or investigator you control, wherever it is ([Moonlight Ritual
 
 Move control of an asset between investigators: give it, take it, or play it under someone else's control (e.g. [Teamwork](/card/02018)).
 
-An asset changes hands: given ([Teamwork](/card/02018), [Solemn Vow](/card/06020)), or left to be taken ([Pitchfork](/card/10110)). Resources are `gain-resource-move-investigator`.
+An asset changes hands: given ([Teamwork](/card/02018), [Solemn Vow](/card/06020)), left to be taken ([Pitchfork](/card/10110)), or attached to a card another investigator controls, who takes control of it ([Enchant Weapon](/card/07261)). Resources are `gain-resource-move-investigator`.
 
 ## slot
 

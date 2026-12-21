@@ -72,7 +72,7 @@ Stat-agnostic "+N skill value" or "+N to each skill" boosts ([Lucky!](/card/0108
 
 "+N skill value" or "+N to each of your skills", naming none ([Lucky!](/card/01080), [Well Prepared](/card/04151), [Prophetic](/card/08120) and its kind).
 
-### c-passive-boost
+### c-constant-boost
 
 An always-on (or conditional) skill boost while the card is in play, with nothing to pay for each test.
 
@@ -218,7 +218,7 @@ Shift how much a test succeeds or fails by without flipping the result: [Steady-
 
 Changing your skill values: boosts for one test, lasting or always-on boosts, pumps, substitutions, and set values.
 
-A boost that stays for a while, so it goes with a `duration-*` tag (Encyclopedia: "+2 until the end of the phase"). For one test it is `stats-mod-boost-in-test-*`, always on `stats-mod-boost-passive-*`.
+A boost that stays for a while, so it goes with a `duration-*` tag (Encyclopedia: "+2 until the end of the phase"). For one test it is `stats-mod-boost-in-test-*`, always on `stats-mod-boost-constant-*`.
 
 ### stats-mod-add-stat
 
@@ -274,27 +274,27 @@ Gives a willpower bonus that lasts beyond one test, such as until the end of the
 
 Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. [Encyclopedia](/card/60208)).
 
-### stats-mod-boost-passive-*
+### stats-mod-boost-constant-*
 
 A bonus for as long as the card is in play.
 
-### stats-mod-boost-passive-combat
+### stats-mod-boost-constant-combat
 
 An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. [Beat Cop](/card/01018)).
 
-### stats-mod-boost-passive-agility
+### stats-mod-boost-constant-agility
 
 An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. [Cat Burglar](/card/01055)).
 
-### stats-mod-boost-passive-intellect
+### stats-mod-boost-constant-intellect
 
 An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. [Magnifying Glass](/card/01030)).
 
-### stats-mod-boost-passive-willpower
+### stats-mod-boost-constant-willpower
 
 An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. [Holy Rosary](/card/01059)).
 
-### stats-mod-boost-passive-any
+### stats-mod-boost-constant-any
 
 An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. [Key of Ys](/card/03315)).
 

@@ -51,6 +51,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-asset" },
+      { type: "control-transfer-asset" },
       { type: "target-ally-your-location" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "buff-asset-health", value: 1 },

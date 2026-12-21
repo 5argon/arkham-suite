@@ -1143,7 +1143,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "skill-test-condition-successful" },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-bag-add-bless", value: 2 },
@@ -1234,6 +1234,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-reaction" },
       { type: "keyword-exceptional" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1340,6 +1341,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-asset" },
+      { type: "control-transfer-asset" },
       { type: "trait-support-weapon", cardType: "asset" },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
@@ -1357,7 +1359,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-spend-sealed" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "chaos-seal-token", token: ["bless"] },
       { type: "cost-free-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 2 },
@@ -1405,10 +1407,10 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-after-enters-play" },
       { type: "discard-from-play-self" },
       { type: "chaos-bag-add-curse", value: 10 },
@@ -1439,8 +1441,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-weakness-draw" },

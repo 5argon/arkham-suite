@@ -39,7 +39,7 @@ export const clues = defineCompounds({
       { type: "stats-mod-boost-in-test-agility", where: { action: "investigate" } },
       { type: "stats-mod-boost-in-test-willpower", where: { action: "investigate" } },
       { type: "stats-mod-boost-in-test-any", where: { action: "investigate" } },
-      { type: "stats-mod-boost-passive-intellect", where: { action: "investigate" } },
+      { type: "stats-mod-boost-constant-intellect", where: { action: "investigate" } },
       { type: "stats-mod-add-stat", where: { action: "investigate" } },
       { type: "test-difficulty-reduce", where: { action: "investigate" } },
       "location-shroud-reduction",

@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "cost-discount", value: 1 },
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "trait-support-tool", cardType: "asset" },
       { type: "play-area-into-play-from-hand", trait: "Tool", cardType: "asset" },
       { type: "play-area-to-hand" },
@@ -166,6 +166,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-remove-curse", value: 2 },
       { type: "action-additional", value: 1 },
       { type: "chaos-bag-count-condition", token: "both" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -768,7 +769,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "chaos-bag-add-curse", value: 1 },
       { type: "deck-draw-you", value: 1 },
@@ -1977,10 +1978,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-resource", comparison: "max", value: 0 },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "keyword-permanent" },
     ],
   },

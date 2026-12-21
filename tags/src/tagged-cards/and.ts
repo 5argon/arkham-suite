@@ -10,6 +10,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "action-additional", value: 1 },
       { type: "gain-resource-you", value: 1 },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -389,7 +390,7 @@ const taggedCards: TaggedCard[] = [
       { type: "buff-investigator-health", value: 1 },
       { type: "buff-investigator-sanity", value: 1 },
       { type: "action-additional", value: 1 },
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "keyword-exceptional" },
     ],
   },

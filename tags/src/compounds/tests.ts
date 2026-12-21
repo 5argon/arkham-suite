@@ -89,45 +89,45 @@ export const tests = defineCompounds({
   "c-willpower-boost": {
     tags: [
       "stats-mod-boost-in-test-willpower",
-      "stats-mod-boost-passive-willpower",
+      "stats-mod-boost-constant-willpower",
       "stats-mod-boost-lasting-willpower",
     ],
   },
   "c-intellect-boost": {
     tags: [
       "stats-mod-boost-in-test-intellect",
-      "stats-mod-boost-passive-intellect",
+      "stats-mod-boost-constant-intellect",
       "stats-mod-boost-lasting-intellect",
     ],
   },
   "c-combat-boost": {
     tags: [
       "stats-mod-boost-in-test-combat",
-      "stats-mod-boost-passive-combat",
+      "stats-mod-boost-constant-combat",
       "stats-mod-boost-lasting-combat",
     ],
   },
   "c-agility-boost": {
     tags: [
       "stats-mod-boost-in-test-agility",
-      "stats-mod-boost-passive-agility",
+      "stats-mod-boost-constant-agility",
       "stats-mod-boost-lasting-agility",
     ],
   },
   "c-skill-value-boost": {
     tags: [
       "stats-mod-boost-in-test-any",
-      "stats-mod-boost-passive-any",
+      "stats-mod-boost-constant-any",
       "stats-mod-boost-lasting-any",
     ],
   },
-  "c-passive-boost": {
+  "c-constant-boost": {
     tags: [
-      "stats-mod-boost-passive-combat",
-      "stats-mod-boost-passive-agility",
-      "stats-mod-boost-passive-intellect",
-      "stats-mod-boost-passive-willpower",
-      "stats-mod-boost-passive-any",
+      "stats-mod-boost-constant-combat",
+      "stats-mod-boost-constant-agility",
+      "stats-mod-boost-constant-intellect",
+      "stats-mod-boost-constant-willpower",
+      "stats-mod-boost-constant-any",
     ],
   },
   "c-commit": {

@@ -45,7 +45,7 @@ const taggedCards: TaggedCard[] = [
     text: "Diana Stanley gets +1 [willpower] for each card beneath her.\n[reaction] After a card you own cancels or ignores a card effect or game effect, if there are fewer than 5 cards beneath Diana Stanley: Place that card facedown beneath her. Draw 1 card and gain 1 resource. (Limit once per phase.)\n[elder_sign] effect: +2. You may choose a card beneath Diana Stanley and add it to your hand.",
     cardType: "investigator",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: "dynamic" },
+      { type: "stats-mod-boost-constant-willpower", value: "dynamic" },
       { type: "deck-draw-you", value: 1 },
       { type: "gain-resource-you", value: 1 },
     ],
@@ -59,6 +59,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-evade-enemy" },
       { type: "damage-to-evaded-enemy", value: 1 },
       { type: "location-move-investigator-self" },
+      { type: "duration-until-end-round" },
     ],
   },
   {
@@ -311,7 +312,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-reaction" },
@@ -368,7 +369,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-reaction" },
@@ -418,7 +419,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-reaction" },
@@ -474,7 +475,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-reaction" },
@@ -487,7 +488,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "test-initiate-agility", difficulty: 3 },
       { type: "skill-test-condition-successful" },
@@ -550,6 +551,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-free" },
       { type: "ability-reaction" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -779,7 +781,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "target-enemy-your-location" },
@@ -841,8 +843,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-accumulate", tokenName: "evidence" },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-discover-clue" },
       { type: "buff-investigator-sanity", value: 1 },
       { type: "location-clue-zero" },
@@ -1343,7 +1345,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-when-defeated" },
       { type: "exile-self" },
       { type: "ability-forced" },

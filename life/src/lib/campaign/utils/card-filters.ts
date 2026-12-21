@@ -862,11 +862,11 @@ export const givesDiscount = anyOf(
  *  (Magnifying Glass). */
 export const givesPassiveBoost = hasTagWhere(
 	[
-		'stats-mod-boost-passive-combat',
-		'stats-mod-boost-passive-agility',
-		'stats-mod-boost-passive-intellect',
-		'stats-mod-boost-passive-willpower',
-		'stats-mod-boost-passive-any'
+		'stats-mod-boost-constant-combat',
+		'stats-mod-boost-constant-agility',
+		'stats-mod-boost-constant-intellect',
+		'stats-mod-boost-constant-willpower',
+		'stats-mod-boost-constant-any'
 	],
 	{ action: '' }
 );

@@ -235,7 +235,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "discard-from-play-self" },
       { type: "ability-forced" },
     ],
@@ -346,7 +346,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-phase-investigation-turn-ends", timing: "after" },
       { type: "heal-horror-self", value: 1 },
       { type: "ability-reaction" },
@@ -372,8 +372,8 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "timing-phase-investigation-turn-ends", timing: "after" },
       { type: "heal-horror-self", value: 1 },
       { type: "ability-reaction" },
@@ -414,7 +414,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
       { type: "timing-when-defeated" },
@@ -726,7 +726,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-clue-held", comparison: "max", value: 0 },
-      { type: "stats-mod-boost-passive-intellect", value: 2, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 2, action: "investigate" },
     ],
   },
   {
@@ -1042,7 +1042,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-add-doom-self", value: 1 },
       { type: "deck-look-investigator", value: 1, reorder: false },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "deck-look-encounter", value: 1, reorder: false },
       { type: "deck-look-you", value: 1, reorder: false },
@@ -1080,10 +1080,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-resource", comparison: "max", value: 0 },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
     ],
   },
   {
@@ -1209,6 +1209,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 3 },
       { type: "keyword-fast" },
       { type: "keyword-exceptional" },
+      { type: "duration-until-end-turn" },
     ],
     taboo: { change: "This card gains: \"Max once per round.\"", same: true },
   },

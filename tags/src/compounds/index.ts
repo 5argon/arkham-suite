@@ -11,6 +11,7 @@ import { encounter } from "./encounter.ts";
 import { enemies } from "./enemies.ts";
 import { protection } from "./protection.ts";
 import { tests } from "./tests.ts";
+import { timing } from "./timing.ts";
 import { traits } from "./traits.ts";
 
 /** Every compound by category, the ones to learn first in front. */
@@ -26,6 +27,7 @@ export const compoundCategories = {
   traits,
   protection,
   encounter,
+  timing,
   campaign,
 } as const satisfies Partial<Record<CategoryId, unknown>>;
 

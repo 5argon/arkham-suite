@@ -113,6 +113,7 @@ export const timing = defineCategory({
   },
   duration: {
     "duration-enemy-phase": {},
+    "duration-until-end-game": {},
     "duration-next": {
       /**
        * The "next" must happen within this window, or the effect lapses; omit when unbounded (The Red

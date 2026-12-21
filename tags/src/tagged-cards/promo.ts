@@ -91,7 +91,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "as-if", alters: ["tokens"] },
     ],
   },

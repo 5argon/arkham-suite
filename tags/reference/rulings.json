@@ -91,7 +91,7 @@
       "-any is for a test the card doesn't set: a boost for any test (Lucky!), an evasion attempt made some other way (String Along), the next attack with another asset (Iron Sights), 'while attacking' (Dirty Fighting). Hyperphysical Shotcaster's Empowered Configuration stays: its forms test any skill."
     ]
   },
-  "stats-mod-boost-passive-*": {
+  "stats-mod-boost-constant-*": {
     "rulings": [
       "Passive = genuinely always-on while in play. A boost that EXPIRES (asset discards at end of round, 'until end of turn') is lasting/duration, not passive (Intrepid was mistagged passive)."
     ]
@@ -296,7 +296,8 @@
   },
   "control-transfer-asset": {
     "rulings": [
-      "Asset control moving between investigators: give (Teamwork 02018, Solemn Vow 06020 and Shrewd Dealings' items played under another's control) or take (Pitchfork 10110 left at a location for anyone there to take). Resource transfers = gain-resource-move-investigator (Teamwork). Moving DAMAGE/HORROR between player cards (Solemn Vow's second ability, Tommy Muldoon) still has NO tag."
+      "Asset control moving between investigators: give (Teamwork 02018, Solemn Vow 06020 and Shrewd Dealings' items played under another's control) or take (Pitchfork 10110 left at a location for anyone there to take). Resource transfers = gain-resource-move-investigator (Teamwork). Moving DAMAGE/HORROR between player cards (Solemn Vow's second ability, Tommy Muldoon) still has NO tag.",
+      "An attachment that can go on a card another investigator controls (\"Attach to a [[Weapon]] asset controlled by an investigator at your location\") gives that investigator control of it (owner 2026-12-22, from the Chapter 1 rule: \"If an investigator attaches a player card to a player card another investigator controls, that other investigator takes control of the attachment\"): Enchant Weapon, Custom Ammunition, Jury-Rig, Oathsworn, Spectral Shield. Not one that only attaches to your own card."
     ]
   },
   "remote-play-event": {

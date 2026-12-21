@@ -134,6 +134,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -144,7 +145,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "chaos-seal-token", token: ["elder-sign"] },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "cost-reaction-discard-self" },
       { type: "chaos-reveal-sealed-instead" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
@@ -168,10 +169,10 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "condition-damage-on-you" },
       { type: "condition-horror-on-you" },
-      { type: "stats-mod-boost-passive-willpower", value: "dynamic" },
-      { type: "stats-mod-boost-passive-intellect", value: "dynamic" },
-      { type: "stats-mod-boost-passive-combat", value: "dynamic" },
-      { type: "stats-mod-boost-passive-agility", value: "dynamic" },
+      { type: "stats-mod-boost-constant-willpower", value: "dynamic" },
+      { type: "stats-mod-boost-constant-intellect", value: "dynamic" },
+      { type: "stats-mod-boost-constant-combat", value: "dynamic" },
+      { type: "stats-mod-boost-constant-agility", value: "dynamic" },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
       { type: "damage-to-investigator", value: 1, self: true },
@@ -309,9 +310,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "discard-from-play-self" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "ability-forced" },
@@ -343,7 +344,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "attach-asset" },
       { type: "trait-support-item", cardType: "asset" },
       { type: "timing-during-your-turn" },
@@ -392,6 +393,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-during-your-turn" },
       { type: "uses-support-ammo", supportType: "place" },
       { type: "attach-asset" },
+      { type: "control-transfer-asset" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "damage-plus", value: 1, attack: "any" },
       { type: "target-enemy-trait", trait: "Monster" },
@@ -468,8 +470,8 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "skill-test-condition-successful" },
       { type: "deck-draw-you", value: 1 },
@@ -835,7 +837,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "discard-from-play-self" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "ability-forced" },
@@ -906,8 +908,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-resource", value: "dynamic", comparison: "max" },
       { type: "clue-discover-your-location", value: 1 },
@@ -929,6 +931,7 @@ const taggedCards: TaggedCard[] = [
       { type: "ability-action" },
       { type: "ability-forced" },
       { type: "keyword-exceptional" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1167,10 +1170,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-seal-token", token: ["elder-sign", "plus-1"] },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
     ],
   },
   {
@@ -1491,7 +1494,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1, action: "evade" },
+      { type: "stats-mod-boost-constant-agility", value: 1, action: "evade" },
     ],
   },
   {
@@ -1536,8 +1539,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 2 },
-      { type: "stats-mod-boost-passive-intellect", value: 2 },
+      { type: "stats-mod-boost-constant-willpower", value: 2 },
+      { type: "stats-mod-boost-constant-intellect", value: 2 },
     ],
   },
   {

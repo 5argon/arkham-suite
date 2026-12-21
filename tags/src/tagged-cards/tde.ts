@@ -618,7 +618,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-phase-investigation-turn-ends", timing: "after" },
       { type: "heal-damage-self", value: 1 },
       { type: "ability-reaction" },
@@ -969,8 +969,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-discard-from-hand", self: true },
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "recursion-play-from-discard" },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "ability-reaction" },
@@ -1288,8 +1288,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-resource", value: "dynamic", comparison: "max" },
       { type: "target-enemy-your-location" },
@@ -1466,6 +1466,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-fail", penalty: true },
       { type: "trait-support-spell" },
       { type: "ability-reaction" },
+      { type: "duration-until-end-round" },
     ],
   },
   {

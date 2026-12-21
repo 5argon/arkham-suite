@@ -109,7 +109,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-discard-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "target-enemy-your-location" },
@@ -227,11 +227,12 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "cost-free-discard-self" },
       { type: "action-additional", value: 2, target: "investigator" },
       { type: "target-investigator-your-location" },
       { type: "ability-free" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -241,7 +242,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-combat", value: 1 },
+      { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "target-enemy-your-location" },
@@ -272,7 +273,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 1, action: "investigate" },
       { type: "keyword-fast" },
     ],
   },
@@ -312,7 +313,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1 },
+      { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-successfully-investigate" },
       { type: "gain-resource-you", value: 1 },
       { type: "ability-reaction" },
@@ -406,7 +407,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-intellect", value: 1, action: "investigate" },
+      { type: "stats-mod-boost-constant-intellect", value: 1, action: "investigate" },
       { type: "location-clue-zero" },
       { type: "play-area-to-hand", self: true },
       { type: "ability-free" },
@@ -603,7 +604,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-agility", value: 1 },
+      { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "cost-action-exhaust-self" },
       { type: "enemy-engage-disengage", fromAll: true },
       { type: "location-move-investigator-self", alongside: true },
@@ -658,7 +659,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-passive-willpower", value: 1 },
+      { type: "stats-mod-boost-constant-willpower", value: 1 },
     ],
   },
   {
@@ -766,6 +767,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-to-evaded-enemy", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "action-bold-evade" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -811,6 +813,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-bold-evade" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1253,6 +1256,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-ammo" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1391,6 +1395,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "skill-test-condition-successful" },
       { type: "gain-resource-you", value: 2 },
+      { type: "duration-until-end-turn" },
     ],
   },
   {
