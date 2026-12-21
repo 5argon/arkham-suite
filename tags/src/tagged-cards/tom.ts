@@ -28,6 +28,9 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "enemy-ignore-keyword", keyword: "Aloof" },
       { type: "enemy-ignore-keyword", keyword: "Retaliate" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -57,6 +60,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -69,6 +74,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -82,6 +88,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "timing-when-defeated" },
       { type: "clue-discover-your-location", value: 1 },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -97,6 +104,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "enemy-target-attacking" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "reaction" },
     ],
   },
   {
@@ -111,6 +120,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-firearm" },
       { type: "trait-support-upgrade" },
       { type: "deck-shuffle-player" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -126,6 +136,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "auto-evade" },
       { type: "clue-discover-your-location", value: 1 },
+      { type: "action-bold-parley" },
     ],
   },
   {
@@ -140,6 +151,8 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-resource-investigator", value: "dynamic" },
       { type: "enemy-value-health" },
       { type: "location-your-enemy" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -155,6 +168,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-discard-self" },
       { type: "play-area-to-hand" },
       { type: "play-area-play-from-hand", trait: "Firearm", cardType: "asset", later: true },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -171,6 +186,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-lasting-any", value: 3, action: "fight" },
       { type: "duration-next", window: "turn" },
       { type: "aoo-no-provoke" },
+      { type: "ability-action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -182,6 +199,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-move-investigator-self" },
       { type: "heal-damage-you", value: 2 },
+      { type: "action-bold-move" },
     ],
   },
   {
@@ -198,6 +216,9 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-does-not-ready" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "discard-from-play-self" },
+      { type: "ability-forced" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -210,6 +231,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "heal-horror-you", value: 1 },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -257,6 +279,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "location-your-investigator" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -271,6 +294,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "enemy-ignore-keyword", keyword: "Retaliate" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -284,6 +309,7 @@ const taggedCards: TaggedCard[] = [
       { type: "attach-asset" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "stats-mod-boost-passive-any", value: 1, action: "fight" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -297,6 +323,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-lasting-any", value: 3 },
       { type: "duration-until-end-turn" },
       { type: "action-support-parley" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -308,6 +336,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "heal-damage-you", value: 3 },
       { type: "location-move-investigator-self" },
+      { type: "action-bold-move" },
     ],
   },
   {
@@ -347,6 +376,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-take-damage", self: true },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -360,6 +390,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-starting" },
     ],
   },
   {
@@ -373,6 +405,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "heal-horror-you", value: 2 },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -398,6 +431,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-shuffle-player" },
       { type: "trait-support-firearm" },
       { type: "trait-support-upgrade" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -413,6 +447,9 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "cost-reaction-spend-ammo" },
       { type: "action-additional-attack" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
 ];

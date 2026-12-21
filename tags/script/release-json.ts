@@ -3,8 +3,8 @@
  * no code of this package needed. Writes to `json/release/` (committed):
  *
  *   - card-tags.json   { cards, upgrades, taboo }
- *                      cards: card code → its tag ids: the tags written by hand, those read off the text
- *                      (`ability-*`, `keyword-*`) and the compounds they add up to (`c-*`). Every
+ *                      cards: card code → its tag ids: the tags of its pack file and the compounds they
+ *                      add up to (`c-*`). Every
  *                      printing has its own entry, an empty list when nothing is worth a tag (weaknesses
  *                      too); a card without an entry hasn't been tagged. A customizable card has what
  *                      any of its upgrades gives as well.

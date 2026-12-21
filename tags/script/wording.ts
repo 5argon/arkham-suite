@@ -15,10 +15,10 @@ const argv = process.argv.slice(2);
 const onlyPack = flagValue(argv, "--pack");
 const CONF = Number(flagValue(argv, "--conf") ?? 0.85);
 const SUPPORT = Number(flagValue(argv, "--support") ?? 4);
-/** Read off the text, never written. */
+/** Read off the text, and lint keeps them so. */
 const SKIP = /^(ability-|keyword-|action-bold-)/;
 
-const cards = (await loadCorpus({ derived: true })).filter((c) => !c.subtype && c.cardType !== "investigator");
+const cards = (await loadCorpus()).filter((c) => !c.subtype && c.cardType !== "investigator");
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Lowercase words, numbers as N, the card's own name as SELF; `|` where a phrase may not cross. */
 const words = (c: CorpusCard) =>

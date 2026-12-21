@@ -51,6 +51,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "agility", action: "investigate" },
       { type: "discard-from-play-self" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -68,6 +70,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "ready-self" },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -79,6 +83,9 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -92,6 +99,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -108,6 +116,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-ally", value: 1 },
       { type: "heal-horror-self", value: 1 },
       { type: "trait-support-item", cardType: "asset" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -116,7 +125,9 @@ const taggedCards: TaggedCard[] = [
     text: "Fast.",
     level: 0,
     cardType: "asset",
-    tags: [],
+    tags: [
+      { type: "keyword-fast" },
+    ],
   },
   {
     code: "60311",
@@ -129,6 +140,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 2 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -141,6 +153,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "auto-evade" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -153,6 +166,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "skill-value-margin-adjust", on: "success" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -166,6 +181,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "enemy-non-elite-only" },
       { type: "enemy-does-not-ready" },
+      { type: "action-bold-evade" },
     ],
   },
   {
@@ -178,6 +194,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 2 },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -188,6 +205,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "gain-resource-you", value: 2 },
+      { type: "action-bold-evade" },
     ],
   },
   {
@@ -255,6 +273,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-investigator", value: 1 },
       { type: "skill-test-condition-fail", penalty: true },
       { type: "deck-discard-card-random" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -273,6 +292,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 4 },
       { type: "ready-self" },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -286,6 +307,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "skill-value-margin-adjust", on: "success" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -300,6 +323,7 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "recursion-self-to-hand" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -315,6 +339,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-does-not-ready" },
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "recursion-self-to-hand" },
+      { type: "action-bold-evade" },
     ],
   },
   {
@@ -345,6 +370,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "deck-shuffle-player" },
       { type: "timing-skill-st7-apply-results", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -358,6 +384,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "enemy-value-evade" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -372,6 +399,7 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-additional-this-location", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -385,6 +413,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -418,6 +447,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 4 },
       { type: "ready-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -435,6 +466,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "trait-support-tactic", cardType: "event" },
       { type: "trait-support-trick", cardType: "event" },
+      { type: "ability-reaction" },
     ],
     taboo: {
       change: "This card's first bullet point now reads: \"That event gains: \"Fast. Play only during your turn.\"\"",
@@ -449,6 +481,7 @@ const taggedCards: TaggedCard[] = [
         { type: "stats-mod-boost-in-test-any", value: 2 },
         { type: "trait-support-tactic", cardType: "event" },
         { type: "trait-support-trick", cardType: "event" },
+        { type: "ability-reaction" },
       ],
     },
   },

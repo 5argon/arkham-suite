@@ -28,6 +28,7 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-fast-other" },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "timing-during-your-turn" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -64,6 +65,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-disengage", fromAll: true },
       { type: "location-move-investigator-self" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -98,6 +100,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "trait-support-spell" },
       { type: "timing-after-play-card", trait: "Spell" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -125,6 +128,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
       { type: "enemy-engage-target-engaged" },
+      { type: "ability-free" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -140,6 +145,8 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-fast-other" },
       { type: "trait-support-insight", cardType: "event" },
       { type: "trait-support-tactic", cardType: "event" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -150,6 +157,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "slot-additional-ally" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -163,6 +171,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "location-your-enemy" },
       { type: "deck-draw-you", value: 1 },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -173,6 +183,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "buff-investigator-sanity", value: 3 },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -190,6 +201,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "uses-self-place", useType: "ammo", conditional: true },
       { type: "location-clue-zero" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -228,6 +241,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "test-you-perform" },
       { type: "cancel-doom", target: "enemy" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -242,6 +257,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-play-card", cardType: "event" },
       { type: "play-area-to-deck" },
       { type: "discard-pile-to-deck", bottom: true },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -278,6 +294,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-enemy-zero" },
       { type: "heal-horror-you", value: 1 },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -321,6 +338,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-ally" },
       { type: "location-connecting-investigator" },
       { type: "chaos-symbol-payoff" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -339,6 +357,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
+      { type: "ability-forced" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -377,6 +397,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-effect" },
       { type: "enemy-engage-with-you" },
       { type: "location-your-enemy" },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -419,6 +441,9 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "auto-evade" },
       { type: "cost-effect-exhaust-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -490,6 +515,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-spend-sealed" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "location-your-investigator" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -529,6 +555,9 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "enemy-value-health" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -559,6 +588,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "action-take-immediate", action: "fight" },
       { type: "play-area-play-from-hand" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -572,6 +602,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "action-take-immediate", action: "investigate" },
       { type: "play-area-play-from-hand" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -585,6 +616,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "action-take-immediate", action: "evade" },
       { type: "play-area-play-from-hand" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -599,6 +631,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "doom-remove", from: "own-card" },
       { type: "play-area-play-from-hand" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -613,6 +646,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
       { type: "play-area-play-from-hand" },
+      { type: "keyword-fast" },
     ],
   },
   {

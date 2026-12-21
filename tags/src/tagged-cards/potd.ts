@@ -12,6 +12,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "timing-when-defeated" },
       { type: "dream-remove", value: 1 },
+      { type: "ability-reaction" },
+      { type: "keyword-dreaming", value: 4 },
     ],
   },
   {
@@ -24,6 +26,9 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "cost-effect-exhaust-self" },
       { type: "dream-remove", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -54,6 +59,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-from-play-self" },
       { type: "dream-flip-asset", value: 1 },
       { type: "timing-when-would-be-defeated", asset: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -70,6 +76,11 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -87,6 +98,9 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "location-your-investigator" },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -101,6 +115,9 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "dream-move", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -127,6 +144,8 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-your-location", value: 1 },
       { type: "attach-location" },
       { type: "location-shroud-reduction", value: 2 },
+      { type: "keyword-fast" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -140,6 +159,8 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-remove", value: 1 },
       { type: "dream-move", value: 1 },
       { type: "uses-support-secret", supportType: "move" },
+      { type: "ability-action" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -154,6 +175,9 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-play" },
       { type: "play-area-play-from-hand", keyword: "dreaming" },
       { type: "play-area-play-ignoring-cost", keyword: "dreaming" },
+      { type: "ability-action" },
+      { type: "action-bold-parley", trigger: "action" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -168,6 +192,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-item" },
       { type: "gain-resource-investigator", value: "dynamic" },
       { type: "deck-shuffle-player" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -182,6 +207,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-add-stat", from: "agility", action: "fight", other: true },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "auto-evade" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -196,6 +223,9 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -209,6 +239,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 2 },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "action-additional-attack" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -227,6 +258,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "location-your-ally" },
       { type: "deck-draw-investigator", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-parley", trigger: "action" },
     ],
   },
   {
@@ -244,6 +277,9 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-flip-asset", value: 2 },
       { type: "trait-support-spell" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
+      { type: "ability-free" },
+      { type: "ability-forced" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -260,6 +296,8 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-condition" },
       { type: "cancel-damage" },
       { type: "cancel-horror" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -274,6 +312,8 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-condition" },
       { type: "dream-play" },
       { type: "play-area-play-from-hand", keyword: "dreaming" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -295,6 +335,9 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-downside-horror", value: 1 },
       { type: "chaos-downside-discard" },
       { type: "discard-from-play-self" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -316,6 +359,9 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-downside-damage", value: 1 },
       { type: "chaos-downside-discard" },
       { type: "discard-from-play-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-dreaming", value: 3 },
     ],
   },
   {
@@ -331,6 +377,9 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-exhaust-self" },
       { type: "clue-discover-additional-this-location", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -347,6 +396,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "deck-draw-you", value: 1 },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -359,6 +409,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-treachery-in-play", choice: true },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -375,6 +426,9 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-non-elite-only" },
       { type: "cost-effect-exhaust-self" },
       { type: "auto-evade" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-dreaming", value: 2 },
     ],
   },
   {
@@ -389,6 +443,7 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-your-location", value: 1 },
       { type: "dream-remove", value: 1 },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-reaction" },
     ],
   },
   {

@@ -21,6 +21,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "stats-mod-boost-passive-any", value: "dynamic" },
+      { type: "ability-forced" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -33,6 +35,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-during-your-turn" },
       { type: "heal-damage-you", value: "dynamic" },
       { type: "heal-horror-you", value: "dynamic" },
+      { type: "keyword-fast" },
     ],
   },
   {

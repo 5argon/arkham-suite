@@ -13,6 +13,9 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "play-area-to-hand", self: true },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -26,6 +29,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-resolve-choose" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -53,6 +58,9 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "play-area-into-play-from-hand", cardType: "asset" },
       { type: "skill-value-succeed-by-dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -69,6 +77,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-disengage", withoutExhaust: true },
       { type: "buff-cannot-engage-you" },
       { type: "duration-until-end-turn" },
+      { type: "ability-free" },
+      { type: "action-bold-evade", trigger: "free" },
     ],
   },
   {
@@ -83,6 +93,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "willpower", action: "evade" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -101,6 +113,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-damage", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -119,6 +132,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-downside-damage", value: 2 },
       { type: "damage-to-investigator", value: 2 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -135,6 +149,8 @@ const taggedCards: TaggedCard[] = [
       { type: "remove-from-game-self" },
       { type: "damage-to-enemy-your-location", value: 2 },
       { type: "aoo-no-provoke" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -149,6 +165,8 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-your-location", value: 1 },
       { type: "clue-discover-your-location", value: 2 },
       { type: "remove-from-game-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {

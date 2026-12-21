@@ -12,6 +12,7 @@ const taggedCards: TaggedCard[] = [
       { type: "buff-asset-sanity", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -25,6 +26,8 @@ const taggedCards: TaggedCard[] = [
       { type: "bonded-fetch" },
       { type: "deck-shuffle-player" },
       { type: "play-area-to-deck" },
+      { type: "ability-reaction" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -39,6 +42,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -52,6 +57,8 @@ const taggedCards: TaggedCard[] = [
       { type: "bonded-fetch" },
       { type: "deck-shuffle-player" },
       { type: "play-area-to-deck" },
+      { type: "ability-reaction" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -68,6 +75,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "skill-value-margin-adjust", on: "success" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -82,6 +90,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 2 },
       { type: "ready-self" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -95,6 +104,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-convert", from: "arcane", to: "accessory" },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -109,6 +119,8 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-spell", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },
       { type: "action-activate-ignoring-cost" },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -125,6 +137,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-encounter", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -138,6 +151,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-set-base", value: 5 },
       { type: "stats-mod-set-base", value: 7 },
       { type: "duration-until-end-turn" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -151,6 +165,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discount", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -165,6 +180,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "trait-support-tarot", cardType: "asset" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -175,6 +191,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "trait-support-tarot" },
+      { type: "keyword-permanent" },
     ],
   },
   {

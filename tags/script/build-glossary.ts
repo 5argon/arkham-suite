@@ -15,7 +15,7 @@ const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, 
 const { categories } = await loadTexts();
 
 const names = new Map<string, Set<string>>();
-for (const c of await loadCorpus({ derived: true }))
+for (const c of await loadCorpus())
   for (const id of [...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as BaseTag[])]) (names.get(id) ?? names.set(id, new Set()).get(id)!).add(c.name);
 const count = (id: string) => names.get(id)?.size ?? 0;
 

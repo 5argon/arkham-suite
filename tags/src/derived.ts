@@ -6,12 +6,13 @@ type KeywordTag = Extract<BaseTagType, `keyword-${string}`>;
 type BoldActionTag = Extract<BaseTagType, `action-bold-${string}`>;
 
 /**
- * Tags nobody writes by hand, because the text box always tells: the kinds of ability a card has
- * (`ability-*`), the actions its abilities perform in bold (`action-bold-*`), its keywords
- * (`keyword-*`), when it can be played (`timing-play-when`) and a reaction to drawing itself
- * (`timing-after-draw-self`). They are added when the JSON is compiled, so a consumer never needs the text itself.
- * A bold action can still be written by hand for an ability that performs one without the bold word
- * (Doppelgänger's "perform an evasion attempt").
+ * Tags the text box always tells: the kinds of ability a card has (`ability-*`), the actions its abilities
+ * perform in bold (`action-bold-*`), its keywords (`keyword-*`), when it can be played (`timing-play-when`)
+ * and a reaction to drawing itself (`timing-after-draw-self`). The pack files write them like any other tag,
+ * so a pack file shows all a card has. Lint `text-tags` checks them against the text, and the scripts that
+ * write a card's text (`import-cards`, `apply-taboo`, `sync-text`) fill them in. A bold action can also be
+ * written for an ability that performs one without the bold word (Doppelgänger's "perform an evasion
+ * attempt"), allowed one card at a time.
  */
 
 /** An ability starts a line, or the quoted text another card gains ("[fast] Draw the top card…"). */
@@ -137,16 +138,12 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
   return tags;
 }
 
-/** Every tag of a card: those written by hand, then those its text gives it that aren't written. */
-export function allTagsOf(card: TaggedCard): BaseTag[] {
+/** Whether the text decides a tag of this kind. */
+export const isReadOffText = (type: string): boolean =>
+  /^(ability-|keyword-|action-bold-)/.test(type) || type === "timing-play-when" || type === "timing-after-draw-self";
+
+/** A card's tags, then those its text gives that it lacks: what a script writes for a new or changed text. */
+export function withTextTags(card: TaggedCard): BaseTag[] {
   const written = new Set(card.tags.map((t) => `${t.type} ${t.upgrade ?? ""}`));
   return [...card.tags, ...deriveTags(card).filter((t) => !written.has(`${t.type} ${t.upgrade ?? ""}`))];
-}
-
-/** Every tag of the card as the latest taboo list rewrites it, read off its taboo text like the printed
- *  ones; undefined when the change leaves the tags as they are, or there is none. */
-export function tabooTagsOf(card: TaggedCard): BaseTag[] | undefined {
-  const taboo = card.taboo;
-  if (!taboo || "same" in taboo) return undefined;
-  return allTagsOf({ ...card, text: taboo.text, tags: taboo.tags, upgrades: taboo.upgrades ?? card.upgrades, taboo: undefined });
 }

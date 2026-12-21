@@ -18,7 +18,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compoundTags, memberMatches, namePatternFits, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTag as TypedTag } from "../src/index.ts";
-import { deriveTags } from "../src/derived.ts";
+import { deriveTags, isReadOffText } from "../src/derived.ts";
 import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
 import { entries } from "./release-data.ts";
 
@@ -26,7 +26,7 @@ import { entries } from "./release-data.ts";
 const argv = process.argv.slice(2);
 const onlyPack = flagValue(argv, "--pack");
 
-const corpus = await loadCorpus({ derived: true });
+const corpus = await loadCorpus();
 
 // ---------- allowlist ----------
 type Allow = { rule: string; key: string; note?: string };
@@ -57,8 +57,6 @@ const typeEq = (id: string) => (t: Tag) => t.type === id;
 
 const cardText = await loadCardText();
 const cardNames = await loadCardNames();
-/** What each card has written by hand, apart from what its text gives it. */
-const writtenTags = new Map((await loadCorpus()).map((c) => [c.code, c.tags]));
 
 // ---------- per-card checks ----------
 for (const c of corpus) {
@@ -71,15 +69,31 @@ for (const c of corpus) {
     continue;
   }
 
-  // untagged: a card whose text says more than its keywords has at least one written tag
+  // untagged: a card whose text says more than its keywords has a tag beyond those the text decides
   const beyondKeywords = text.replace(/(^|\n|\. ?)(Fast|Permanent|Exceptional|Myriad|Researched|Starting|Reward|Advanced|Bonded \([^)]*\))\.(?= |\n|$)/g, "$1").trim();
-  if (beyondKeywords && !writtenTags.get(c.code)?.length)
+  if (beyondKeywords && !c.tags.some((t) => !isReadOffText(t.type)))
     report("WARN", "untagged", c, "has text and no tags: tag it, or allow it when no tag says what it does");
 
-  // derived-written: a tag the text gives (src/derived.ts) is never written by hand too
-  for (const d of deriveTags(c as never) as Tag[])
-    if (writtenTags.get(c.code)?.some((t) => t.type === d.type && t.upgrade === d.upgrade))
-      report("ERROR", "derived-written", c, `${d.type}${d.upgrade ? ` (${d.upgrade})` : ""} is read off the text — drop the hand-written one`);
+  // text-tags: the tags the text decides (src/derived.ts) are written, as printed and under the taboo
+  // list; text-tags-extra: one of those kinds the text doesn't give, allowed for an ability that performs
+  // an action without the bold word (Doppelgänger)
+  const forms = [{ text, tags: c.tags, upgrades: c.upgrades, under: "" }];
+  if (c.taboo && !("same" in c.taboo)) forms.push({ text: c.taboo.text, tags: c.taboo.tags as Tag[], upgrades: c.taboo.upgrades ?? c.upgrades, under: " under the taboo list" });
+  for (const form of forms) {
+    const read = deriveTags({ ...c, ...form } as never) as Tag[];
+    const same = (a: Tag, b: Tag) => a.type === b.type && a.upgrade === b.upgrade;
+    const plain = (t: Tag) => JSON.stringify(t, Object.keys(t).sort());
+    // A bold action can be on two abilities (Isabelle's Twin .45s fights from an action and a reaction).
+    const unread = form.tags.filter((t) => !read.some((d) => plain(d) === plain(t)));
+    for (const d of read.filter((d) => !form.tags.some((t) => plain(t) === plain(d)))) {
+      const w = unread.find((t) => same(t, d));
+      if (!w) report("ERROR", "text-tags", c, `the text gives ${plain(d)}${form.under}: write it`);
+      else report("ERROR", "text-tags", c, `${plain(w)}${form.under} should be ${plain(d)}, as the text says`);
+    }
+    for (const t of form.tags)
+      if (isReadOffText(t.type) && !read.some((d) => same(t, d)))
+        report("WARN", "text-tags-extra", c, `${plain(t)}${form.under} isn't in the text: drop it${t.type.startsWith("action-bold-") ? ", or allow it for an ability that performs the action without the bold word" : ""}`);
+  }
 
   // text-drift: the card database words the card differently now (an erratum, a reprint's fix, a
   // typo) — read the new text, then `yarn sync-text --write` takes it

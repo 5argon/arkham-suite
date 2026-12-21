@@ -508,5 +508,20 @@
     "rule": "untagged",
     "key": "06113",
     "note": "Essence of the Dream: Bonded, which keyword-bonded reads off the text, and setting itself aside, which is never tagged"
+  },
+  {
+    "rule": "text-tags-extra",
+    "key": "11058",
+    "note": "Doppelgänger: \"perform an evasion attempt\" without the bold word"
+  },
+  {
+    "rule": "text-tags-extra",
+    "key": "10026",
+    "note": "Hold Up: performs a fight without the bold word"
+  },
+  {
+    "rule": "text-tags-extra",
+    "key": "10010",
+    "note": "Beguile: performs an investigation or an evasion attempt without the bold words"
   }
 ]

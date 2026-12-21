@@ -1,11 +1,12 @@
 /**
  * Take the card database's wording for every tagged card whose text has changed since it was tagged
- * (lint `text-drift`). Shows each change; `--write` puts the new text in the pack files. Re-read the
- * card's tags against the new text before writing.
+ * (lint `text-drift`). Shows each change; `--write` puts the new text in the pack files, with the tags it
+ * now reads (lint `text-tags` names one it no longer does). Re-read the card's tags against the new text before writing.
  *
  *   node ./script/sync-text.ts [--write]
  */
 import { changedText, comparableText, loadCardText, loadCorpus } from "./lib.ts";
+import { withTextTags } from "../src/derived.ts";
 import { loadPack, savePack } from "./packs.ts";
 
 const write = process.argv.includes("--write");
@@ -26,5 +27,11 @@ if (!write || !count) {
   process.exit(0);
 }
 const packs = [...changes.keys()].sort();
-for (const pack of packs) await savePack(pack, (await loadPack(pack)).map((c) => ({ ...c, text: changes.get(pack)!.get(c.code) ?? c.text })));
+for (const pack of packs) await savePack(
+    pack,
+    (await loadPack(pack)).map((c) => {
+      const text = changes.get(pack)!.get(c.code);
+      return text === undefined ? c : { ...c, text, tags: withTextTags({ ...c, text }) };
+    }),
+  );
 console.log(`Took the new text of ${count} card(s) in ${packs.join(", ")}.`);

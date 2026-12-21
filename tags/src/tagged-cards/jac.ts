@@ -25,6 +25,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "cost-reaction-exhaust-self" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -55,6 +56,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-you-perform" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-symbol-payoff" },
+      { type: "ability-reaction" },
     ],
     taboo: {
       change: "This card now reads \"a symbol\" instead of the list of indicated symbols.",
@@ -66,6 +68,7 @@ const taggedCards: TaggedCard[] = [
         { type: "test-you-perform" },
         { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
         { type: "chaos-symbol-payoff" },
+        { type: "ability-reaction" },
       ],
     },
   },
@@ -83,6 +86,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-before-effect" },
       { type: "timing-skill-st1-determine-skill-type", timing: "after" },
       { type: "chaos-predict" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -99,6 +103,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "chaos-downside-damage", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -116,6 +122,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "chaos-downside-horror", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -133,6 +141,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-downside-resource", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "damage-to-evaded-enemy", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -161,6 +171,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-fail-by-exactly", value: "dynamic" },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-skill-st1-determine-skill-type", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -174,6 +185,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-play-card", trait: "Spell" },
       { type: "cost-discount", value: 1 },
       { type: "trait-support-spell" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -189,6 +201,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-manual" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-damage", value: 1 },
+      { type: "action-bold-move" },
     ],
   },
   {
@@ -206,6 +219,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-to-attacking-enemy", value: "dynamic" },
       { type: "enemy-value-damage" },
       { type: "chaos-symbol-payoff" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
     taboo: {
       change: "This card now reads \"a symbol\" instead of the list of indicated symbols.",
@@ -220,6 +235,8 @@ const taggedCards: TaggedCard[] = [
         { type: "damage-to-attacking-enemy", value: "dynamic" },
         { type: "enemy-value-damage" },
         { type: "chaos-symbol-payoff" },
+        { type: "keyword-fast" },
+        { type: "timing-play-when" },
       ],
     },
   },
@@ -273,6 +290,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
     taboo: {
       change: "This card now reads \"a non-[auto_fail] symbol\" instead of \"a [skull], [cultist], [tablet], or [elder_thing] chaos token.\"",
@@ -283,6 +302,8 @@ const taggedCards: TaggedCard[] = [
         { type: "chaos-reveal-more" },
         { type: "chaos-resolve-choose" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
+        { type: "keyword-fast" },
+        { type: "timing-play-when" },
       ],
     },
   },
@@ -326,6 +347,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cancel-own-effect" },
       { type: "chaos-resolve-additional" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -341,6 +364,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -355,6 +379,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discount", value: 1 },
       { type: "aoo-no-provoke" },
       { type: "trait-support-spell" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -373,6 +398,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-value-damage" },
       { type: "enemy-value-horror" },
       { type: "chaos-symbol-payoff" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
     taboo: {
       change: "This card now reads \"a symbol\" instead of the list of indicated symbols.",
@@ -388,6 +415,8 @@ const taggedCards: TaggedCard[] = [
         { type: "enemy-value-damage" },
         { type: "enemy-value-horror" },
         { type: "chaos-symbol-payoff" },
+        { type: "keyword-fast" },
+        { type: "timing-play-when" },
       ],
     },
   },
@@ -420,6 +449,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "chaos-downside-damage", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -438,6 +469,8 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-downside-horror", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -456,6 +489,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "chaos-downside-resource", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -471,6 +506,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -503,6 +539,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 2 },
       { type: "chaos-downside-damage", value: 2 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -521,6 +559,8 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-additional-this-location", value: 2 },
       { type: "chaos-downside-horror", value: 2 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -539,6 +579,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "chaos-downside-resource", value: 2 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
 ];

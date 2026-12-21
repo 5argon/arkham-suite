@@ -8,7 +8,7 @@ Ward of Protection has `cancel-revelation` and `cost-horror-self`, so it is in `
 
 - **Base tag**: one thing the card's text does, close to the card's own words. Some have parameters, like `heal-horror-you` with `value: 2`. The name starts with its prefix, and prefixes belong to a category, like Enemies and fighting. It has no other name.
 - **Compound tag**: a group of base tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`).
-- **Read off the text**: `ability-*`, `keyword-*` and most `action-bold-*` tags are added by `src/derived.ts`, never by hand.
+- **Read off the text**: `ability-*`, `keyword-*`, `action-bold-*`, `timing-play-when` and `timing-after-draw-self` follow the text exactly. The pack files write them like any other tag, `yarn import-cards`, `yarn apply-taboo` and `yarn sync-text` fill them in, and `yarn lint-tags` checks them against the text.
 - **No tags**: weaknesses, and anything printed outside the text box (icons, health, level, cost).
 
 ## Using the tags

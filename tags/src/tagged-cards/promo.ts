@@ -13,6 +13,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-accumulate", tokenName: "offering" },
       { type: "timing-game-ends" },
       { type: "campaign-purchase-discount" },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -34,6 +36,7 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-place-your-location", value: 1, fromBank: true },
       { type: "clue-discover-your-location", value: 1 },
       { type: "remove-from-game-self" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -55,6 +58,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "deck-discard-deck" },
       { type: "deck-discard-encounter" },
+      { type: "ability-action" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -128,6 +133,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "deck-shuffle-player" },
       { type: "deck-draw-you", value: 1 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -148,6 +154,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-difficulty-reduce", value: 2 },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-on-treachery" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -182,6 +189,8 @@ const taggedCards: TaggedCard[] = [
       { type: "doom-prevent-advance" },
       { type: "duration-until-end-phase" },
       { type: "remove-from-game-self" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {

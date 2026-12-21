@@ -9,7 +9,7 @@
     "rulings": [
       "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-commit-gain-icon is read off \"gains a [wild] icon\".",
       "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-harm cost — never a cost-*-damage/horror-self tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
-      "MYRIAD, Permanent, Exceptional and the other keywords are never written by hand: src/derived.ts reads ability-* and keyword-* off the text when the JSON is compiled.",
+      "Keywords, abilities, bold actions, timing-play-when and timing-after-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
       "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
       "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-fetch carry the archetype.",
       "A timing WINDOW id stays neutral even when most members are Forced: timing-when-leaves-play also has Tetsuo Mori's [reaction].",
@@ -335,7 +335,7 @@
   "keyword-bonded": {
     "rulings": [
       "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-fetch. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review).",
-      "Was bonded-card until 2026-12-21 (owner: Bonded is a keyword, so players look under keyword-). Read off the \"Bonded (X).\" keyword like the other keyword-* tags, never written by hand. The card that brings bonded cards takes every tag of theirs but this one (passesToPartner): it is not bonded itself."
+      "Was bonded-card until 2026-12-21 (owner: Bonded is a keyword, so players look under keyword-). Read off the \"Bonded (X).\" keyword like the other keyword-* tags. The card that brings bonded cards takes every tag of theirs but this one (passesToPartner): it is not bonded itself."
     ]
   },
   "bonded-fetch": {

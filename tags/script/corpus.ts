@@ -14,7 +14,7 @@ import { resolveCompounds } from "../src/index.ts";
 import { flagValue, loadCorpus, referenceDir } from "./lib.ts";
 
 const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, "_corpus.tsv");
-const corpus = await loadCorpus({ derived: true });
+const corpus = await loadCorpus();
 
 const argsOf = (t: Record<string, unknown>) => {
   const entries = Object.entries(t).filter(([k]) => k !== "type");

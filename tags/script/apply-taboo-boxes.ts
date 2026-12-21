@@ -15,10 +15,11 @@
  * or { "code": "…", "name": "…", "same": true }         // the change leaves every tag as it was
  * or { "code": "…", "name": "…", "remove": true }       // the list no longer changes the card's text
  * A box replaces one the card already has. Tags read off the text (ability-*, keyword-*, a bold action)
- * are not written: they come from `text`.
+ * need not be in `tags`: they are added from `text`.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { withTextTags } from "../src/derived.ts";
 import type { CardUpgrade, BaseTag, TaggedCard } from "../src/index.ts";
 import { assertTag, loadCorpus, type CorpusTag } from "./lib.ts";
 import { loadPack, savePack } from "./packs.ts";
@@ -78,7 +79,8 @@ for (const box of boxes) {
     }
     if (!box.text) throw new Error("a box needs the whole text, or same: true");
     for (const t of box.tags ?? []) assertTag(t);
-    written.set(box.code, { change, text: box.text, tags: (box.tags ?? []) as BaseTag[], ...(box.upgrades ? { upgrades: box.upgrades } : {}) });
+    const tags = withTextTags({ ...(card as unknown as TaggedCard), text: box.text, tags: (box.tags ?? []) as BaseTag[], upgrades: box.upgrades ?? card.upgrades });
+    written.set(box.code, { change, text: box.text, tags, ...(box.upgrades ? { upgrades: box.upgrades } : {}) });
   } catch (e) {
     errors.push(`${box.code}: ${(e as Error).message}`);
   }

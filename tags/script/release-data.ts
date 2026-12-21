@@ -1,10 +1,8 @@
 /**
- * What every card carries, worked out from the pack files: its tags, those read off its text, the
- * compounds they add up to, and the same under the latest taboo list. `release-json.ts` writes it for
+ * What every card carries, worked out from the pack files: its tags, the compounds they add up to, and the same under the latest taboo list. `release-json.ts` writes it for
  * the sites, `changes.ts` compares it with what was released.
  */
-import { allTagsOf, tabooTagsOf } from "../src/derived.ts";
-import { levelOfBoxes, resolveCompounds, type BaseTag, type TaggedCard } from "../src/index.ts";
+import { levelOfBoxes, resolveCompounds, tabooTagsOf, type BaseTag, type TaggedCard } from "../src/index.ts";
 import { allTaggedCards } from "../src/tagged-cards/index.ts";
 import { loadPrintings } from "./printings.ts";
 
@@ -44,7 +42,7 @@ function boxOf(tags: BaseTag[], upgradesOf: TaggedCard["upgrades"]): Omit<Entry,
 function entryOf(card: TaggedCard): Entry {
   const taboo = tabooTagsOf(card);
   const tabooUpgrades = card.taboo && !("same" in card.taboo) ? (card.taboo.upgrades ?? card.upgrades) : undefined;
-  return { ...boxOf(allTagsOf(card), card.upgrades), taboo: taboo ? boxOf(taboo, tabooUpgrades) : undefined };
+  return { ...boxOf(card.tags, card.upgrades), taboo: taboo ? boxOf(taboo, tabooUpgrades) : undefined };
 }
 
 export const { codes, originalOf } = await loadPrintings();

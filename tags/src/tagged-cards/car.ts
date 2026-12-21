@@ -30,6 +30,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-lasting-any", value: 2 },
       { type: "duration-next", window: "round" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -61,6 +63,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "cost-horror-self" },
       { type: "clue-discover-additional-this-location", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -79,6 +83,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-initiate-willpower", difficulty: 2 },
       { type: "skill-test-condition-fail", penalty: true },
       { type: "deck-discard-card-random" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -91,6 +96,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-heal-horror" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -105,6 +111,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-ally", value: 2 },
       { type: "location-your-investigator" },
       { type: "location-your-ally" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -122,6 +129,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-from-play-self-no-uses" },
       { type: "deck-draw-you", value: 3 },
       { type: "horror-to-investigator", value: 1 },
+      { type: "ability-action" },
     ],
   },
   {
@@ -136,6 +144,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-tome", cardType: "asset" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -149,6 +158,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "fight" },
       { type: "condition-clue-held", comparison: "min", value: 2 },
       { type: "damage-plus", value: 1 },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -162,6 +172,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "condition-clue-held", comparison: "min", value: 2 },
       { type: "heal-horror-you", value: 1 },
+      { type: "action-bold-evade" },
     ],
   },
   {
@@ -173,6 +184,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-clue-exist" },
       { type: "deck-draw-you", value: 3 },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -200,6 +212,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "heal-horror-you", value: "dynamic" },
       { type: "enemy-value-horror" },
+      { type: "action-bold-parley" },
     ],
   },
   {
@@ -212,6 +225,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discard-card", from: "hand" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -262,6 +276,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-intellect", value: 1, action: "investigate" },
       { type: "location-clue-zero" },
       { type: "play-area-to-hand", self: true },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -276,6 +292,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-you", value: 2 },
       { type: "heal-horror-ally", value: 2, yours: true },
       { type: "control-your-card" },
+      { type: "action-bold-evade" },
     ],
   },
   {
@@ -304,6 +321,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "condition-clue-held", comparison: "min", value: 2 },
       { type: "damage-plus", value: 2 },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -321,6 +339,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "enemy-mitigation-back-to-encounter-deck" },
       { type: "deck-shuffle-encounter" },
+      { type: "action-bold-parley" },
     ],
   },
   {
@@ -348,6 +367,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },
       { type: "enemy-value-health" },
+      { type: "ability-reaction" },
+      { type: "action-bold-investigate", trigger: "reaction" },
     ],
   },
   {
@@ -362,6 +383,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "action-support-parley" },
+      { type: "ability-free" },
+      { type: "keyword-starting" },
     ],
   },
   {
@@ -392,6 +415,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-reveal-encounter", value: "dynamic" },
       { type: "deck-discard-encounter" },
       { type: "enemy-non-elite-only" },
+      { type: "ability-action" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -408,6 +433,9 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -423,6 +451,9 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -437,6 +468,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },
+      { type: "action-bold-investigate" },
     ],
   },
 ];

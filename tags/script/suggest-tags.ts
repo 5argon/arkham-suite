@@ -26,7 +26,7 @@ const min = Number(flagValue(argv, "--min") ?? 3);
 const floor = Number(flagValue(argv, "--floor") ?? 0.15);
 const jsonOut = flagValue(argv, "--json");
 
-const NEVER = /^(investigator-(trait-)?restriction|customizable)$/;
+const NEVER = /^(investigator-(trait-)?restriction|customizable|ability-.*|keyword-.*|action-bold-.*|timing-play-when|timing-after-draw-self)$/;
 
 const corpus = (await loadCorpus()).filter((c) => !c.subtype);
 const index = tfidfIndex(corpus.map((c) => c.text));

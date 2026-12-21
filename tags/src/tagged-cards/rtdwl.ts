@@ -24,6 +24,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-with-another" },
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -35,6 +37,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-clue-exist" },
       { type: "deck-draw-you", value: 3 },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -50,6 +53,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "gain-resource-investigator", value: 2 },
       { type: "deck-draw-investigator", value: 1 },
+      { type: "ability-action" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -76,6 +81,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-when-enemy-enters-location" },
       { type: "location-move-investigator-self" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -96,6 +103,8 @@ const taggedCards: TaggedCard[] = [
       { type: "action-end-turn" },
       { type: "cost-action-spend-charge" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -109,6 +118,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-investigator", value: 2 },
       { type: "location-your-investigator" },
       { type: "cost-action-spend-charge" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -124,6 +134,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-redirect-own-attack" },
       { type: "location-your-enemy" },
       { type: "enemy-engage-with-another" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {

@@ -54,3 +54,10 @@ export interface TaggedCard {
   /** The card under the latest taboo list's text change, when it has one. */
   taboo?: CardTaboo;
 }
+
+/** The tags of the card as the latest taboo list rewrites it; undefined when the change leaves them as they are,
+ *  or there is none. */
+export function tabooTagsOf(card: TaggedCard): BaseTag[] | undefined {
+  const taboo = card.taboo;
+  return taboo && !("same" in taboo) ? taboo.tags : undefined;
+}

@@ -7,8 +7,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { allTagsOf, tabooTagsOf } from "../src/derived.ts";
-import { resolveCompounds, type BaseTag } from "../src/index.ts";
+import { resolveCompounds, tabooTagsOf, type BaseTag } from "../src/index.ts";
 import { allTaggedCards } from "../src/tagged-cards/index.ts";
 import { root } from "./paths.ts";
 
@@ -19,7 +18,7 @@ const cards = allTaggedCards.map((c) => {
   const tabooTags = tabooTagsOf(c);
   return {
     ...card,
-    tags: withCompounds(allTagsOf(c)),
+    tags: withCompounds(c.tags),
     // As the latest taboo list has it, when that changes its tags.
     ...(taboo && tabooTags && !("same" in taboo) ? { taboo: { ...taboo, tags: withCompounds(tabooTags) } } : {}),
   };

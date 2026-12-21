@@ -85,9 +85,11 @@ is `timing-when-defeated`, though a defeated card leaves play. Grouping them is 
 **A tag is** an effect, a cost (before the colon), a condition or restriction, or a timing window that the
 card states. It is not a word that appears, nor something you infer.
 
-**Never written by hand**: compounds (`c-*`), and what `src/derived.ts` reads off the text: `ability-*`,
-`action-bold-*`, `keyword-*`, `timing-play-when`, `timing-after-draw-self`. Write an `action-bold-*` only
-for an ability that performs the action without the bold word (Doppelgänger). A card that has you TAKE an
+**Never written by hand**: compounds (`c-*`). **Written, but never chosen**: what `src/derived.ts` reads
+off the text, `ability-*`, `action-bold-*`, `keyword-*`, `timing-play-when`, `timing-after-draw-self`.
+`yarn import-cards` writes them for a new card and lint `text-tags` keeps them matching the text. Add an
+`action-bold-*` yourself only for an ability that performs the action without the bold word (Doppelgänger),
+and allow it in `reference/lint-allow.json`. A card that has you TAKE an
 action is `action-take-immediate`.
 
 **Weaknesses are never tagged**, signature, bonded or basic. Cards that deal with weaknesses are.

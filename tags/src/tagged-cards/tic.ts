@@ -94,6 +94,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-connecting-investigator" },
       { type: "timing-when-take-damage", self: true },
       { type: "chaos-bag-add-bless", value: "dynamic" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -112,6 +113,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -133,6 +136,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-disengage", fromAll: true },
       { type: "duration-until-end-round" },
       { type: "buff-cannot-engage-you" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -152,6 +157,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "stats-mod-boost-lasting-any", value: 2 },
       { type: "duration-until-end-round" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -175,6 +181,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st8-test-ends", timing: "when" },
       { type: "play-area-to-hand", self: true },
       { type: "recursion-skill" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -193,6 +201,8 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-to-hand", self: true },
       { type: "recursion-skill" },
       { type: "enemy-evade-multiple" },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -215,6 +225,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-investigator", value: 1 },
       { type: "location-your-investigator" },
       { type: "chaos-bag-add-bless", value: 2 },
+      { type: "ability-action" },
     ],
   },
   {
@@ -233,6 +244,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "cost-effect-exhaust-self" },
       { type: "chaos-bag-add-bless", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -248,6 +261,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 2 },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -263,6 +277,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-add-bless", value: "dynamic" },
       { type: "enemy-value-damage" },
       { type: "enemy-value-horror" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -278,6 +294,10 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-secret" },
       { type: "location-shroud-reduction", value: 2 },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "action-bold-investigate", trigger: "free" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -291,6 +311,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-add-curse", value: 1 },
       { type: "cost-action-discard-self" },
       { type: "chaos-bag-replace", value: 5, from: "curse", to: "bless" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -329,6 +350,9 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-target-exhausted" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -341,6 +365,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-seal-token", token: ["curse"] },
       { type: "timing-phase-mythos-ends", timing: "at/if" },
       { type: "discard-from-play-self" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -354,6 +379,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-enemy-attacks" },
       { type: "cost-reaction-spend-charge" },
       { type: "cancel-attack" },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -380,6 +407,10 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -392,6 +423,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-replace", value: "dynamic", from: "curse", to: "bless" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "chaos-bag-replace", value: "dynamic", from: "bless", to: "curse" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -406,6 +438,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["elder-sign", "bless"] },
       { type: "cancel-revelation" },
       { type: "chaos-symbol-payoff" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -432,6 +466,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-symbol-payoff" },
       { type: "chaos-bag-add-bless", value: "dynamic" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -442,6 +477,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-bag-add-bless", value: 4 },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -483,6 +519,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-add-curse", value: 3 },
       { type: "chaos-bag-add-bless", value: 3 },
       { type: "deck-draw-you", value: 1 },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -532,6 +569,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-with-you" },
       { type: "enemy-value-horror" },
       { type: "chaos-bag-add-bless", value: "dynamic" },
+      { type: "action-bold-engage" },
     ],
   },
   {
@@ -547,6 +585,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "chaos-ignore-modifier" },
       { type: "location-your-investigator", anyLocation: true },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -561,6 +601,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-support-secret", supportType: "move" },
       { type: "uses-support-charge", supportType: "move" },
       { type: "location-your-investigator" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -589,6 +630,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-modifier", treatAs: 1 },
       { type: "timing-skill-st8-test-ends", timing: "after" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -603,6 +646,7 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "location-your-enemy" },
       { type: "aoo-no-provoke" },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -630,6 +674,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-chaos" },
       { type: "chaos-bag-remove-curse", value: 1 },
       { type: "chaos-reveal-another-instead" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -649,6 +695,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "uses-self-place", useType: "charge", conditional: true },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -668,6 +716,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-symbol-payoff" },
       { type: "clue-discover-connecting-location", value: 1 },
       { type: "uses-self-place", useType: "charge", conditional: true },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -688,6 +738,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-self" },
       { type: "uses-self-place", useType: "charge", conditional: true },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -703,6 +755,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-symbol-payoff" },
       { type: "auto-success" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -719,6 +773,9 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -733,6 +790,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-do-not-reveal" },
       { type: "timing-skill-st4-apply-chaos-effect", timing: "when" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
     ],
     taboo: {
       change: "This card's [reaction] ability now reads: \"When you resolve a [bless] token during a skill test...\"",
@@ -742,6 +801,8 @@ const taggedCards: TaggedCard[] = [
         { type: "cost-reaction-exhaust-self" },
         { type: "chaos-do-not-reveal" },
         { type: "timing-skill-st4-apply-chaos-effect", timing: "when" },
+        { type: "ability-reaction" },
+        { type: "keyword-permanent" },
       ],
     },
   },
@@ -757,6 +818,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-lasting-combat", value: "dynamic" },
       { type: "duration-until-end-phase" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -772,6 +834,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -783,6 +846,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-move-investigator-self" },
       { type: "enemy-engage-none" },
+      { type: "action-bold-move" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -813,6 +878,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "chaos-bag-add-curse", value: 1 },
       { type: "discard-from-play-self" },
+      { type: "ability-reaction" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -829,6 +896,7 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "enemy-does-not-ready" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -841,6 +909,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-add-doom-self", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: 2 },
       { type: "stats-mod-boost-in-test-combat", value: 2 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -859,6 +928,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -875,6 +946,8 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-benefits-performer" },
       { type: "recursion-skill" },
       { type: "commit-other-investigator", range: "your-location" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -889,6 +962,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -924,6 +999,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-fail", penalty: true },
       { type: "discard-from-play-self" },
       { type: "test-initiate-willpower", difficulty: "dynamic" },
+      { type: "ability-forced" },
     ],
   },
   {
@@ -941,6 +1017,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-treat-token-as", to: "elder-sign" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -960,6 +1037,8 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-fast-other" },
       { type: "cost-discount", value: 1 },
       { type: "chaos-symbol-payoff" },
+      { type: "ability-reaction" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -975,6 +1054,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-self-place", useType: "secret", conditional: true },
       { type: "cost-reaction-spend-secret" },
       { type: "deck-draw-you", value: 1 },
+      { type: "ability-reaction" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -987,6 +1068,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-add-curse", value: 3, comparison: "max" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -1003,6 +1085,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-symbol-payoff" },
       { type: "play-area-play-from-hand", self: true },
       { type: "play-area-play-ignoring-cost", self: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1020,6 +1103,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-treat-token-as", to: "skull" },
       { type: "chaos-bag-remove-curse", value: 2 },
       { type: "timing-skill-st8-test-ends", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1061,6 +1145,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-bag-add-bless", value: 2 },
       { type: "test-on-treachery", after: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1077,6 +1162,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-attack", others: true },
       { type: "chaos-spend-sealed" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1106,6 +1192,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-from-non-hand", source: "deck-top" },
       { type: "commit-fetch", source: "own-deck" },
       { type: "deck-shuffle-player" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1121,6 +1208,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-treat-token-as", to: "curse" },
       { type: "deck-draw-you", value: 1 },
       { type: "test-you-perform" },
+      { type: "ability-forced" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -1140,6 +1229,8 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "chaos-symbol-payoff" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-reaction" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -1160,6 +1251,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "uses-self-place", useType: "charge", conditional: true },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1180,6 +1273,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-symbol-payoff" },
       { type: "clue-discover-connecting-location", value: 1 },
       { type: "uses-self-place", useType: "charge", conditional: true },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -1201,6 +1296,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-symbol-payoff" },
       { type: "location-move-investigator-self" },
       { type: "uses-self-place", useType: "charge", conditional: true },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -1217,6 +1314,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-add-curse", value: 2 },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1245,6 +1343,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-add-stat", from: "willpower", action: "fight" },
       { type: "damage-plus", value: 1, attack: "any" },
       { type: "trait-support-relic" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1261,6 +1360,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-to-enemy-your-location", value: 2 },
       { type: "location-your-enemy" },
       { type: "chaos-seal-revealed" },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1275,6 +1376,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discount-self", value: "dynamic" },
       { type: "stats-mod-boost-lasting-any", value: 3 },
       { type: "duration-until-end-round" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1290,6 +1392,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1306,6 +1409,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-enters-play" },
       { type: "discard-from-play-self" },
       { type: "chaos-bag-add-curse", value: 10 },
+      { type: "ability-forced" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -1321,6 +1426,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1336,6 +1442,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-weakness-draw" },
       { type: "timing-when-leaves-play" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1354,6 +1461,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-to-enemy-your-location", value: "dynamic" },
       { type: "aoo-no-provoke" },
       { type: "chaos-spend-sealed" },
+      { type: "ability-action" },
+      { type: "keyword-exceptional" },
     ],
     taboo: {
       change: "This card loses the exceptional keyword and gains \"Limit 1 per deck.\"",
@@ -1368,6 +1477,7 @@ const taggedCards: TaggedCard[] = [
         { type: "damage-to-enemy-your-location", value: "dynamic" },
         { type: "aoo-no-provoke" },
         { type: "chaos-spend-sealed" },
+        { type: "ability-action" },
       ],
     },
   },
@@ -1382,6 +1492,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-phase-mythos-draw-encounter", timing: "when" },
       { type: "phase-skip" },
       { type: "chaos-spend-sealed", implied: true },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
     taboo: {
       change: "This card's ability gains: \"Remove A Watchful Peace from the game.\"",
@@ -1392,6 +1504,8 @@ const taggedCards: TaggedCard[] = [
         { type: "phase-skip" },
         { type: "chaos-spend-sealed", implied: true },
         { type: "remove-from-game-self" },
+        { type: "keyword-fast" },
+        { type: "timing-play-when" },
       ],
     },
   },
@@ -1408,6 +1522,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1423,6 +1538,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-sealed-instead" },
       { type: "gain-resource-you", value: 1 },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1437,6 +1554,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-sealed-instead" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1454,6 +1573,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-encounter", value: 1 },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1491,6 +1612,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 4, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "chaos-spend-sealed" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1503,6 +1626,10 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-game-draw-opening-hands" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-draw-attached", value: 1 },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
+      { type: "keyword-permanent" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -1520,6 +1647,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-spend-resource", value: 1 },
       { type: "uses-support-secret", supportType: "move" },
       { type: "uses-support-secret", supportType: "pool" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1537,6 +1665,10 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-evade-enemy" },
       { type: "location-your-enemy" },
       { type: "action-activate-ignoring-cost" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1564,6 +1696,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["auto-fail", "curse"] },
       { type: "play-area-to-hand", self: true },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-reaction" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -1599,6 +1733,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-you-perform" },
       { type: "ready-self" },
       { type: "chaos-symbol-payoff" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1615,6 +1750,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "discard-pile-to-hand" },
       { type: "location-your-investigator" },
+      { type: "ability-free" },
     ],
   },
 ];

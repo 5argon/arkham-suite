@@ -18,7 +18,7 @@ const bare = argv.includes("--bare");
 const exclude = new Set((flagValue(argv, "--exclude") ?? "").split(",").filter(Boolean));
 const outPath = flagValue(argv, "--out") ?? join(referenceDir, "_taxonomy-digest.md");
 
-const cards = (await loadCorpus({ derived: true })).filter((c) => !exclude.has(c.code));
+const cards = (await loadCorpus()).filter((c) => !exclude.has(c.code));
 const members = new Map<string, CorpusCard[]>();
 for (const c of cards)
   for (const id of new Set([...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as BaseTag[])])) (members.get(id) ?? members.set(id, []).get(id)!).push(c);

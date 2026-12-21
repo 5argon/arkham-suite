@@ -18,7 +18,6 @@ import {
   type CategoryId,
   type CategoryTexts,
 } from "../src/index.ts";
-import { allTagsOf } from "../src/derived.ts";
 import { listPacks, loadPack } from "./packs.ts";
 import { cardDataDir, referenceDir, root } from "./paths.ts";
 
@@ -39,12 +38,11 @@ export interface CorpusCard extends Omit<TaggedCard, "tags"> {
 }
 
 /**
- * Every tagged card, stamped with its pack. With `derived`, its tags include those read off its text
- * (`src/derived.ts`), as in the exported JSON; without, they are what its pack file says.
+ * Every tagged card, stamped with its pack, with the tags its pack file writes.
  */
-export async function loadCorpus({ derived = false } = {}): Promise<CorpusCard[]> {
+export async function loadCorpus(): Promise<CorpusCard[]> {
   const packs = await Promise.all((await listPacks()).map(async (pack) => ({ pack, cards: await loadPack(pack) })));
-  return packs.flatMap(({ pack, cards }) => cards.map((c) => ({ ...c, tags: (derived ? allTagsOf(c) : c.tags) as CorpusTag[], pack })));
+  return packs.flatMap(({ pack, cards }) => cards.map((c) => ({ ...c, tags: c.tags as CorpusTag[], pack })));
 }
 
 /** The value following `--name` on the command line, or undefined. */

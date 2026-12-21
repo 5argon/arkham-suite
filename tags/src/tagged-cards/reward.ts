@@ -7,7 +7,10 @@ const taggedCards: TaggedCard[] = [
     text: "Permanent. Reward. Limit 1 per deck. Purchase only at deck creation.\nYou get +5 deck size.\nYour investigator's Deckbuilding Options gains: \"one other [[Relic]] or [[Charm]] asset of any class ([guardian], [seeker], [rogue], [mystic], [survivor]) level 0-3.\"",
     level: 0,
     cardType: "asset",
-    tags: [],
+    tags: [
+      { type: "keyword-permanent" },
+      { type: "keyword-reward" },
+    ],
   },
   {
     code: "13093a",
@@ -24,6 +27,10 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "heal-damage-you", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "ability-free" },
+      { type: "ability-forced" },
+      { type: "keyword-permanent" },
+      { type: "keyword-reward" },
     ],
   },
   {
@@ -43,6 +50,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "trait-support-trick", cardType: "event" },
       { type: "gain-resource-you", value: 2 },
+      { type: "ability-reaction" },
+      { type: "keyword-reward" },
     ],
   },
 ];

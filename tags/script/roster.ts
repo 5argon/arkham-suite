@@ -24,7 +24,7 @@ if (!ids.length) {
   process.exit(1);
 }
 
-const corpus = await loadCorpus({ derived: true });
+const corpus = await loadCorpus();
 const words = await loadTexts();
 const rulings = await loadRulings();
 const text = (s: string) => s.replace(/\s*\n\s*/g, " | ");

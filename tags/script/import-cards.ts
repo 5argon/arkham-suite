@@ -13,6 +13,9 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { deriveTags } from "../src/derived.ts";
+import type { TaggedCard } from "../src/index.ts";
+import { loadCardMetadata } from "./card-metadata.ts";
 import { loadCardText, loadCorpus } from "./lib.ts";
 import { loadPack, registerPack, savePack } from "./packs.ts";
 import { cardDataDir } from "./paths.ts";
@@ -57,8 +60,13 @@ if (!picked.length) {
 
 const kept = await loadPack(pack);
 const texts = await loadCardText();
-const added = picked.map((c) => ({ code: c.code, name: c.name, text: texts.get(c.code)?.text ?? "", tags: [] }));
+const metadata = await loadCardMetadata();
+const added = picked.map((c) => {
+  const card = { code: c.code, name: c.name, text: texts.get(c.code)?.text ?? "", ...metadata.get(c.code), tags: [] } as TaggedCard;
+  // The tags the text decides, so only what it does is left to write.
+  return { ...card, tags: deriveTags(card) };
+});
 for (const c of added) if (!c.text) console.warn(`${c.name} (${c.code}) has no text`);
 await savePack(pack, [...kept, ...added]);
 await registerPack(pack);
-console.log(`Added ${added.length} cards to src/tagged-cards/${pack}.ts, without tags${kept.length ? `, beside the ${kept.length} it had` : ""}. Next: the tag-cards skill.`);
+console.log(`Added ${added.length} cards to src/tagged-cards/${pack}.ts, with only the tags their text decides${kept.length ? `, beside the ${kept.length} it had` : ""}. Next: the tag-cards skill.`);

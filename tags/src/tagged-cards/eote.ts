@@ -25,6 +25,9 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "enemy-target-attacking" },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -57,6 +60,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-from-non-hand", source: "deck-top" },
       { type: "commit-other-investigator", range: "your-location" },
       { type: "deck-look-you", value: 1, reorder: true },
+      { type: "ability-free" },
     ],
   },
   {
@@ -90,6 +94,9 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "damage-plus", value: 1 },
       { type: "cost-effect-exhaust-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -122,6 +129,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-horror-self" },
       { type: "heal-horror-you", value: 3 },
       { type: "heal-damage-you", value: 3 },
+      { type: "ability-action" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -134,6 +143,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-intellect", value: 1 },
       { type: "hand-size-dependent", comparison: "max" },
       { type: "deck-draw-you", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -147,6 +158,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-lasting-any", value: 5 },
       { type: "duration-next" },
       { type: "aoo-no-provoke" },
+      { type: "ability-action" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -160,6 +173,8 @@ const taggedCards: TaggedCard[] = [
       { type: "action-take-immediate", action: "fight" },
       { type: "action-take-immediate", action: "evade" },
       { type: "aoo-no-provoke" },
+      { type: "ability-action" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -196,6 +211,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-play-card", trait: "Item" },
       { type: "control-transfer-asset" },
       { type: "location-your-investigator" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -218,6 +234,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discount", value: 1 },
       { type: "action-lose" },
       { type: "play-area-play-from-hand", trait: "Item", cardType: "asset" },
+      { type: "ability-forced" },
+      { type: "keyword-permanent" },
     ],
     taboo: { change: "This card's <b>Forced</b> effect now reads: \"<b>Forced</b> – When your first turn of the game begins: One at a time, play up to 5 [[Item]] assets...\"", same: true },
   },
@@ -230,6 +248,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "damage-plus", value: 1 },
       { type: "auto-success" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -247,6 +266,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-engage-with-you" },
       { type: "cancel-horror" },
       { type: "enemy-engage-with-you-multiple" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -260,6 +280,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "multiclass-class-count", reward: "damage" },
       { type: "damage-plus", value: "dynamic" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -273,6 +294,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "auto-evade" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -297,6 +319,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-effect-exhaust-self" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -312,6 +336,8 @@ const taggedCards: TaggedCard[] = [
       { type: "test-initiate-agility", difficulty: 1 },
       { type: "skill-test-condition-successful" },
       { type: "damage-to-attacking-enemy", value: 1 },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -328,6 +354,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -345,6 +373,9 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-shuffle-encounter" },
       { type: "timing-after-defeat-enemy" },
       { type: "gain-resource-you", value: 3 },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -359,6 +390,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "damage-plus", value: 3 },
       { type: "location-connecting-enemy" },
+      { type: "action-bold-fight" },
     ],
   },
   {
@@ -374,6 +406,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-exhaust-self" },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -386,6 +420,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 2 },
       { type: "deck-discard-card-choose" },
       { type: "timing-phase-upkeep-draw-resource", timing: "when" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -400,6 +435,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: "dynamic" },
       { type: "deck-shuffle-player" },
       { type: "deck-look-you", value: 5, reorder: false },
+      { type: "ability-reaction" },
     ],
     taboo: { change: "This card's ability gains: \"(Max twice per game.)\"", same: true },
   },
@@ -415,6 +451,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "discard-from-play-self" },
       { type: "gain-resource-you", value: 4, refund: true },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -429,6 +466,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-shuffle-player" },
       { type: "duration-until-end-turn" },
       { type: "commit-from-non-hand", source: "discard" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -444,6 +482,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-self" },
       { type: "limit-in-play", trait: "Footwear", count: 1 },
       { type: "location-clue-zero" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -458,6 +497,7 @@ const taggedCards: TaggedCard[] = [
       { type: "multiclass-class-count", reward: "cost-reduction" },
       { type: "remote-move" },
       { type: "location-move-investigator-self" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -485,6 +525,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-investigator", value: 2 },
       { type: "skill-test-condition-fail", penalty: true },
       { type: "damage-to-investigator", value: 1 },
+      { type: "ability-action" },
     ],
   },
   {
@@ -498,6 +539,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-into-play-from-hand", cls: "seeker", cardType: "asset" },
       { type: "trait-support-relic", cardType: "asset" },
       { type: "deck-draw-you", value: "dynamic" },
+      { type: "action-bold-investigate" },
     ],
   },
   {
@@ -514,6 +556,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -529,6 +573,9 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-any" },
       { type: "remote-move" },
       { type: "damage-to-enemy-connecting-location", value: 1 },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -543,6 +590,9 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-any" },
       { type: "remote-move" },
       { type: "action-take-immediate", target: "investigator", action: "investigate" },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -559,6 +609,9 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-any" },
       { type: "auto-evade" },
       { type: "aoo-no-provoke" },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -576,6 +629,9 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-investigator", value: 2 },
       { type: "heal-damage-investigator", value: 2 },
       { type: "heal-horror-investigator", value: 2 },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "keyword-researched" },
     ],
   },
   {
@@ -592,6 +648,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-any" },
       { type: "remote-move" },
       { type: "aoo-ignore" },
+      { type: "ability-action" },
+      { type: "ability-reaction" },
     ],
     taboo: { change: "This card's constant ability now reads: \"...you get +1 [intellect], +1 [agility], and ignore the first attack of opportunity you take each turn.\"", same: true },
   },
@@ -601,7 +659,9 @@ const taggedCards: TaggedCard[] = [
     text: "Permanent. Limit 1 per deck. Purchase at deck creation.\nYour deck cannot include more than 1 copy of each non-weakness, non-signature card (by title).\nReduce your deck size by 5.",
     level: 0,
     cardType: "asset",
-    tags: [],
+    tags: [
+      { type: "keyword-permanent" },
+    ],
   },
   {
     code: "08047",
@@ -612,6 +672,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-move-investigator-self" },
       { type: "buff-cannot-engage-you" },
+      { type: "action-bold-move" },
     ],
   },
   {
@@ -640,6 +701,9 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-encounter", value: 1 },
       { type: "cost-reaction-spend-resource", value: 2 },
       { type: "deck-draw-you", value: 1 },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -651,6 +715,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "gain-resource-you", value: "dynamic" },
       { type: "multiclass-class-count", reward: "resource" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -694,6 +759,8 @@ const taggedCards: TaggedCard[] = [
       { type: "duration-next" },
       { type: "location-move-investigator-self" },
       { type: "action-additional", value: 1 },
+      { type: "ability-forced" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -707,6 +774,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-from-resource", per: 2 },
       { type: "deck-draw-you", value: 1 },
       { type: "location-your-investigator", anyLocation: true },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -722,6 +791,8 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-other-zone", zone: "set-aside", later: true },
       { type: "play-area-from-investigator" },
       { type: "deck-shuffle-player" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
     taboo: { change: "This card gains: \"Max once per round.\"", same: true },
   },
@@ -739,6 +810,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -753,6 +826,7 @@ const taggedCards: TaggedCard[] = [
       { type: "buff-investigator-sanity", value: 1 },
       { type: "action-additional", value: 1 },
       { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -770,6 +844,8 @@ const taggedCards: TaggedCard[] = [
       { type: "duration-next" },
       { type: "location-move-investigator-self" },
       { type: "action-additional", value: 2 },
+      { type: "ability-forced" },
+      { type: "keyword-exceptional" },
     ],
   },
   {
@@ -780,6 +856,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "campaign-upgrade-discount" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -792,6 +869,8 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-additional-arcane" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: 1 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -820,6 +899,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
       { type: "action-take-immediate" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -832,6 +912,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-support-charge", supportType: "place" },
       { type: "play-area-play-from-hand", self: true },
       { type: "timing-during-your-turn" },
+      { type: "ability-reaction" },
+      { type: "timing-after-draw-self" },
     ],
   },
   {
@@ -846,6 +928,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-revelation" },
       { type: "cancel-weakness-draw" },
       { type: "cost-discount", value: 2 },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -885,6 +969,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-from-non-hand", source: "attached" },
       { type: "skill-test-condition-successful" },
       { type: "recursion-skill" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -898,6 +983,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-charge" },
       { type: "heal-damage-investigator", value: 2 },
       { type: "location-your-investigator" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -913,6 +999,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -937,6 +1025,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "deck-discard-deck" },
+      { type: "ability-forced" },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -968,6 +1058,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-ally", value: 1 },
       { type: "location-your-investigator" },
       { type: "location-your-ally" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -983,6 +1074,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-item", cardType: "asset" },
       { type: "location-your-investigator" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
+      { type: "ability-free" },
     ],
   },
   {
@@ -997,6 +1089,8 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "timing-after-enemy-attacks" },
       { type: "uses-self-place", useType: "charge", conditional: true },
+      { type: "ability-free" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1044,6 +1138,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-enemy-attacks" },
       { type: "deck-draw-you", value: "dynamic" },
       { type: "condition-damage-horror-taken" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -1062,6 +1158,9 @@ const taggedCards: TaggedCard[] = [
       { type: "exile-self" },
       { type: "enemy-non-elite-only" },
       { type: "enemy-mitigation-discard" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -1078,6 +1177,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1092,6 +1193,8 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "attach-enemy" },
       { type: "enemy-does-not-ready" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -1108,6 +1211,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-ally", value: 1 },
       { type: "location-your-investigator" },
       { type: "location-your-ally" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1148,6 +1252,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-you-perform" },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-plus", value: 1, attack: "any" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1180,6 +1285,8 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-instead-range", from: 1, to: 3 },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "damage-instead-fail-range", from: 1, to: 3 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1194,6 +1301,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "cost-free-exhaust-self" },
       { type: "action-activate-ignoring-cost" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1210,6 +1318,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-spend-charge" },
       { type: "action-lose" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1226,6 +1336,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-another-instead" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1242,6 +1353,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-spend-charge" },
       { type: "action-lose" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1258,6 +1371,8 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-enemy-displace" },
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "damage-plus", value: 2 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
     taboo: {
       change: "This card's parenthetical now reads: \"...(If you succeed by 3 or more, you may exhaust Cyclopean Hammer to instead deal +2 damage and move the enemy up to two locations away from you.)\"",
@@ -1271,6 +1386,8 @@ const taggedCards: TaggedCard[] = [
         { type: "skill-value-succeed-by-or-more", value: 3 },
         { type: "damage-plus", value: 2 },
         { type: "cost-effect-exhaust-self" },
+        { type: "ability-action" },
+        { type: "action-bold-fight", trigger: "action" },
       ],
     },
   },
@@ -1285,6 +1402,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-multiple" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 2 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1295,6 +1414,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cancel-revelation" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1309,6 +1429,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-multiple" },
       { type: "stats-mod-boost-in-test-combat", value: 5, action: "fight" },
       { type: "damage-plus", value: 5 },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1320,6 +1442,9 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-free-exhaust-self" },
       { type: "remote-investigate" },
+      { type: "ability-action" },
+      { type: "ability-free" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -1336,6 +1461,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-take-immediate", action: "move" },
       { type: "action-take-immediate", action: "evade" },
       { type: "action-take-immediate", action: "investigate" },
+      { type: "ability-free" },
     ],
     taboo: { change: "This card should read \"basic actions\" instead of \"actions.\"", same: true },
   },
@@ -1356,6 +1482,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-enemy-to-you" },
       { type: "location-your-enemy" },
       { type: "location-move-enemy-displace" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1372,6 +1499,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-take-immediate", action: "move" },
       { type: "action-take-immediate", action: "evade" },
       { type: "action-take-immediate", action: "investigate" },
+      { type: "ability-free" },
     ],
     taboo: { change: "This card should read \"basic actions\" instead of \"actions.\"", same: true },
   },
@@ -1390,6 +1518,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-spend-charge" },
       { type: "deck-discard-card-choose" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -1406,6 +1536,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-investigator", value: 3 },
       { type: "timing-when-leaves-play" },
       { type: "timing-when-defeated" },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -1423,6 +1555,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-spend-charge" },
       { type: "deck-discard-card-choose" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },
+      { type: "ability-action" },
+      { type: "action-bold-investigate", trigger: "action" },
     ],
   },
   {
@@ -1440,6 +1574,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-item" },
       { type: "clue-discover-additional-other-location", value: 1, instead: true },
       { type: "recursion-asset" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1451,6 +1586,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1468,6 +1605,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-item" },
       { type: "clue-discover-additional-other-location", value: 1, instead: true },
       { type: "recursion-asset" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1483,6 +1621,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-discard-self" },
       { type: "damage-plus", value: 1, attack: "any" },
       { type: "clue-discover-additional-this-location", value: 1 },
+      { type: "ability-free" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1513,6 +1653,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-additional", value: 1 },
       { type: "damage-to-investigator", value: 1, self: true },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -1544,6 +1686,8 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-additional", value: 2 },
       { type: "damage-to-investigator", value: 2, self: true },
+      { type: "ability-action" },
+      { type: "action-bold-evade", trigger: "action" },
     ],
   },
   {
@@ -1557,6 +1701,8 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-more" },
       { type: "chaos-modifier" },
       { type: "chaos-reveal-token", token: ["skull"] },
+      { type: "keyword-fast" },
+      { type: "timing-play-when" },
     ],
   },
   {
@@ -1571,6 +1717,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-game-ends" },
       { type: "condition-resource", comparison: "max", value: 9 },
       { type: "exile-self" },
+      { type: "ability-reaction" },
+      { type: "ability-forced" },
     ],
     taboo: { change: "The first line of this card gains: \"Campaign Mode only.\"", same: true },
   },
@@ -1588,6 +1736,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "heal-horror-self", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1604,6 +1753,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "heal-damage-self", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1622,6 +1772,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
       { type: "timing-when-would-be-defeated" },
+      { type: "ability-reaction" },
+      { type: "keyword-fast" },
     ],
   },
   {
@@ -1638,6 +1790,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-investigator", value: "dynamic" },
       { type: "heal-horror-investigator", value: "dynamic" },
       { type: "location-your-investigator" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -1659,6 +1812,8 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-non-elite-only" },
       { type: "enemy-ignore-keyword", keyword: "Aloof" },
       { type: "enemy-ignore-keyword", keyword: "Retaliate" },
+      { type: "ability-action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1675,6 +1830,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-damage-investigator", value: "dynamic" },
       { type: "heal-horror-investigator", value: "dynamic" },
       { type: "location-your-investigator" },
+      { type: "ability-action" },
     ],
   },
   {
@@ -1693,6 +1849,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1711,6 +1868,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1729,6 +1887,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1747,6 +1906,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1763,6 +1923,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
+      { type: "ability-free" },
     ],
   },
   {
@@ -1774,6 +1935,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "campaign-experience" },
       { type: "trauma-suffer", value: 2 },
+      { type: "keyword-permanent" },
     ],
   },
   {
@@ -1789,6 +1951,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-you-perform" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
+      { type: "ability-reaction" },
     ],
   },
   {
@@ -1803,6 +1966,9 @@ const taggedCards: TaggedCard[] = [
       { type: "condition-copies", zone: "in-play" },
       { type: "location-move-investigator-self" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
+      { type: "ability-action" },
+      { type: "action-bold-move", trigger: "action" },
+      { type: "action-bold-fight", trigger: "action" },
     ],
   },
   {
@@ -1816,6 +1982,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-play-card", trait: "Creature" },
       { type: "timing-during-your-turn" },
       { type: "cost-discount", value: 1 },
+      { type: "ability-reaction" },
     ],
   },
   {
