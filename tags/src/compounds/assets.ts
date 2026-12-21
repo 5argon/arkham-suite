@@ -15,7 +15,7 @@ export const assets = defineCompounds({
       { type: "uses-support-secret", unless: { choice: true } },
       { type: "uses-support-supply", unless: { choice: true } },
       "ready-asset",
-      { type: "action-activate-ignoring-cost", unless: { zone: "discard" } },
+      { type: "action-trigger-ignoring-cost", unless: { zone: "discard" } },
       "control-your-card",
       { type: "play-area-to-hand", unless: { self: true } },
       { type: "cost-discard-card", where: { from: "play" }, unless: { optional: true } },

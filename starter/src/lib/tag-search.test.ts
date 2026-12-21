@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cardByCode, countedCards, printingIdentity as identity, tagRepo } from './tag-cards';
 import { countOf } from './tag-explorer';
-import { askedTags, readCardTag, searchCards } from './tag-search';
+import { askedTags, readCardTag, searchAsLinked, searchCards } from './tag-search';
 
 const codes = (query: string): string[] => {
 	const found = searchCards(query);
@@ -46,14 +46,11 @@ describe('tag search', () => {
 	});
 
 	it('finds the cards of a tag or compound, by either name of the field', () => {
-		// The cards in the compound, and the cards that bring one bonded to them.
 		const inCompound = new Set(tagRepo.cardsByCompoundTag('c-draw').map((c) => c.code));
 		const compound = [
 			...new Set(
 				countedCards()
-					.filter((c) =>
-						[c.code, ...(c.bondedCardsCardCodes ?? [])].some((code) => inCompound.has(code))
-					)
+					.filter((c) => inCompound.has(c.code))
 					.map((c) => identity(c.code))
 			)
 		];
@@ -77,10 +74,17 @@ describe('tag search', () => {
 		]);
 	});
 
-	it('counts what a bonded card does on the card that brings it', () => {
-		const found = codes('ct == "chaos-resolve-additional{token:elder-sign}"');
-		expect(found).toContain('10038');
-		expect(found).toContain('10039');
+	it('counts what a bonded card does on the card that brings it only for a list linked from arkham.life', () => {
+		// Miracle Wish brings Evanescent Ascension, which resolves the elder sign again.
+		const query = 'ct == "chaos-resolve-additional{token:elder-sign}"';
+		const linked = searchAsLinked(query);
+		if ('error' in linked) throw new Error(JSON.stringify(linked.error));
+		expect(codes(query)).toContain('10039');
+		expect(codes(query)).not.toContain('10038');
+		expect(linked.cards.map((card) => card.code)).toEqual(
+			expect.arrayContaining(['10038', '10039'])
+		);
+		expect(codes('ct == "keyword-bonded"')).not.toContain('10038');
 	});
 
 	it('counts what an upgrade of a customizable card does', () => {

@@ -86,17 +86,17 @@ Taking, gaining, or losing actions: extra actions, immediate actions, and cards 
 
 An ability that performs the action, bold on the card ("<b>Fight.</b>"), or without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you take the action is `action-take-immediate`.
 
-### action-activate-ignoring-cost
+### action-trigger-ignoring-cost
 
 Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. [Hand-Eye Coordination](/card/10030)).
 
 Resolves another card's [action] or [free] ability without paying its cost ([Hand-Eye Coordination](/card/10030), [Dirty Deeds](/card/10080), [Flurry of Blows](/card/10037)), also a Fight ability on a weapon not in play.
 
-### action-activate-from-hand
+### action-trigger-from-hand
 
 Use an asset's ability while the card is still in your hand, without playing it first (e.g. [Anchor Chain](/card/11081)).
 
-Activate an asset's printed [action] ability while it is still in your hand (the [Anchor Chain](/card/11081) / [Hand Hook](/card/11082) / [Nautical Charts](/card/11084) cycle).
+Trigger an asset's ability while it is still in your hand (the [Anchor Chain](/card/11081) / [Hand Hook](/card/11082) / [Nautical Charts](/card/11084) cycle).
 
 ### action-additional
 

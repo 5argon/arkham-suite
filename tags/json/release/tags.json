@@ -296,30 +296,6 @@
    "prefix": "ability",
    "description": "Has a reaction ability (e.g. Dr. Milan Christopher)."
   },
-  "action-activate-from-hand": {
-   "prefix": "action",
-   "description": "Use an asset's ability while the card is still in your hand, without playing it first (e.g. Anchor Chain).",
-   "parameters": {
-    "discardInstead": {
-     "description": "The asset is discarded instead of exhausted.",
-     "values": [
-      true
-     ]
-    }
-   }
-  },
-  "action-activate-ignoring-cost": {
-   "prefix": "action",
-   "description": "Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination).",
-   "parameters": {
-    "zone": {
-     "description": "Where the card is.",
-     "values": [
-      "discard"
-     ]
-    }
-   }
-  },
   "action-additional": {
    "prefix": "action",
    "description": "Gain extra actions for a turn, for you or another investigator, sometimes usable only for one kind of action (e.g. Leo De Luca).",
@@ -471,6 +447,30 @@
       "fight",
       "investigate",
       "move"
+     ]
+    }
+   }
+  },
+  "action-trigger-from-hand": {
+   "prefix": "action",
+   "description": "Use an asset's ability while the card is still in your hand, without playing it first (e.g. Anchor Chain).",
+   "parameters": {
+    "discardInstead": {
+     "description": "The asset is discarded instead of exhausted.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
+  "action-trigger-ignoring-cost": {
+   "prefix": "action",
+   "description": "Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination).",
+   "parameters": {
+    "zone": {
+     "description": "Where the card is.",
+     "values": [
+      "discard"
      ]
     }
    }
@@ -5982,10 +5982,10 @@
    "description": "More out of one action than a basic fight, investigation, evasion or move, which give 1 damage, 1 clue, 1 evade or 1 move (e.g. Vicious Blow).",
    "members": [
     {
-     "tag": "action-activate-ignoring-cost"
+     "tag": "action-trigger-ignoring-cost"
     },
     {
-     "tag": "action-activate-from-hand"
+     "tag": "action-trigger-from-hand"
     },
     {
      "tag": "enemy-engage-with-you-multiple"
@@ -7785,7 +7785,7 @@
      "tag": "ready-asset"
     },
     {
-     "tag": "action-activate-ignoring-cost",
+     "tag": "action-trigger-ignoring-cost",
      "unless": {
       "zone": "discard"
      }
@@ -8517,7 +8517,7 @@
      "tag": "cost-effect-discard-self"
     },
     {
-     "tag": "action-activate-from-hand",
+     "tag": "action-trigger-from-hand",
      "where": {
       "discardInstead": true
      }
@@ -9016,6 +9016,87 @@
     }
    ]
   },
+  "c-fight": {
+   "category": "enemies",
+   "description": "The fight mechanic: Fight actions, boosts and other skills for an attack, making fights easier, and extra attacks (e.g. Machete). Extra damage is c-efficient-damage.",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-take-immediate",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "action-additional",
+     "where": {
+      "canOnlyBeUsedTo": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-combat",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-agility",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-intellect",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-willpower",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-any",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-combat",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-any",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-lasting-any",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "enemy-value-fight-reduction"
+    },
+    {
+     "tag": "action-additional-attack"
+    }
+   ]
+  },
   "c-from-discard-pile": {
    "category": "cards",
    "description": "Gets value back out of the discard pile: play, commit, or put cards into play from it, or return them to hand or deck.",
@@ -9187,6 +9268,75 @@
     },
     {
      "tag": "play-area-into-play-from-discard"
+    }
+   ]
+  },
+  "c-investigate": {
+   "category": "clues",
+   "description": "The investigate mechanic: Investigate actions, at another location too, boosts and other skills for an investigation, a lower shroud, and extra clues from it (e.g. Deduction).",
+   "members": [
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "remote-investigate"
+    },
+    {
+     "tag": "action-take-immediate",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-intellect",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-agility",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-willpower",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-in-test-any",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-intellect",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "test-difficulty-reduce",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "clue-discover-additional-this-location"
+    },
+    {
+     "tag": "clue-discover-additional-other-location"
     }
    ]
   },

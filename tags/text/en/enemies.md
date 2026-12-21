@@ -40,6 +40,12 @@ Fight with a stat other than combat, or evade with one other than agility: use i
 
 Fights without [combat] or evades without [agility], or adds another skill ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
 
+### c-fight
+
+The fight mechanic: Fight actions, boosts and other skills for an attack, making fights easier, and extra attacks (e.g. [Machete](/card/01520)). Extra damage is `c-efficient-damage`.
+
+Fights with an action, more easily or with another skill, or twice in one ([Machete](/card/01520), [Flurry of Blows](/card/10037)). A combat boost in general is `c-combat-boost`, and extra damage is `c-efficient-damage`.
+
 ### c-evade
 
 The evade mechanic: Evade actions, automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are `c-evade-payoff`.

@@ -29,7 +29,7 @@ export const costs = defineCompounds({
       "cost-reaction-discard-self",
       "cost-action-discard-self",
       "cost-effect-discard-self",
-      { type: "action-activate-from-hand", where: { discardInstead: true } },
+      { type: "action-trigger-from-hand", where: { discardInstead: true } },
     ],
   },
   /**

@@ -82,12 +82,15 @@ const tagsByCode = new Map<string, BuildQlTag[]>(
 	])
 );
 
-/** The tags and compound tags of a card, and of the cards bonded to it but `keyword-bonded`: Miracle Wish
- *  brings Evanescent Ascension. */
-export const tagsOn = (card: Card): BuildQlTag[] => [
-	...(tagsByCode.get(card.code) ?? []),
+/** The tags and compound tags of a card itself: Hallowed Mirror has none of Soothing Melody's. */
+export const tagsOn = (card: Card): BuildQlTag[] => tagsByCode.get(card.code) ?? [];
+
+/** Those, and the tags of the cards bonded to it but `keyword-bonded`, as arkham.life counts a deck that
+ *  holds it: Miracle Wish brings Evanescent Ascension. Only for a list linked from there. */
+export const tagsInDeck = (card: Card): BuildQlTag[] => [
+	...tagsOn(card),
 	...(card.bondedCardsCardCodes ?? []).flatMap((code) =>
-		(tagsByCode.get(code) ?? []).filter((tag) => passesToPartner(tag.type))
+		tagsOn({ code } as Card).filter((tag) => passesToPartner(tag.type))
 	)
 ];
 

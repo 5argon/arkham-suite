@@ -321,11 +321,11 @@
   },
   "play-area-play-ignoring-cost": {
     "rulings": [
-      "Play a card WITHOUT paying its resource cost ('its resource cost is considered paid' — Shining Trapezohedron 06329). Mechanically distinct from cost-discount (user ruling 2026-07-16) but an Economy compound member. Ability-cost waivers → action-activate-ignoring-cost.",
+      "Play a card WITHOUT paying its resource cost ('its resource cost is considered paid' — Shining Trapezohedron 06329). Mechanically distinct from cost-discount (user ruling 2026-07-16) but an Economy compound member. Ability-cost waivers → action-trigger-ignoring-cost.",
       "self: true when it plays only this card or another copy of it at no cost (ruled 2026-12-05, for the Discount widget): Tristan Botley, Easy Mark, Tony's .38 Long Colt. No other card gets cheaper, so Economy leaves it out, as it leaves out cost-discount-self. c-into-play takes no play at no cost at all (owner 2026-12-20): playing a card is not putting it into play."
     ]
   },
-  "action-activate-ignoring-cost": {
+  "action-trigger-ignoring-cost": {
     "rulings": [
       "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities).",
       "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play.",
@@ -943,7 +943,7 @@
   },
   "timing-after-discard-from-hand": {
     "rulings": [
-      "The payoff window \"after you discard 1 or more cards from your hand\" (ruled 2026-12-05): Lawrence Carlisle, Ample Supplies, George Barnaby; self: true when only this card counts (Moonstone). Discarding as a cost is cost-discard-card, and a card discarding itself from hand to use its ability is action-activate-from-hand{discardInstead}."
+      "The payoff window \"after you discard 1 or more cards from your hand\" (ruled 2026-12-05): Lawrence Carlisle, Ample Supplies, George Barnaby; self: true when only this card counts (Moonstone). Discarding as a cost is cost-discard-card, and a card discarding itself from hand to use its ability is action-trigger-from-hand{discardInstead}."
     ]
   },
   "commit-from-non-hand": {
@@ -990,7 +990,7 @@
   "action-bold-evade": {
     "rulings": [
       "Doppelgänger's evasion attempt is action-bold-evade, a bold Evade in all but one way (community answer 2026-12-05): the test is not \"on\" Doppelgänger, so a payoff for tests on a [[Spell]] card (Grounded's [free]) doesn't take it, and no other card's Evade action can stand in for it. A filter for tests on Spell cards can't read [[Spell]] + action-bold-* as one.",
-      "The same goes for an ability that performs another action inside its own (community answer 2026-12-05): Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-activate-ignoring-cost."
+      "The same goes for an ability that performs another action inside its own (community answer 2026-12-05): Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-trigger-ignoring-cost."
     ]
   },
   "timing-after-place-clue": {

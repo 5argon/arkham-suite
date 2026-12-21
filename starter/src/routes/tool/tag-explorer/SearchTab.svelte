@@ -2,7 +2,8 @@
 @component
 Finds cards by their tags. Tags go into groups that a card has all of, any of or none of, and the search
 is kept in the address. A list linked from arkham.life asks more than a group can, so its cards are shown
-with the tags it asks, to look at only.
+with the tags it asks, to look at only, and counted as arkham.life counts a deck: with the tags of the
+cards bonded to a card.
 -->
 <script lang="ts">
 	import { Button, FaIconType, RadioButtons, SectionSeparator } from '@5argon/arkham-life-ui';
@@ -19,7 +20,7 @@ with the tags it asks, to look at only.
 		type TagGroup
 	} from '$lib/tag-conditions';
 	import { withParams } from '$lib/tag-explorer';
-	import { askedTags, readCardTag, searchCards } from '$lib/tag-search';
+	import { askedTags, readCardTag, searchAsLinked, searchCards } from '$lib/tag-search';
 	import type { TagTexts } from '$lib/tag-text';
 	import SearchGroup from './SearchGroup.svelte';
 	import TagCardResults from './TagCardResults.svelte';
@@ -30,14 +31,16 @@ with the tags it asks, to look at only.
 	const linkedQuery = $derived(page.url.searchParams.get('q') ?? '');
 	const conditions = $derived(conditionsOf(page.url));
 
-	const found = $derived(searchCards(linkedQuery || queryOf(conditions)));
+	const found = $derived(
+		linkedQuery ? searchAsLinked(linkedQuery) : searchCards(queryOf(conditions))
+	);
 	// Without any tag it would be every card, too many to show.
 	const isAsking = $derived(linkedQuery !== '' || hasTags(conditions));
 	const cards = $derived(isAsking && 'cards' in found ? found.cards : []);
 
 	const linkedTags = $derived(
 		askedTags(linkedQuery).map((tag) => {
-			const alone = searchCards(`ct == ${JSON.stringify(tag.value)}`);
+			const alone = searchAsLinked(`ct == ${JSON.stringify(tag.value)}`);
 			const count = 'cards' in alone ? alone.cards.length : 0;
 			return { ...tag, ...readCardTag(tag.value), count };
 		})

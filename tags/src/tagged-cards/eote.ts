@@ -1013,7 +1013,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-charge", value: 1 },
       { type: "uses-replenish", useType: "charge", conditional: false },
       { type: "trait-support-spell", cardType: "asset" },
-      { type: "action-activate-from-hand" },
+      { type: "action-trigger-from-hand" },
     ],
   },
   {
@@ -1300,7 +1300,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-ignore", slot: "hand", restrictedToTrait: "Firearm" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "cost-free-exhaust-self" },
-      { type: "action-activate-ignoring-cost" },
+      { type: "action-trigger-ignoring-cost" },
       { type: "ability-free" },
     ],
   },

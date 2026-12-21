@@ -89,6 +89,26 @@ export const enemies = defineCompounds({
       { type: "stats-mod-add-stat", where: { action: "evade" } },
     ],
   },
+  /** Every way of fighting, and what helps an attack by name, as `c-evade` is for evading. */
+  "c-fight": {
+    tags: [
+      "action-bold-fight",
+      { type: "action-take-immediate", where: { action: "fight" } },
+      { type: "action-additional", where: { canOnlyBeUsedTo: "fight" } },
+      // boosts for an attack, of any skill; a combat boost in general is c-combat-boost
+      { type: "stats-mod-boost-in-test-combat", where: { action: "fight" } },
+      { type: "stats-mod-boost-in-test-agility", where: { action: "fight" } },
+      { type: "stats-mod-boost-in-test-intellect", where: { action: "fight" } },
+      { type: "stats-mod-boost-in-test-willpower", where: { action: "fight" } },
+      { type: "stats-mod-boost-in-test-any", where: { action: "fight" } },
+      { type: "stats-mod-boost-passive-combat", where: { action: "fight" } },
+      { type: "stats-mod-boost-passive-any", where: { action: "fight" } },
+      { type: "stats-mod-boost-lasting-any", where: { action: "fight" } },
+      { type: "stats-mod-add-stat", where: { action: "fight" } },
+      "enemy-value-fight-reduction",
+      "action-additional-attack",
+    ],
+  },
   "c-evade": {
     tags: [
       "action-bold-evade",

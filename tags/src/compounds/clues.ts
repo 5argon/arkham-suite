@@ -27,6 +27,25 @@ export const clues = defineCompounds({
       "location-clue-exist",
     ],
   },
+  /** Every way of investigating, and what helps an investigation by name, as `c-evade` is for evading. */
+  "c-investigate": {
+    tags: [
+      "action-bold-investigate",
+      "remote-investigate",
+      { type: "action-take-immediate", where: { action: "investigate" } },
+      // boosts for an investigation, of any skill
+      { type: "stats-mod-boost-in-test-intellect", where: { action: "investigate" } },
+      { type: "stats-mod-boost-in-test-agility", where: { action: "investigate" } },
+      { type: "stats-mod-boost-in-test-willpower", where: { action: "investigate" } },
+      { type: "stats-mod-boost-in-test-any", where: { action: "investigate" } },
+      { type: "stats-mod-boost-passive-intellect", where: { action: "investigate" } },
+      { type: "stats-mod-add-stat", where: { action: "investigate" } },
+      { type: "test-difficulty-reduce", where: { action: "investigate" } },
+      "location-shroud-reduction",
+      "clue-discover-additional-this-location",
+      "clue-discover-additional-other-location",
+    ],
+  },
   /** On arkham.life: Trish Scarborough, whose reaction follows clues discovered as a test's result. */
   "c-discover-clue-consequence": {
     tags: [

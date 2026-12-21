@@ -16,6 +16,12 @@ Does nothing where there are no clues: investigates, or discovers clues at a loc
 
 Does nothing without clues there: it investigates, or discovers or counts clues at a location ([Seeking Answers](/card/02023), [Working a Hunch](/card/01037), [Truth from Fiction](/card/04152)). Lowering a shroud is for investigating there ([Breach the Door](/card/09026)).
 
+### c-investigate
+
+The investigate mechanic: Investigate actions, at another location too, boosts and other skills for an investigation, a lower shroud, and extra clues from it (e.g. [Deduction](/card/01539)).
+
+Investigates with an action, somewhere else ([Sixth Sense](/card/05158)), more easily ([Flashlight](/card/01587)) or for more clues ([Deduction](/card/01539)). An intellect boost in general is `c-intellect-boost`.
+
 ### c-discover-clue-consequence
 
 Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. [Interrogate](/card/05020)).

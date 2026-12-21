@@ -114,7 +114,7 @@ Puts into play or uses another investigator's card, from their deck ([Flare](/ca
 
 Plays a card without paying its resource cost (e.g. [Easy Mark](/card/06026)).
 
-Plays a card without its resource cost ("its resource cost is considered paid", [Shining Trapezohedron](/card/06329)), so it is in `c-economy`. A lower cost is `cost-discount`, an ability's cost is `action-activate-ignoring-cost`.
+Plays a card without its resource cost ("its resource cost is considered paid", [Shining Trapezohedron](/card/06329)), so it is in `c-economy`. A lower cost is `cost-discount`, an ability's cost is `action-trigger-ignoring-cost`.
 
 ## attach
 

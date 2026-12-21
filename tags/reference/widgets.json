@@ -3003,7 +3003,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-activate-from-hand{discardInstead:true}\")",
+     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
      "cards": ["06203", "11081", "11082", "11083", "11084", "11089"]
     }
    ]
@@ -3111,7 +3111,7 @@
    "lists": [
     {
      "investigator": "11017",
-     "rule": "ia = \"11017\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-activate-from-hand{discardInstead:true}\")",
+     "rule": "ia = \"11017\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
      "cards": ["06203", "11081", "11082", "11083", "11084", "11089"]
     }
    ]

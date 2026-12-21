@@ -260,7 +260,7 @@ Returns itself to hand instead of being discarded, often when a test succeeds by
 
 Play an event a second time, or keep replaying it without it going to your discard pile (e.g. [Double, Double](/card/05320)).
 
-Replay an event card in place ("play that event again as if it were in your hand": [Dayana Esperence](/card/05279), [Double, Double](/card/05320)). Distinct from `recursion-event` (returns from discard); resolving an ability again is `action-activate-ignoring-cost`.
+Replay an event card in place ("play that event again as if it were in your hand": [Dayana Esperence](/card/05279), [Double, Double](/card/05320)). Distinct from `recursion-event` (returns from discard); resolving an ability again is `action-trigger-ignoring-cost`.
 
 ## investigator
 

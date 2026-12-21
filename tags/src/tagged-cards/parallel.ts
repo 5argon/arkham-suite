@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-willpower", value: "dynamic" },
       { type: "buff-investigator-sanity", value: "dynamic" },
       { type: "trait-support-tome", cardType: "asset" },
-      { type: "action-activate-ignoring-cost" },
+      { type: "action-trigger-ignoring-cost" },
       { type: "discard-pile-to-hand" },
       { type: "recursion-asset" },
     ],

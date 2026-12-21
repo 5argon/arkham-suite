@@ -15,7 +15,7 @@ import {
 	type BuildQlError,
 	type BuildQlToken
 } from '@5argon/arkham-life-ui/buildql';
-import { cardByCode, countedCards, tagRepo, tagsOn } from '$lib/tag-cards';
+import { cardByCode, countedCards, tagRepo, tagsInDeck, tagsOn } from '$lib/tag-cards';
 
 /**
  * Runs the Tag Explorer's searches: a query in the language of arkham.build that also asks the tags, with
@@ -75,21 +75,28 @@ function deckForms(card: Card): Card[] {
 	});
 }
 
-const fields = cardFields({
-	tags: tagsOn,
-	access: (c, code) => {
-		const investigator = cardByCode(code);
-		if (investigator?.cardType !== CardType.Investigator) return false;
-		const card = { ...c, text: textByCode.get(c.code) ?? c.text };
-		return deckForms(card).some((form) => cardUtil.canUseWithMetaExpansion(investigator, {}, form));
-	}
-});
+function canTake(c: Card, code: string): boolean {
+	const investigator = cardByCode(code);
+	if (investigator?.cardType !== CardType.Investigator) return false;
+	const card = { ...c, text: textByCode.get(c.code) ?? c.text };
+	return deckForms(card).some((form) => cardUtil.canUseWithMetaExpansion(investigator, {}, form));
+}
 
-export function searchCards(query: string): { cards: Card[] } | { error: BuildQlError } {
-	const compiled = compileBuildQl(query, fields);
+const fields = cardFields({ tags: tagsOn, access: canTake });
+/** As arkham.life asks: a card has the tags of the cards bonded to it too. */
+const deckFields = cardFields({ tags: tagsInDeck, access: canTake });
+
+function search(query: string, with_: typeof fields): { cards: Card[] } | { error: BuildQlError } {
+	const compiled = compileBuildQl(query, with_);
 	if ('error' in compiled) return compiled;
 	return { cards: countedCards().filter(compiled.test) };
 }
+
+/** The cards a query finds, each by its own tags. */
+export const searchCards = (query: string) => search(query, fields);
+
+/** The cards a query linked from an arkham.life widget finds, as the widget counted them. */
+export const searchAsLinked = (query: string) => search(query, deckFields);
 
 /** A tag a query asks, as written (`chaos-bag-add-curse{value:2}`), and whether it wants the cards
  *  without it. */

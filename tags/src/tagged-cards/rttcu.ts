@@ -118,7 +118,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-additional-arcane", restrictedToTrait: "Ritual" },
       { type: "trait-support-spell", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },
-      { type: "action-activate-ignoring-cost" },
+      { type: "action-trigger-ignoring-cost" },
       { type: "ability-reaction" },
       { type: "keyword-fast" },
     ],

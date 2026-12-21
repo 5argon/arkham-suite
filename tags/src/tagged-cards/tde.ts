@@ -1377,7 +1377,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "slot-ignore", slot: "hand", restrictedToTrait: "Tome" },
-      { type: "action-activate-ignoring-cost" },
+      { type: "action-trigger-ignoring-cost" },
       { type: "attach-asset" },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },

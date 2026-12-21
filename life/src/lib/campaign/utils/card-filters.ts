@@ -519,7 +519,7 @@ export const returnsFromDiscard = anyOf(
  *  from hand by discarding it (Anchor Chain). */
 export const isDiscardPayoff = anyOf(
 	hasTag('timing-after-discard-from-hand'),
-	hasTagWhere('action-activate-from-hand', { discardInstead: true })
+	hasTagWhere('action-trigger-from-hand', { discardInstead: true })
 );
 
 /** Rewarded after a successful investigation, at ST.6 (Dr. Milan Christopher, Scavenging). */

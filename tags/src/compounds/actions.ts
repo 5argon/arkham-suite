@@ -103,8 +103,8 @@ export const actions = defineCompounds({
    */
   "c-action-compression": {
     tags: [
-      "action-activate-ignoring-cost",
-      "action-activate-from-hand",
+      "action-trigger-ignoring-cost",
+      "action-trigger-from-hand",
       "enemy-engage-with-you-multiple",
       ...moreThanAFight,
       ...moreThanAnInvestigation,

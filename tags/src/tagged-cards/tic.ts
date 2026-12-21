@@ -1664,7 +1664,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 1 },
       { type: "timing-after-evade-enemy" },
       { type: "location-your-enemy" },
-      { type: "action-activate-ignoring-cost" },
+      { type: "action-trigger-ignoring-cost" },
       { type: "ability-action" },
       { type: "ability-reaction" },
       { type: "action-bold-fight", trigger: "action" },

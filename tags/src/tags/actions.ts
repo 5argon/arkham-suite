@@ -16,11 +16,11 @@ export const actions = defineCategory({
     "ability-forced": {},
   },
   action: {
-    "action-activate-ignoring-cost": {
+    "action-trigger-ignoring-cost": {
       /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
       "zone?": ["discard"],
     },
-    "action-activate-from-hand": {
+    "action-trigger-from-hand": {
       /** True when activating discards the card instead of exhausting it. */
       "discardInstead?": "yes",
     },
