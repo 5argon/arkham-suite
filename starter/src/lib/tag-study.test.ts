@@ -21,12 +21,20 @@ describe('the pages to learn the tags', () => {
 		expect([...shown].sort()).toEqual(baseTagTypes.filter(countOf).sort());
 	});
 
-	it('keep the tags that go on with the same word together, most used first', () => {
+	it('are in the order of their names, which keeps the ones that go on with the same word together', () => {
 		const { single } = studyPrefix('stats-mod');
+		expect(single).toEqual([...single].sort((a, b) => a.localeCompare(b, 'en')));
 		const pumps = single.flatMap((tag, i) => (tag.startsWith('stats-mod-pump-') ? [i] : []));
 		expect(pumps.length).toBe(2);
 		expect(pumps[1] - pumps[0]).toBe(1);
-		expect(countOf(single[0])).toBe(Math.max(...single.map(countOf)));
+	});
+
+	it('follow the order things happen in, for timing', () => {
+		const { longerPrefixes } = studyPrefix('timing');
+		const phases = longerPrefixes.find(({ prefix }) => prefix === 'timing-phase-')!.tags;
+		expect(phases.indexOf('timing-phase-mythos-ends')).toBeLessThan(
+			phases.indexOf('timing-phase-investigation-begins')
+		);
 	});
 
 	it('count a tag from an upgrade among every card with the same tag', () => {

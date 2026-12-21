@@ -1,7 +1,7 @@
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 import { placeOfBaseTag, type TagPrefix, type BaseTagType } from '@5argon/arkham-tags';
 import { cardsWith, tagsOn } from '$lib/tag-cards';
-import { countOf, tagsOfPrefix } from '$lib/tag-explorer';
+import { tagsOfPrefix } from '$lib/tag-explorer';
 
 /** How the tags of a prefix are laid out to be learned: the ones that start the same together. */
 
@@ -16,8 +16,8 @@ export interface TagLayout {
 	longerPrefixes: LongerPrefix[];
 }
 
-/** Prefixes whose tags follow the order things happen in. The rest have the most used ones first, see
- *  `mostUsedFirst`. */
+/** Prefixes whose tags follow the order things happen in. The rest are in the order of their names, which
+ *  keeps the ones that go on with the same word together (`stats-mod-pump-`). */
 const IN_ORDER: ReadonlySet<TagPrefix> = new Set(['timing', 'phase', 'duration']);
 
 /** This few tags aren't split up by longer prefixes. */
@@ -51,24 +51,10 @@ function longerPrefixesOf(prefix: TagPrefix, tags: BaseTagType[]): LongerPrefix[
 	return tags.length > FEW ? byNextPart(`${prefix}-`, tags).filter(isGroup).flatMap(split) : [];
 }
 
-/** The most used first, keeping the ones that go on with the same word together (`stats-mod-pump-`): each
- *  run where its most used one would be. */
-function mostUsedFirst(prefix: TagPrefix, tags: readonly BaseTagType[]): BaseTagType[] {
-	const nextPart = (tag: BaseTagType) => tag.slice(prefix.length + 1).split('-')[0];
-	const top = new Map<string, number>();
-	for (const tag of tags)
-		top.set(nextPart(tag), Math.max(top.get(nextPart(tag)) ?? 0, countOf(tag)));
-	const runOf = (tag: BaseTagType) => top.get(nextPart(tag)) ?? 0;
-	return [...tags].sort(
-		(a, b) =>
-			runOf(b) - runOf(a) || nextPart(a).localeCompare(nextPart(b), 'en') || countOf(b) - countOf(a)
-	);
-}
-
 /** The tags of a prefix that some card has, laid out. */
 export function studyPrefix(prefix: TagPrefix): TagLayout {
 	const used = tagsOfPrefix(prefix);
-	const tags = IN_ORDER.has(prefix) ? used : mostUsedFirst(prefix, used);
+	const tags = IN_ORDER.has(prefix) ? used : [...used].sort((a, b) => a.localeCompare(b, 'en'));
 	const longerPrefixes = longerPrefixesOf(prefix, tags);
 	const inLonger = new Set(longerPrefixes.flatMap((f) => f.tags));
 	return { longerPrefixes, single: tags.filter((t) => !inLonger.has(t)) };
