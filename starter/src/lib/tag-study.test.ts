@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compoundTags, tagTypes } from '@5argon/arkham-tags';
+import { compoundTags, baseTagTypes } from '@5argon/arkham-tags';
 import { categories, cardsWhere, countOf, tagParameters } from './tag-explorer';
 import { tagRepo } from './tag-cards';
 import { studyPrefix } from './tag-study';
@@ -18,7 +18,7 @@ describe('the pages to learn the tags', () => {
 				...layout.longerPrefixes.flatMap((p) => p.tags)
 			])
 		];
-		expect([...shown].sort()).toEqual(tagTypes.filter(countOf).sort());
+		expect([...shown].sort()).toEqual(baseTagTypes.filter(countOf).sort());
 	});
 
 	it('keep the tags that go on with the same word together, most used first', () => {
@@ -42,7 +42,7 @@ describe('the pages to learn the tags', () => {
 
 	it('have words for each tag and compound, and link the cards and tags in them', async () => {
 		const texts = await loadTagTexts();
-		const without = [...tagTypes, ...compoundTags.map((c) => c.type)].filter(
+		const without = [...baseTagTypes, ...compoundTags.map((c) => c.type)].filter(
 			(id) => !texts.of(id)?.short
 		);
 		expect(without).toEqual([]);

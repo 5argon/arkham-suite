@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const condition = defineParameters({
   /** Whether the threshold is an at-least (`min`) or at-most (`max`) gate. */
@@ -7,7 +7,7 @@ const condition = defineParameters({
   value: "number",
 });
 
-export const timing = defineTopic({
+export const timing = defineCategory({
   timing: {
     "timing-phase-mythos-begins": { timing: "timing" },
     "timing-phase-mythos-place-doom": { timing: "timing" },

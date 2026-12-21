@@ -5,7 +5,7 @@ where to add another.
 -->
 <script lang="ts">
 	import { Button, FaIconType, RadioButtons, TextInput } from '@5argon/arkham-life-ui';
-	import { isTagType } from '@5argon/arkham-tags';
+	import { isBaseTagType } from '@5argon/arkham-tags';
 	import { SvelteSet } from 'svelte/reactivity';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
@@ -57,7 +57,7 @@ where to add another.
 	}
 
 	const hasParameters = ({ id }: WantedTag): boolean =>
-		isTagType(id) && parametersOf(id).length > 0;
+		isBaseTagType(id) && parametersOf(id).length > 0;
 
 	function add(id: string) {
 		word = '';
@@ -115,7 +115,7 @@ where to add another.
 							onClick={() => remove(i)}
 						/>
 					</div>
-					{#if opened.has(i) && isTagType(tag.id)}
+					{#if opened.has(i) && isBaseTagType(tag.id)}
 						<WantedParameters
 							onChange={(parameters) => changeParameters(i, parameters)}
 							{texts}

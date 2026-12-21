@@ -4,16 +4,16 @@ A customizable card's upgrade sheet: each upgrade with its boxes and text, and t
 -->
 <script lang="ts">
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
-	import type { CardUpgrade, Tag } from '@5argon/arkham-tags';
+	import type { CardUpgrade, BaseTag } from '@5argon/arkham-tags';
 	import * as m from '$lib/paraglide/messages.js';
 	import { upgradeTextHtml } from '$lib/tag-text';
 	import type { Snippet } from 'svelte';
 
 	interface Prop {
 		upgrades: readonly CardUpgrade[];
-		tags: readonly Tag[];
+		tags: readonly BaseTag[];
 		/** A tag as a chip, the same as the card's other tags. */
-		chip: Snippet<[Tag]>;
+		chip: Snippet<[BaseTag]>;
 	}
 	const { upgrades, tags, chip }: Prop = $props();
 

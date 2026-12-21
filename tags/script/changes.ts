@@ -18,11 +18,11 @@ import type { Card } from "@5argon/arkham-kohaku";
 import {
   compoundTags,
   isCompoundTagType,
-  isTagType,
+  isBaseTagType,
   memberMatches,
   plainText,
   type CardTaboo,
-  type Tag,
+  type BaseTag,
 } from "../src/index.ts";
 import { loadCorpus, loadTexts, root } from "./lib.ts";
 import { entries, originalOf } from "./release-data.ts";
@@ -43,7 +43,7 @@ const ids = await released<{ cards: Record<string, string[]>; taboo: Record<stri
 const parameters = await released<Record<string, TagParameters>>("card-tag-parameters.json");
 const tabooParameters = await released<Record<string, TagParameters>>("card-tag-taboo-parameters.json");
 
-const isDefined = (id: string): boolean => isTagType(id) || isCompoundTagType(id);
+const isDefined = (id: string): boolean => isBaseTagType(id) || isCompoundTagType(id);
 const cardsById = (lists: Iterable<[string, string[]]>): Map<string, Set<string>> => {
   const found = new Map<string, Set<string>>();
   for (const [code, tags] of lists) for (const id of tags) (found.get(id) ?? found.set(id, new Set()).get(id)!).add(code);
@@ -91,7 +91,7 @@ const describe = (id: string): string => plainText(words.tag(id).short);
 /** The tags of a card that put it in a compound. */
 const through = (id: string, box: Box | undefined): string => {
   const members = compoundTags.find((c) => c.type === id)?.tags ?? [];
-  const tags = (box?.parameters ?? []).filter((t) => members.some((m) => memberMatches(m, t as unknown as Tag))).map((t) => t.type);
+  const tags = (box?.parameters ?? []).filter((t) => members.some((m) => memberMatches(m, t as unknown as BaseTag))).map((t) => t.type);
   return tags.length ? ` Through ${[...new Set(tags)].map((t) => `\`${t}\``).join(", ")}.` : "";
 };
 const parametersOf = (box: Box, id: string): string =>

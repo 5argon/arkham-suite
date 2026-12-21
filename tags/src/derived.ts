@@ -1,9 +1,9 @@
-import type { Tag, TagType } from "./tags/index.ts";
+import type { BaseTag, BaseTagType } from "./tags/index.ts";
 import type { TaggedCard } from "./type.ts";
 
-type AbilityTag = Extract<TagType, `ability-${string}`>;
-type KeywordTag = Extract<TagType, `keyword-${string}`>;
-type BoldActionTag = Extract<TagType, `action-bold-${string}`>;
+type AbilityTag = Extract<BaseTagType, `ability-${string}`>;
+type KeywordTag = Extract<BaseTagType, `keyword-${string}`>;
+type BoldActionTag = Extract<BaseTagType, `action-bold-${string}`>;
 
 /**
  * Tags nobody writes by hand, because the text box always tells: the kinds of ability a card has
@@ -113,38 +113,38 @@ export function boldActionsOn(text: string): { type: BoldActionTag; trigger?: Ab
 
 /** The tags a card's text gives it by itself, and those its upgrades' texts add. Weaknesses get none, like
  *  they get no tags. */
-export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: TaggedCard): Tag[] {
+export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: TaggedCard): BaseTag[] {
   if (subtype) return [];
-  const tags: Tag[] = [];
+  const tags: BaseTag[] = [];
   // An investigator's abilities are not something a deck can include.
   if (cardType !== "investigator") {
-    for (const [pattern, type] of ABILITIES) if (pattern.test(text)) tags.push({ type } as Tag);
-    for (const action of boldActionsOn(text)) tags.push(action as Tag);
+    for (const [pattern, type] of ABILITIES) if (pattern.test(text)) tags.push({ type } as BaseTag);
+    for (const action of boldActionsOn(text)) tags.push(action as BaseTag);
   }
-  for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
-  if (cardType !== "investigator" && PLAY_WHEN.test(text)) tags.push({ type: "timing-play-when" } as Tag);
-  if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: "timing-after-draw-self" } as Tag);
+  for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as BaseTag);
+  if (cardType !== "investigator" && PLAY_WHEN.test(text)) tags.push({ type: "timing-play-when" } as BaseTag);
+  if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: "timing-after-draw-self" } as BaseTag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: "keyword-dreaming", value: Number(dreaming[1]) });
   const printed = new Set<string>(tags.map((t) => t.type));
   for (const upgrade of upgrades) {
     for (const [pattern, type] of [...UPGRADE_ABILITIES, ...UPGRADE_KEYWORDS])
-      if (!printed.has(type) && pattern.test(upgrade.text)) tags.push({ type, upgrade: upgrade.name } as Tag);
+      if (!printed.has(type) && pattern.test(upgrade.text)) tags.push({ type, upgrade: upgrade.name } as BaseTag);
     for (const action of boldActionsOn(upgrade.text))
-      if (!printed.has(action.type)) tags.push({ ...action, upgrade: upgrade.name } as Tag);
+      if (!printed.has(action.type)) tags.push({ ...action, upgrade: upgrade.name } as BaseTag);
   }
   return tags;
 }
 
 /** Every tag of a card: those written by hand, then those its text gives it that aren't written. */
-export function allTagsOf(card: TaggedCard): Tag[] {
+export function allTagsOf(card: TaggedCard): BaseTag[] {
   const written = new Set(card.tags.map((t) => `${t.type} ${t.upgrade ?? ""}`));
   return [...card.tags, ...deriveTags(card).filter((t) => !written.has(`${t.type} ${t.upgrade ?? ""}`))];
 }
 
 /** Every tag of the card as the latest taboo list rewrites it, read off its taboo text like the printed
  *  ones; undefined when the change leaves the tags as they are, or there is none. */
-export function tabooTagsOf(card: TaggedCard): Tag[] | undefined {
+export function tabooTagsOf(card: TaggedCard): BaseTag[] | undefined {
   const taboo = card.taboo;
   if (!taboo || "same" in taboo) return undefined;
   return allTagsOf({ ...card, text: taboo.text, tags: taboo.tags, upgrades: taboo.upgrades ?? card.upgrades, taboo: undefined });

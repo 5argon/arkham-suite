@@ -183,9 +183,9 @@ up sees it.
 
 ## New tags and compounds
 
-Only when the user agrees. A tag's name is `<group>-<meaning>`, in the card's words. It is the only name it
-has: players read it and type it as it is. Add it under its group in `src/tags/<topic>.ts` with the parameters
-it takes, and describe it in `text/en/<topic>.md`.
+Only when the user agrees. A tag's name is `<prefix>-<meaning>`, in the card's words. It is the only name it
+has: players read it and type it as it is. Add it under its prefix in `src/tags/<category>.ts` with the parameters
+it takes, and describe it in `text/en/<category>.md`.
 
 Those texts are what players learn the tags from, and the owner rewrites them. The first paragraph is one
 plain sentence with one real card as the example. The rest says what it is not and which tag that is, with
@@ -193,7 +193,7 @@ more cards, and can go as deep as it needs. Link a card as `[Knife](/card/01086)
 and write no em dash. Lint checks the links, the names and that an example has the tag. `README.md` in this
 package has the format. Never reword a text the owner wrote unless asked.
 
-Compounds are in `src/compounds/<topic>.ts`. A member can ask for parameters (`where`) or leave some out
+Compounds are in `src/compounds/<category>.ts`. A member can ask for parameters (`where`) or leave some out
 (`unless`). When a compound takes in a card that doesn't belong, look for the one member that is
 too broad, and narrow or split it. A compound that only renames a tag, or repeats part of another, isn't
 worth having.

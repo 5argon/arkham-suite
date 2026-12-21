@@ -1,6 +1,6 @@
 /**
  * Build reference/_taxonomy-digest.md, everything decided so far in one file, for agents tagging many
- * cards. Topic by topic: the definitions as written (each parameter explained), then for every compound and
+ * cards. Category by category: the definitions as written (each parameter explained), then for every compound and
  * tag its whole description, its members (the precedent to cite), and the rulings on it.
  *
  *   node ./script/build-digest.ts [--exclude code,code,…] [--bare] [--out path]
@@ -10,8 +10,8 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { compoundTags, plainText, resolveCompounds, tagTopics, type Tag } from "../src/index.ts";
-import { flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, srcDir, topicIds, type CorpusCard } from "./lib.ts";
+import { compoundTags, plainText, resolveCompounds, tagCategories, type BaseTag } from "../src/index.ts";
+import { flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, srcDir, categoryIds, type CorpusCard } from "./lib.ts";
 
 const argv = process.argv.slice(2);
 const bare = argv.includes("--bare");
@@ -21,9 +21,9 @@ const outPath = flagValue(argv, "--out") ?? join(referenceDir, "_taxonomy-digest
 const cards = (await loadCorpus({ derived: true })).filter((c) => !exclude.has(c.code));
 const members = new Map<string, CorpusCard[]>();
 for (const c of cards)
-  for (const id of new Set([...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as Tag[])])) (members.get(id) ?? members.set(id, []).get(id)!).push(c);
+  for (const id of new Set([...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as BaseTag[])])) (members.get(id) ?? members.set(id, []).get(id)!).push(c);
 const rulings = await loadRulings();
-const { topics } = await loadTexts();
+const { categories } = await loadTexts();
 
 const snippet = (text: string, max = 170) => {
   const line = text.replace(/\s*\n\s*/g, " | ");
@@ -33,8 +33,8 @@ const named = (c: CorpusCard) => `${c.name} (${c.code})`;
 
 const lines = ["# Tag digest", "", "Built by script/build-digest.ts. Don't propose a tag that is here already."];
 if (!bare) lines.push("", "## Rulings on everything", "", ...rulings.general.map((r) => `- ${r}`));
-for (const topic of topicIds) {
-  const text = topics[topic];
+for (const category of categoryIds) {
+  const text = categories[category];
   const about = (id: string) => {
     const { short = "", long = "" } = text.tags[id] ?? {};
     const of = members.get(id) ?? [];
@@ -50,13 +50,13 @@ for (const topic of topicIds) {
     }
     lines.push(...rulings.of(id));
   };
-  const source = async (folder: string) => (await readFile(join(srcDir, folder, `${topic}.ts`), "utf8")).trimEnd();
+  const source = async (folder: string) => (await readFile(join(srcDir, folder, `${category}.ts`), "utf8")).trimEnd();
   lines.push("", `## ${text.name}`, "", "```ts", await source("tags"), "```");
-  for (const [group, ids] of Object.entries(tagTopics[topic])) {
-    lines.push("", `**${group}**: ${plainText([text.groups[group]?.short, text.groups[group]?.long].filter(Boolean).join("\n\n"))}`);
+  for (const [prefix, ids] of Object.entries(tagCategories[category])) {
+    lines.push("", `**${prefix}**: ${plainText([text.prefixes[prefix]?.short, text.prefixes[prefix]?.long].filter(Boolean).join("\n\n"))}`);
     for (const id of Object.keys(ids)) about(id);
   }
-  const compounds = compoundTags.filter((c) => c.topic === topic);
+  const compounds = compoundTags.filter((c) => c.category === category);
   if (compounds.length) lines.push("", "Compounds. Tags that land a card in one put it on that list: check it belongs.", "", "```ts", await source("compounds"), "```");
   for (const c of compounds) about(c.type);
 }

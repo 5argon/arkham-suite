@@ -8,11 +8,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { allTagsOf, tabooTagsOf } from "../src/derived.ts";
-import { resolveCompounds, type Tag } from "../src/index.ts";
+import { resolveCompounds, type BaseTag } from "../src/index.ts";
 import { allTaggedCards } from "../src/tagged-cards/index.ts";
 import { root } from "./paths.ts";
 
-const withCompounds = (tags: Tag[]) => [...tags, ...resolveCompounds(tags).map((type) => ({ type }))];
+const withCompounds = (tags: BaseTag[]) => [...tags, ...resolveCompounds(tags).map((type) => ({ type }))];
 
 const cards = allTaggedCards.map((c) => {
   const { tags: _, taboo, ...card } = c;

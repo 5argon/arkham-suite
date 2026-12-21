@@ -2,10 +2,10 @@ import { compoundOf, compoundTags, type CompoundTagType } from "./compounds/inde
 import type { CompoundMember } from "./define.ts";
 import type { HydratedCard } from "./hydrate.ts";
 import { memberMatches, memberType } from "./query.ts";
-import { tagTypes, type Tag, type TagType } from "./tags/index.ts";
+import { baseTagTypes, type BaseTag, type BaseTagType } from "./tags/index.ts";
 
-export interface TagUsage {
-  type: TagType;
+export interface BaseTagUsage {
+  type: BaseTagType;
   count: number;
 }
 
@@ -15,7 +15,7 @@ export interface CompoundUsage {
 }
 
 export interface MemberUsage {
-  type: TagType;
+  type: BaseTagType;
   where?: CompoundMember["where"];
   unless?: CompoundMember["unless"];
   /** With its `where` and `unless`. */
@@ -26,17 +26,17 @@ export interface MemberUsage {
 export interface TagRepository {
   readonly cards: HydratedCard[];
 
-  tagsOfCard(code: string): Tag[] | undefined;
+  tagsOfCard(code: string): BaseTag[] | undefined;
   compoundTagsOfCard(code: string): CompoundTagType[];
 
-  cardsByTagType(type: TagType): HydratedCard[];
+  cardsByTagType(type: BaseTagType): HydratedCard[];
   cardsByCompoundTag(type: CompoundTagType): HydratedCard[];
 
-  tagTypeCount(type: TagType): number;
+  tagTypeCount(type: BaseTagType): number;
   compoundTagCount(type: CompoundTagType): number;
 
-  /** Only those some card has, in the order of the topics. */
-  listUsedTagTypes(): TagUsage[];
+  /** Only those some card has, in the order of the categories. */
+  listUsedTagTypes(): BaseTagUsage[];
   listCompoundTags(): CompoundUsage[];
 
   compoundTagMemberUsages(type: CompoundTagType): MemberUsage[];
@@ -52,7 +52,7 @@ export function createRepository(cards: HydratedCard[]): TagRepository {
   const byCode = new Map(cards.map((c) => [c.code, c]));
   const tagCounts = countEach(cards.map((c) => c.tags.map((t) => t.type)));
   const compoundCounts = countEach(cards.map((c) => c.compoundTags));
-  const tagTypeCount = (type: TagType) => tagCounts.get(type) ?? 0;
+  const tagTypeCount = (type: BaseTagType) => tagCounts.get(type) ?? 0;
   const compoundTagCount = (type: CompoundTagType) => compoundCounts.get(type) ?? 0;
 
   return {
@@ -63,7 +63,7 @@ export function createRepository(cards: HydratedCard[]): TagRepository {
     cardsByCompoundTag: (type) => cards.filter((c) => c.compoundTags.includes(type)),
     tagTypeCount,
     compoundTagCount,
-    listUsedTagTypes: () => tagTypes.filter((type) => tagCounts.has(type)).map((type) => ({ type, count: tagTypeCount(type) })),
+    listUsedTagTypes: () => baseTagTypes.filter((type) => tagCounts.has(type)).map((type) => ({ type, count: tagTypeCount(type) })),
     listCompoundTags: () => compoundTags.map(({ type }) => ({ type, count: compoundTagCount(type) })),
     compoundTagMemberUsages: (type) =>
       compoundOf(type).tags.map((m) => ({

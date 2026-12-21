@@ -13,7 +13,7 @@
 
 	const texts = $derived(data.texts);
 	const text = $derived(texts.categories[data.id]);
-	const compounds = $derived(compoundTags.filter((c) => c.topic === data.id).map((c) => c.type));
+	const compounds = $derived(compoundTags.filter((c) => c.category === data.id).map((c) => c.type));
 	const { prefixes, alone } = $derived(categories.find(({ id }) => id === data.id)!);
 </script>
 

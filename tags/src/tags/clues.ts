@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const clueAdditional = defineParameters({
   /** Required, so "an additional clue" is written as 1. */
@@ -15,7 +15,7 @@ const clueDiscover = defineParameters({
   "noTest?": "yes",
 });
 
-export const clues = defineTopic({
+export const clues = defineCategory({
   clue: {
     "clue-discover-additional-this-location": clueAdditional,
     "clue-discover-additional-other-location": {

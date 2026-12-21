@@ -1,6 +1,6 @@
 export * from "./type.ts"; // TaggedCard
 export * from "./define.ts";
-export * from "./tags/index.ts"; // Tag, TagType, the topics and groups
+export * from "./tags/index.ts"; // BaseTag, BaseTagType, the categories and prefixes
 export * from "./compounds/index.ts";
 export * from "./query.ts";
 export * from "./text.ts";

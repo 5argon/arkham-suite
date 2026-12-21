@@ -19,7 +19,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CardUpgrade, Tag, TaggedCard } from "../src/index.ts";
+import type { CardUpgrade, BaseTag, TaggedCard } from "../src/index.ts";
 import { assertTag, loadCorpus, type CorpusTag } from "./lib.ts";
 import { loadPack, savePack } from "./packs.ts";
 import { cardDataDir } from "./paths.ts";
@@ -78,7 +78,7 @@ for (const box of boxes) {
     }
     if (!box.text) throw new Error("a box needs the whole text, or same: true");
     for (const t of box.tags ?? []) assertTag(t);
-    written.set(box.code, { change, text: box.text, tags: (box.tags ?? []) as Tag[], ...(box.upgrades ? { upgrades: box.upgrades } : {}) });
+    written.set(box.code, { change, text: box.text, tags: (box.tags ?? []) as BaseTag[], ...(box.upgrades ? { upgrades: box.upgrades } : {}) });
   } catch (e) {
     errors.push(`${box.code}: ${(e as Error).message}`);
   }

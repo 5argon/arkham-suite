@@ -4,13 +4,13 @@ import type { CardTagChipArg, CardTagKind, Crumb } from '@5argon/arkham-life-ui'
 import {
 	compoundOf,
 	isCompoundTagType,
-	placeOfTag,
-	tagTopics,
+	placeOfBaseTag as definitionOf,
+	tagCategories,
 	type CompoundTagType,
-	type Tag,
-	type TagGroupId,
-	type TagType,
-	type TopicId
+	type BaseTag,
+	type TagPrefix,
+	type BaseTagType,
+	type CategoryId
 } from '@5argon/arkham-tags';
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 import { getAllCards } from '$lib/card-data';
@@ -38,14 +38,14 @@ export function withParams(
 }
 
 /** The argument fields of a tag (everything except `type`), e.g. { restrictedToTrait: "Tome" }. */
-export function tagArguments(tag: Tag): Record<string, unknown> {
+export function tagArguments(tag: BaseTag): Record<string, unknown> {
 	const { type: _type, ...args } = tag as unknown as Record<string, unknown>;
 	return args;
 }
 
 /** What a tag says about the card, to find the cards that say the same: its arguments without the upgrade
  *  that gives it, which only says where on the card it comes from. */
-export function tagParameters(tag: Tag): Record<string, unknown> {
+export function tagParameters(tag: BaseTag): Record<string, unknown> {
 	const { upgrade: _upgrade, ...parameters } = tagArguments(tag);
 	return parameters;
 }
@@ -66,7 +66,7 @@ export function parseWhere(raw: string | null): Record<string, unknown> | undefi
 
 /** Whether a tag has these parameters. A value may be written as text (`"2"`), and an empty text or null
  *  asks for a tag without the parameter. */
-function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
+function tagMatchesWhere(tag: BaseTag, where: Record<string, unknown>): boolean {
 	const own = tagArguments(tag);
 	return Object.entries(where).every(([name, value]) => {
 		const values = parameterValues(own[name]);
@@ -91,13 +91,13 @@ export const picksOf = (where: Record<string, unknown>): Record<string, unknown>
 /** The cards with the tag, with these arguments and without those. Of several values for an argument the
  *  card needs each, in one tag or in several: a fight and an evade `action` are two tags. */
 export function cardsWhere(
-	type: TagType,
+	type: BaseTagType,
 	where: Record<string, unknown> = {},
 	unless?: Record<string, unknown>
 ): Card[] {
 	const picks = picksOf(where);
 	return cardsWith(type).filter((card) => {
-		const tags = (tagsOn(card) as Tag[]).filter(
+		const tags = (tagsOn(card) as BaseTag[]).filter(
 			(tag) => tag.type === type && !(unless && tagMatchesWhere(tag, unless))
 		);
 		return picks.every((pick) => tags.some((tag) => tagMatchesWhere(tag, pick)));
@@ -112,7 +112,7 @@ export function argsLabel(args: Record<string, unknown>): string {
 }
 
 /** "tag-name · key: value": a tag as one line of text, for reports. */
-export function tagLabel(tag: Tag): string {
+export function tagLabel(tag: BaseTag): string {
 	const args = argsLabel(tagArguments(tag));
 	return args ? `${tag.type} · ${args}` : tag.type;
 }
@@ -152,54 +152,55 @@ export function compoundHref(type: string): string {
 
 export const countOf = (id: string): number => cardsWith(id).length;
 
-/** What the tags package calls a topic is a category to a reader, and its groups are prefixes. */
-export function categoryHref(category: TopicId): string {
+export function categoryHref(category: CategoryId): string {
 	return `${tagExplorerHref}/category/${category}`;
 }
 
-export function prefixHref(prefix: TagGroupId): string {
+export function prefixHref(prefix: TagPrefix): string {
 	return `${tagExplorerHref}/prefix/${prefix}`;
 }
 
 const tagsByPrefix = new Map(
-	Object.values(tagTopics)
-		.flatMap((groups) => Object.entries(groups) as [TagGroupId, object][])
-		.map(([prefix, tags]) => [prefix, (Object.keys(tags) as TagType[]).filter(countOf)] as const)
+	Object.values(tagCategories)
+		.flatMap((prefixes) => Object.entries(prefixes) as [TagPrefix, object][])
+		.map(
+			([prefix, tags]) => [prefix, (Object.keys(tags) as BaseTagType[]).filter(countOf)] as const
+		)
 );
 
 /** The tags that some card has, by what their names start with. */
-export const tagsOfPrefix = (prefix: TagGroupId): TagType[] => tagsByPrefix.get(prefix) ?? [];
+export const tagsOfPrefix = (prefix: TagPrefix): BaseTagType[] => tagsByPrefix.get(prefix) ?? [];
 
-export const isPrefix = (text: string): text is TagGroupId => tagsByPrefix.has(text as TagGroupId);
+export const isPrefix = (text: string): text is TagPrefix => tagsByPrefix.has(text as TagPrefix);
 
 /** What a tag's name starts with. `customizable` is a whole name, so it has none. */
-export function prefixOf(type: TagType): TagGroupId | undefined {
-	const { group } = placeOfTag(type);
-	return type === group ? undefined : group;
+export function prefixOf(type: BaseTagType): TagPrefix | undefined {
+	const { prefix } = definitionOf(type);
+	return type === prefix ? undefined : prefix;
 }
 
 /** The categories with the prefixes in them. `alone` are tags that have no prefix. */
-export const categories = (Object.keys(tagTopics) as TopicId[]).map((id) => {
-	const groups = (Object.keys(tagTopics[id]) as TagGroupId[]).filter(
-		(group) => tagsOfPrefix(group).length > 0
+export const categories = (Object.keys(tagCategories) as CategoryId[]).map((id) => {
+	const used = (Object.keys(tagCategories[id]) as TagPrefix[]).filter(
+		(prefix) => tagsOfPrefix(prefix).length > 0
 	);
-	const isAlone = (group: TagGroupId) => tagsOfPrefix(group).every((type) => !prefixOf(type));
+	const isAlone = (prefix: TagPrefix) => tagsOfPrefix(prefix).every((type) => !prefixOf(type));
 	return {
 		id,
-		prefixes: groups.filter((group) => !isAlone(group)),
-		alone: groups.filter(isAlone).flatMap(tagsOfPrefix)
+		prefixes: used.filter((prefix) => !isAlone(prefix)),
+		alone: used.filter(isAlone).flatMap(tagsOfPrefix)
 	};
 });
 
-export const categoryOfPrefix = (prefix: TagGroupId): TopicId =>
+export const categoryOfPrefix = (prefix: TagPrefix): CategoryId =>
 	categories.find(({ prefixes }) => prefixes.includes(prefix))!.id;
 
 /** How many cards have any of the tags. */
-const countOfAny = (tags: readonly TagType[]): number =>
+const countOfAny = (tags: readonly BaseTagType[]): number =>
 	new Set(tags.flatMap((type) => cardsWith(type))).size;
 
 /** The prefix in a name like `cost-`, which is how a prefix is written beside tags. */
-function prefixIn(name: string): TagGroupId | undefined {
+function prefixIn(name: string): TagPrefix | undefined {
 	const prefix = name.slice(0, -1);
 	return name.endsWith('-') && isPrefix(prefix) ? prefix : undefined;
 }
@@ -236,7 +237,7 @@ export function countsOfName(name: string): TagCounts {
 }
 
 /** For a prefix, from its tags. */
-export const countsOfTags = (tags: readonly TagType[]): Required<TagCounts> => ({
+export const countsOfTags = (tags: readonly BaseTagType[]): Required<TagCounts> => ({
 	cards: countOfAny(tags),
 	tags: tags.length
 });
@@ -255,18 +256,18 @@ function placed(tab: ExplorerTab, above: Crumb[], backName: string, kind?: strin
 	return { place: { tab, trail, kind }, backName, backParent: trail.at(-1)! };
 }
 
-type CategoryNames = Record<TopicId, { name: string }>;
+type CategoryNames = Record<CategoryId, { name: string }>;
 
-const categoryCrumb = (id: TopicId, categories: CategoryNames): Crumb => ({
+const categoryCrumb = (id: CategoryId, categories: CategoryNames): Crumb => ({
 	name: categories[id].name,
 	href: categoryHref(id),
 	kind: m.tool_tag_explorer_category()
 });
 
-export const placeOfCategory = (id: TopicId, categories: CategoryNames) =>
+export const placeOfCategory = (id: CategoryId, categories: CategoryNames) =>
 	placed('tags', [], categories[id].name, m.tool_tag_explorer_category());
 
-export const placeOfPrefix = (prefix: TagGroupId, categories: CategoryNames) =>
+export const placeOfPrefix = (prefix: TagPrefix, categories: CategoryNames) =>
 	placed(
 		'tags',
 		[categoryCrumb(categoryOfPrefix(prefix), categories)],
@@ -275,11 +276,11 @@ export const placeOfPrefix = (prefix: TagGroupId, categories: CategoryNames) =>
 	);
 
 export const placeOfCompound = (type: CompoundTagType, categories: CategoryNames) =>
-	placed('tags', [categoryCrumb(compoundOf(type).topic, categories)], type, kindName(type));
+	placed('tags', [categoryCrumb(compoundOf(type).category, categories)], type, kindName(type));
 
-export function placeOfBaseTag(type: TagType, categories: CategoryNames) {
+export function placeOfBaseTag(type: BaseTagType, categories: CategoryNames) {
 	const prefix = prefixOf(type);
-	const above = [categoryCrumb(placeOfTag(type).topic, categories)];
+	const above = [categoryCrumb(definitionOf(type).category, categories)];
 	if (prefix) {
 		const kind = m.tool_tag_explorer_prefix();
 		above.push({ name: `${prefix}-`, href: prefixHref(prefix), kind });
@@ -311,7 +312,7 @@ export const formatArgValue = (value: unknown): string =>
  * it and the `dynamic` flag and show a single `value: dynamic` instead (e.g. "I've had
  * worse…" gains resources equal to damage/horror cancelled, not the literal -1).
  */
-export function tagArgPairs(tag: Tag): CardTagChipArg[] {
+export function tagArgPairs(tag: BaseTag): CardTagChipArg[] {
 	const args = tagArguments(tag);
 	const dynamic = args.dynamic === true;
 	const pairs = Object.entries(args)

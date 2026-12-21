@@ -4,7 +4,7 @@ Picks what the parameters of a tag have to be: a number from one to another, or 
 -->
 <script lang="ts">
 	import { Dropdown } from '@5argon/arkham-life-ui';
-	import type { TagType } from '@5argon/arkham-tags';
+	import type { BaseTagType } from '@5argon/arkham-tags';
 	import * as m from '$lib/paraglide/messages.js';
 	import { asksNothing, isNumber, type WantedParameter } from '$lib/tag-conditions';
 	import { parametersOf } from '$lib/tag-study';
@@ -13,7 +13,7 @@ Picks what the parameters of a tag have to be: a number from one to another, or 
 	import TagText from './TagText.svelte';
 
 	interface Prop {
-		type: TagType;
+		type: BaseTagType;
 		wanted: WantedParameter[];
 		onChange: (wanted: WantedParameter[]) => void;
 		texts: TagTexts;

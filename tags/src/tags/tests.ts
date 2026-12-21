@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const testDifficulty = defineParameters({
   /** Amount the difficulty (target number) is changed by. "dynamic" for a dynamic amount. */
@@ -13,7 +13,7 @@ const statsModBoostLasting = defineParameters({ value: "amount", "action?": "tes
 
 const statsModBoostPassives = defineParameters({ value: "amount", "action?": "test action" });
 
-export const tests = defineTopic({
+export const tests = defineCategory({
   test: {
     "test-initiate-agility": { difficulty: "amount" },
     "test-initiate-combat": { difficulty: "amount" },

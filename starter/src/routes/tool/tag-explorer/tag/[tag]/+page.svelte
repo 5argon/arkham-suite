@@ -76,5 +76,5 @@
 <SectionSeparator title={`${m.tool_tag_explorer_cards()} (${shownCards.length})`} />
 <TagCardResults cards={shownCards} />
 {#key type}
-	<TagErrorReport tagType={type} tagDisplayName={type} {allCards} members={tagCards} kind="Tag" />
+	<TagErrorReport tagType={type} tagDisplayName={type} {allCards} members={tagCards} kind="base" />
 {/key}

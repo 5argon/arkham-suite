@@ -1,5 +1,5 @@
 import { COMPOUND_PREFIX, isCompoundTagType, type CompoundTagType } from "./compounds/index.ts";
-import { isTagType, type Tag } from "./tags/index.ts";
+import { isBaseTagType, type BaseTag } from "./tags/index.ts";
 import type { CardUpgrade } from "./type.ts";
 
 /**
@@ -35,7 +35,7 @@ export interface HydratedCard {
   subtype?: "weakness" | "basicweakness";
   /** A customizable card's upgrade sheet. A tag one of them gives names it (`upgrade`). */
   upgrades?: CardUpgrade[];
-  tags: Tag[];
+  tags: BaseTag[];
   compoundTags: CompoundTagType[];
 }
 
@@ -49,14 +49,14 @@ export function isCompoundEntry(entry: RawTag): boolean {
 }
 
 export function hydrateCard(raw: RawCard, opts: HydrateOptions = {}): HydratedCard {
-  const tags: Tag[] = [];
+  const tags: BaseTag[] = [];
   const compoundTags: CompoundTagType[] = [];
   for (const entry of raw.tags) {
     if (isCompoundEntry(entry)) {
       if (isCompoundTagType(entry.type)) compoundTags.push(entry.type);
       else if (opts.strict) throw new Error(`Unknown compound type "${entry.type}" on card ${raw.code}`);
-    } else if (isTagType(entry.type)) {
-      tags.push(entry as unknown as Tag);
+    } else if (isBaseTagType(entry.type)) {
+      tags.push(entry as unknown as BaseTag);
     } else if (opts.strict) {
       throw new Error(`Unknown tag type "${entry.type}" on card ${raw.code}`);
     }

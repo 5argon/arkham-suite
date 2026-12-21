@@ -1,11 +1,11 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const buffInvestigatorStats = defineParameters({
   /** The amount raised; "dynamic" when it scales (parallel Daisy: +1 sanity per Tome). */
   value: "amount",
 });
 
-export const protection = defineTopic({
+export const protection = defineCategory({
   heal: {
     "heal-damage-you": { value: "amount" },
     "heal-damage-investigator": { value: "amount" },

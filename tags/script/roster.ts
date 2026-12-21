@@ -10,7 +10,7 @@
  *
  * A compound also shows how many cards each member tag pulls in, and which of them pulled in each card.
  */
-import { compoundTags, compoundTagsContaining, isCompoundTagType, isTagType, memberMatches, placeOfTag, plainText, type Tag } from "../src/index.ts";
+import { compoundTags, compoundTagsContaining, isCompoundTagType, isBaseTagType, memberMatches, placeOfBaseTag, plainText, type BaseTag } from "../src/index.ts";
 import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, type CorpusTag } from "./lib.ts";
 
 const argv = process.argv.slice(2);
@@ -56,7 +56,7 @@ function print(id: string): void {
       return;
     }
     const rows = corpus
-      .map((c) => ({ c, via: def.tags.filter((m) => c.tags.some((t) => memberMatches(m, t as Tag))) }))
+      .map((c) => ({ c, via: def.tags.filter((m) => c.tags.some((t) => memberMatches(m, t as BaseTag))) }))
       .filter((r) => r.via.length);
     console.log(`${id}: ${rows.length} cards / ${new Set(rows.map((r) => r.c.name)).size} names`);
     printWords(id);
@@ -75,7 +75,7 @@ function print(id: string): void {
     }
     if (more) console.log(`… and ${more} more`);
   } else {
-    if (!isTagType(id)) {
+    if (!isBaseTagType(id)) {
       console.error(`No tag "${id}"`);
       process.exitCode = 1;
       return;
@@ -83,7 +83,7 @@ function print(id: string): void {
     const rows = corpus.flatMap((c) => c.tags.filter((t) => t.type === id && whereOk(t)).map((t) => ({ c, t })));
     console.log(`${id}: ${rows.length} tags on ${new Set(rows.map((r) => r.c.name)).size} names`);
     printWords(id);
-    if (parametersLine(id)) console.log(`  parameters (src/tags/${placeOfTag(id).topic}.ts says more): ${parametersLine(id)}`);
+    if (parametersLine(id)) console.log(`  parameters (src/tags/${placeOfBaseTag(id).category}.ts says more): ${parametersLine(id)}`);
     const inCompounds = compoundTagsContaining(id).map((c) => c.type);
     console.log(`  compounds: ${inCompounds.join(", ") || "(none)"}`);
     printRulings(id);

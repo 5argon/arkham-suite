@@ -16,14 +16,14 @@ rest as wrong.
 		tagDisplayName,
 		allCards,
 		members,
-		kind = 'Tag'
+		kind = 'base'
 	}: {
 		tagType: string;
 		tagDisplayName: string;
 		allCards: Card[];
-		/** Every card that carries this tag / compound — always printed in the report. */
+		/** Every card with this base or compound tag, always printed in the report. */
 		members: readonly { code: string; name: string }[];
-		kind?: 'Tag' | 'Compound';
+		kind?: 'base' | 'compound';
 	} = $props();
 
 	const cardMap = $derived(new Map(allCards.map((c) => [c.code, c])));
@@ -41,7 +41,7 @@ rest as wrong.
 			? members.map((c) => c.code).filter((code) => !picked.includes(code))
 			: picked;
 		const audit =
-			kind === 'Tag'
+			kind === 'base'
 				? m.tool_tag_explorer_report_tag_audit({ name: tagDisplayName })
 				: m.tool_tag_explorer_report_compound_audit({ name: tagDisplayName });
 		const wrongHeading = invert
@@ -56,7 +56,7 @@ rest as wrong.
 			reason || m.tool_tag_explorer_report_none_given()
 		);
 		const allMembers =
-			kind === 'Tag'
+			kind === 'base'
 				? m.tool_tag_explorer_report_all_tag_cards({ count: members.length })
 				: m.tool_tag_explorer_report_all_compound_cards({ count: members.length });
 		lines.push('', `**${allMembers}**`);

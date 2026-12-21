@@ -1,5 +1,5 @@
 import { defineCompounds } from "../define.ts";
-import { tagsStarting } from "../tags/index.ts";
+import { baseTagsStarting } from "../tags/index.ts";
 
 export const assets = defineCompounds({
   /**
@@ -51,7 +51,7 @@ export const assets = defineCompounds({
    * back full. Left out of Wilson Richards's Ad Hoc assets, which never run dry.
    */
   "c-uses": {
-    tags: tagsStarting("uses-starting-"),
+    tags: baseTagsStarting("uses-starting-"),
   },
   /** On arkham.life: Darrell Simmons's evidence. */
   "c-evidence": {

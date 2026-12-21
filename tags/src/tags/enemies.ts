@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const damageToEnemy = defineParameters({
   value: "amount",
@@ -6,7 +6,7 @@ const damageToEnemy = defineParameters({
   "ownFight?": "yes",
 });
 
-export const enemies = defineTopic({
+export const enemies = defineCategory({
   enemy: {
     "enemy-does-not-ready": {},
     "enemy-cannot-move-into-location": {},

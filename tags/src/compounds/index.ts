@@ -1,5 +1,5 @@
 import type { CompoundSpec } from "../define.ts";
-import type { TopicId } from "../tags/index.ts";
+import type { CategoryId } from "../tags/index.ts";
 import { actions } from "./actions.ts";
 import { assets } from "./assets.ts";
 import { campaign } from "./campaign.ts";
@@ -13,8 +13,8 @@ import { protection } from "./protection.ts";
 import { tests } from "./tests.ts";
 import { traits } from "./traits.ts";
 
-/** Every compound by topic, the ones to learn first in front. */
-export const compoundTopics = {
+/** Every compound by category, the ones to learn first in front. */
+export const compoundCategories = {
   actions,
   costs,
   clues,
@@ -27,19 +27,19 @@ export const compoundTopics = {
   protection,
   encounter,
   campaign,
-} as const satisfies Partial<Record<TopicId, unknown>>;
+} as const satisfies Partial<Record<CategoryId, unknown>>;
 
 type ValueOf<T> = T extends unknown ? T[keyof T] : never;
 type KeyOf<T> = T extends unknown ? keyof T : never;
-export type CompoundTagType = KeyOf<ValueOf<typeof compoundTopics>>;
+export type CompoundTagType = KeyOf<ValueOf<typeof compoundCategories>>;
 
 export interface CompoundTag extends CompoundSpec {
   type: CompoundTagType;
-  topic: TopicId;
+  category: CategoryId;
 }
 
-export const compoundTags: readonly CompoundTag[] = Object.entries(compoundTopics).flatMap(([topic, compounds]) =>
-  Object.entries(compounds as Record<string, CompoundSpec>).map(([type, spec]) => ({ type: type as CompoundTagType, topic: topic as TopicId, ...spec })),
+export const compoundTags: readonly CompoundTag[] = Object.entries(compoundCategories).flatMap(([category, compounds]) =>
+  Object.entries(compounds as Record<string, CompoundSpec>).map(([type, spec]) => ({ type: type as CompoundTagType, category: category as CategoryId, ...spec })),
 );
 const byType = new Map<string, CompoundTag>(compoundTags.map((c) => [c.type, c]));
 

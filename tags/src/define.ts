@@ -1,5 +1,5 @@
 import type { BasicAction, SkillType, TestingBasicAction } from "@5argon/arkham-kohaku";
-import type { TagType } from "./tags/index.ts";
+import type { BaseTagType } from "./tags/index.ts";
 
 /** `"dynamic"` is an amount the game works out, like "X is the number of clues you have". */
 export type Amount = number | "dynamic";
@@ -24,16 +24,16 @@ export interface ParameterKinds {
 export type ParameterSpec = keyof ParameterKinds | readonly string[] | { readonly several: readonly string[] };
 
 /** The parameters a tag takes. One whose name ends in `?` can be left out. */
-export type TagSpec = Readonly<Record<string, ParameterSpec>>;
+export type BaseTagSpec = Readonly<Record<string, ParameterSpec>>;
 
-/** The tags of a topic, by group. */
-export type TopicSpec = Readonly<Record<string, Readonly<Record<string, TagSpec>>>>;
+/** The base tags of a category, by prefix. */
+export type CategorySpec = Readonly<Record<string, Readonly<Record<string, BaseTagSpec>>>>;
 
-/** A topic's tags. The words about them are in `text/en/<topic>.md`. */
-export const defineTopic = <const T extends TopicSpec>(groups: T): T => groups;
+/** A category's base tags. The words about them are in `text/en/<category>.md`. */
+export const defineCategory = <const T extends CategorySpec>(prefixes: T): T => prefixes;
 
-/** Parameters that several tags of a topic take. */
-export const defineParameters = <const D extends TagSpec>(parameters: D): D => parameters;
+/** Parameters that several tags of a category take. */
+export const defineParameters = <const D extends BaseTagSpec>(parameters: D): D => parameters;
 
 type Held<S> = S extends readonly (infer Word)[]
   ? Word
@@ -44,7 +44,7 @@ type Held<S> = S extends readonly (infer Word)[]
       : never;
 
 /** A tag as a card carries it. `upgrade` names the upgrade of a customizable card that gives it. */
-export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
+export type BaseTagOf<Id, Spec> = { type: Id; upgrade?: string } & {
   [K in keyof Spec as K extends `${string}?` ? never : K]: Held<Spec[K]>;
 } & {
   [K in keyof Spec as K extends `${infer Name}?` ? Name : never]?: Held<Spec[K]>;
@@ -56,25 +56,25 @@ export type TagOf<Id, Spec> = { type: Id; upgrade?: string } & {
  * parameter with several words matches when it has the one asked.
  */
 export interface CompoundMember {
-  type: TagType;
+  type: BaseTagType;
   where?: Record<string, string | number | boolean>;
   unless?: Record<string, string | number | boolean>;
 }
 
 /** Never written on a card. A card is in it when one of its tags is a member. */
 export interface CompoundSpec {
-  tags: readonly (TagType | CompoundMember)[];
+  tags: readonly (BaseTagType | CompoundMember)[];
   /**
    * A card with any of these tags is not in it, whatever its members say: `c-testless` leaves out a card
    * whose effect comes from a skill test (Cheap Shot's evade is in ST.7 of its Fight).
    */
-  notWith?: readonly TagType[];
+  notWith?: readonly BaseTagType[];
   /**
    * A card is in it only if it also has one of these tags: `c-evade-consequence` keeps an automatic evade
    * that comes as a test's result (Cheap Shot), not one with no test (Stray Cat).
    */
-  onlyWith?: readonly TagType[];
+  onlyWith?: readonly BaseTagType[];
 }
 
-/** A topic's compounds. The words about them are in `text/en/<topic>.md`. */
+/** A category's compounds. The words about them are in `text/en/<category>.md`. */
 export const defineCompounds = <const T extends Readonly<Record<`c-${string}`, CompoundSpec>>>(compounds: T): T => compounds;

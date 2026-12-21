@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const traitSupport = defineParameters({
   /**
@@ -9,7 +9,7 @@ const traitSupport = defineParameters({
   "cardType?": ["asset", "event", "skill"],
 });
 
-export const traits = defineTopic({
+export const traits = defineCategory({
   trait: {
     "trait-gain-relic": {},
     "trait-support-tome": traitSupport,

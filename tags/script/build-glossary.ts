@@ -1,6 +1,6 @@
 /**
  * Build reference/_tag-glossary.md, the whole taxonomy in short: one line per tag and compound with its
- * count, parameters and short description, topic by topic. Small enough for an agent to hold whole, where the
+ * count, parameters and short description, category by category. Small enough for an agent to hold whole, where the
  * digest (parameters explained, long descriptions, members, rulings) is not; look a tag up with `yarn roster`
  * when its boundary matters.
  *
@@ -8,15 +8,15 @@
  */
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { compoundTags, plainText, resolveCompounds, tagTopics, type Tag } from "../src/index.ts";
-import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, topicIds } from "./lib.ts";
+import { compoundTags, plainText, resolveCompounds, tagCategories, type BaseTag } from "../src/index.ts";
+import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, referenceDir, categoryIds } from "./lib.ts";
 
 const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, "_tag-glossary.md");
-const { topics } = await loadTexts();
+const { categories } = await loadTexts();
 
 const names = new Map<string, Set<string>>();
 for (const c of await loadCorpus({ derived: true }))
-  for (const id of [...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as Tag[])]) (names.get(id) ?? names.set(id, new Set()).get(id)!).add(c.name);
+  for (const id of [...c.tags.map((t) => t.type), ...resolveCompounds(c.tags as BaseTag[])]) (names.get(id) ?? names.set(id, new Set()).get(id)!).add(c.name);
 const count = (id: string) => names.get(id)?.size ?? 0;
 
 const lines = [
@@ -31,18 +31,18 @@ const lines = [
   ...(await loadRulings()).general.map((r) => `- ${r}`),
 ];
 let tags = 0;
-for (const topic of topicIds) {
-  const text = topics[topic];
+for (const category of categoryIds) {
+  const text = categories[category];
   const short = (id: string) => plainText(text.tags[id]?.short ?? "") || "(no description)";
   lines.push("", `## ${text.name}`, "");
-  for (const c of compoundTags.filter((c) => c.topic === topic)) {
+  for (const c of compoundTags.filter((c) => c.category === category)) {
     const members = c.tags.map((m) => (typeof m === "string" ? m : `${m.type}${m.where ? JSON.stringify(m.where) : ""}${m.unless ? ` unless ${JSON.stringify(m.unless)}` : ""}`));
     lines.push(`- \`${c.type}\` (${count(c.type)}): ${short(c.type)} Members: ${members.join(", ")}`);
   }
-  for (const [group, ids] of Object.entries(tagTopics[topic])) {
-    lines.push("", `### ${group}: ${plainText(text.groups[group]?.short ?? "")}`, "");
-    for (const [family, about] of Object.entries(text.tags))
-      if (family.startsWith(`${group}-`) && family.endsWith("*")) lines.push(`- \`${family}\`: ${plainText(about.short)}`);
+  for (const [prefix, ids] of Object.entries(tagCategories[category])) {
+    lines.push("", `### ${prefix}: ${plainText(text.prefixes[prefix]?.short ?? "")}`, "");
+    for (const [longer, about] of Object.entries(text.tags))
+      if (longer.startsWith(`${prefix}-`) && longer.endsWith("*")) lines.push(`- \`${longer}\`: ${plainText(about.short)}`);
     for (const id of Object.keys(ids)) {
       tags++;
       lines.push(`- \`${id}\` (${count(id)})${parametersLine(id) ? ` {${parametersLine(id)}}` : ""}: ${short(id)}`);

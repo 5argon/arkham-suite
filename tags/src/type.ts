@@ -1,4 +1,4 @@
-import type { Tag } from "./tags/index.ts";
+import type { BaseTag } from "./tags/index.ts";
 
 export interface CardUpgrade {
   name: string;
@@ -22,7 +22,7 @@ export type CardTaboo = {
       /** The card's whole text as the change leaves it. */
       text: string;
       /** All its tags under the change, written as for printed text. */
-      tags: Tag[];
+      tags: BaseTag[];
       /** A customizable card's upgrades under the change, when it rewrites them; else the printed ones. */
       upgrades?: CardUpgrade[];
     }
@@ -50,7 +50,7 @@ export interface TaggedCard {
   subtype?: "weakness" | "basicweakness";
   /** A customizable card's upgrades. A tag one of them gives names it (`TagBase.upgrade`). */
   upgrades?: CardUpgrade[];
-  tags: Tag[];
+  tags: BaseTag[];
   /** The card under the latest taboo list's text change, when it has one. */
   taboo?: CardTaboo;
 }

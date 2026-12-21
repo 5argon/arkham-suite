@@ -1,6 +1,6 @@
-import { defineTopic } from "../define.ts";
+import { defineCategory } from "../define.ts";
 
-export const campaign = defineTopic({
+export const campaign = defineCategory({
   campaign: {
     "campaign-deck-swap-between-games": {},
     "campaign-experience": {},

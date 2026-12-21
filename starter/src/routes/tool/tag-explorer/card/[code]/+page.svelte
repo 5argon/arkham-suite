@@ -10,7 +10,7 @@
 		SectionSeparator
 	} from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
-	import { tagMatchesCompound, type CompoundTagType, type Tag } from '@5argon/arkham-tags';
+	import { tagMatchesCompound, type CompoundTagType, type BaseTag } from '@5argon/arkham-tags';
 	import { goSideways } from '$lib/navigation/go-sideways';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
@@ -35,7 +35,7 @@
 	let { data }: PageProps = $props();
 
 	const card = $derived(data.card);
-	const tags = $derived<Tag[]>(tagRepo.tagsOfCard(card.code) ?? []);
+	const tags = $derived<BaseTag[]>(tagRepo.tagsOfCard(card.code) ?? []);
 	const upgrades = $derived(tagRepo.cards.find((c) => c.code === card.code)?.upgrades ?? []);
 	/** What the printed card has. Each upgrade's tags are on the upgrade sheet. */
 	const printedTags = $derived(upgrades.length > 0 ? tags.filter((tag) => !tag.upgrade) : tags);
@@ -124,7 +124,7 @@
 	/>
 </div>
 
-{#snippet tagChip(tag: Tag)}
+{#snippet tagChip(tag: BaseTag)}
 	<TagChip
 		name={tag.type}
 		args={tagArgPairs(tag).filter(({ key }) => key !== 'upgrade' || upgrades.length === 0)}

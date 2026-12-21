@@ -51,6 +51,6 @@
 		tagDisplayName={type}
 		{allCards}
 		members={compoundCards}
-		kind="Compound"
+		kind="compound"
 	/>
 {/key}

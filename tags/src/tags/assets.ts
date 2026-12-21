@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const playAreaPlay = defineParameters({
   /** A trait the played card has ("an [[Item]] asset"). */
@@ -61,7 +61,7 @@ const usesSupport = defineParameters({
   "double?": "yes",
 });
 
-export const assets = defineTopic({
+export const assets = defineCategory({
   "play-area": {
     "play-area-to-hand": {
       /**

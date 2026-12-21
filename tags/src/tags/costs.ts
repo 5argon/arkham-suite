@@ -1,11 +1,11 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const costDiscount = defineParameters({
   /** The amount of discount. Use "dynamic" for a variable (X) amount. */
   value: "amount",
 });
 
-export const costs = defineTopic({
+export const costs = defineCategory({
   cost: {
     "cost-action-discard-self": {},
     "cost-action-exhaust-self": {},

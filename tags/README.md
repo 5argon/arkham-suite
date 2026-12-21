@@ -6,8 +6,8 @@ Ward of Protection has `cancel-revelation` and `cost-horror-self`, so it is in `
 
 ## What a tag is
 
-- **Tag**: one thing the card's text does, close to the card's own words. Some have parameters, like `heal-horror-you` with `value: 2`. The name starts with its group, and groups belong to a topic, like Enemies and fighting. It has no other name.
-- **Compound**: a group of tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`).
+- **Base tag**: one thing the card's text does, close to the card's own words. Some have parameters, like `heal-horror-you` with `value: 2`. The name starts with its prefix, and prefixes belong to a category, like Enemies and fighting. It has no other name.
+- **Compound tag**: a group of base tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`).
 - **Read off the text**: `ability-*`, `keyword-*` and most `action-bold-*` tags are added by `src/derived.ts`, never by hand.
 - **No tags**: weaknesses, and anything printed outside the text box (icons, health, level, cost).
 
@@ -20,7 +20,7 @@ Take the JSON in `json/release`. It needs none of this package's code. Every pri
 | `card-tags.json` | `cards`: each card's tags and compounds. `upgrades`: what each upgrade of a customizable card adds, and the level it takes. `taboo`: cards the latest taboo list changes. |
 | `card-tag-parameters.json` | Each card's tags with their parameters |
 | `card-tag-taboo-parameters.json` | The same under the latest taboo list |
-| `tags.json` | What every tag, compound, group and topic means, and each tag's parameters with their values |
+| `tags.json` | What every tag, compound, prefix and category means, and each tag's parameters with their values |
 
 ## Changing the tags
 
@@ -30,9 +30,9 @@ The tags are in `src/tagged-cards`, one file per pack. The editor completes tag 
 | --- | --- |
 | Add new cards | `yarn import-cards` lists those without tags, and `yarn import-cards <pack> <codes>` adds them |
 | Retag a card | Edit its pack file |
-| Change a compound | Edit it in `src/compounds/<topic>.ts` |
-| Add a tag | Add it to its group in `src/tags/<topic>.ts`, and describe it in `text/en/<topic>.md` |
-| Describe a tag better | Edit `text/en/<topic>.md`, as below |
+| Change a compound | Edit it in `src/compounds/<category>.ts` |
+| Add a tag | Add it under its prefix in `src/tags/<category>.ts`, and describe it in `text/en/<category>.md` |
+| Describe a tag better | Edit `text/en/<category>.md`, as below |
 | Take a corrected card text | `yarn sync-text` shows the cards the database words differently now. Check their tags, then `yarn sync-text --write` |
 | Follow a new taboo list | `yarn check-taboo --list` names the cards, and `yarn apply-taboo` writes their new text and tags |
 
@@ -42,11 +42,11 @@ Then, every time:
 2. Tick the moves that are right. Fix the others and run it again.
 3. Run `yarn release`. It builds, runs `yarn lint-tags`, and stops while a check fails or a move isn't ticked.
 
-A tag on a single card is fine when it belongs to a family, like `uses-starting-key`.
+A tag on a single card is fine when other tags share its prefix, like `uses-starting-key`.
 
 ## Writing about the tags
 
-`text/en` has a file for each topic, with everything said about its tags. arkham-starter.com shows them as they are, and while its dev server runs an edit shows up at once.
+`text/en` has a file for each category, with everything said about its tags. arkham-starter.com shows them as they are, and while its dev server runs an edit shows up at once.
 
 ```md
 ### cost-action-spend-ammo

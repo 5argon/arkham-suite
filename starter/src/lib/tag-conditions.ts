@@ -1,4 +1,4 @@
-import { isCompoundTagType, isTagType, type TagType } from '@5argon/arkham-tags';
+import { isCompoundTagType, isBaseTagType, type BaseTagType } from '@5argon/arkham-tags';
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 
 import { picksOf, tabHref, valueName } from '$lib/tag-explorer';
@@ -69,7 +69,7 @@ export function writeConditions({ fits, groups }: TagConditions): string {
 function readTag(text: string): WantedTag[] {
 	const [, id = '', inside = ''] = /^([a-z0-9-]+)(?:\((.*)\))?$/.exec(text) ?? [];
 	if (isCompoundTagType(id)) return [{ id, parameters: [] }];
-	if (!isTagType(id)) return [];
+	if (!isBaseTagType(id)) return [];
 	const known = new Map(parametersOf(id).map((p) => [p.name, p.values.map((v) => v.value)]));
 	const parameters = inside.split('|').flatMap((part) => {
 		const [name, written = ''] = part.split('=');
@@ -110,7 +110,7 @@ export const conditionParams = (conditions: TagConditions): Record<string, strin
 
 /** The values that a tag's page was narrowed to. */
 function narrowed(
-	type: TagType,
+	type: BaseTagType,
 	where: Record<string, unknown>,
 	unless: Record<string, unknown>
 ): WantedParameter[] {
@@ -135,7 +135,7 @@ export function searchHref(
 	where: Record<string, unknown> = {},
 	unless: Record<string, unknown> = {}
 ): string {
-	const tags = isTagType(id)
+	const tags = isBaseTagType(id)
 		? picksOf(where).map((pick) => ({ id, parameters: narrowed(id, pick, unless) }))
 		: [{ id, parameters: [] }];
 	const written = writeConditions({ fits: 'every', groups: [{ wanted: 'all', tags }] });

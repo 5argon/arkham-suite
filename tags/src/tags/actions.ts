@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const actionBold = defineParameters({
   /**
@@ -8,7 +8,7 @@ const actionBold = defineParameters({
   "trigger?": ["action", "free", "reaction"],
 });
 
-export const actions = defineTopic({
+export const actions = defineCategory({
   ability: {
     "ability-action": {},
     "ability-free": {},

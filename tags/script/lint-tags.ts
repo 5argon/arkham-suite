@@ -17,7 +17,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { compoundTags, memberMatches, namePatternFits, parameterText, placeOfTag, plainText, tagTopics, tagTypes, type Tag as TypedTag } from "../src/index.ts";
+import { compoundTags, memberMatches, namePatternFits, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTag as TypedTag } from "../src/index.ts";
 import { deriveTags } from "../src/derived.ts";
 import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
 import { entries } from "./release-data.ts";
@@ -262,8 +262,8 @@ if (!onlyPack) {
   const texts = await loadParameterTexts();
   const wrong = (msg: string) => findings.push({ level: "ERROR", rule: "parameter-texts", msg: `text/en/parameters.md ${msg}` });
   const taking = new Map<string, string[]>();
-  for (const id of tagTypes) {
-    for (const key of Object.keys(placeOfTag(id).parameters)) {
+  for (const id of baseTagTypes) {
+    for (const key of Object.keys(placeOfBaseTag(id).parameters)) {
       const name = key.replace(/\?$/, "");
       taking.set(name, [...(taking.get(name) ?? []), id]);
       if (!parameterText(texts, name, id)) wrong(`says nothing of "${name}" (${id})`);
@@ -280,24 +280,24 @@ if (!onlyPack) {
 
 // ---------- texts: text/en has words for everything, about cards that fit, in the site's style ----------
 if (!onlyPack) {
-  const { topics } = await loadTexts();
-  const ids = [...tagTypes, ...compoundTags.map((c) => c.type)] as string[];
+  const { categories } = await loadTexts();
+  const ids = [...baseTagTypes, ...compoundTags.map((c) => c.type)] as string[];
   const exists = (id: string) => (id.endsWith("*") ? ids.some((x) => x.startsWith(id.slice(0, -1))) : ids.includes(id));
   const carriers = new Map<string, Set<string>>();
   for (const [code, entry] of entries) for (const id of entry.tags) (carriers.get(id) ?? carriers.set(id, new Set()).get(id)!).add(code);
   const nameOf = new Map(corpus.map((c) => [c.code, c.name]));
-  for (const [topic, text] of Object.entries(topics)) {
-    const at = `text/en/${topic}.md`;
+  for (const [category, text] of Object.entries(categories)) {
+    const at = `text/en/${category}.md`;
     const flag = (level: Level, rule: string, msg: string) => findings.push({ level, rule, msg: `${at} ${msg}` });
-    const groups = tagTopics[topic as keyof typeof tagTopics] as Record<string, Record<string, unknown>>;
-    const wanted = [...compoundTags.filter((c) => c.topic === topic).map((c) => c.type as string), ...Object.values(groups).flatMap((g) => Object.keys(g))];
-    if (!text.name || !text.short) flag("WARN", "text-missing", "has no name or no words for the topic");
-    for (const g of Object.keys(groups)) if (!text.groups[g]?.short) flag("WARN", "text-missing", `has no words for the group ${g}`);
+    const prefixes = tagCategories[category as keyof typeof tagCategories] as Record<string, Record<string, unknown>>;
+    const wanted = [...compoundTags.filter((c) => c.category === category).map((c) => c.type as string), ...Object.values(prefixes).flatMap((p) => Object.keys(p))];
+    if (!text.name || !text.short) flag("WARN", "text-missing", "has no name or no words for the category");
+    for (const p of Object.keys(prefixes)) if (!text.prefixes[p]?.short) flag("WARN", "text-missing", `has no words for the prefix ${p}`);
     for (const id of wanted) if (!text.tags[id]?.short) flag("WARN", "text-missing", `has no words for ${id}`);
-    for (const id of Object.keys(text.tags)) if (!wanted.includes(id) && !(id.endsWith("*") && exists(id))) flag("ERROR", "text-unknown", `describes ${id}, which is not in src/tags/${topic}.ts or src/compounds/${topic}.ts`);
-    for (const g of Object.keys(text.groups)) if (!groups[g]) flag("ERROR", "text-unknown", `describes the group ${g}, which is not in src/tags/${topic}.ts`);
+    for (const id of Object.keys(text.tags)) if (!wanted.includes(id) && !(id.endsWith("*") && exists(id))) flag("ERROR", "text-unknown", `describes ${id}, which is not in src/tags/${category}.ts or src/compounds/${category}.ts`);
+    for (const p of Object.keys(text.prefixes)) if (!prefixes[p]) flag("ERROR", "text-unknown", `describes the prefix ${p}, which is not in src/tags/${category}.ts`);
 
-    const parts: [string, { short: string; long: string }][] = [[topic, text], ...Object.entries(text.groups), ...Object.entries(text.tags)];
+    const parts: [string, { short: string; long: string }][] = [[category, text], ...Object.entries(text.prefixes), ...Object.entries(text.tags)];
     for (const [id, { short, long }] of parts) {
       const words = `${short}\n\n${long}`;
       // a card keeps the characters of its own name
@@ -320,14 +320,14 @@ if (!onlyPack) {
   for (const key of (await loadRulings()).keys)
     if (!exists(key)) findings.push({ level: "ERROR", rule: "ruling-keys", msg: `reference/rulings.json ${key} is no tag or compound (renamed?)` });
   const skill = await readFile(join(root, ".claude", "skills", "tag-cards", "SKILL.md"), "utf8");
-  const groups = [...Object.values(tagTopics).flatMap((t) => Object.keys(t)), "c"];
+  const prefixes = [...Object.values(tagCategories).flatMap((t) => Object.keys(t)), "c"];
   for (const [, id] of skill.matchAll(/`([a-z]+(?:-[a-z0-9]+)+(?:-\*)?)(?:\{[^`]*)?`/g))
-    if (groups.some((g) => id.startsWith(`${g}-`)) && !exists(id))
+    if (prefixes.some((p) => id.startsWith(`${p}-`)) && !exists(id))
       findings.push({ level: "ERROR", rule: "skill-ids", msg: `the tag-cards skill names ${id}, which is no tag or compound` });
 
   // unused tags: defined but on no card (framework slots are expected here)
   const used = new Set(corpus.flatMap((c) => c.tags.map((t) => t.type)));
-  const unused = tagTypes.filter((id) => !used.has(id));
+  const unused = baseTagTypes.filter((id) => !used.has(id));
   if (unused.length)
     findings.push({ level: "INFO", rule: "unused-tags", msg: `${unused.length} defined tags on no card: ${unused.join(", ")}` });
 }

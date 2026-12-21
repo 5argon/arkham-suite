@@ -1,4 +1,4 @@
-import { defineParameters, defineTopic } from "../define.ts";
+import { defineParameters, defineCategory } from "../define.ts";
 
 const chaosBag = defineParameters({
   value: "amount",
@@ -13,7 +13,7 @@ const chaosBag = defineParameters({
 /** The tokens with a symbol that cards name. */
 const TOKENS = ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign", "bless", "curse"] as const;
 
-export const chaos = defineTopic({
+export const chaos = defineCategory({
   chaos: {
     "chaos-bag-add-bless": chaosBag,
     "chaos-bag-add-curse": chaosBag,

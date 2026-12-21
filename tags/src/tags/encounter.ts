@@ -1,6 +1,6 @@
-import { defineTopic } from "../define.ts";
+import { defineCategory } from "../define.ts";
 
-export const encounter = defineTopic({
+export const encounter = defineCategory({
   doom: {
     "doom-add": { "target?": ["own-card", "agenda", "enemy"] },
     "doom-check": {},

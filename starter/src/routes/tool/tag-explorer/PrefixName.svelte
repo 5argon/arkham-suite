@@ -4,14 +4,14 @@ A prefix where it's only named, not a chip to press: a section of tags that star
 -->
 <script lang="ts">
 	import { cardTagIcons, FaIcon } from '@5argon/arkham-life-ui';
-	import type { TagType } from '@5argon/arkham-tags';
+	import type { BaseTagType } from '@5argon/arkham-tags';
 	import * as m from '$lib/paraglide/messages.js';
 	import { countsInWords, countsOfTags } from '$lib/tag-explorer';
 
 	interface Prop {
 		/** With its dash: `deck-draw-`. */
 		name: string;
-		tags: readonly TagType[];
+		tags: readonly BaseTagType[];
 	}
 	const { name, tags }: Prop = $props();
 </script>

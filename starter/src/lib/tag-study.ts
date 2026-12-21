@@ -1,5 +1,5 @@
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
-import { placeOfTag, type TagGroupId, type TagType } from '@5argon/arkham-tags';
+import { placeOfBaseTag, type TagPrefix, type BaseTagType } from '@5argon/arkham-tags';
 import { cardsWith, tagsOn } from '$lib/tag-cards';
 import { countOf, tagsOfPrefix } from '$lib/tag-explorer';
 
@@ -8,23 +8,23 @@ import { countOf, tagsOfPrefix } from '$lib/tag-explorer';
 /** A prefix within the prefix, like `deck-draw-` in `deck-`. */
 export interface LongerPrefix {
 	prefix: string;
-	tags: TagType[];
+	tags: BaseTagType[];
 }
 export interface TagLayout {
 	/** The tags in no longer prefix. */
-	single: TagType[];
+	single: BaseTagType[];
 	longerPrefixes: LongerPrefix[];
 }
 
 /** Prefixes whose tags follow the order things happen in. The rest have the most used ones first, see
  *  `mostUsedFirst`. */
-const IN_ORDER: ReadonlySet<TagGroupId> = new Set(['timing', 'phase', 'duration']);
+const IN_ORDER: ReadonlySet<TagPrefix> = new Set(['timing', 'phase', 'duration']);
 
 /** This few tags aren't split up by longer prefixes. */
 const FEW = 8;
 
 /** The tags by the next part of their names after `start`. */
-function byNextPart(start: string, tags: TagType[]): LongerPrefix[] {
+function byNextPart(start: string, tags: BaseTagType[]): LongerPrefix[] {
 	const starts = new Set(tags.map((t) => `${start}${t.slice(start.length).split('-')[0]}-`));
 	return [...starts].map((prefix) => ({
 		prefix,
@@ -47,18 +47,18 @@ function split(longer: LongerPrefix): LongerPrefix[] {
 	return isSplit ? next.map(wholeStart).flatMap(split) : [longer];
 }
 
-function longerPrefixesOf(prefix: TagGroupId, tags: TagType[]): LongerPrefix[] {
+function longerPrefixesOf(prefix: TagPrefix, tags: BaseTagType[]): LongerPrefix[] {
 	return tags.length > FEW ? byNextPart(`${prefix}-`, tags).filter(isGroup).flatMap(split) : [];
 }
 
 /** The most used first, keeping the ones that go on with the same word together (`stats-mod-pump-`): each
  *  run where its most used one would be. */
-function mostUsedFirst(prefix: TagGroupId, tags: readonly TagType[]): TagType[] {
-	const nextPart = (tag: TagType) => tag.slice(prefix.length + 1).split('-')[0];
+function mostUsedFirst(prefix: TagPrefix, tags: readonly BaseTagType[]): BaseTagType[] {
+	const nextPart = (tag: BaseTagType) => tag.slice(prefix.length + 1).split('-')[0];
 	const top = new Map<string, number>();
 	for (const tag of tags)
 		top.set(nextPart(tag), Math.max(top.get(nextPart(tag)) ?? 0, countOf(tag)));
-	const runOf = (tag: TagType) => top.get(nextPart(tag)) ?? 0;
+	const runOf = (tag: BaseTagType) => top.get(nextPart(tag)) ?? 0;
 	return [...tags].sort(
 		(a, b) =>
 			runOf(b) - runOf(a) || nextPart(a).localeCompare(nextPart(b), 'en') || countOf(b) - countOf(a)
@@ -66,7 +66,7 @@ function mostUsedFirst(prefix: TagGroupId, tags: readonly TagType[]): TagType[] 
 }
 
 /** The tags of a prefix that some card has, laid out. */
-export function studyPrefix(prefix: TagGroupId): TagLayout {
+export function studyPrefix(prefix: TagPrefix): TagLayout {
 	const used = tagsOfPrefix(prefix);
 	const tags = IN_ORDER.has(prefix) ? used : mostUsedFirst(prefix, used);
 	const longerPrefixes = longerPrefixesOf(prefix, tags);
@@ -92,10 +92,10 @@ const inOrder = (a: string, b: string): number =>
 const parametersByTag = new Map<string, TagParameter[]>();
 
 /** The parameters of a tag that some card gives, with every value that they have on cards. */
-export function parametersOf(type: TagType): TagParameter[] {
+export function parametersOf(type: BaseTagType): TagParameter[] {
 	const known = parametersByTag.get(type);
 	if (known) return known;
-	const all = Object.keys(placeOfTag(type).parameters).map((key) => {
+	const all = Object.keys(placeOfBaseTag(type).parameters).map((key) => {
 		const name = key.replace(/\?$/, '');
 		const counts = new Map<string, number>();
 		for (const card of cardsWith(type)) {

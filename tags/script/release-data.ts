@@ -4,7 +4,7 @@
  * the sites, `changes.ts` compares it with what was released.
  */
 import { allTagsOf, tabooTagsOf } from "../src/derived.ts";
-import { levelOfBoxes, resolveCompounds, type Tag, type TaggedCard } from "../src/index.ts";
+import { levelOfBoxes, resolveCompounds, type BaseTag, type TaggedCard } from "../src/index.ts";
 import { allTaggedCards } from "../src/tagged-cards/index.ts";
 import { loadPrintings } from "./printings.ts";
 
@@ -19,16 +19,16 @@ export interface Entry {
   tags: string[];
   upgrades: UpgradeTags[];
   /** The base tags with their parameters. */
-  parameters: Tag[];
+  parameters: BaseTag[];
   /** The card under the latest taboo list, when the change changes its tags. */
   taboo?: Omit<Entry, "taboo">;
 }
 
-const idsOf = (tags: readonly Tag[]): string[] =>
+const idsOf = (tags: readonly BaseTag[]): string[] =>
   [...new Set([...tags.map((t) => t.type as string), ...resolveCompounds([...tags])])].sort();
 
 /** The ids, upgrades and parameters of a card's tags. */
-function boxOf(tags: Tag[], upgradesOf: TaggedCard["upgrades"]): Omit<Entry, "taboo"> {
+function boxOf(tags: BaseTag[], upgradesOf: TaggedCard["upgrades"]): Omit<Entry, "taboo"> {
   const printedTags = tags.filter((t) => !t.upgrade);
   const printed = new Set(idsOf(printedTags));
   const upgrades = (upgradesOf ?? []).map(({ option, name, boxes }) => ({

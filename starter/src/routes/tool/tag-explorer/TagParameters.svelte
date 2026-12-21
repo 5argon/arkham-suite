@@ -6,7 +6,7 @@ added finds fewer cards, and the rest say how many would be left with them too.
 <script lang="ts">
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import { parameterValues } from '@5argon/arkham-life-ui/buildql';
-	import type { TagType } from '@5argon/arkham-tags';
+	import type { BaseTagType } from '@5argon/arkham-tags';
 	import { page } from '$app/state';
 	import { refineHere } from '$lib/navigation/go-sideways';
 	import * as m from '$lib/paraglide/messages.js';
@@ -17,7 +17,7 @@ added finds fewer cards, and the rest say how many would be left with them too.
 	import TagText from './TagText.svelte';
 
 	interface Prop {
-		type: TagType;
+		type: BaseTagType;
 		/** What the page is narrowed to, and what it leaves out. */
 		where?: Record<string, unknown>;
 		unless?: Record<string, unknown>;

@@ -5,7 +5,7 @@
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Tag, TaggedCard } from "../src/index.ts";
+import type { BaseTag, TaggedCard } from "../src/index.ts";
 import { loadCardMetadata, metadataLines } from "./card-metadata.ts";
 import { srcDir } from "./paths.ts";
 
@@ -30,7 +30,7 @@ function literal(v: unknown): string {
   if (v !== null && typeof v === "object") return `{ ${Object.entries(v).map(([k, x]) => `${key(k)}: ${literal(x)}`).join(", ")} }`;
   return JSON.stringify(v);
 }
-const tagList = (tags: readonly Tag[], indent: string): string =>
+const tagList = (tags: readonly BaseTag[], indent: string): string =>
   tags.length ? `[\n${tags.map((t) => `${indent}  ${literal(t)},\n`).join("")}${indent}]` : "[]";
 
 function tabooBox(taboo: NonNullable<TaggedCard["taboo"]>): string {

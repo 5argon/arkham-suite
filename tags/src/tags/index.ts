@@ -1,4 +1,4 @@
-import type { TagOf, TagSpec, TopicSpec } from "../define.ts";
+import type { BaseTagOf, BaseTagSpec, CategorySpec } from "../define.ts";
 import { actions } from "./actions.ts";
 import { assets } from "./assets.ts";
 import { campaign } from "./campaign.ts";
@@ -13,8 +13,8 @@ import { tests } from "./tests.ts";
 import { timing } from "./timing.ts";
 import { traits } from "./traits.ts";
 
-/** Every tag by topic and group, in the order to learn them. */
-export const tagTopics = {
+/** Every base tag by category and prefix, in the order to learn them. */
+export const tagCategories = {
   actions,
   costs,
   clues,
@@ -32,37 +32,37 @@ export const tagTopics = {
 
 type ValueOf<T> = T extends unknown ? T[keyof T] : never;
 type KeyOf<T> = T extends unknown ? keyof T : never;
-type Topics = ValueOf<typeof tagTopics>;
-type Groups = ValueOf<Topics>;
+type Categories = ValueOf<typeof tagCategories>;
+type Prefixes = ValueOf<Categories>;
 
-export type TopicId = keyof typeof tagTopics;
-/** Every tag of a group starts with the group's name. */
-export type TagGroupId = KeyOf<Topics>;
-export type TagType = KeyOf<Groups>;
+export type CategoryId = keyof typeof tagCategories;
+/** The first word of a base tag's name. A tag alone under it is named only that (`customizable`). */
+export type TagPrefix = KeyOf<Categories>;
+export type BaseTagType = KeyOf<Prefixes>;
 
 type Flat<T> = { [K in keyof T]: T[K] };
-type TagIn<G> = G extends unknown ? { [Id in keyof G]: Flat<TagOf<Id, G[Id]>> }[keyof G] : never;
-/** A tag with its parameters, as a card carries it. */
-export type Tag = TagIn<Groups>;
+type TagIn<G> = G extends unknown ? { [Id in keyof G]: Flat<BaseTagOf<Id, G[Id]>> }[keyof G] : never;
+/** A base tag with its parameters, as a card carries it. */
+export type BaseTag = TagIn<Prefixes>;
 
-interface TagPlace {
-  topic: TopicId;
-  group: TagGroupId;
+interface BaseTagPlace {
+  category: CategoryId;
+  prefix: TagPrefix;
   /** The parameters it takes, as its definition has them. */
-  parameters: TagSpec;
+  parameters: BaseTagSpec;
 }
-const places = new Map<string, TagPlace>(
-  Object.entries(tagTopics).flatMap(([topic, groups]) =>
-    Object.entries(groups as TopicSpec).flatMap(([group, tags]) =>
-      Object.entries(tags).map(([id, parameters]): [string, TagPlace] => [id, { topic: topic as TopicId, group: group as TagGroupId, parameters }]),
+const places = new Map<string, BaseTagPlace>(
+  Object.entries(tagCategories).flatMap(([category, prefixes]) =>
+    Object.entries(prefixes as CategorySpec).flatMap(([prefix, tags]) =>
+      Object.entries(tags).map(([id, parameters]): [string, BaseTagPlace] => [id, { category: category as CategoryId, prefix: prefix as TagPrefix, parameters }]),
     ),
   ),
 );
 
-/** Every tag, in the order of the topics. */
-export const tagTypes = [...places.keys()] as TagType[];
-export const isTagType = (id: string): id is TagType => places.has(id);
-/** Where a tag is defined, and the parameters it takes. */
-export const placeOfTag = (id: TagType): TagPlace => places.get(id)!;
-/** The tags whose names start so, for a compound that takes all of them. */
-export const tagsStarting = (prefix: string): TagType[] => tagTypes.filter((id) => id.startsWith(prefix));
+/** Every base tag, in the order of the categories. */
+export const baseTagTypes = [...places.keys()] as BaseTagType[];
+export const isBaseTagType = (id: string): id is BaseTagType => places.has(id);
+/** Where a base tag is defined, and the parameters it takes. */
+export const placeOfBaseTag = (id: BaseTagType): BaseTagPlace => places.get(id)!;
+/** The base tags whose names start so, for a compound that takes all of them. */
+export const baseTagsStarting = (prefix: string): BaseTagType[] => baseTagTypes.filter((id) => id.startsWith(prefix));

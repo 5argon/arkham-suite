@@ -5,25 +5,25 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  isTagType,
+  isBaseTagType,
   parseParameterTexts,
-  parseTopicText,
-  placeOfTag,
-  tagTopics,
+  parseCategoryText,
+  placeOfBaseTag,
+  tagCategories,
   type Description,
   type ParameterSpec,
   type ParameterTexts,
-  type Tag,
+  type BaseTag,
   type TaggedCard,
-  type TopicId,
-  type TopicTexts,
+  type CategoryId,
+  type CategoryTexts,
 } from "../src/index.ts";
 import { allTagsOf } from "../src/derived.ts";
 import { listPacks, loadPack } from "./packs.ts";
 import { cardDataDir, referenceDir, root } from "./paths.ts";
 
 export { referenceDir, root, srcDir } from "./paths.ts";
-export const topicIds = Object.keys(tagTopics) as TopicId[];
+export const categoryIds = Object.keys(tagCategories) as CategoryId[];
 
 /** A tag as plain data, its parameters readable by name. */
 export interface CorpusTag {
@@ -119,17 +119,17 @@ function isValueOf(spec: ParameterSpec, value: unknown): boolean {
 }
 /** A tag's parameters as one line, "" when it takes none. */
 export const parametersLine = (id: string): string =>
-  isTagType(id) ? Object.entries(placeOfTag(id).parameters).map(([k, spec]) => `${k}: ${parameterKind(spec)}`).join("; ") : "";
+  isBaseTagType(id) ? Object.entries(placeOfBaseTag(id).parameters).map(([k, spec]) => `${k}: ${parameterKind(spec)}`).join("; ") : "";
 
 /**
  * What is wrong with a tag given as plain data: a name that doesn't exist, a parameter it doesn't take or
  * lacks, a value of the wrong kind. The type check says the same of a pack file, this says it before
  * anything is written. Throws.
  */
-export function assertTag(tag: CorpusTag): asserts tag is Tag & CorpusTag {
+export function assertTag(tag: CorpusTag): asserts tag is BaseTag & CorpusTag {
   const { type, upgrade: _, ...given } = tag;
-  if (!isTagType(type)) throw new Error(`there is no tag "${type}"`);
-  const { parameters } = placeOfTag(type);
+  if (!isBaseTagType(type)) throw new Error(`there is no tag "${type}"`);
+  const { parameters } = placeOfBaseTag(type);
   for (const [name, value] of Object.entries(given)) {
     const spec = parameters[name] ?? parameters[`${name}?`];
     if (!spec) throw new Error(`${type} has no parameter "${name}" (it takes: ${parametersLine(type) || "none"})`);
@@ -148,16 +148,16 @@ export function sameTag(a: unknown, b: unknown): boolean {
 
 const NO_WORDS: Description = { short: "", long: "" };
 
-/** The words of `text/en`: by topic, and those of one group, or of one tag or compound. */
+/** The words of `text/en`: by category, and those of one prefix, or of one tag or compound. */
 export const loadParameterTexts = async (): Promise<ParameterTexts> =>
   parseParameterTexts(await readFile(join(root, "text", "en", "parameters.md"), "utf8"));
 
-export async function loadTexts(): Promise<{ topics: TopicTexts; group: (id: string) => Description; tag: (id: string) => Description }> {
-  const read = topicIds.map(async (id) => [id, parseTopicText(await readFile(join(root, "text", "en", `${id}.md`), "utf8"))] as const);
-  const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
-  const groups = new Map(Object.values(topics).flatMap((t) => Object.entries(t.groups)));
-  const tags = new Map(Object.values(topics).flatMap((t) => Object.entries(t.tags)));
-  return { topics, group: (id) => groups.get(id) ?? NO_WORDS, tag: (id) => tags.get(id) ?? NO_WORDS };
+export async function loadTexts(): Promise<{ categories: CategoryTexts; prefix: (id: string) => Description; tag: (id: string) => Description }> {
+  const read = categoryIds.map(async (id) => [id, parseCategoryText(await readFile(join(root, "text", "en", `${id}.md`), "utf8"))] as const);
+  const categories = Object.fromEntries(await Promise.all(read)) as CategoryTexts;
+  const prefixes = new Map(Object.values(categories).flatMap((t) => Object.entries(t.prefixes)));
+  const tags = new Map(Object.values(categories).flatMap((t) => Object.entries(t.tags)));
+  return { categories, prefix: (id) => prefixes.get(id) ?? NO_WORDS, tag: (id) => tags.get(id) ?? NO_WORDS };
 }
 
 /** The card database's full text (front and back), by code: `starter`'s copy, made by cards-json's

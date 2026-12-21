@@ -3,22 +3,22 @@ import { parseArkhamDbCardText, parseArkhamDbText } from '@5argon/arkham-life-ui
 import { markdownToTrustedHtml } from '@5argon/arkham-life-ui/markdown';
 import {
 	isCompoundTagType,
-	isTagType,
+	isBaseTagType,
 	parameterText,
 	parseParameterTexts,
-	parseTopicText,
+	parseCategoryText,
 	plainText,
-	tagTopics,
+	tagCategories,
 	type Description,
-	type TopicId,
-	type TopicTexts
+	type CategoryId,
+	type CategoryTexts
 } from '@5argon/arkham-tags';
 import { createCardResolver } from '$lib/card-data';
 import { hrefOf } from '$lib/tag-explorer';
 import { cardByCode, printedText } from '$lib/tag-cards';
 
 /**
- * The words about the tags, `tags/text/en/<topic>.md`. Read as they are, so an edit shows up in the dev
+ * The words about the tags, `tags/text/en/<category>.md`. Read as they are, so an edit shows up in the dev
  * server without building the tags.
  */
 const files = import.meta.glob<string>('../../../tags/text/en/*.md', {
@@ -27,8 +27,7 @@ const files = import.meta.glob<string>('../../../tags/text/en/*.md', {
 });
 
 export interface TagTexts {
-	/** By category, which the tags package calls a topic. */
-	categories: TopicTexts;
+	categories: CategoryTexts;
 	/** What's said about a tag, a compound tag, a prefix (`cost-`) or a longer one in it (`cost-action-*`). */
 	of: (name: string) => Description | undefined;
 	/** What a parameter means on a tag. */
@@ -40,19 +39,21 @@ export interface TagTexts {
 	search: (query: string) => string[];
 }
 
-const isId = (id: string): boolean => isTagType(id) || isCompoundTagType(id);
+const isId = (id: string): boolean => isBaseTagType(id) || isCompoundTagType(id);
 
 export async function loadTagTexts(): Promise<TagTexts> {
 	const fileOf = new Map(
 		Object.entries(files).map(([path, load]) => [path.replace(/^.*\/|\.md$/g, ''), load])
 	);
-	const ids = Object.keys(tagTopics) as TopicId[];
-	const read = ids.map(async (id) => [id, parseTopicText(await fileOf.get(id)!())]);
-	const topics = Object.fromEntries(await Promise.all(read)) as TopicTexts;
+	const ids = Object.keys(tagCategories) as CategoryId[];
+	const read = ids.map(async (id) => [id, parseCategoryText(await fileOf.get(id)!())]);
+	const categories = Object.fromEntries(await Promise.all(read)) as CategoryTexts;
 	const parameters = parseParameterTexts(await fileOf.get('parameters')!());
-	const texts = new Map(ids.flatMap((id) => Object.entries(topics[id].tags)));
+	const texts = new Map(ids.flatMap((id) => Object.entries(categories[id].tags)));
 	const prefixes = new Map(
-		ids.flatMap((id) => Object.entries(topics[id].groups)).map(([id, text]) => [`${id}-`, text])
+		ids
+			.flatMap((id) => Object.entries(categories[id].prefixes))
+			.map(([id, text]) => [`${id}-`, text])
 	);
 
 	const named = new Map<string, Set<string>>();
@@ -71,7 +72,7 @@ export async function loadTagTexts(): Promise<TagTexts> {
 		.filter(([id]) => isId(id))
 		.map(([id, { short }]) => ({ id, all: `${id} ${plainText(short).toLowerCase()}` }));
 	return {
-		categories: topics,
+		categories,
 		of: (name) => texts.get(name) ?? prefixes.get(name),
 		parameter: (name, tag) => parameterText(parameters, name, tag) ?? '',
 		lookAlikes: (id) => [...new Set([...(named.get(id) ?? []), ...(naming.get(id) ?? [])])],

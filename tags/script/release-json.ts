@@ -21,9 +21,9 @@
  *                      card heals, not only that it heals. One card per line.
  *   - card-tag-taboo-parameters.json
  *                      the same for the cards of `taboo`, under the latest taboo list.
- *   - tags.json        what the ids mean: { topics, groups, tags, compounds }, and a tag's parameters with their values. Each has its short
- *                      description from `text/en`, a topic its name too, a group its topic, a tag its
- *                      group, and a compound its topic and members. Topics are in the order to learn them.
+ *   - tags.json        what the ids mean: { categories, prefixes, tags, compounds }, and a tag's parameters with their values. Each has its short
+ *                      description from `text/en`, a category its name too, a prefix its category, a tag its
+ *                      prefix, and a compound its category and members. Categories are in the order to learn them.
  *
  * Then copies card-tags.json and card-tag-parameters.json into arkham.life's data. What a consumer asks
  * about often is a compound; a parameter (how much, which skill) is in card-tag-parameters.json.
@@ -35,8 +35,8 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { compoundTags, parameterText, placeOfTag, plainText, tagTopics, tagTypes, type TagType } from "../src/index.ts";
-import { loadParameterTexts, loadTexts, root, topicIds } from "./lib.ts";
+import { compoundTags, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTagType } from "../src/index.ts";
+import { loadParameterTexts, loadTexts, root, categoryIds } from "./lib.ts";
 import { entries, type Entry } from "./release-data.ts";
 
 /** Where the sites keep their copies; one that isn't in this checkout is skipped. */
@@ -62,8 +62,8 @@ const parameterTexts = await loadParameterTexts();
 const used = new Set([...entries.values()].flatMap(({ tags, taboo }) => [...tags, ...(taboo?.tags ?? [])]));
 const sorted = <T>(list: Iterable<[string, T]>) => Object.fromEntries([...list].sort(([a], [b]) => (a < b ? -1 : 1)));
 /** What each parameter of a tag means there, and the values it has on cards. */
-function parametersOf(id: TagType): Record<string, { description: string; values: unknown[] }> | undefined {
-  const names = Object.keys(placeOfTag(id).parameters).map((key) => key.replace(/\?$/, ""));
+function parametersOf(id: BaseTagType): Record<string, { description: string; values: unknown[] }> | undefined {
+  const names = Object.keys(placeOfBaseTag(id).parameters).map((key) => key.replace(/\?$/, ""));
   if (names.length === 0) return undefined;
   const tags = [...entries.values()].flatMap(({ parameters }) => parameters).filter((tag) => tag.type === id) as unknown as Record<string, unknown>[];
   const given = (name: string) => tags.filter((tag) => name in tag).flatMap((tag) => tag[name]);
@@ -77,18 +77,18 @@ function parametersOf(id: TagType): Record<string, { description: string; values
 const vocabulary =
   JSON.stringify(
     {
-      topics: Object.fromEntries(topicIds.map((id) => [id, { name: words.topics[id].name, description: plainText(words.topics[id].short) }])),
-      groups: sorted(topicIds.flatMap((topic) => Object.keys(tagTopics[topic]).map((id): [string, object] => [id, { topic, description: plainText(words.group(id).short) }]))),
+      categories: Object.fromEntries(categoryIds.map((id) => [id, { name: words.categories[id].name, description: plainText(words.categories[id].short) }])),
+      prefixes: sorted(categoryIds.flatMap((category) => Object.keys(tagCategories[category]).map((id): [string, object] => [id, { category, description: plainText(words.prefix(id).short) }]))),
       tags: sorted(
-        tagTypes
+        baseTagTypes
           .filter((id) => used.has(id))
-          .map((id) => [id, { group: placeOfTag(id).group, description: plainText(words.tag(id).short), parameters: parametersOf(id) }]),
+          .map((id) => [id, { prefix: placeOfBaseTag(id).prefix, description: plainText(words.tag(id).short), parameters: parametersOf(id) }]),
       ),
       compounds: sorted(
         compoundTags.map((c) => [
           c.type as string,
           {
-            topic: c.topic,
+            category: c.category,
             description: plainText(words.tag(c.type).short),
             members: c.tags.map((m) => (typeof m === "string" ? { tag: m } : { tag: m.type, where: m.where, unless: m.unless })),
           },

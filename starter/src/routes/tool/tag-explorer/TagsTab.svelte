@@ -42,7 +42,7 @@ Every category with its compound tags and the prefixes of its base tags, or the 
 	<div class="grid gap-4 lg:grid-cols-2">
 		{#each categories as { id, prefixes, alone } (id)}
 			{@const text = texts.categories[id]}
-			{@const compounds = compoundTags.filter((c) => c.topic === id)}
+			{@const compounds = compoundTags.filter((c) => c.category === id)}
 			<section
 				class="border-primary-300 dark:border-primary-700 bg-primary-50/60 dark:bg-primary-900/40 rounded-md border p-3"
 			>
