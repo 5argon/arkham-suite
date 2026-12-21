@@ -3183,15 +3183,57 @@
   },
   "location-move-investigator-any": {
    "prefix": "location",
-   "description": "Moves an investigator you choose, not only yourself, to another location (e.g. Shortcut)."
+   "description": "Moves an investigator you choose, not only yourself, to another location (e.g. Shortcut).",
+   "parameters": {
+    "times": {
+     "description": "How many times it moves, when more than once: \"Move up to 3 times\" (Scout Ahead) is 3, \"Move X times\" (Sled Dog) is dynamic.",
+     "values": [
+      2
+     ]
+    },
+    "alongside": {
+     "description": "The same ability does something else too: Duke investigates after the move, Physical Fitness heals after it. Left out when the move is all it does, or one choice among others (Rita Young).",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "location-move-investigator-performer": {
    "prefix": "location",
-   "description": "The investigator performing the skill test moves, so this skill can help a teammate reposition (e.g. Survival Instinct)."
+   "description": "The investigator performing the skill test moves, so this skill can help a teammate reposition (e.g. Survival Instinct).",
+   "parameters": {
+    "times": {
+     "description": "How many times it moves, when more than once: \"Move up to 3 times\" (Scout Ahead) is 3, \"Move X times\" (Sled Dog) is dynamic.",
+     "values": []
+    },
+    "alongside": {
+     "description": "The same ability does something else too: Duke investigates after the move, Physical Fitness heals after it. Left out when the move is all it does, or one choice among others (Rita Young).",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "location-move-investigator-self": {
    "prefix": "location",
-   "description": "You move to another location through a card effect, often without spending a move action (e.g. Think on Your Feet)."
+   "description": "You move to another location through a card effect, often without spending a move action (e.g. Think on Your Feet).",
+   "parameters": {
+    "times": {
+     "description": "How many times it moves, when more than once: \"Move up to 3 times\" (Scout Ahead) is 3, \"Move X times\" (Sled Dog) is dynamic.",
+     "values": [
+      2,
+      3,
+      "dynamic"
+     ]
+    },
+    "alongside": {
+     "description": "The same ability does something else too: Duke investigates after the move, Physical Fitness heals after it. Left out when the move is all it does, or one choice among others (Rita Young).",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "location-shroud-dependent": {
    "prefix": "location",
@@ -5937,7 +5979,7 @@
  "compounds": {
   "c-action-compression": {
    "category": "actions",
-   "description": "Do more per action: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is c-extra-actions, not compression.)",
+   "description": "More out of one action than a basic fight, investigation, evasion or move, which give 1 damage, 1 clue, 1 evade or 1 move (e.g. Vicious Blow).",
    "members": [
     {
      "tag": "action-activate-ignoring-cost"
@@ -5946,13 +5988,1759 @@
      "tag": "action-activate-from-hand"
     },
     {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "damage-plus"
+    },
+    {
+     "tag": "damage-instead-range"
+    },
+    {
      "tag": "action-additional-attack"
     },
     {
-     "tag": "ready-self"
+     "tag": "damage-to-each-enemy"
     },
     {
-     "tag": "ready-asset"
+     "tag": "damage-spread"
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-evaded-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-attacking-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-evaded-enemy",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-attacking-enemy",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "clue-discover-additional-this-location"
+    },
+    {
+     "tag": "clue-discover-additional-other-location"
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage",
+     "where": {
+      "fromAll": true
+     }
+    },
+    {
+     "tag": "auto-evade",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "remote-move"
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-performer",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "times": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "times": "dynamic"
+     }
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "where": {
+      "times": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "alongside": true
+     }
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "where": {
+      "alongside": true
+     }
+    },
+    {
+     "tag": "location-move-investigator-performer",
+     "where": {
+      "alongside": true
+     }
+    }
+   ]
+  },
+  "c-action-compression-evade": {
+   "category": "actions",
+   "description": "More out of one evasion than 1 enemy (e.g. Cunning Distraction).",
+   "members": [
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage",
+     "where": {
+      "fromAll": true
+     }
+    },
+    {
+     "tag": "auto-evade",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    }
+   ]
+  },
+  "c-action-compression-fight": {
+   "category": "actions",
+   "description": "More out of one fight than 1 damage to 1 enemy (e.g. Vicious Blow).",
+   "members": [
+    {
+     "tag": "damage-plus"
+    },
+    {
+     "tag": "damage-instead-range"
+    },
+    {
+     "tag": "action-additional-attack"
+    },
+    {
+     "tag": "damage-to-each-enemy"
+    },
+    {
+     "tag": "damage-spread"
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-evaded-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-attacking-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "unless": {
+      "ownFight": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-evaded-enemy",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-attacking-enemy",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "damage-to-engaged-enemy",
+     "where": {
+      "value": "dynamic"
+     }
+    }
+   ]
+  },
+  "c-action-compression-investigate": {
+   "category": "actions",
+   "description": "More out of one investigation than 1 clue (e.g. Deduction).",
+   "members": [
+    {
+     "tag": "clue-discover-additional-this-location"
+    },
+    {
+     "tag": "clue-discover-additional-other-location"
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "unless": {
+      "noTest": true
+     },
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust"
+     ]
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "onlyWith": [
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "clue-discover-your-location",
+     "where": {
+      "value": "dynamic"
+     }
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "where": {
+      "value": {
+       "from": 2
+      }
+     }
+    }
+   ]
+  },
+  "c-action-compression-move": {
+   "category": "actions",
+   "description": "More out of one move than 1 connecting location (e.g. Pathfinder).",
+   "members": [
+    {
+     "tag": "remote-move"
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-performer",
+     "onlyWith": [
+      "timing-skill-st1-determine-skill-type",
+      "timing-skill-st2-commit-cards",
+      "timing-skill-st3-reveal-chaos-token",
+      "timing-skill-st4-apply-chaos-effect",
+      "timing-skill-st5-determine-skill-value",
+      "timing-skill-st6-determine-result",
+      "timing-skill-st7-apply-results",
+      "timing-skill-st8-test-ends",
+      "skill-test-condition-successful",
+      "skill-test-condition-fail",
+      "skill-test-condition-successful-during-an-attack",
+      "skill-test-condition-successful-during-an-evade",
+      "skill-value-succeed-by-dynamic",
+      "skill-value-succeed-by-or-more",
+      "skill-value-succeed-by-exactly",
+      "skill-value-fail-by-or-less",
+      "skill-value-fail-by-or-more",
+      "skill-value-fail-by-dynamic",
+      "skill-value-fail-by-exactly",
+      "skill-value-margin-adjust",
+      "keyword-fast",
+      "ability-free",
+      "ability-reaction",
+      "ability-forced",
+      "timing-after-enemy-attacks",
+      "timing-after-enters-play",
+      "timing-after-successfully-investigate",
+      "timing-after-fail-skill-test",
+      "timing-after-engage-enemy",
+      "timing-after-evade-enemy",
+      "timing-after-successfully-evade-enemy",
+      "timing-after-defeat-enemy",
+      "timing-after-play-card",
+      "timing-after-heal-horror",
+      "timing-after-heal-damage",
+      "timing-after-discover-clue",
+      "timing-after-discard-from-hand",
+      "timing-after-place-clue",
+      "timing-after-draw-card",
+      "timing-after-draw-self",
+      "timing-after-seal-cancel-ignore-token",
+      "timing-when-enemy-attacks",
+      "timing-when-enemy-spawns-your-location",
+      "timing-when-enemy-enters-location",
+      "timing-when-leaves-play",
+      "timing-when-defeated",
+      "timing-when-would-be-defeated",
+      "timing-when-take-damage",
+      "timing-when-take-horror",
+      "timing-when-would-fail-test",
+      "timing-when-search-deck"
+     ]
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "times": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "times": "dynamic"
+     }
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "where": {
+      "times": {
+       "from": 2
+      }
+     }
+    },
+    {
+     "tag": "location-move-investigator-self",
+     "where": {
+      "alongside": true
+     }
+    },
+    {
+     "tag": "location-move-investigator-any",
+     "where": {
+      "alongside": true
+     }
+    },
+    {
+     "tag": "location-move-investigator-performer",
+     "where": {
+      "alongside": true
+     }
     }
    ]
   },

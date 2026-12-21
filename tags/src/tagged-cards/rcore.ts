@@ -543,7 +543,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-during-your-turn" },
       { type: "enemy-engage-disengage", fromAll: true },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "remote-move" },
       { type: "location-enemy-zero" },
       { type: "keyword-fast" },
@@ -605,7 +605,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-agility", value: 1 },
       { type: "cost-action-exhaust-self" },
       { type: "enemy-engage-disengage", fromAll: true },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "aoo-no-provoke" },
       { type: "ability-action" },
     ],
@@ -974,7 +974,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "enemy-engage-disengage", fromAll: true },
-      { type: "location-move-investigator-performer" },
+      { type: "location-move-investigator-performer", alongside: true },
       { type: "skill-test-condition-successful-during-an-evade" },
     ],
   },

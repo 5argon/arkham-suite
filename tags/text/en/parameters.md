@@ -28,6 +28,10 @@ The action whose test it is committed to.
 
 It answers a test that you already passed, instead of helping you with one.
 
+## alongside
+
+The same ability does something else too: [Duke](/card/02014) investigates after the move, [Physical Fitness](/card/60164) heals after it. Left out when the move is all it does, or one choice among others ([Rita Young](/card/05005)).
+
 ## anyLocation
 
 The investigator can be at any location, not only at yours.
@@ -367,6 +371,10 @@ Who takes the action: you (`self`), or an `investigator` you choose. Left out wh
 ### doom-*
 
 What the doom is on.
+
+## times
+
+How many times it moves, when more than once: "Move up to 3 times" ([Scout Ahead](/card/08047)) is 3, "Move X times" ([Sled Dog](/card/08127)) is dynamic.
 
 ## timing
 

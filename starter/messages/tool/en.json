@@ -605,5 +605,8 @@
 	"tool_tag_explorer_value_none": "(undefined)",
 	"tool_tag_explorer_value_from": "from",
 	"tool_tag_explorer_value_to": "to",
-	"tool_tag_explorer_value_any": "any"
+	"tool_tag_explorer_value_any": "any",
+	"tool_tag_explorer_value_at_least": "{from} or more",
+	"tool_tag_explorer_value_at_most": "up to {to}",
+	"tool_tag_explorer_value_between": "{from} to {to}"
 }

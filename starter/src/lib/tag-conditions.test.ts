@@ -10,7 +10,7 @@ import {
 	writeConditions
 } from './tag-conditions';
 import { cardsWith } from './tag-cards';
-import { cardsWhere } from './tag-explorer';
+import { cardsWhere, formatArgValue } from './tag-explorer';
 import { searchCards } from './tag-search';
 import { parametersOf } from './tag-study';
 
@@ -157,5 +157,17 @@ describe('the search tab', () => {
 				tag('chaos-reveal-token', { token: { values: ['cultist'] } })
 			)
 		]);
+	});
+
+	it('takes the range a compound member asks, as the page narrowed to it does', () => {
+		const move = 'location-move-investigator-self';
+		const several = cardsWhere(move, { times: { from: 2 } }).map((card) => card.name);
+		expect(several).toContain('Scout Ahead');
+		expect(several).not.toContain('Loner');
+		const open = new URL(searchHref(move, { times: { from: 2 } }), 'https://a.b');
+		expect(readConditions(open.searchParams.get('tags')).groups).toEqual([
+			group('all', tag(move, { times: { from: 2 } }))
+		]);
+		expect(formatArgValue({ from: 2 })).toBe('2 or more');
 	});
 });

@@ -18,7 +18,8 @@ export interface MemberUsage {
   type: BaseTagType;
   where?: CompoundMember["where"];
   unless?: CompoundMember["unless"];
-  /** With its `where` and `unless`. */
+  onlyWith?: CompoundMember["onlyWith"];
+  /** With its `where`, `unless` and `onlyWith`. */
   count: number;
 }
 
@@ -67,9 +68,9 @@ export function createRepository(cards: HydratedCard[]): TagRepository {
     listCompoundTags: () => compoundTags.map(({ type }) => ({ type, count: compoundTagCount(type) })),
     compoundTagMemberUsages: (type) =>
       compoundOf(type).tags.map((m) => ({
-        ...(typeof m === "string" ? {} : { where: m.where, unless: m.unless }),
+        ...(typeof m === "string" ? {} : { where: m.where, unless: m.unless, onlyWith: m.onlyWith }),
         type: memberType(m),
-        count: cards.filter((c) => c.tags.some((t) => memberMatches(m, t))).length,
+        count: cards.filter((c) => c.tags.some((t) => memberMatches(m, t, c.tags))).length,
       })),
   };
 }

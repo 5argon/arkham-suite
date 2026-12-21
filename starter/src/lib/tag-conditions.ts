@@ -1,4 +1,4 @@
-import { isCompoundTagType, isBaseTagType, type BaseTagType } from '@5argon/arkham-tags';
+import { isBetween, isCompoundTagType, isBaseTagType, type BaseTagType } from '@5argon/arkham-tags';
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
 
 import { picksOf, tabHref, valueName } from '$lib/tag-explorer';
@@ -116,6 +116,8 @@ function narrowed(
 ): WantedParameter[] {
 	return parametersOf(type).flatMap(({ name, values }) => {
 		if (!(name in where) && !(name in unless)) return [];
+		const asked = where[name];
+		if (isBetween(asked)) return [{ name, values: [], from: asked.from, to: asked.to }];
 		const fits = (value: string, asked: unknown) => parameterValues(asked).includes(value);
 		const left = values
 			.map(({ value }) => value)

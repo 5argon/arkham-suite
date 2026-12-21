@@ -69,7 +69,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-set-base", value: 4, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "stats-mod-set-base", value: 4, action: "investigate" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
       { type: "action-bold-investigate", trigger: "action" },
@@ -1094,7 +1094,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "skill",
     tags: [
-      { type: "location-move-investigator-performer" },
+      { type: "location-move-investigator-performer", alongside: true },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "enemy-evade-multiple" },
       { type: "enemy-engage-target-engaged" },

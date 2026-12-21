@@ -216,7 +216,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-value-succeed-by-dynamic" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", times: "dynamic" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
     ],
   },

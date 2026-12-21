@@ -56,7 +56,7 @@ function print(id: string): void {
       return;
     }
     const rows = corpus
-      .map((c) => ({ c, via: def.tags.filter((m) => c.tags.some((t) => memberMatches(m, t as BaseTag))) }))
+      .map((c) => ({ c, via: def.tags.filter((m) => c.tags.some((t) => memberMatches(m, t as BaseTag, c.tags as BaseTag[]))) }))
       .filter((r) => r.via.length);
     console.log(`${id}: ${rows.length} cards / ${new Set(rows.map((r) => r.c.name)).size} names`);
     printWords(id);

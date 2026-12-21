@@ -156,7 +156,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "cost-effect-discard-self" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "remote-move" },
       { type: "ability-reaction" },
       { type: "action-bold-evade", trigger: "reaction" },
@@ -254,7 +254,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-shuffle-encounter" },
       { type: "deck-draw-you", value: 1 },
       { type: "clue-discover-your-location", value: 1 },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
     ],
   },
   {

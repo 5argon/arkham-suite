@@ -63,7 +63,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-non-elite-only" },
       { type: "buff-cannot-attack-you" },
       { type: "enemy-engage-disengage", fromAll: true },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "keyword-fast" },
     ],

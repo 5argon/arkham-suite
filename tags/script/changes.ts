@@ -91,7 +91,8 @@ const describe = (id: string): string => plainText(words.tag(id).short);
 /** The tags of a card that put it in a compound. */
 const through = (id: string, box: Box | undefined): string => {
   const members = compoundTags.find((c) => c.type === id)?.tags ?? [];
-  const tags = (box?.parameters ?? []).filter((t) => members.some((m) => memberMatches(m, t as unknown as BaseTag))).map((t) => t.type);
+  const all = (box?.parameters ?? []) as unknown as BaseTag[];
+  const tags = all.filter((t) => members.some((m) => memberMatches(m, t, all))).map((t) => t.type);
   return tags.length ? ` Through ${[...new Set(tags)].map((t) => `\`${t}\``).join(", ")}.` : "";
 };
 const parametersOf = (box: Box, id: string): string =>

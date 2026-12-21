@@ -13,9 +13,15 @@ Each card is explicitly tagged with these. They are organized by:
 
 # Compound Tags
 
-Compound Tags are interpreted and opinionated tags. They **cannot be explicitly tagged** on any card. Instead, each one will have a list of Base Tags that belong to it. A card with **any** of the listed Base Tags will automatically get tagged with the Compound Tag. And so you need to learn about what each Compound Tag is made of to make full use of it. (And also get to know all those Base Tags as well.) The convention is that these tags start with `c-`.
+Compound Tags are interpreted and opinionated tags. They **cannot be explicitly tagged** on any card. Instead, each one will have a list of Base Tags that belong to it. Conditioning on the Base Tags' parameters is possible.
+
+A card with **any** of the listed Base Tags that satisfies the condition will automatically get tagged with the Compound Tag. And so you need to learn about what each Compound Tag is made of to make full use of it. (And also get to know all those Base Tags as well.) The convention is that these tags start with `c-`.
 
 This could be simply a big group of similar tags that no longer cares about particulars but is still a little bit smarter than a regular search. For example, `c-draw` gets cards that draw to your or your friend's hand, but not the more unexpected drawing from the encounter deck. `c-ally-support` gets any cards that do something with Ally trait cards or Ally slot cards.
+
+A more advanced usage is like `c-action-compression`, where inside it includes tons of Base Tags attached with conditions sounding like "action compression" as normally talked about in the community (does more than what you get in one action for the typical basic actions). It'd be a huge problem without Compound Tag system to query.
+
+Compound Tags are also inside a category for ease of studying, but their Base Tag members aren't limited to Base Tag within that category.
 
 # Parameters
 
@@ -29,5 +35,5 @@ To prevent an explosion of unique tags, they might have parameters. For example,
 # Details
 
 - A customizable card has the tags of all its upgrades.
-- The tags of Bonded cards are also put on a card that could put them into play, as if that card were the Bonded card itself.
+- Cards that brings its Bonded card into play doesn't actually have tags of that Bonded card. (e.g. Hallowed Mirror doesn't have any healing tags, they are on Soothing Melody). The Tag Explorer shows exactly that.
 - Tags are maintained for the printed text of the card and the latest taboo version of that card separately.

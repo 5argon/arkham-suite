@@ -54,7 +54,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-secret", value: "dynamic" },
       { type: "cost-reaction-spend-secret" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", times: "dynamic" },
       { type: "timing-after-draw-card" },
       { type: "ability-reaction" },
       { type: "keyword-researched" },
@@ -112,7 +112,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "evade" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "deck-discard-card-choose" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },

@@ -972,7 +972,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-you", value: 2 },
       { type: "heal-damage-you", value: 2 },
       { type: "remote-move" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "location-enemy-zero" },
       { type: "action-end-turn" },
       { type: "remove-from-game-self" },

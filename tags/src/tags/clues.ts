@@ -1,5 +1,16 @@
 import { defineParameters, defineCategory } from "../define.ts";
 
+const moveInvestigator = defineParameters({
+  /** More than one move: "Move up to 3 times" (Scout Ahead) is 3, "Move X times" (Sled Dog) dynamic. Left out for one. */
+  "times?": "amount",
+  /**
+   * The same ability does something else too: Duke investigates after the move, Physical Fitness heals after
+   * it. Not a move that is one choice among others (Rita Young), nor one whose only company is a drawback
+   * (Astral Travel's token).
+   */
+  "alongside?": "yes",
+});
+
 const clueAdditional = defineParameters({
   /** Required, so "an additional clue" is written as 1. */
   value: "amount",
@@ -45,9 +56,9 @@ export const clues = defineCategory({
     "location-move-enemy-control": {},
     "location-move-enemy-displace": {},
     "location-move-enemy-to-you": {},
-    "location-move-investigator-any": {},
-    "location-move-investigator-self": {},
-    "location-move-investigator-performer": {},
+    "location-move-investigator-any": moveInvestigator,
+    "location-move-investigator-self": moveInvestigator,
+    "location-move-investigator-performer": moveInvestigator,
     "location-clue-exist": {},
     "location-clue-zero": {},
     "location-enemy-zero": {},

@@ -265,7 +265,7 @@ if (!onlyPack && singletons.length)
 for (const ct of compoundTags) {
   for (const m of ct.tags) {
     const key = `${ct.type}:${typeof m === "string" ? m : JSON.stringify(m)}`;
-    if (corpus.some((c) => c.tags.some((t) => memberMatches(m, t as TypedTag)))) continue;
+    if (corpus.some((c) => c.tags.some((t) => memberMatches(m, t as TypedTag, c.tags as TypedTag[])))) continue;
     if (isAllowed("compound-dead-member", key)) suppressed++;
     else if (!onlyPack) findings.push({ level: "WARN", rule: "compound-dead-member", msg: `${key} matches no card — drop the member or fix the filter` });
   }

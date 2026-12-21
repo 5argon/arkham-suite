@@ -129,7 +129,7 @@
 		name={tag.type}
 		args={tagArgPairs(tag).filter(({ key }) => key !== 'upgrade' || upgrades.length === 0)}
 		count={cardsWhere(tag.type, tagParameters(tag)).length}
-		emphasized={hoveredCompound !== null && tagMatchesCompound(tag, hoveredCompound)}
+		emphasized={hoveredCompound !== null && tagMatchesCompound(tag, hoveredCompound, tags)}
 		onClick={tagHref(tag.type, tagParameters(tag))}
 	/>
 {/snippet}

@@ -197,7 +197,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "heal-damage-you", value: 2 },
       { type: "action-bold-move" },
     ],
@@ -335,7 +335,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "heal-damage-you", value: 3 },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "action-bold-move" },
     ],
   },

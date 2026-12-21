@@ -410,7 +410,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-multiple" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "clue-discover-your-location", value: 1 },
       { type: "hand-size-dependent", comparison: "min" },
       { type: "ability-action" },

@@ -3,6 +3,8 @@ import { u as stringUtils } from '@5argon/arkham-string';
 import type { CardTagChipArg, CardTagKind, Crumb } from '@5argon/arkham-life-ui';
 import {
 	compoundOf,
+	holdsValue,
+	isBetween,
 	isCompoundTagType,
 	placeOfBaseTag as definitionOf,
 	tagCategories,
@@ -64,11 +66,12 @@ export function parseWhere(raw: string | null): Record<string, unknown> | undefi
 	}
 }
 
-/** Whether a tag has these parameters. A value may be written as text (`"2"`), and an empty text or null
- *  asks for a tag without the parameter. */
+/** Whether a tag has these parameters. A value may be written as text (`"2"`), an empty text or null
+ *  asks for a tag without the parameter, and a range (`{ from: 2 }`) a number in it. */
 function tagMatchesWhere(tag: BaseTag, where: Record<string, unknown>): boolean {
 	const own = tagArguments(tag);
 	return Object.entries(where).every(([name, value]) => {
+		if (isBetween(value)) return holdsValue(own[name], value);
 		const values = parameterValues(own[name]);
 		return parameterValues(value).every((v) => values.includes(v));
 	});
@@ -84,7 +87,12 @@ export function valueName(value: string): string {
 export const picksOf = (where: Record<string, unknown>): Record<string, unknown>[] =>
 	Object.entries(where).reduce<Record<string, unknown>[]>(
 		(picks, [name, asked]) =>
-			picks.flatMap((pick) => parameterValues(asked).map((value) => ({ ...pick, [name]: value }))),
+			picks.flatMap((pick) =>
+				(isBetween(asked) ? [asked] : parameterValues(asked)).map((value) => ({
+					...pick,
+					[name]: value
+				}))
+			),
 		[{}]
 	);
 
@@ -303,8 +311,15 @@ export function cardHref(code: string): string {
 	return `${tagExplorerHref}/card/${code}`;
 }
 
-export const formatArgValue = (value: unknown): string =>
-	parameterValues(value).map(valueName).join(', ');
+export function formatArgValue(value: unknown): string {
+	if (isBetween(value)) {
+		const { from, to } = value;
+		if (from === undefined) return m.tool_tag_explorer_value_at_most({ to: to! });
+		if (to === undefined) return m.tool_tag_explorer_value_at_least({ from });
+		return m.tool_tag_explorer_value_between({ from, to });
+	}
+	return parameterValues(value).map(valueName).join(', ');
+}
 
 /**
  * A tag's arguments as {key, value} pairs for a rich tag chip. When the tag is `dynamic`

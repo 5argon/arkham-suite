@@ -33,7 +33,7 @@
 </div>
 <SectionSeparator title={m.tool_tag_explorer_members({ name: type })} inner />
 <div class="mt-2 mb-4 flex flex-wrap gap-2">
-	{#each members as member (member.type + JSON.stringify([member.where, member.unless]))}
+	{#each members as member (member.type + JSON.stringify( [member.where, member.unless, member.onlyWith] ))}
 		<TagChip
 			name={member.type}
 			args={memberArgPairs(member)}

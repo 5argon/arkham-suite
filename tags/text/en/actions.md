@@ -18,9 +18,33 @@ More actions. More out of each one is `c-action-compression`.
 
 ### c-action-compression
 
-Do more per action: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is `c-extra-actions`, not compression.)
+More out of one action than a basic fight, investigation, evasion or move, which give 1 damage, 1 clue, 1 evade or 1 move (e.g. [Vicious Blow](/card/01525)).
 
-More per action: cheaper or free abilities, an extra attack, readying to act again. More actions are `c-extra-actions`.
+More damage, a weapon's own included ([Machete](/card/01520)), or more clues ([Deduction](/card/01539)). Several enemies at once ([Cunning Distraction](/card/01578), [Dynamite Blast](/card/01524)). A second kind of result from the same test ([Breaking and Entering](/card/12050)). A move no move action pays for ([Loner](/card/60557), [Pathfinder](/card/02108)). An ability without its action ([Hand-Eye Coordination](/card/10030)) or an extra attack ([Flurry of Blows](/card/10037)). Not resources, which upkeep gives anyway. More actions are `c-extra-actions`.
+
+### c-action-compression-fight
+
+More out of one fight than 1 damage to 1 enemy (e.g. [Vicious Blow](/card/01525)).
+
+Extra damage, a weapon's own included ([Machete](/card/01520)), an extra attack ([Flurry of Blows](/card/10037)), several enemies at once ([Dynamite Blast](/card/01524)), 2 or more damage at once ([Sneak Attack](/card/01552)), or damage beside a test's result or with no action at all ([Roland Banks](/card/01501)).
+
+### c-action-compression-investigate
+
+More out of one investigation than 1 clue (e.g. [Deduction](/card/01539)).
+
+Extra clues, 2 or more at once ([Scene of the Crime](/card/04103)), a clue beside a test's result ([Interrogate](/card/05020)), or one with no action at all ([Working a Hunch](/card/01537)).
+
+### c-action-compression-evade
+
+More out of one evasion than 1 enemy (e.g. [Cunning Distraction](/card/01578)).
+
+Several enemies at once, disengaging from all ([Elusive](/card/01550)), or an evade beside a test's result or with no action at all ([Breaking and Entering](/card/12050)).
+
+### c-action-compression-move
+
+More out of one move than 1 connecting location (e.g. [Pathfinder](/card/02108)).
+
+A move with no action at all ([Loner](/card/60557)), several moves ([Scout Ahead](/card/08047)), a farther one ([Astral Travel](/card/03034)), or one alongside another effect of the same ability ([Duke](/card/02014)).
 
 ### c-parley
 

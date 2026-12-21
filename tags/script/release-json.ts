@@ -16,8 +16,8 @@
  *                      { tags, upgrades } like a card's own. Only cards whose tags the change changes.
  *                      One card per line, so a diff reads well.
  *   - card-tag-parameters.json
- *                      card code → its tags with their parameters ({ type, value, action, upgrade, … }): the
- *                      written and the read-off ones, no compounds. For a consumer that wants how much a
+ *                      card code → its tags with their parameters ({ type, value, action, upgrade, … }),
+ *                      no compounds. For a consumer that wants how much a
  *                      card heals, not only that it heals. One card per line.
  *   - card-tag-taboo-parameters.json
  *                      the same for the cards of `taboo`, under the latest taboo list.
@@ -90,7 +90,7 @@ const vocabulary =
           {
             category: c.category,
             description: plainText(words.tag(c.type).short),
-            members: c.tags.map((m) => (typeof m === "string" ? { tag: m } : { tag: m.type, where: m.where, unless: m.unless })),
+            members: c.tags.map((m) => (typeof m === "string" ? { tag: m } : { tag: m.type, where: m.where, unless: m.unless, onlyWith: m.onlyWith })),
           },
         ]),
       ),

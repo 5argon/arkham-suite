@@ -55,10 +55,22 @@ export type BaseTagOf<Id, Spec> = { type: Id; upgrade?: string } & {
  * field of `unless`. `c-ally-support` takes `ready-asset` only `where: { restrictedToTrait: "Ally" }`. A
  * parameter with several words matches when it has the one asked.
  */
+/** A number from `from` to `to`, either end left open: `{ from: 2 }` is 2 or more. Never "dynamic". */
+export interface Between {
+  from?: number;
+  to?: number;
+}
+
 export interface CompoundMember {
   type: BaseTagType;
-  where?: Record<string, string | number | boolean>;
-  unless?: Record<string, string | number | boolean>;
+  where?: Record<string, string | number | boolean | Between>;
+  unless?: Record<string, string | number | boolean | Between>;
+  /**
+   * The member counts only on a card that also has one of these tags, as `onlyWith` of a whole compound
+   * does for all its members: `c-action-compression` takes a move from a Fast card or a free or reaction
+   * ability (Loner), not one an action pays for.
+   */
+  onlyWith?: readonly BaseTagType[];
 }
 
 /** Never written on a card. A card is in it when one of its tags is a member. */

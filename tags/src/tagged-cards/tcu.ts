@@ -1509,7 +1509,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-non-elite-only" },
       { type: "location-move-enemy-displace" },
       { type: "location-connecting-enemy" },
-      { type: "location-move-investigator-self" },
+      { type: "location-move-investigator-self", alongside: true },
       { type: "action-bold-evade" },
     ],
   },

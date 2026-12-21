@@ -6,7 +6,7 @@ added finds fewer cards, and the rest say how many would be left with them too.
 <script lang="ts">
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import { parameterValues } from '@5argon/arkham-life-ui/buildql';
-	import type { BaseTagType } from '@5argon/arkham-tags';
+	import { holdsValue, isBetween, type BaseTagType } from '@5argon/arkham-tags';
 	import { page } from '$app/state';
 	import { refineHere } from '$lib/navigation/go-sideways';
 	import * as m from '$lib/paraglide/messages.js';
@@ -27,7 +27,14 @@ added finds fewer cards, and the rest say how many would be left with them too.
 
 	const parameters = $derived(parametersOf(type));
 
-	const askedOf = (name: string): string[] => (name in where ? parameterValues(where[name]) : []);
+	/** The values pressed for a parameter: those of a range, when a compound's member asks one. */
+	function askedOf(name: string): string[] {
+		if (!(name in where)) return [];
+		const asked = where[name];
+		if (!isBetween(asked)) return parameterValues(asked);
+		const values = parameters.find((p) => p.name === name)?.values ?? [];
+		return values.map(({ value }) => value).filter((value) => holdsValue(Number(value), asked));
+	}
 
 	/** What the page is narrowed to after pressing a value. */
 	function pressed(name: string, value: string): Record<string, unknown> {
