@@ -576,7 +576,7 @@
    "why": "Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's \"[[Weapon]] asset\"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct ?? [\"c-needs-asset\", \"recursion-asset\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\", \"slot-convert\"] | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-after-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\"])",
+     "rule": "lvl >= 0 & (ct ?? [\"c-acts-on-asset\", \"recursion-asset\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\", \"slot-convert\"] | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-after-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\"])",
      "cards": ["01526", "01532", "01570", "01573", "01694", "01695", "02018", "02109", "02115", "02147", "02184", "02265", "02267", "02270", "03023", "03029", "03149", "03154", "03158", "03197", "03228", "03238", "03304", "04018", "04019", "04020", "04021", "04024", "04104", "04152", "04157", "04193", "04234", "05112", "05152", "05229", "05230", "05231", "05283", "06155", "06161", "06244", "06324", "06326", "06332", "07111", "07261", "07304", "07305", "08019", "08039", "08051", "08060", "08063", "08070", "08072", "08074", "08087", "08089", "08102", "08104", "08106", "08128", "09023", "09027", "09028", "09029", "09036", "09039", "09042", "09061", "09065", "09066", "09067", "09076", "09080", "09087", "09089", "09090", "09091", "09092", "09094", "09116", "09119", "09120", "10020", "10026", "10027", "10028", "10030", "10031", "10033", "10037", "10041", "10049", "10051", "10054", "10070", "10080", "10092", "10099", "10113", "10115", "10123", "10132", "11022", "11023", "11028", "11029", "11030", "11032", "11040", "11044", "11051", "11057", "11059", "11062", "11075", "11077", "11078", "11080", "11099", "11111", "11116", "11118", "12023", "12052", "12075", "14011", "14021", "14028", "14042", "14045", "51001", "51005", "52002", "52004", "53003", "54001", "54007", "54008", "54012", "60121", "60162", "60163", "60172", "60175", "60181", "60205", "60213", "60220", "60223", "60232", "60260", "60269", "60271", "60272", "60309", "60327", "60410", "60429", "60463", "60465", "60471", "60478", "60568"]
     }
    ]
@@ -2665,7 +2665,7 @@
    "lists": [
     {
      "investigator": "06003",
-     "rule": "ia = \"06003\" & lvl >= 0 & t == \"asset\" & (ct == \"action-bold-fight{on:action}\" | (ct == \"action-bold-fight{on:}\" & ct == \"ability-action\"))",
+     "rule": "ia = \"06003\" & lvl >= 0 & t == \"asset\" & (ct == \"action-bold-fight{trigger:action}\" | (ct == \"action-bold-fight{trigger:}\" & ct == \"ability-action\"))",
      "cards": ["01544", "01547", "01586", "01688", "02036", "02152", "02304", "03110", "03309", "04204", "04268", "04276", "05115", "05117", "05187", "05190", "06327", "07025", "07305", "08088", "08127", "09119", "10065", "10077", "11064", "11119", "12045", "12086", "14040", "53006", "60306", "60321", "60331", "60363"]
     }
    ]
@@ -2871,7 +2871,7 @@
    "lists": [
     {
      "investigator": "05002",
-     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\" & tr == \"insight\"",
+     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-acts-on-enemy\", \"c-acts-on-clue\", \"c-acts-on-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\" & tr == \"insight\"",
      "cards": ["01536", "01538", "01543", "02022", "02105", "03026", "03232", "03265", "03307", "05021", "05318", "07023", "07263", "08034", "08036", "09046", "09047", "09053", "10048", "11041", "12023", "12043", "14021", "14071", "50004", "60215", "60221", "60224", "60226", "60264", "60278"]
     }
    ]
@@ -2883,7 +2883,7 @@
    "lists": [
     {
      "investigator": "08004",
-     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-acts-on-enemy\", \"c-acts-on-clue\", \"c-acts-on-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
      "cards": ["01536", "01538", "01588", "01693", "02022", "02111", "03026", "03033", "03034", "03196", "03239", "03265", "04199", "06029", "06202", "06205", "07023", "07030", "07037", "07308", "08034", "08061", "08066", "09046", "09047", "09086", "09095", "09121", "10048", "10093", "10103", "10129", "11071", "11076", "11096", "14021", "14071", "60215", "60264", "60415", "60416", "60463", "60464", "60465"]
     }
    ]
@@ -2931,7 +2931,7 @@
    "lists": [
     {
      "investigator": "07003",
-     "rule": "ia = \"07003\" & lvl >= 0 & ct == \"c-clue-consequence\"",
+     "rule": "ia = \"07003\" & lvl >= 0 & ct == \"c-discover-clue-consequence\"",
      "cards": ["01539", "01685", "02023", "02150", "04022", "04027", "04153", "05024", "06114", "08101", "09045", "09059", "09119", "10040", "10042", "10056", "10066", "10074", "10078", "10081", "10082", "60255", "60315", "60328", "60368", "60382"]
     }
    ]
@@ -3051,7 +3051,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-needs-enemy\", \"c-needs-clue\", \"c-needs-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-acts-on-enemy\", \"c-acts-on-clue\", \"c-acts-on-asset\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
      "cards": ["01585", "01588", "01693", "02111", "02270", "03033", "03034", "03038", "03155", "03196", "03239", "03273", "04199", "05281", "06029", "06165", "06202", "06205", "06284", "07030", "07034", "07037", "07230", "07310", "08061", "08066", "09086", "09116", "09121", "10093", "10113", "10124", "10129", "11071", "11076", "11096", "14061", "14071", "54010", "60415", "60416", "60463", "60464", "60465", "60512", "60565"]
     }
    ]

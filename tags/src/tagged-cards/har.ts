@@ -237,7 +237,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -346,8 +346,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
-      { type: "clue-additional-other-location", value: 2, instead: true },
+      { type: "clue-discover-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-other-location", value: 2, instead: true },
     ],
   },
   {

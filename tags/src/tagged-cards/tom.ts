@@ -370,7 +370,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "heal-horror-you", value: 2 },
     ],
   },

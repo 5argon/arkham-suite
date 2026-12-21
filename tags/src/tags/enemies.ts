@@ -59,7 +59,11 @@ export const enemies = defineTopic({
     "damage-plus": { value: "amount", "attack?": ["any"] },
     "damage-instead-range": { from: "number", to: "number" },
     "damage-instead-fail-range": { from: "number", to: "number" },
-    "damage-to-investigator": { value: "amount" },
+    "damage-to-investigator": {
+      value: "amount",
+      /** Only your own investigator ("take 1 damage", Blur), which c-pvp leaves out. */
+      "self?": "yes",
+    },
     "damage-redirect-attack": {},
     "damage-spread": { value: "amount" },
     "damage-redirect-own-attack": {
@@ -74,6 +78,6 @@ export const enemies = defineTopic({
     "damage-to-engaged-enemy": damageToEnemy,
   },
   horror: {
-    "horror-to-investigator": { value: "amount" },
+    "horror-to-investigator": { value: "amount", "self?": "yes" },
   },
 });

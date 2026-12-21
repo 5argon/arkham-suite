@@ -53,6 +53,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-leaves-play" },
       { type: "discard-from-play-self" },
       { type: "dream-flip-asset", value: 1 },
+      { type: "timing-when-would-be-defeated", asset: true },
     ],
   },
   {
@@ -287,7 +288,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
       { type: "location-shroud-reduction", value: 2 },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["skull"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "at/if" },
       { type: "dream-place", value: 1 },
@@ -329,7 +330,7 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-flip-asset", value: 3 },
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-exhaust-self" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {

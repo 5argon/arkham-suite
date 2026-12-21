@@ -392,7 +392,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-supply" },
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -491,7 +491,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -805,7 +805,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-spend-charge" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["cultist"] },
       { type: "chaos-downside-horror", value: 1 },
       { type: "chaos-downside-discard" },
@@ -914,7 +914,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token-symbol" },
       { type: "stats-mod-add-stat", from: "willpower", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
       { type: "chaos-symbol-payoff" },
       { type: "discard-treachery-in-play" },

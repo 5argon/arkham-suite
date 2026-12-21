@@ -4,7 +4,7 @@ Putting cards into play, the slots they take, and the tokens on them.
 
 ## Compounds
 
-### c-needs-asset
+### c-acts-on-asset
 
 Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. [Trusted](/card/04019), [Extra Ammunition](/card/01026)). Not one that can give resources instead ([Emergency Cache](/card/01088)) or attach to an investigator ([Spectral Shield](/card/11071)).
 

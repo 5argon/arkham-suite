@@ -177,7 +177,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 2 },
+      { type: "clue-discover-additional-this-location", value: 2 },
     ],
   },
   {
@@ -369,7 +369,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
-      { type: "clue-additional-this-location", value: 2 },
+      { type: "clue-discover-additional-this-location", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
     ],

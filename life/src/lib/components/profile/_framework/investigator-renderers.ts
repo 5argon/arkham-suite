@@ -649,7 +649,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	joeUnconditionalInsights: backGrid('regular', allOf(isUnconditionalEvent, hasTrait('insight'))),
 	patriceUnconditionalEvents: backGrid('regular', isUnconditionalEvent),
 	normanSkills: backGrid('regular', ofCardType(CardType.Skill)),
-	trishClueConsequence: backGrid('regular', hasTag('c-clue-consequence')),
+	trishClueConsequence: backGrid('regular', hasTag('c-discover-clue-consequence')),
 	trishCluesWhileEngaged: backGrid('regular', discoversCluesWhileEngaged),
 	trishEvadePayoff: backGrid('regular', isAnyEvadePayoff),
 	trishEnemyPresence: backGrid('regular', wantsEnemyAround),

@@ -307,7 +307,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-supply" },
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -1289,6 +1289,7 @@ const taggedCards: TaggedCard[] = [
       { type: "clue-discover-your-location", value: 3 },
       { type: "location-move-clue" },
       { type: "aoo-no-provoke" },
+      { type: "trauma-suffer", value: 1, kind: "mental" },
     ],
   },
   {

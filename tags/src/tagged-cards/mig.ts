@@ -166,7 +166,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-agility", value: 1, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-discard-self" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "remote-investigate" },
       { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
     ],

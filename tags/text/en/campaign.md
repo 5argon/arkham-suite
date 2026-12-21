@@ -64,6 +64,18 @@ This card is exiled when used: removed from your deck until you spend experience
 
 Leaves your deck when used, and has to be bought again with experience. Coming back from the discard pile is discard-from-play, gone for this scenario only is `remove-from-game-self`.
 
+## trauma
+
+Trauma, which lasts for the rest of the campaign: suffering it or removing it.
+
+### trauma-suffer
+
+You or another investigator suffers physical or mental trauma (e.g. [Ghastly Revelation](/card/05275)).
+
+### trauma-remove
+
+Removes trauma from your investigator (e.g. [Spiritual Healing](/card/11098)).
+
 ## victory
 
 The victory display: adding this card or an encounter card to it.

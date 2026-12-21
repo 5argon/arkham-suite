@@ -42,6 +42,10 @@ export const timing = defineTopic({
     "timing-when-enemy-enters-location": {},
     "timing-when-leaves-play": {},
     "timing-when-defeated": {},
+    "timing-when-would-be-defeated": {
+      /** An asset would be defeated, not you (Oathsworn). */
+      "asset?": "yes",
+    },
     "timing-when-take-damage": {
       "source?": ["enemy-attack"],
       /**

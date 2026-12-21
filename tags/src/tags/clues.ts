@@ -17,8 +17,8 @@ const clueDiscover = defineParameters({
 
 export const clues = defineTopic({
   clue: {
-    "clue-additional-this-location": clueAdditional,
-    "clue-additional-other-location": {
+    "clue-discover-additional-this-location": clueAdditional,
+    "clue-discover-additional-other-location": {
       ...clueAdditional,
       /**
        * True when the remote clue REPLACES the normal clue at your location ("instead of discovering a clue

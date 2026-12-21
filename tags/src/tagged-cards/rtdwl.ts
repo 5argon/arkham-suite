@@ -90,7 +90,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "action-lose" },
       { type: "action-end-turn" },

@@ -961,7 +961,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "cost-effect-spend-charge" },
     ],
   },
@@ -1222,7 +1222,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "cost-discard-card", from: "hand" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -1263,7 +1263,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discard-card", from: "either" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -1412,7 +1412,9 @@ const taggedCards: TaggedCard[] = [
     text: "Permanent. Limit 1 per deck.\nWhen you purchase Spiritual Healing, remove 1 point of physical or mental trauma from your investigator.",
     level: 4,
     cardType: "asset",
-    tags: [],
+    tags: [
+      { type: "trauma-remove", value: 1 },
+    ],
   },
   {
     code: "11099",

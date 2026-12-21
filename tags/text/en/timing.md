@@ -160,6 +160,12 @@ Triggers when a card is defeated, usually the card itself (e.g. [Rookie Cop](/ca
 
 Window: a card is DEFEATED, usually the card itself ([Rookie Cop](/card/60157), [Bodyguard](/card/12016), [Leather Coat](/card/60521)'s exile), or one it watches ([Tommy Muldoon](/card/06001)'s assets, [Decorated Skull](/card/04026) after an investigator, Ally asset or enemy). "Would be defeated" is prevention, not this (Oathsworn). Defeating an enemy yourself is `timing-after-defeat-enemy`.
 
+### timing-when-would-be-defeated
+
+Triggers when you would be defeated, to keep you in the game (e.g. [Perseverance](/card/04111)).
+
+Window: you WOULD be defeated, by damage, horror or both ("damage and/or horror that would defeat you": [Perseverance](/card/04111), [Talisman of Protection](/card/08116); "when you would be defeated": [Cheat Death](/card/03310), [St. Hubert's Key](/card/03269)). `asset` when it is an asset that would be defeated ([Oathsworn](/card/14011)). Once the card is defeated it is `timing-when-defeated`.
+
 ### timing-when-take-damage
 
 Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. [Guard Dog](/card/01021)).

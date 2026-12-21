@@ -60,7 +60,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-commit-gain-icon", other: true },
       { type: "skill-test-condition-successful" },
       { type: "cost-horror-self" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -222,7 +222,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -331,8 +331,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
-      { type: "clue-additional-this-location", value: 2 },
+      { type: "clue-discover-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
     ],
   },
@@ -422,7 +422,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
   {
@@ -436,7 +436,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-horror-self" },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
 ];

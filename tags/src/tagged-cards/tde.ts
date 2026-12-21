@@ -419,7 +419,7 @@ const taggedCards: TaggedCard[] = [
       { type: "condition-copies", zone: "discard" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
   {
@@ -513,7 +513,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-enemy" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "aoo-no-provoke" },
     ],
   },
@@ -553,7 +553,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-ignore-effects" },
       { type: "stats-mod-add-stat", from: "willpower", action: "investigate" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -906,7 +906,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-max", value: 1 },
       { type: "skill-commit-gain-icon" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {

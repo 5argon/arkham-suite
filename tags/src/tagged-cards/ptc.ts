@@ -286,6 +286,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-non-elite-only" },
       { type: "enemy-engage-target-engaged" },
       { type: "aoo-no-provoke" },
+      { type: "trauma-suffer", value: 1, kind: "physical" },
     ],
   },
   {
@@ -606,7 +607,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "skill-value-succeed-by-dynamic" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
   {
@@ -895,6 +896,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-enemy-zero" },
       { type: "action-end-turn" },
       { type: "remove-from-game-self" },
+      { type: "timing-when-would-be-defeated" },
     ],
   },
   {
@@ -941,6 +943,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-intellect", value: 1 },
       { type: "cost-reaction-discard-self" },
       { type: "heal-horror-you", value: 2 },
+      { type: "timing-when-would-be-defeated" },
     ],
   },
   {
@@ -1298,7 +1301,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-passive-intellect", value: 2, action: "investigate" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "condition-clue-held", comparison: "max", value: 0 },
       { type: "timing-after-discover-clue" },
     ],

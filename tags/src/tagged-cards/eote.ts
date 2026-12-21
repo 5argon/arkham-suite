@@ -1389,7 +1389,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-spend-charge" },
       { type: "deck-discard-card-choose" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
   {
@@ -1422,7 +1422,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-spend-charge" },
       { type: "deck-discard-card-choose" },
-      { type: "clue-additional-this-location", value: "dynamic" },
+      { type: "clue-discover-additional-this-location", value: "dynamic" },
     ],
   },
   {
@@ -1438,7 +1438,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-spend-secret" },
       { type: "discard-pile-to-hand" },
       { type: "trait-support-item" },
-      { type: "clue-additional-other-location", value: 1, instead: true },
+      { type: "clue-discover-additional-other-location", value: 1, instead: true },
       { type: "recursion-asset" },
     ],
   },
@@ -1466,7 +1466,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-spend-secret" },
       { type: "discard-pile-to-hand" },
       { type: "trait-support-item" },
-      { type: "clue-additional-other-location", value: 1, instead: true },
+      { type: "clue-discover-additional-other-location", value: 1, instead: true },
       { type: "recursion-asset" },
     ],
   },
@@ -1482,7 +1482,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-discard-self" },
       { type: "damage-plus", value: 1, attack: "any" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
     ],
   },
   {
@@ -1512,7 +1512,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-additional", value: 1 },
-      { type: "damage-to-investigator", value: 1 },
+      { type: "damage-to-investigator", value: 1, self: true },
     ],
   },
   {
@@ -1543,7 +1543,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-additional", value: 2 },
-      { type: "damage-to-investigator", value: 2 },
+      { type: "damage-to-investigator", value: 2, self: true },
     ],
   },
   {
@@ -1621,6 +1621,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-horror" },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
+      { type: "timing-when-would-be-defeated" },
     ],
   },
   {
@@ -1772,6 +1773,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "campaign-experience" },
+      { type: "trauma-suffer", value: 2 },
     ],
   },
   {

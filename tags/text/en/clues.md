@@ -8,15 +8,15 @@ Finding clues, moving around, and what is at a location.
 
 Discovers clues, or more than one at a time (e.g. [Working a Hunch](/card/01037), [Deduction](/card/01039)).
 
-Discover clue: discovers clues at a location, or more than one where it discovers them, by a test or not ([Working a Hunch](/card/01037), [Deduction](/card/01039)). `c-clue-consequence` is the part that comes as a test's result.
+Discover clue: discovers clues at a location, or more than one where it discovers them, by a test or not ([Working a Hunch](/card/01037), [Deduction](/card/01039)). `c-discover-clue-consequence` is the part that comes as a test's result.
 
-### c-needs-clue
+### c-acts-on-clue
 
 Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. [Seeking Answers](/card/02023), [Working a Hunch](/card/01037)).
 
 Does nothing without clues there: it investigates, or discovers or counts clues at a location ([Seeking Answers](/card/02023), [Working a Hunch](/card/01037), [Truth from Fiction](/card/04152)). Lowering a shroud is for investigating there ([Breach the Door](/card/09026)).
 
-### c-clue-consequence
+### c-discover-clue-consequence
 
 Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. [Interrogate](/card/05020)).
 
@@ -26,7 +26,7 @@ Clue Consequence: clues discovered as a skill test's result, in ST.7 ([Interroga
 
 Gathers clues from a location other than your own: investigate or discover at a connecting, revealed, or any location ([Seeking Answers](/card/02023), [In the Know](/card/03027)).
 
-Clues from a location OTHER than yours ([Seeking Answers](/card/02023)). How many is `clue-additional-*`.
+Clues from a location OTHER than yours ([Seeking Answers](/card/02023)). How many is `clue-discover-additional-*`.
 
 ### c-clue-drop
 
@@ -38,7 +38,7 @@ Clue dropping, as players call it. Not several clues at once ([Captivating Disco
 
 Payoffs that fire after a successful investigation or a clue discovery.
 
-Rewards investigations you make with OTHER cards ([Dr. Milan Christopher](/card/01033), [Scavenging](/card/01073), [Vault of Knowledge](/card/60202)). Not a boost while investigating ([Magnifying Glass](/card/01030), [Newspaper](/card/03313)), and not a card whose OWN investigation does more on a success ([Rite of Seeking](/card/02028), [Winging It](/card/04272), Pilfer, Clairvoyance), which is `skill-test-condition-successful` and `clue-additional-this-location`.
+Rewards investigations you make with OTHER cards ([Dr. Milan Christopher](/card/01033), [Scavenging](/card/01073), [Vault of Knowledge](/card/60202)). Not a boost while investigating ([Magnifying Glass](/card/01030), [Newspaper](/card/03313)), and not a card whose OWN investigation does more on a success ([Rite of Seeking](/card/02028), [Winging It](/card/04272), Pilfer, Clairvoyance), which is `skill-test-condition-successful` and `clue-discover-additional-this-location`.
 
 ### c-off-stat-investigation
 
@@ -56,13 +56,13 @@ MOVES you or the performing investigator ([Duke](/card/02014), [Pathfinder](/car
 
 Clues: discovering them (extra, or at other locations) and placing them.
 
-### clue-additional-this-location
+### clue-discover-additional-this-location
 
 Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. [Deduction](/card/01039)).
 
 Discover MORE clues at the location than the normal amount, on a successful investigation ([Rite of Seeking](/card/02028), Divination's clue per charge spent) or on any discovery ([Newspaper (2)](/card/03313), [Trish Scarborough](/card/07003)). A standalone discovery effect is `clue-discover-*` instead.
 
-### clue-additional-other-location
+### clue-discover-additional-other-location
 
 On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. [Seeking Answers](/card/02023)).
 
@@ -84,7 +84,7 @@ Discover clues at your location directly, not as the result of a successful inve
 
 Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. [Forewarned](/card/03150)).
 
-PLACE a clue on your location as an EFFECT, one of your own ([Forewarned](/card/03150), [Bizarre Diagnosis](/card/09046), [Analysis](/card/09049)) or from the token bank ([Mysteries Remain](/card/98005)). It is not DISCOVERING a clue (`clue-discover-*`) or extra clues during an investigation (`clue-additional-*`). Placing your own clue as an ability COST is `cost-*-spend-clue` (Dr. Maleson).
+PLACE a clue on your location as an EFFECT, one of your own ([Forewarned](/card/03150), [Bizarre Diagnosis](/card/09046), [Analysis](/card/09049)) or from the token bank ([Mysteries Remain](/card/98005)). It is not DISCOVERING a clue (`clue-discover-*`) or extra clues during an investigation (`clue-discover-additional-*`). Placing your own clue as an ability COST is `cost-*-spend-clue` (Dr. Maleson).
 
 ## location
 

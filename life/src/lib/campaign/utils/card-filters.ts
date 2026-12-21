@@ -173,7 +173,7 @@ export const isNotFast: CardFilter = queried(
 /** With an [action] ability. Its BuildQL is the icon itself, which the tag is read off at the start of
  *  an ability, and leaves out a card that only names it ("an [action] ability", "its [action] cost":
  *  Quickdraw Holster, Sign Magick). The tag says only that an [action]
- *  ability exists: for the icon a bold action is on, ask its `on` (Luger P08's Fight is on a free one). In a
+ *  ability exists: for the icon a bold action is on, ask its `trigger` (Luger P08's Fight is on a free one). In a
  *  query that asks the tags anyway it says the tag. */
 export const hasActionAbility: CardFilter = queried(
 	hasTag('ability-action'),
@@ -293,8 +293,8 @@ export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-e
 export const fightAssetForAction = allOf(
 	ofCardType(CardType.Asset),
 	anyOf(
-		hasTagWhere('action-bold-fight', { on: 'action' }),
-		allOf(hasTagWhere('action-bold-fight', { on: '' }), hasActionAbility)
+		hasTagWhere('action-bold-fight', { trigger: 'action' }),
+		allOf(hasTagWhere('action-bold-fight', { trigger: '' }), hasActionAbility)
 	)
 );
 
@@ -473,7 +473,7 @@ const playedFromHand = anyOf(
 export const isUnconditionalEvent = allOf(
 	ofCardType(CardType.Event),
 	playedFromHand,
-	lacksTag('timing-play-when', 'c-needs-enemy', 'c-needs-clue', 'c-needs-asset'),
+	lacksTag('timing-play-when', 'c-acts-on-enemy', 'c-acts-on-clue', 'c-acts-on-asset'),
 	lacksTagWhere('discard-treachery-in-play', { choice: '' }),
 	lacksTagWhere('play-area-play-from-other-zone', { only: true })
 );
@@ -945,7 +945,7 @@ const namesCardType = (cardType: 'asset' | 'event' | 'skill'): CardFilter =>
  *  Sacrificial Doll). */
 export const supportsAssets = anyOf(
 	hasTag(
-		'c-needs-asset',
+		'c-acts-on-asset',
 		'recursion-asset',
 		'buff-asset-health',
 		'buff-asset-sanity',
@@ -1344,8 +1344,8 @@ function taggedSkillSpotlights(has: (c: Card) => boolean): SpotlightCard[] {
 
 /** Discovers a clue: an additional one when investigating (Deduction), or one of its own (Contemplative). */
 const discoversClue = hasTag(
-	'clue-additional-this-location',
-	'clue-additional-other-location',
+	'clue-discover-additional-this-location',
+	'clue-discover-additional-other-location',
 	'clue-discover-your-location',
 	'clue-discover-connecting-location',
 	'clue-discover-any-location'

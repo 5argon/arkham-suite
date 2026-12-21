@@ -329,7 +329,7 @@
     "rulings": [
       "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities).",
       "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play.",
-      "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-needs-asset)."
+      "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-acts-on-asset)."
     ]
   },
   "bonded-card": {
@@ -567,6 +567,21 @@
       "Optional action arg scopes the reduction (Fine Clothes = {action:\"parley\"})."
     ]
   },
+  "trauma-*": {
+    "rulings": [
+      "Created 2026-12-21 (owner): trauma suffered (\"I'll see you in hell!\", Ghastly Revelation, Ultimate Sacrifice, Bonesaw, In the Thick of It, Arcane Research) or removed (Spiritual Healing). kind is left out when you choose which."
+    ]
+  },
+  "timing-when-would-be-defeated": {
+    "rulings": [
+      "Created 2026-12-21 (owner): what answers being about to be defeated (Perseverance, Cheat Death, St. Hubert's Key, Talisman of Protection, Hank Samson; Oathsworn with asset). The card keeps its damage and horror tags too."
+    ]
+  },
+  "c-pvp": {
+    "rulings": [
+      "Created 2026-12-21 (owner, named for hurting the others on purpose): damage-to-investigator and horror-to-investigator that can reach other investigators. Not damage-instead-fail-range, the Shotgun family's failed attack. self marks the ones that only hurt you (Blur, Blood Curse (0), Calvin Wright's elder sign)."
+    ]
+  },
   "investigator-*": {
     "rulings": [
       "Was one tag, deck-restriction, which put signature and Specialist cards together (split by the owner, 2026-12-21). A name before 'deck only' is investigator-restriction, traits are investigator-trait-restriction with all of them in traits. Every card with such a line has one, lint deck-only checks it."
@@ -726,9 +741,9 @@
       "A punishment that scales per point failed by stays UNTAGGED — the fail-forward archetype must hold only player payoffs."
     ]
   },
-  "clue-additional-*": {
+  "clue-discover-additional-*": {
     "rulings": [
-      "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-additional-* (this-location = more clues here; other-location = clues elsewhere, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — they are investigate riders, not discoveries of their own. Deciphered Reality's old clue-additional-revealed-locations became clue-additional-other-location."
+      "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-discover-additional-* (this-location = more clues here; other-location = clues elsewhere, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — they are investigate riders, not discoveries of their own. Deciphered Reality's old clue-discover-additional-revealed-locations became clue-discover-additional-other-location."
     ]
   },
   "chaos-ignore-modifier": {
@@ -1075,7 +1090,7 @@
   },
   "action-bold-*": {
     "rulings": [
-      "on: the kind of triggered ability the bold action is on, read off the text with the action (owner, 2026-12-06): \"[fast] … <b>Fight.</b>\" is free (Luger P08), since the card data's [fast] is the free triggered ability's icon and the game has no fast one (owner, 2026-12-21), \"[action] … <b>Fight.</b>\" is action. An event's or skill's bold action has none. A Fight that an extra action for fighting can pay for is on: action."
+      "trigger: the triggered ability the bold action is on (was named on until 2026-12-21), read off the text with the action (owner, 2026-12-06): \"[fast] … <b>Fight.</b>\" is free (Luger P08), since the card data's [fast] is the free triggered ability's icon and the game has no fast one (owner, 2026-12-21), \"[action] … <b>Fight.</b>\" is action. An event's or skill's bold action has none. A Fight that an extra action for fighting can pay for has trigger: action."
     ]
   },
   "remote-move": {

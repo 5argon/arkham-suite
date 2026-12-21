@@ -6,7 +6,7 @@ export const enemies = defineCompounds({
    * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
    * hunch, the top card of Norman Withers and Patrice Hathaway.
    */
-  "c-needs-enemy": {
+  "c-acts-on-enemy": {
     tags: [
       "action-bold-fight",
       "action-bold-evade",
@@ -163,6 +163,12 @@ export const enemies = defineCompounds({
     ],
   },
   /** On arkham.life: Daniela Reyes and Hank Samson, who want to be attacked. */
+  "c-pvp": {
+    tags: [
+      { type: "damage-to-investigator", unless: { self: true } },
+      { type: "horror-to-investigator", unless: { self: true } },
+    ],
+  },
   "c-thorns": {
     tags: [
       "damage-to-attacking-enemy",

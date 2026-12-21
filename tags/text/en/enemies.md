@@ -4,7 +4,13 @@ Fighting, evading and engaging enemies, and stopping what they do.
 
 ## Compounds
 
-### c-needs-enemy
+### c-pvp
+
+Hurts other investigators with its own effect: a blast that hits everyone at a location, or a heal that can hurt instead (e.g. [Dynamite Blast](/card/01524), [Medical Texts](/card/01535)).
+
+Damage or horror that its effect deals to other investigators, as well as to you ([Dynamite Blast](/card/01524), ["Devil"](/card/10119), [Medical Texts](/card/01535)). Not a failed attack that hits the investigator engaged with the enemy ([Shotgun](/card/01529), `damage-instead-fail-range`), nor only your own investigator (`self`).
+
+### c-acts-on-enemy
 
 Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. [Backstab](/card/01051), [Elusive](/card/01050)). Not one that only names enemies (Barricade).
 

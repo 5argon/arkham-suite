@@ -8,15 +8,15 @@ export const clues = defineCompounds({
       "clue-discover-your-location",
       "clue-discover-connecting-location",
       "clue-discover-any-location",
-      "clue-additional-this-location",
-      "clue-additional-other-location",
+      "clue-discover-additional-this-location",
+      "clue-discover-additional-other-location",
     ],
   },
   /**
    * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
    * hunch, the top card of Norman Withers and Patrice Hathaway.
    */
-  "c-needs-clue": {
+  "c-acts-on-clue": {
     tags: [
       "action-bold-investigate",
       "remote-investigate",
@@ -28,13 +28,13 @@ export const clues = defineCompounds({
     ],
   },
   /** On arkham.life: Trish Scarborough, whose reaction follows clues discovered as a test's result. */
-  "c-clue-consequence": {
+  "c-discover-clue-consequence": {
     tags: [
       { type: "clue-discover-your-location", unless: { noTest: true } },
       { type: "clue-discover-connecting-location", unless: { noTest: true } },
       { type: "clue-discover-any-location", unless: { noTest: true } },
-      "clue-additional-this-location",
-      "clue-additional-other-location",
+      "clue-discover-additional-this-location",
+      "clue-discover-additional-other-location",
     ],
     onlyWith: [
       ...onAResult,
@@ -44,7 +44,7 @@ export const clues = defineCompounds({
     tags: [
       "clue-discover-connecting-location",
       "clue-discover-any-location",
-      "clue-additional-other-location",
+      "clue-discover-additional-other-location",
       "remote-investigate",
     ],
   },

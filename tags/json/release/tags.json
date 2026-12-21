@@ -266,6 +266,10 @@
    "topic": "traits",
    "description": "Cards that support a trait: finding, discounting, powering up, or rewarding Tomes, Spells, Firearms, Allies, and more."
   },
+  "trauma": {
+   "topic": "campaign",
+   "description": "Trauma, which lasts for the rest of the campaign: suffering it or removing it."
+  },
   "uses": {
    "topic": "assets",
    "description": "Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing tokens elsewhere, or building them up."
@@ -354,8 +358,8 @@
    "group": "action",
    "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": []
     }
    }
@@ -364,8 +368,8 @@
    "group": "action",
    "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
       "free",
@@ -378,8 +382,8 @@
    "group": "action",
    "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
       "free",
@@ -392,8 +396,8 @@
    "group": "action",
    "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
       "free",
@@ -406,8 +410,8 @@
    "group": "action",
    "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action",
       "free"
@@ -419,8 +423,8 @@
    "group": "action",
    "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": [
       "action"
      ]
@@ -431,8 +435,8 @@
    "group": "action",
    "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word.",
    "parameters": {
-    "on": {
-     "description": "The kind of triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
+    "trigger": {
+     "description": "The triggered ability that the action is on: action, free or reaction. Left out on events and skills.",
      "values": []
     }
    }
@@ -1028,7 +1032,7 @@
     }
    }
   },
-  "clue-additional-other-location": {
+  "clue-discover-additional-other-location": {
    "group": "clue",
    "description": "On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. Seeking Answers).",
    "parameters": {
@@ -1041,7 +1045,7 @@
      ]
     },
     "instead": {
-     "description": "yes when the clue replaces the one at your location, so you don't get more clues. no when it is on top of it.",
+     "description": "true when the clue replaces the one at your location, so you don't get more clues. false when it is on top of it.",
      "values": [
       false,
       true
@@ -1049,7 +1053,7 @@
     }
    }
   },
-  "clue-additional-this-location": {
+  "clue-discover-additional-this-location": {
    "group": "clue",
    "description": "Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. Deduction).",
    "parameters": {
@@ -2019,6 +2023,12 @@
       2,
       3
      ]
+    },
+    "self": {
+     "description": "Only your own investigator, never another one.",
+     "values": [
+      true
+     ]
     }
    }
   },
@@ -2121,7 +2131,7 @@
      ]
     },
     "reorder": {
-     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "description": "true when you choose the order in which the cards go back, and false when you can't.",
      "values": [
       false,
       true
@@ -2143,7 +2153,7 @@
      ]
     },
     "reorder": {
-     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "description": "true when you choose the order in which the cards go back, and false when you can't.",
      "values": [
       false,
       true
@@ -2175,7 +2185,7 @@
      ]
     },
     "reorder": {
-     "description": "yes when you choose the order in which the cards go back, and no when you can't.",
+     "description": "true when you choose the order in which the cards go back, and false when you can't.",
      "values": [
       false,
       true
@@ -2952,6 +2962,10 @@
      "values": [
       1
      ]
+    },
+    "self": {
+     "description": "Only your own investigator, never another one.",
+     "values": []
     }
    }
   },
@@ -4958,6 +4972,18 @@
     }
    }
   },
+  "timing-when-would-be-defeated": {
+   "group": "timing",
+   "description": "Triggers when you would be defeated, to keep you in the game (e.g. Perseverance).",
+   "parameters": {
+    "asset": {
+     "description": "It is an asset that would be defeated, not you.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
   "timing-when-would-fail-test": {
    "group": "timing",
    "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is timing-after-fail-skill-test."
@@ -5247,6 +5273,42 @@
      "description": "The type that the other card has to be. Left out when the text names no type.",
      "values": [
       "asset"
+     ]
+    }
+   }
+  },
+  "trauma-remove": {
+   "group": "trauma",
+   "description": "Removes trauma from your investigator (e.g. Spiritual Healing).",
+   "parameters": {
+    "value": {
+     "description": "How much. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    },
+    "kind": {
+     "description": "Physical or mental trauma. Left out when you choose which.",
+     "values": []
+    }
+   }
+  },
+  "trauma-suffer": {
+   "group": "trauma",
+   "description": "You or another investigator suffers physical or mental trauma (e.g. Ghastly Revelation).",
+   "parameters": {
+    "value": {
+     "description": "How much. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "kind": {
+     "description": "Physical or mental trauma. Left out when you choose which.",
+     "values": [
+      "mental",
+      "physical"
      ]
     }
    }
@@ -5882,6 +5944,228 @@
     }
    ]
   },
+  "c-acts-on-asset": {
+   "topic": "assets",
+   "description": "Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. Trusted, Extra Ammunition). Not one that can give resources instead (Emergency Cache) or attach to an investigator (Spectral Shield).",
+   "members": [
+    {
+     "tag": "attach-asset"
+    },
+    {
+     "tag": "uses-support-ammo",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-charge",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-evidence",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-secret",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-supply",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "ready-asset"
+    },
+    {
+     "tag": "action-activate-ignoring-cost",
+     "unless": {
+      "zone": "discard"
+     }
+    },
+    {
+     "tag": "control-your-card"
+    },
+    {
+     "tag": "play-area-to-hand",
+     "unless": {
+      "self": true
+     }
+    },
+    {
+     "tag": "cost-discard-card",
+     "where": {
+      "from": "play"
+     },
+     "unless": {
+      "optional": true
+     }
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "offload"
+     }
+    }
+   ]
+  },
+  "c-acts-on-clue": {
+   "topic": "clues",
+   "description": "Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. Seeking Answers, Working a Hunch).",
+   "members": [
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "remote-investigate"
+    },
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "location-clue-exist"
+    }
+   ]
+  },
+  "c-acts-on-enemy": {
+   "topic": "enemies",
+   "description": "Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. Backstab, Elusive). Not one that only names enemies (Barricade).",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-evade"
+    },
+    {
+     "tag": "action-bold-engage"
+    },
+    {
+     "tag": "auto-evade"
+    },
+    {
+     "tag": "attach-enemy"
+    },
+    {
+     "tag": "location-your-enemy"
+    },
+    {
+     "tag": "location-connecting-enemy"
+    },
+    {
+     "tag": "damage-to-enemy-your-location"
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location"
+    },
+    {
+     "tag": "damage-to-each-enemy"
+    },
+    {
+     "tag": "damage-to-evaded-enemy"
+    },
+    {
+     "tag": "damage-to-engaged-enemy"
+    },
+    {
+     "tag": "damage-to-attacking-enemy"
+    },
+    {
+     "tag": "enemy-engage-with-you"
+    },
+    {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage"
+    },
+    {
+     "tag": "enemy-engage-target-engaged"
+    },
+    {
+     "tag": "enemy-engage-effect"
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-target-exhausted"
+    },
+    {
+     "tag": "enemy-target-attacking"
+    },
+    {
+     "tag": "enemy-mitigation-defeat"
+    },
+    {
+     "tag": "enemy-mitigation-back-to-encounter-deck"
+    },
+    {
+     "tag": "enemy-mitigation-discard"
+    },
+    {
+     "tag": "enemy-does-not-ready"
+    },
+    {
+     "tag": "enemy-exhaust"
+    },
+    {
+     "tag": "location-move-enemy-displace"
+    },
+    {
+     "tag": "location-move-enemy-control"
+    },
+    {
+     "tag": "location-move-enemy-to-you"
+    },
+    {
+     "tag": "enemy-value-health"
+    },
+    {
+     "tag": "enemy-value-remaining-health"
+    },
+    {
+     "tag": "enemy-value-fight"
+    },
+    {
+     "tag": "enemy-value-evade"
+    },
+    {
+     "tag": "enemy-value-damage"
+    },
+    {
+     "tag": "enemy-value-horror"
+    },
+    {
+     "tag": "enemy-value-fight-reduction"
+    },
+    {
+     "tag": "enemy-value-evade-reduction"
+    },
+    {
+     "tag": "test-you-perform",
+     "where": {
+      "action": "fight"
+     }
+    }
+   ]
+  },
   "c-additional-slot": {
    "topic": "assets",
    "description": "Grants an extra play slot (arcane, hand, ally, accessory, tarot) so you can field more assets (Book of Shadows, Charisma).",
@@ -6257,36 +6541,6 @@
     }
    ]
   },
-  "c-clue-consequence": {
-   "topic": "clues",
-   "description": "Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. Interrogate).",
-   "members": [
-    {
-     "tag": "clue-discover-your-location",
-     "unless": {
-      "noTest": true
-     }
-    },
-    {
-     "tag": "clue-discover-connecting-location",
-     "unless": {
-      "noTest": true
-     }
-    },
-    {
-     "tag": "clue-discover-any-location",
-     "unless": {
-      "noTest": true
-     }
-    },
-    {
-     "tag": "clue-additional-this-location"
-    },
-    {
-     "tag": "clue-additional-other-location"
-    }
-   ]
-  },
   "c-clue-drop": {
    "topic": "clues",
    "description": "Places 1 of your clues on your location, as an effect or as a cost (Forewarned, Quick Study).",
@@ -6508,10 +6762,40 @@
      "tag": "clue-discover-any-location"
     },
     {
-     "tag": "clue-additional-this-location"
+     "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-additional-other-location"
+     "tag": "clue-discover-additional-other-location"
+    }
+   ]
+  },
+  "c-discover-clue-consequence": {
+   "topic": "clues",
+   "description": "Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. Interrogate).",
+   "members": [
+    {
+     "tag": "clue-discover-your-location",
+     "unless": {
+      "noTest": true
+     }
+    },
+    {
+     "tag": "clue-discover-connecting-location",
+     "unless": {
+      "noTest": true
+     }
+    },
+    {
+     "tag": "clue-discover-any-location",
+     "unless": {
+      "noTest": true
+     }
+    },
+    {
+     "tag": "clue-discover-additional-this-location"
+    },
+    {
+     "tag": "clue-discover-additional-other-location"
     }
    ]
   },
@@ -7199,228 +7483,6 @@
     }
    ]
   },
-  "c-needs-asset": {
-   "topic": "assets",
-   "description": "Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. Trusted, Extra Ammunition). Not one that can give resources instead (Emergency Cache) or attach to an investigator (Spectral Shield).",
-   "members": [
-    {
-     "tag": "attach-asset"
-    },
-    {
-     "tag": "uses-support-ammo",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-charge",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-evidence",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-secret",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-supply",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "ready-asset"
-    },
-    {
-     "tag": "action-activate-ignoring-cost",
-     "unless": {
-      "zone": "discard"
-     }
-    },
-    {
-     "tag": "control-your-card"
-    },
-    {
-     "tag": "play-area-to-hand",
-     "unless": {
-      "self": true
-     }
-    },
-    {
-     "tag": "cost-discard-card",
-     "where": {
-      "from": "play"
-     },
-     "unless": {
-      "optional": true
-     }
-    },
-    {
-     "tag": "tank-move-damage-horror",
-     "where": {
-      "scope": "offload"
-     }
-    }
-   ]
-  },
-  "c-needs-clue": {
-   "topic": "clues",
-   "description": "Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. Seeking Answers, Working a Hunch).",
-   "members": [
-    {
-     "tag": "action-bold-investigate"
-    },
-    {
-     "tag": "remote-investigate"
-    },
-    {
-     "tag": "location-shroud-reduction"
-    },
-    {
-     "tag": "clue-discover-any-location"
-    },
-    {
-     "tag": "clue-discover-connecting-location"
-    },
-    {
-     "tag": "clue-discover-your-location"
-    },
-    {
-     "tag": "location-clue-exist"
-    }
-   ]
-  },
-  "c-needs-enemy": {
-   "topic": "enemies",
-   "description": "Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. Backstab, Elusive). Not one that only names enemies (Barricade).",
-   "members": [
-    {
-     "tag": "action-bold-fight"
-    },
-    {
-     "tag": "action-bold-evade"
-    },
-    {
-     "tag": "action-bold-engage"
-    },
-    {
-     "tag": "auto-evade"
-    },
-    {
-     "tag": "attach-enemy"
-    },
-    {
-     "tag": "location-your-enemy"
-    },
-    {
-     "tag": "location-connecting-enemy"
-    },
-    {
-     "tag": "damage-to-enemy-your-location"
-    },
-    {
-     "tag": "damage-to-enemy-connecting-location"
-    },
-    {
-     "tag": "damage-to-each-enemy"
-    },
-    {
-     "tag": "damage-to-evaded-enemy"
-    },
-    {
-     "tag": "damage-to-engaged-enemy"
-    },
-    {
-     "tag": "damage-to-attacking-enemy"
-    },
-    {
-     "tag": "enemy-engage-with-you"
-    },
-    {
-     "tag": "enemy-engage-with-you-multiple"
-    },
-    {
-     "tag": "enemy-engage-disengage"
-    },
-    {
-     "tag": "enemy-engage-target-engaged"
-    },
-    {
-     "tag": "enemy-engage-effect"
-    },
-    {
-     "tag": "enemy-evade-multiple"
-    },
-    {
-     "tag": "enemy-target-exhausted"
-    },
-    {
-     "tag": "enemy-target-attacking"
-    },
-    {
-     "tag": "enemy-mitigation-defeat"
-    },
-    {
-     "tag": "enemy-mitigation-back-to-encounter-deck"
-    },
-    {
-     "tag": "enemy-mitigation-discard"
-    },
-    {
-     "tag": "enemy-does-not-ready"
-    },
-    {
-     "tag": "enemy-exhaust"
-    },
-    {
-     "tag": "location-move-enemy-displace"
-    },
-    {
-     "tag": "location-move-enemy-control"
-    },
-    {
-     "tag": "location-move-enemy-to-you"
-    },
-    {
-     "tag": "enemy-value-health"
-    },
-    {
-     "tag": "enemy-value-remaining-health"
-    },
-    {
-     "tag": "enemy-value-fight"
-    },
-    {
-     "tag": "enemy-value-evade"
-    },
-    {
-     "tag": "enemy-value-damage"
-    },
-    {
-     "tag": "enemy-value-horror"
-    },
-    {
-     "tag": "enemy-value-fight-reduction"
-    },
-    {
-     "tag": "enemy-value-evade-reduction"
-    },
-    {
-     "tag": "test-you-perform",
-     "where": {
-      "action": "fight"
-     }
-    }
-   ]
-  },
   "c-off-stat-combat": {
    "topic": "enemies",
    "description": "Fight with a stat other than combat, or evade with one other than agility: use it instead, or add it on top (Mind over Matter, Spectral Razor).",
@@ -7538,6 +7600,24 @@
     }
    ]
   },
+  "c-pvp": {
+   "topic": "enemies",
+   "description": "Hurts other investigators with its own effect: a blast that hits everyone at a location, or a heal that can hurt instead (e.g. Dynamite Blast, Medical Texts).",
+   "members": [
+    {
+     "tag": "damage-to-investigator",
+     "unless": {
+      "self": true
+     }
+    },
+    {
+     "tag": "horror-to-investigator",
+     "unless": {
+      "self": true
+     }
+    }
+   ]
+  },
   "c-remote-clue": {
    "topic": "clues",
    "description": "Gathers clues from a location other than your own: investigate or discover at a connecting, revealed, or any location (Seeking Answers, In the Know).",
@@ -7549,7 +7629,7 @@
      "tag": "clue-discover-any-location"
     },
     {
-     "tag": "clue-additional-other-location"
+     "tag": "clue-discover-additional-other-location"
     },
     {
      "tag": "remote-investigate"

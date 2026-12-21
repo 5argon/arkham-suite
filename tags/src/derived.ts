@@ -99,14 +99,14 @@ function abilityKindAt(text: string, at: number): AbilityKind | undefined {
 
 /** The bold actions with the kind of triggered ability each is on (Luger P08's Fight is on its free one),
  *  once for each kind. */
-export function boldActionsOn(text: string): { type: BoldActionTag; on?: AbilityKind }[] {
-  const found = new Map<string, { type: BoldActionTag; on?: AbilityKind }>();
+export function boldActionsOn(text: string): { type: BoldActionTag; trigger?: AbilityKind }[] {
+  const found = new Map<string, { type: BoldActionTag; trigger?: AbilityKind }>();
   for (const m of text.matchAll(/<b>([^<]*)<\/b>(?=([^]{0,24}))/g)) {
     if (/^\s*(?:actions?|abilit(?:y|ies))\b/i.test(m[2].replace(/<\/?i>/g, ""))) continue;
     const words = m[1].split(/[/.]/).map((w) => w.trim());
     const on = abilityKindAt(text, m.index);
     for (const [word, type] of BOLD_ACTIONS)
-      if (words.includes(word)) found.set(`${type}|${on ?? ""}`, on ? { type, on } : { type });
+      if (words.includes(word)) found.set(`${type}|${on ?? ""}`, on ? { type, trigger: on } : { type });
   }
   return [...found.values()];
 }

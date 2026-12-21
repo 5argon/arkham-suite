@@ -167,7 +167,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-agility", value: "dynamic" },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
-      { type: "damage-to-investigator", value: 1 },
+      { type: "damage-to-investigator", value: 1, self: true },
     ],
   },
   {
@@ -548,7 +548,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "discard-from-play-self" },
     ],
   },
@@ -928,6 +928,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "trait-support-spell" },
       { type: "campaign-upgrade-discount" },
+      { type: "trauma-suffer", value: 1, kind: "mental" },
     ],
   },
   {
@@ -1177,6 +1178,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-horror" },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
+      { type: "timing-when-would-be-defeated" },
     ],
   },
   {
@@ -1204,7 +1206,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "deck-shuffle-player" },
       { type: "location-shroud-reduction", value: 1 },
-      { type: "clue-additional-this-location", value: 1 },
+      { type: "clue-discover-additional-this-location", value: 1 },
       { type: "discard-pile-to-deck" },
     ],
   },

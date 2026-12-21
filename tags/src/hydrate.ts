@@ -1,5 +1,6 @@
 import { COMPOUND_PREFIX, isCompoundTagType, type CompoundTagType } from "./compounds/index.ts";
 import { isTagType, type Tag } from "./tags/index.ts";
+import type { CardUpgrade } from "./type.ts";
 
 /**
  * Reads `@5argon/arkham-tags/cards.json`, where a card's compounds sit in the same `tags` list as
@@ -20,6 +21,8 @@ export interface RawCard {
   cardType?: string;
   /** Its `tags` are empty then. */
   subtype?: "weakness" | "basicweakness";
+  /** A customizable card's upgrade sheet. */
+  upgrades?: CardUpgrade[];
   tags: RawTag[];
 }
 
@@ -30,6 +33,8 @@ export interface HydratedCard {
   level?: number;
   cardType?: string;
   subtype?: "weakness" | "basicweakness";
+  /** A customizable card's upgrade sheet. A tag one of them gives names it (`upgrade`). */
+  upgrades?: CardUpgrade[];
   tags: Tag[];
   compoundTags: CompoundTagType[];
 }
@@ -63,6 +68,7 @@ export function hydrateCard(raw: RawCard, opts: HydrateOptions = {}): HydratedCa
     level: raw.level,
     cardType: raw.cardType,
     subtype: raw.subtype,
+    ...(raw.upgrades ? { upgrades: raw.upgrades } : {}),
     tags,
     compoundTags,
   };

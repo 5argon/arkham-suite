@@ -2,10 +2,10 @@ import { defineParameters, defineTopic } from "../define.ts";
 
 const actionBold = defineParameters({
   /**
-   * The kind of triggered ability the bold action is on, read off the text: "[fast] … <b>Fight.</b>" (Luger
+   * The triggered ability the bold action is on, read off the text: "[fast] … <b>Fight.</b>" (Luger
    * P08) is free. Without it the action is on no such ability (an event's, a skill's).
    */
-  "on?": ["action", "free", "reaction"],
+  "trigger?": ["action", "free", "reaction"],
 });
 
 export const actions = defineTopic({

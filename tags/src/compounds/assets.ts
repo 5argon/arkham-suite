@@ -6,7 +6,7 @@ export const assets = defineCompounds({
    * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
    * hunch, the top card of Norman Withers and Patrice Hathaway.
    */
-  "c-needs-asset": {
+  "c-acts-on-asset": {
     tags: [
       "attach-asset",
       { type: "uses-support-ammo", unless: { choice: true } },

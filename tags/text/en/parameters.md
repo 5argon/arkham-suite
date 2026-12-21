@@ -32,6 +32,10 @@ It answers a test that you already passed, instead of helping you with one.
 
 The investigator can be at any location, not only at yours.
 
+## asset
+
+It is an asset that would be defeated, not you.
+
 ## attack
 
 The bonus is for any attack, not only for this card's own.
@@ -168,9 +172,9 @@ It spends sealed tokens without saying the word "seal".
 
 What it replaces.
 
-### clue-additional-other-location
+### clue-discover-additional-other-location
 
-`yes` when the clue replaces the one at your location, so you don't get more clues. `no` when it is on top of it.
+`true` when the clue replaces the one at your location, so you don't get more clues. `false` when it is on top of it.
 
 ### stats-mod-use-instead
 
@@ -187,6 +191,10 @@ The keyword that is ignored.
 ### play-area-*
 
 A keyword that the played card has to have.
+
+## kind
+
+Physical or mental trauma. Left out when you choose which.
 
 ## later
 
@@ -217,10 +225,6 @@ The clue is discovered without a skill test, on a card that also has one.
 Whether the copies are of the card itself (`self`) or of a card you choose (`chosen`).
 
 ## on
-
-The kind of triggered ability that the action is on: `action`, `free` or `reaction`. Left out on events and skills.
-
-### skill-value-margin-adjust
 
 Whether it changes a `success`, a `fail`, or `any` result.
 
@@ -278,7 +282,7 @@ It only gives back what this card made you spend.
 
 ## reorder
 
-`yes` when you choose the order in which the cards go back, and `no` when you can't.
+`true` when you choose the order in which the cards go back, and `false` when you can't.
 
 ## replenish
 
@@ -307,6 +311,10 @@ It is only about this card itself.
 ### timing-when-take-*
 
 Only damage or horror on this card itself counts, so direct damage or horror never does.
+
+### *-to-investigator
+
+Only your own investigator, never another one.
 
 ## set
 
@@ -423,6 +431,10 @@ The investigator needs one of these traits.
 ## treatAs
 
 The modifier that the token is treated as.
+
+## trigger
+
+The triggered ability that the action is on: `action`, `free` or `reaction`. Left out on events and skills.
 
 ## upgrade
 
