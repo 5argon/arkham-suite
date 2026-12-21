@@ -55,7 +55,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "recursion-skill" },
       { type: "target-investigator-your-location" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
     ],
   },
@@ -1101,7 +1101,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -1361,7 +1361,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "target-enemy-engaged-with-you" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {

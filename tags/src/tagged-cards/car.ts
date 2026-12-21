@@ -59,7 +59,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-secret", value: 4 },
       { type: "cost-action-spend-secret" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "skill-test-condition-successful" },
       { type: "cost-self-horror" },
       { type: "clue-discover-additional-this-location", value: 1 },

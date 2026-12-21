@@ -885,7 +885,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "test-difficulty-condition" },
+      { type: "test-difficulty-condition", is: "higher-than-base-skill" },
       { type: "test-you-perform" },
     ],
   },
@@ -1107,7 +1107,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "commit-other-investigator" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -1530,7 +1530,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "gain-resource-you", value: 1 },
-      { type: "stats-mod-from-resource", per: 1 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 1 },
     ],
   },
   {

@@ -423,7 +423,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-ammo", value: 8 },
       { type: "cost-action-spend-ammo" },
-      { type: "stats-mod-pump-uses", useType: "ammo", valuePerPump: 1 },
+      { type: "stats-mod-pump-uses", usesType: "ammo", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
@@ -1419,7 +1419,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
-      { type: "test-difficulty-condition" },
+      { type: "test-difficulty-condition", is: "higher-than-base-skill" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -1522,7 +1522,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-replenish", useType: "ammo", conditional: true },
+      { type: "uses-replenish", usesType: "ammo", conditional: true },
       { type: "uses-starting-ammo", value: 1 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },

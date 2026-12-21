@@ -7,7 +7,7 @@
   ],
   "_general": {
     "rulings": [
-      "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-commit-gain-icon is read off \"gains a [wild] icon\".",
+      "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-icon-gain is read off \"gains a [wild] icon\".",
       "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-damage or self-horror cost — never a cost-*-self-damage/horror tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
       "Keywords, abilities, bold actions, timing-play-when and timing-after-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
       "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
@@ -80,7 +80,7 @@
       "A REPEATABLE spend-resource boost (Streetwise, Higher Education, Dig Deep) = stats-mod-pump-resource PLUS the boost tag with value:\"dynamic\". valuePerPump = the boost of ONE activation (Fire Axe 1res→+2 ⇒ 2; Streetwise 2res→+3 ⇒ 3).",
       "EXHAUST-gated boosts are NOT repeatable — no pump tag; keep the flat boost value (High Roller 04156 stays value:2).",
       "One pump tag per card even when a conditional doubles the boost ('+1, +2 instead if this is an evasion or parley'): valuePerPump is the base rate (Silver Tongue/Endurance/Spiritual Intuition = 1); Sharp Rhetoric and Levelheaded were carrying a second {valuePerPump:2} and were trimmed (2026-09-05).",
-      "Use-token pumps are ONE tag, stats-mod-pump-uses{useType} (2026-09-26; replaced stats-mod-pump-ammo/-charge): M1918 BAR and Gatling Gun spend ammo, Enchanted Blade and Blade of Yoth charges, The Necronomicon (John Dee) secrets, Soul Sanctification offerings — useType keeps ammo ≠ charge as in the cost family. A limited repeat ('Limit twice per test') is still a pump (Fire Axe precedent)."
+      "Use-token pumps are ONE tag, stats-mod-pump-uses{usesType} (2026-09-26; replaced stats-mod-pump-ammo/-charge): M1918 BAR and Gatling Gun spend ammo, Enchanted Blade and Blade of Yoth charges, The Necronomicon (John Dee) secrets, Soul Sanctification offerings — usesType keeps ammo ≠ charge as in the cost family. A limited repeat ('Limit twice per test') is still a pump (Fire Axe precedent)."
     ]
   },
   "stats-mod-boost-in-test-*": {
@@ -291,7 +291,13 @@
   },
   "commit-during-basic-action": {
     "rulings": [
-      "Committed-skill bonus gated on a BASIC action's test (Brute Force fight, Sharp Vision investigate, Expeditious Retreat evade). Cards reacting to PERFORMING basic actions in general (Close the Circle, EotE) are a DIFFERENT mechanic — new tag when that pack lands (ruled 2026-07-16)."
+      "Committed-skill bonus gated on a BASIC action's test (Brute Force fight, Sharp Vision investigate, Expeditious Retreat evade). Cards reacting to PERFORMING basic actions in general (Close the Circle, EotE) are a DIFFERENT mechanic — new tag when that pack lands (ruled 2026-07-16).",
+      "Only a card that says basic (owner 2026-12-22). A parley is never basic: Well-Dressed is commit-during-parley. Know the Scene ('committed to an investigation or parley') is commit-during-investigation and commit-during-parley, as its twin Know the Exit is commit-during-attack and commit-during-evade."
+    ]
+  },
+  "commit-during-investigation": {
+    "rulings": [
+      "Any investigation, not only the basic action. 'You may commit Contemplative to an investigation or skill test during a parley attempt' is commit-during-investigation and commit-during-parley, as Long Shot's fight or evasion test is commit-during-attack and commit-during-evade."
     ]
   },
   "control-transfer-asset": {
@@ -645,7 +651,7 @@
   },
   "test-difficulty-condition": {
     "rulings": [
-      "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change."
+      "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change. `is` says which: zero (Exploit Weakness, Shed a Light, Old Keyring 09117) or higher-than-base-skill (Rise to the Occasion, Against All Odds 04202, Signum Crucis), and 'at least 2 higher' is still higher-than-base-skill."
     ]
   },
   "timing-after-seal-cancel-ignore-token": {
@@ -849,6 +855,11 @@
       "Only where another card gains the Fast keyword (owner, 2026-12-21: never mix up fast and free). It was widened 2026-09-26 to any play of another card without spending an action, which put 12 cards here that give no Fast: playing a card through a [free] or [reaction] triggered ability (Joey \"The Rat\" Vigil, Farsight, Custom Grip, both Dexter Drakes, Marion Tavares) or through a Fast event (Leading Lady) is play-area-play-from-hand."
     ]
   },
+  "auto-success": {
+    "rulings": [
+      "action when only one kind of test automatically succeeds (owner 2026-12-22): fight for an attack (One-Two Punch, Toe to Toe, Zeal), evade (Hope), investigate (Augur, Shed a Light), once for each when it names two (Exploit Weakness: attack or evasion). Left out for any test, including a limit that isn't an action (Lab Coat: a test on a Seeker card)."
+    ]
+  },
   "auto-evade": {
     "rulings": [
       "auto-evade = the text says \"automatically evade\" (a whole effect, or a rider after a successful test of any kind), the enemy just tested (Cheap Shot) or a different one (Breaking and Entering, Silas's Net). Each other enemy evaded at once is enemy-evade-multiple (Survival Instinct). testless-evade went 2026-12-05: whether any test was made against that enemy is Testless's job (c-testless)."
@@ -1020,7 +1031,7 @@
   },
   "stats-mod-add-stat": {
     "rulings": [
-      "other: true when your skill is added to ANOTHER investigator's test (Double Team, ruled 2026-12-04): that makes it Support. It still uses your skill, so a consumer after support that needs no skill of yours (Preston Fairmont, Carson Sinclair) leaves it out by the tag itself."
+      "toOthers: true when your skill can be added to ANOTHER investigator's test (Double Team, ruled 2026-12-04): that makes it Support. It still uses your skill, so a consumer after support that needs no skill of yours (Preston Fairmont, Carson Sinclair) leaves it out by the tag itself."
     ]
   },
   "timing-after-evade-enemy": {
@@ -1139,7 +1150,7 @@
   },
   "c-commit": {
     "rulings": [
-      "How a card gets committed: to another investigator's test, from elsewhere than your hand, fetched, counted, or given icons by another card (Minh Thi Phan, Grisly Totem: skill-commit-gain-icon with other: true). A skill that only gains icons of its own is left out (owner 2026-12-20)."
+      "How a card gets committed: to another investigator's test, from elsewhere than your hand, fetched, counted, or given icons by another card (Minh Thi Phan, Grisly Totem: skill-icon-gain with other: true). A skill that only gains icons of its own is left out (owner 2026-12-20)."
     ]
   },
   "horror-to-investigator": {

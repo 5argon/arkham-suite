@@ -968,14 +968,14 @@ export const supportsEvents = anyOf(
  *  committed to another investigator's test, Persistence from the discard pile), so only fetching
  *  another card to commit counts there (Daredevil). */
 export const supportsSkills = anyOf(
-	hasTag('commit-fetch'),
+	hasTag('commit-found-card'),
 	allOf(
 		hasTag(
 			'commit-other-investigator',
 			'commit-from-non-hand',
 			'commit-count-condition',
 			'recursion-skill',
-			'skill-commit-gain-icon'
+			'skill-icon-gain'
 		),
 		isNotSkill
 	),

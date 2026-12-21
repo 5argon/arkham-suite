@@ -32,7 +32,8 @@ export const tests = defineCategory({
   "test-difficulty": {
     "test-difficulty-reduce": testDifficulty,
     "test-difficulty-increase": testDifficulty,
-    "test-difficulty-condition": {},
+    /** "At least 2 higher than your base skill value" (Rise to the Occasion) is still higher-than-base-skill. */
+    "test-difficulty-condition": { is: ["zero", "higher-than-base-skill"] },
   },
   "skill-test-condition": {
     "skill-test-condition-successful": {},
@@ -64,10 +65,10 @@ export const tests = defineCategory({
       /** Only for this action. */
       "action?": "test action",
       /**
-       * Added to another investigator's test, not yours (Double Team: your [agility] to the performing
-       * investigator's attack). Support.
+       * Can be added to another investigator's test, not only yours (Double Team: your [agility] to the
+       * performing investigator's attack). Support.
        */
-      "other?": "yes",
+      "toOthers?": "yes",
     },
     "stats-mod-boost-in-test-combat": statsModBoostInTests,
     "stats-mod-boost-in-test-agility": statsModBoostInTests,
@@ -85,10 +86,10 @@ export const tests = defineCategory({
     "stats-mod-boost-constant-willpower": statsModBoostPassives,
     "stats-mod-boost-constant-any": statsModBoostPassives,
     "stats-mod-pump-resource": { valuePerPump: "number" },
-    "stats-mod-pump-uses": { valuePerPump: "number", useType: "text" },
+    "stats-mod-pump-uses": { valuePerPump: "number", usesType: "text" },
     "stats-mod-from-resource": {
       /** Resources held per +1. */
-      per: "number",
+      resourcesPerPoint: "number",
     },
     "stats-mod-set-base": {
       value: "number",
@@ -111,23 +112,32 @@ export const tests = defineCategory({
       /** Only this card itself ("You may commit Persistence to a skill test from your discard pile"). */
       "self?": "yes",
     },
-    "commit-fetch": { "source?": ["own-deck", "investigator-discard"] },
+    "commit-found-card": { "source?": ["own-deck", "investigator-discard"] },
     "commit-max": { "value?": "number" },
     "commit-benefits-performer": {},
-    "commit-during-basic-action": { "action?": "test action" },
+    /** Only a test of a basic action, which a parley never is. */
+    "commit-during-basic-action": { "action?": ["fight", "investigate", "evade"] },
     "commit-during-attack": {},
     "commit-during-evade": {},
+    "commit-during-investigation": {},
+    "commit-during-parley": {},
     "commit-count-condition": {},
     "commit-any-test": {},
   },
-  "skill-commit": {
-    "skill-commit-gain-icon": {
+  "skill-icon": {
+    "skill-icon-gain": {
       /** The icons go to another card (Minh Thi Phan, Moon Pendant), not to the one that says so (Leadership). */
       "other?": "yes",
     },
   },
   auto: {
     "auto-evade": {},
-    "auto-success": {},
+    "auto-success": {
+      /**
+       * Only a test of this action: an attack is a fight (One-Two Punch, Zeal), "an attack or evasion attempt" is
+       * the tag once for each (Exploit Weakness). Left out for any test (Stroke of Luck, Lab Coat's Seeker cards).
+       */
+      "action?": "test action",
+    },
   },
 });

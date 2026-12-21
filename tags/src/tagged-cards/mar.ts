@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {

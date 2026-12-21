@@ -145,9 +145,9 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "skill",
     tags: [
-      { type: "test-difficulty-condition" },
+      { type: "test-difficulty-condition", is: "higher-than-base-skill" },
       { type: "test-you-perform" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {

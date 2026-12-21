@@ -421,7 +421,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
@@ -436,7 +436,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "event",
     tags: [
-      { type: "auto-success" },
+      { type: "auto-success", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "action-additional-attack" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },

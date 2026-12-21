@@ -501,7 +501,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },

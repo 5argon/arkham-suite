@@ -303,7 +303,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -359,7 +359,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "hand-size-dependent", comparison: "min" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "condition-hand-size", comparison: "min", value: 4 },
     ],
   },
@@ -384,7 +384,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-exhaust-self" },
-      { type: "stats-mod-from-resource", per: 5 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 5 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
       { type: "ability-free" },
     ],
@@ -397,7 +397,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
-      { type: "stats-mod-from-resource", per: 2 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 2 },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -409,7 +409,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "condition-resource", comparison: "min", value: 5 },
     ],
   },
@@ -466,7 +466,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "doom-check" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -520,7 +520,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -770,7 +770,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
       { type: "ability-reaction" },
     ],
@@ -1141,7 +1141,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-charge", value: 4 },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "cost-effect-spend-charge" },
-      { type: "stats-mod-pump-uses", useType: "charge", valuePerPump: 1 },
+      { type: "stats-mod-pump-uses", usesType: "charge", valuePerPump: 1 },
       { type: "damage-plus", value: "dynamic" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
@@ -1156,7 +1156,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "deck-draw-investigator", value: 1 },
       { type: "cost-reaction-exhaust-self" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
       { type: "skill-test-condition-successful" },
       { type: "commit-benefits-performer" },
@@ -1171,7 +1171,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
       { type: "skill-test-condition-fail" },
       { type: "recursion-skill" },

@@ -327,7 +327,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "condition-damage-on-you" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -459,7 +459,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-agility", value: 2, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "enemy-ignore-keyword", keyword: "Aloof" },
-      { type: "uses-replenish", useType: "arrow", conditional: true },
+      { type: "uses-replenish", usesType: "arrow", conditional: true },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
     ],

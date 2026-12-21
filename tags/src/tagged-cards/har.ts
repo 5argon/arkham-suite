@@ -460,7 +460,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
       { type: "deck-draw-you", value: 2 },
       { type: "clue-discover-any-location", value: 1 },
-      { type: "stats-mod-pump-uses", useType: "secret", valuePerPump: 2 },
+      { type: "stats-mod-pump-uses", usesType: "secret", valuePerPump: 2 },
       { type: "ability-free" },
     ],
     taboo: { change: "Forbidden.", same: true },

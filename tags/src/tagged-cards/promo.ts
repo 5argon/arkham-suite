@@ -112,7 +112,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token-modifier", modifier: "negative" },
       { type: "investigator-restriction" },
       { type: "deck-draw-you", value: 1 },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
     ],
   },

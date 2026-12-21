@@ -232,7 +232,7 @@ Puts its tokens on the board, on locations, enemies or investigators, to be used
 
 Refills its own uses up to a limit, each round or when a condition is met (e.g. [Physical Training](/card/60131)).
 
-Refills a pool of uses, each round or on a trigger (`conditional`). `useType` is the pool.
+Refills a pool of uses, each round or on a trigger (`conditional`). `usesType` is the pool.
 
 ### uses-self-place
 

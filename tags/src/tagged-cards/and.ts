@@ -22,7 +22,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "commit-during-attack" },
       { type: "commit-during-evade" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -32,7 +32,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "investigator-restriction" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -42,9 +42,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "investigator-restriction" },
-      { type: "commit-during-basic-action", action: "investigate" },
-      { type: "commit-during-basic-action", action: "parley" },
-      { type: "skill-commit-gain-icon" },
+      { type: "commit-during-investigation" },
+      { type: "commit-during-parley" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -250,8 +250,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "test-you-perform" },
       { type: "commit-max", value: 1 },
-      { type: "skill-commit-gain-icon" },
-      { type: "stats-mod-from-resource", per: 3 },
+      { type: "skill-icon-gain" },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 3 },
     ],
   },
   {
@@ -418,7 +418,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-exhaust-self" },
-      { type: "stats-mod-from-resource", per: 4 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 4 },
       { type: "cost-free-spend-resource", value: 2 },
       { type: "ready-self" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },

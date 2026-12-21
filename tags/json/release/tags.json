@@ -238,7 +238,7 @@
    "category": "cards",
    "description": "Cards that remove themselves from the game for the rest of the scenario."
   },
-  "skill-commit": {
+  "skill-icon": {
    "category": "tests",
    "description": "Skill icons for committing: cards that gain icons."
   },
@@ -557,7 +557,17 @@
   },
   "auto-success": {
    "prefix": "auto",
-   "description": "Makes a skill test automatically succeed, or turns a failed test into a success (e.g. Stroke of Luck)."
+   "description": "Makes a skill test automatically succeed, or turns a failed test into a success (e.g. Stroke of Luck).",
+   "parameters": {
+    "action": {
+     "description": "The action whose test automatically succeeds. A card that names several has the tag once for each. Left out when it works on any test.",
+     "values": [
+      "evade",
+      "fight",
+      "investigate"
+     ]
+    }
+   }
   },
   "bonded-fetch": {
    "prefix": "bonded",
@@ -1223,8 +1233,7 @@
      "values": [
       "evade",
       "fight",
-      "investigate",
-      "parley"
+      "investigate"
      ]
     }
    }
@@ -1233,7 +1242,15 @@
    "prefix": "commit",
    "description": "Can only be committed to, or only gets its bonus during, a test made during an evasion attempt (e.g. Daring)."
   },
-  "commit-fetch": {
+  "commit-during-investigation": {
+   "prefix": "commit",
+   "description": "Can only be committed to, or only gets its bonus during, a test made during an investigation (e.g. Know the Scene)."
+  },
+  "commit-during-parley": {
+   "prefix": "commit",
+   "description": "Can only be committed to, or only gets its bonus during, a test made during a parley (e.g. Well-Dressed)."
+  },
+  "commit-found-card": {
    "prefix": "commit",
    "description": "Dig a card out of a deck or discard pile and commit it straight to the current skill test (e.g. Practice Makes Perfect).",
    "parameters": {
@@ -3708,8 +3725,8 @@
    "prefix": "remove-from-game",
    "description": "Removes itself from the game after use or as a cost: gone for this scenario, but unlike exile it needs no XP to return (e.g. The Gold Pocket Watch)."
   },
-  "skill-commit-gain-icon": {
-   "prefix": "skill-commit",
+  "skill-icon-gain": {
+   "prefix": "skill-icon",
    "description": "A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. Leadership).",
    "parameters": {
     "other": {
@@ -3990,7 +4007,7 @@
       "investigate"
      ]
     },
-    "other": {
+    "toOthers": {
      "description": "It helps a test that isn't yours.",
      "values": [
       true
@@ -4288,7 +4305,7 @@
    "prefix": "stats-mod",
    "description": "Adds to or sets your skill value based on how many resources you have, without spending them (e.g. Well Connected).",
    "parameters": {
-    "per": {
+    "resourcesPerPoint": {
      "description": "How many resources you need for each +1.",
      "values": [
       1,
@@ -4325,7 +4342,7 @@
       2
      ]
     },
-    "useType": {
+    "usesType": {
      "description": "The kind of uses it is about, like ammo or charge.",
      "values": [
       "ammo",
@@ -4490,7 +4507,16 @@
   },
   "test-difficulty-condition": {
    "prefix": "test-difficulty",
-   "description": "Only works when the test's difficulty meets a condition, such as being higher than your base skill value (e.g. Rise to the Occasion)."
+   "description": "Only works when the test's difficulty meets a condition, such as being higher than your base skill value (e.g. Rise to the Occasion).",
+   "parameters": {
+    "is": {
+     "description": "What the test's difficulty has to be: zero, or higher-than-base-skill, higher than your base skill value.",
+     "values": [
+      "higher-than-base-skill",
+      "zero"
+     ]
+    }
+   }
   },
   "test-difficulty-increase": {
    "prefix": "test-difficulty",
@@ -5460,7 +5486,7 @@
    "prefix": "uses",
    "description": "Refills its own uses up to a limit, each round or when a condition is met (e.g. Physical Training).",
    "parameters": {
-    "useType": {
+    "usesType": {
      "description": "The kind of uses it is about, like ammo or charge.",
      "values": [
       "ammo",
@@ -5485,7 +5511,7 @@
    "prefix": "uses",
    "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer).",
    "parameters": {
-    "useType": {
+    "usesType": {
      "description": "The kind of uses it is about, like ammo or charge.",
      "values": [
       "ammo",
@@ -8352,13 +8378,13 @@
      "tag": "commit-from-non-hand"
     },
     {
-     "tag": "commit-fetch"
+     "tag": "commit-found-card"
     },
     {
      "tag": "commit-count-condition"
     },
     {
-     "tag": "skill-commit-gain-icon",
+     "tag": "skill-icon-gain",
      "where": {
       "other": true
      }
@@ -10010,7 +10036,7 @@
     {
      "tag": "stats-mod-add-stat",
      "where": {
-      "other": true
+      "toOthers": true
      }
     },
     {

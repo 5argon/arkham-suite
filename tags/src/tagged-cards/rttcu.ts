@@ -86,7 +86,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-exhaust-self" },
-      { type: "stats-mod-from-resource", per: 4 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 4 },
       { type: "cost-free-spend-resource", value: 2 },
       { type: "ready-self" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -176,7 +176,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "slot-additional-tarot" },
-      { type: "skill-commit-gain-icon", other: true },
+      { type: "skill-icon-gain", other: true },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "trait-support-tarot", cardType: "asset" },

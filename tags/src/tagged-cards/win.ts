@@ -227,7 +227,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "commit-fetch", source: "own-deck" },
+      { type: "commit-found-card", source: "own-deck" },
       { type: "commit-from-non-hand", source: "deck-top" },
       { type: "deck-discard-deck" },
       { type: "deck-shuffle-player" },
@@ -238,7 +238,7 @@ const taggedCards: TaggedCard[] = [
       text: "After you commit Daredevil to a skill test, discard cards from the top of your deck until you discard a [rogue] skill you can commit to this test. Commit it. After this skill test resolves, draw each weakness discarded by this effect.",
       tags: [
         { type: "timing-skill-st2-commit-cards", timing: "after" },
-        { type: "commit-fetch", source: "own-deck" },
+        { type: "commit-found-card", source: "own-deck" },
         { type: "commit-from-non-hand", source: "deck-top" },
         { type: "deck-discard-deck" },
         { type: "timing-skill-st8-test-ends", timing: "after" },
@@ -429,7 +429,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "commit-from-non-hand", source: "discard" },
       { type: "play-area-from-investigator" },
-      { type: "commit-fetch", source: "investigator-discard" },
+      { type: "commit-found-card", source: "investigator-discard" },
       { type: "deck-search-discard", range: "all" },
       { type: "discard-pile-to-deck", bottom: true },
       { type: "timing-skill-st8-test-ends", timing: "after" },

@@ -134,10 +134,10 @@ export const assets = defineCategory({
   uses: {
     "uses-accumulate": { "tokenName?": ["evidence", "lead", "offering", "charge", "generic"] },
     "uses-board-marker": {},
-    "uses-replenish": { "useType?": "text", "conditional?": "boolean" },
+    "uses-replenish": { "usesType?": "text", "conditional?": "boolean" },
     "uses-self-place": {
       /** "ammo", "supply" or "charge". */
-      "useType?": "text",
+      "usesType?": "text",
       /** On a trigger ("on a failed attack, place 1 ammo"), not by an action. */
       "conditional?": "boolean",
     },

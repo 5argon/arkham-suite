@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 1 },
-      { type: "uses-replenish", useType: "charge", conditional: true },
+      { type: "uses-replenish", usesType: "charge", conditional: true },
       { type: "target-enemy-non-elite" },
       { type: "target-enemy-your-location" },
       { type: "cost-free-spend-charge" },
@@ -306,7 +306,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-offering", value: 2 },
-      { type: "uses-replenish", useType: "offering", conditional: true },
+      { type: "uses-replenish", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "stats-mod-boost-in-test-combat", value: 2 },
       { type: "stats-mod-boost-in-test-agility", value: 2 },
@@ -520,7 +520,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-pump-uses", useType: "charge", valuePerPump: 2 },
+      { type: "stats-mod-pump-uses", usesType: "charge", valuePerPump: 2 },
       { type: "damage-plus", value: "dynamic" },
       { type: "bonded-fetch" },
       { type: "ability-action" },
@@ -643,7 +643,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-offering", value: 2 },
-      { type: "uses-replenish", useType: "offering", conditional: true },
+      { type: "uses-replenish", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "stats-mod-boost-in-test-willpower", value: 2 },
       { type: "stats-mod-boost-in-test-intellect", value: 2 },
@@ -757,7 +757,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "trait-support-science", cardType: "asset" },
       { type: "trait-support-tool", cardType: "asset" },
     ],
@@ -1021,7 +1021,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-enemy-exist" },
       { type: "limit-in-play", trait: "Mask", count: 1 },
       { type: "uses-starting-offering", value: 2 },
-      { type: "uses-replenish", useType: "offering", conditional: true },
+      { type: "uses-replenish", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "stats-mod-boost-in-test-intellect", value: 2 },
       { type: "stats-mod-boost-in-test-agility", value: 2 },
@@ -1148,7 +1148,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["curse"] },
       { type: "test-you-perform" },
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-symbol-payoff" },
     ],
@@ -1309,7 +1309,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-offering", value: 2 },
-      { type: "uses-replenish", useType: "offering", conditional: true },
+      { type: "uses-replenish", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "stats-mod-boost-in-test-willpower", value: 2 },
       { type: "stats-mod-boost-in-test-combat", value: 2 },
@@ -1725,7 +1725,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-offering", value: 2 },
-      { type: "uses-replenish", useType: "offering", conditional: true },
+      { type: "uses-replenish", usesType: "offering", conditional: true },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
       { type: "cost-free-spend-offering" },
@@ -2021,8 +2021,8 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "commit-during-basic-action", action: "parley" },
-      { type: "skill-commit-gain-icon" },
+      { type: "commit-during-parley" },
+      { type: "skill-icon-gain" },
       { type: "action-support-parley" },
     ],
   },

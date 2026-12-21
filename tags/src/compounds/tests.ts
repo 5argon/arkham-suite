@@ -134,10 +134,10 @@ export const tests = defineCompounds({
     tags: [
       "commit-other-investigator",
       "commit-from-non-hand",
-      "commit-fetch",
+      "commit-found-card",
       "commit-count-condition",
       // icons for another card (Grisly Totem), not a skill's own (Leadership)
-      { type: "skill-commit-gain-icon", where: { other: true } },
+      { type: "skill-icon-gain", where: { other: true } },
     ],
   },
 });

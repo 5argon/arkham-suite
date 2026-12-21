@@ -24,6 +24,10 @@ Only for tests of this action. Left out when it works on any test.
 
 The action whose test it is committed to.
 
+### auto-success
+
+The action whose test automatically succeeds. A card that names several has the tag once for each. Left out when it works on any test.
+
 ## after
 
 It answers a test that you already passed, instead of helping you with one.
@@ -188,6 +192,10 @@ What it replaces.
 
 The skill that is replaced: `use` is the one used instead of it.
 
+## is
+
+What the test's difficulty has to be: `zero`, or `higher-than-base-skill`, higher than your base skill value.
+
 ## keyword
 
 The keyword it names.
@@ -246,10 +254,6 @@ The discard is up to you, and the card works without it.
 
 ## other
 
-It helps a test that isn't yours.
-
-### skill-commit-gain-icon
-
 The icons go to another card, not to this one.
 
 ## others
@@ -265,10 +269,6 @@ It is part of this card's own Fight.
 What happens is bad for you.
 
 ## per
-
-How many resources you need for each +1.
-
-### limit-in-play
 
 Whether the limit counts all of them `in-play`, or those at one `location`.
 
@@ -295,6 +295,10 @@ It only gives back what this card made you spend.
 ## replenish
 
 It refills up to the number of uses that the asset is printed with, never more.
+
+## resourcesPerPoint
+
+How many resources you need for each +1.
 
 ## restrictedToTrait
 
@@ -420,6 +424,10 @@ The tokens that it can seal. `plus-1` is the +1 token, and `any` is a token of y
 
 The kind of token that piles up on it.
 
+## toOthers
+
+It helps a test that isn't yours.
+
 ## trait
 
 The trait that the other card has.
@@ -456,7 +464,7 @@ The upgrade of a customizable card that gives it this tag. Left out when the car
 
 The skill that is used.
 
-## useType
+## usesType
 
 The kind of uses it is about, like `ammo` or `charge`.
 

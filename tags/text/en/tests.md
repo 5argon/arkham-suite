@@ -308,7 +308,7 @@ The more you spend, the more you get.
 
 Spend any number of uses from the card (ammo, charges, secrets or offerings) for a bigger bonus (e.g. [M1918 BAR](/card/04229)).
 
-The pump spends use tokens from the card. `useType` names the pool: ammo ([M1918 BAR](/card/04229), [Gatling Gun](/card/11064)), charge ([Enchanted Blade](/card/05193), [Blade of Yoth](/card/10036)), secret ([The Necronomicon](/card/60233)), offering ([Soul Sanctification](/card/09123)). Ammo and charges are told apart, as in `cost-*-spend-*`.
+The pump spends use tokens from the card. `usesType` names the pool: ammo ([M1918 BAR](/card/04229), [Gatling Gun](/card/11064)), charge ([Enchanted Blade](/card/05193), [Blade of Yoth](/card/10036)), secret ([The Necronomicon](/card/60233)), offering ([Soul Sanctification](/card/09123)). Ammo and charges are told apart, as in `cost-*-spend-*`.
 
 ### stats-mod-from-resource
 
@@ -344,7 +344,7 @@ Commit cards from somewhere other than your hand: your deck, a discard pile, or 
 
 Commit a card from somewhere other than your hand.
 
-### commit-fetch
+### commit-found-card
 
 Dig a card out of a deck or discard pile and commit it straight to the current skill test (e.g. [Practice Makes Perfect](/card/06197)).
 
@@ -384,6 +384,18 @@ Can only be committed to, or only gets its bonus during, a test made during an e
 
 The same for an evasion attempt ([Daring](/card/06111)).
 
+### commit-during-investigation
+
+Can only be committed to, or only gets its bonus during, a test made during an investigation (e.g. [Know the Scene](/card/60354)).
+
+The same for an investigation, an ability's investigation included ([Contemplative](/card/11088)). A basic investigate action only is `commit-during-basic-action`.
+
+### commit-during-parley
+
+Can only be committed to, or only gets its bonus during, a test made during a parley (e.g. [Well-Dressed](/card/10130)).
+
+The same for a parley ([Know the Scene](/card/60354), [Contemplative](/card/11088)). A parley is never a basic action, so it is never `commit-during-basic-action`.
+
 ### commit-count-condition
 
 Only works or scales based on how many cards you committed to the test (e.g. [Sea Change Harpoon](/card/07014)).
@@ -396,11 +408,11 @@ Depends on the number of cards or skills committed ("if you committed 1 or more 
 
 "You may commit <this card> to any type of test" ([Take Heart](/card/04201), [Purified](/card/10029), [Gumption](/card/09112)): a skill with no icons that the icons a test asks for don't keep out.
 
-## skill-commit
+## skill-icon
 
 Skill icons for committing: cards that gain icons.
 
-### skill-commit-gain-icon
+### skill-icon-gain
 
 A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. [Leadership](/card/02260)).
 

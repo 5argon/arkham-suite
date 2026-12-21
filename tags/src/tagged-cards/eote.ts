@@ -249,7 +249,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "damage-plus", value: 1 },
-      { type: "auto-success" },
+      { type: "auto-success", action: "fight" },
       { type: "action-bold-fight" },
     ],
   },
@@ -305,7 +305,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -507,7 +507,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -742,7 +742,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -772,7 +772,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
-      { type: "stats-mod-from-resource", per: 2 },
+      { type: "stats-mod-from-resource", resourcesPerPoint: 2 },
       { type: "deck-draw-you", value: 1 },
       { type: "target-investigator-any-location" },
       { type: "keyword-fast" },
@@ -942,7 +942,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -1014,7 +1014,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 1 },
-      { type: "uses-replenish", useType: "charge", conditional: false },
+      { type: "uses-replenish", usesType: "charge", conditional: false },
       { type: "trait-support-spell", cardType: "asset" },
       { type: "action-trigger-from-hand" },
       { type: "as-if", alters: ["card"] },
@@ -1093,7 +1093,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-charge" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "timing-after-enemy-attacks" },
-      { type: "uses-self-place", useType: "charge", conditional: true },
+      { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "ability-free" },
       { type: "ability-reaction" },
     ],
@@ -1119,7 +1119,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
       { type: "multiclass-class-count", reward: "wild-icon" },
     ],
   },
@@ -1130,7 +1130,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "skill",
     tags: [
-      { type: "skill-commit-gain-icon" },
+      { type: "skill-icon-gain" },
     ],
   },
   {
@@ -1851,7 +1851,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-pay-for", traits: ["Fortune", "Spell", "Spirit"] },
       { type: "trait-support-fortune" },
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-spell" },
       { type: "trait-support-spirit" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
@@ -1870,7 +1870,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-pay-for", traits: ["Charm", "Tactic", "Tome"] },
       { type: "trait-support-charm" },
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-tactic" },
       { type: "trait-support-tome" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
@@ -1889,7 +1889,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-pay-for", traits: ["Armor", "Firearm", "Melee"] },
       { type: "trait-support-armor" },
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-firearm" },
       { type: "trait-support-melee" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
@@ -1908,7 +1908,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-pay-for", traits: ["Insight", "Tool", "Trick"] },
       { type: "trait-support-tool" },
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-insight" },
       { type: "trait-support-trick" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
@@ -1926,7 +1926,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-pay-for", traits: ["Favor", "Relic", "Ritual"] },
       { type: "uses-starting-resource", value: 2 },
-      { type: "uses-replenish", useType: "resource", conditional: false },
+      { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-relic" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },

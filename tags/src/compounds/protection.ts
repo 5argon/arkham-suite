@@ -27,7 +27,7 @@ export const protection = defineCompounds({
       "gain-resource-investigator",
       "commit-other-investigator",
       // your skill added to another investigator's test (Double Team)
-      { type: "stats-mod-add-stat", where: { other: true } },
+      { type: "stats-mod-add-stat", where: { toOthers: true } },
       // canceling an attack on another investigator at your location (Dodge, Bulwark)
       { type: "cancel-attack", where: { others: true } },
       // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))

@@ -207,7 +207,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "target-investigator-your-location" },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
-      { type: "stats-mod-add-stat", from: "agility", action: "fight", other: true },
+      { type: "stats-mod-add-stat", from: "agility", action: "fight", toOthers: true },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "auto-evade" },
       { type: "keyword-fast" },

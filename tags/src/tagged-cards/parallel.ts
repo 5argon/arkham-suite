@@ -203,7 +203,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 4, action: "fight" },
       { type: "location-clue-exist" },
       { type: "damage-plus", value: 1 },
-      { type: "uses-self-place", useType: "ammo", conditional: true },
+      { type: "uses-self-place", usesType: "ammo", conditional: true },
       { type: "location-clue-zero" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
