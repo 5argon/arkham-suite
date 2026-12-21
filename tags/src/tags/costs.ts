@@ -30,7 +30,7 @@ export const costs = defineCategory({
     "cost-action-spend-supply": {},
     "cost-discount": costDiscount,
     "cost-discount-self": costDiscount,
-    "cost-free-damage-self": {},
+    "cost-free-self-damage": {},
     "cost-free-discard-self": {},
     "cost-free-exhaust-self": {},
     "cost-free-spend-charge": {},
@@ -50,12 +50,12 @@ export const costs = defineCategory({
     },
     "cost-free-spend-secret": {},
     "cost-free-spend-supply": {},
-    "cost-free-horror-self": {},
+    "cost-free-self-horror": {},
     "cost-free-spend-clue": {},
     "cost-free-spend-offering": {},
     "cost-free-spend-durability": {},
-    "cost-damage-self": {},
-    "cost-horror-self": {},
+    "cost-self-damage": {},
+    "cost-self-horror": {},
     "cost-discard-card": {
       /**
        * Where the discarded cards come from: "from your hand" (Cornered), "an asset you control"
@@ -91,10 +91,10 @@ export const costs = defineCategory({
       value: "amount",
       "comparison?": ["max"],
     },
-    "cost-reaction-damage-self": {},
+    "cost-reaction-self-damage": {},
     "cost-reaction-discard-self": {},
     "cost-reaction-exhaust-self": {},
-    "cost-reaction-horror-self": {},
+    "cost-reaction-self-horror": {},
     "cost-reaction-spend-charge": {},
     "cost-reaction-spend-resource": {
       /**

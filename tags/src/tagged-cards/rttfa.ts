@@ -9,7 +9,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "damage-plus", value: 2 },
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "action-bold-fight" },

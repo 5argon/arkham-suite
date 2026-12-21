@@ -36,11 +36,11 @@ export const costs = defineCompounds({
    * On arkham.life: Calvin Wright, who wants to get near defeat sooner, and Marie Lambeau, whose ability
    * answers damage placed on her.
    */
-  "c-self-harm-damage": {
+  "c-self-damage": {
     tags: [
-      "cost-free-damage-self",
-      "cost-reaction-damage-self",
-      "cost-damage-self",
+      "cost-free-self-damage",
+      "cost-reaction-self-damage",
+      "cost-self-damage",
       "chaos-downside-damage",
     ],
   },
@@ -48,11 +48,11 @@ export const costs = defineCompounds({
    * On arkham.life: Agnes Baker and Carolyn Fern, whose abilities answer horror placed on them, and
    * Calvin Wright, who wants to get near defeat sooner.
    */
-  "c-self-harm-horror": {
+  "c-self-horror": {
     tags: [
-      "cost-free-horror-self",
-      "cost-reaction-horror-self",
-      "cost-horror-self",
+      "cost-free-self-horror",
+      "cost-reaction-self-horror",
+      "cost-self-horror",
       "chaos-downside-horror",
     ],
   },

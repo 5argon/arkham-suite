@@ -82,7 +82,7 @@ const taggedCards: TaggedCard[] = [
     text: "As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it.\n[elder_sign] effect: +1. You may heal 1 damage.",
     cardType: "investigator",
     tags: [
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
       { type: "cost-discount", value: 2 },
       { type: "trait-support-spell", cardType: "event" },
       { type: "play-area-to-deck" },

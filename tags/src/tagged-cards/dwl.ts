@@ -568,7 +568,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-supply", value: 3 },
       { type: "cost-free-exhaust-self" },
-      { type: "cost-free-damage-self" },
+      { type: "cost-free-self-damage" },
       { type: "heal-horror-you", value: 1 },
       { type: "cost-free-spend-supply" },
       { type: "ability-free" },
@@ -584,7 +584,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-supply", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "heal-damage-you", value: 1 },
-      { type: "cost-free-horror-self" },
+      { type: "cost-free-self-horror" },
       { type: "cost-free-spend-supply" },
       { type: "ability-free" },
     ],
@@ -1447,7 +1447,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cancel-revelation" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "cancel-encounter-effect" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

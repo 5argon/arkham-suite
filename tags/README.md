@@ -2,7 +2,7 @@
 
 What every Arkham Horror: The Card Game player card does, as tags. Use them to find cards that do the same job as one you know, without searching the card text for words.
 
-Ward of Protection has `cancel-revelation` and `cost-horror-self`, so it is in `c-treachery-handling` and `c-self-harm-horror`, beside the cards that could replace it.
+Ward of Protection has `cancel-revelation` and `cost-self-horror`, so it is in `c-treachery-handling` and `c-self-horror`, beside the cards that could replace it.
 
 ## What a tag is
 

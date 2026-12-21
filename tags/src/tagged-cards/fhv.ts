@@ -438,7 +438,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
     ],
   },
   {

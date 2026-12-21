@@ -21,7 +21,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "cost-free-damage-self" },
+      { type: "cost-free-self-damage" },
       { type: "cost-free-exhaust-self" },
       { type: "uses-support-charge", supportType: "place", replenish: true },
       { type: "ability-free" },
@@ -72,7 +72,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-free-spend-offering" },
       { type: "cost-free-exhaust-self" },
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
       { type: "gain-resource-you", value: 2 },
       { type: "ability-free" },
     ],
@@ -99,7 +99,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-ignore", slot: "hand" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "test-you-perform" },
-      { type: "cost-reaction-damage-self" },
+      { type: "cost-reaction-self-damage" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-more" },
@@ -195,7 +195,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
       { type: "trait-support-spell", cardType: "asset" },
       { type: "cost-discount", value: 3 },
       { type: "aoo-no-provoke" },
@@ -262,7 +262,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-max", value: 1 },
       { type: "skill-test-condition-successful" },
       { type: "damage-to-investigator", value: 1, self: true },
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
     ],
   },
   {
@@ -376,7 +376,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-add-stat", from: "willpower", action: "fight" },
       { type: "timing-after-play-card", trait: "Spell" },
-      { type: "cost-reaction-damage-self" },
+      { type: "cost-reaction-self-damage" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-shuffle-player" },
       { type: "trait-support-spell", cardType: "event" },

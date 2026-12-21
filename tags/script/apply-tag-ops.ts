@@ -12,7 +12,7 @@
  *     "name": "Ward of Protection", // optional guard: must match the card's name
  *     "note": "why",              // optional, echoed in the log
  *     "add":     [{ "type": "cancel-encounter-effect" }],
- *     "remove":  [{ "type": "cost-horror-self" }, { "type": "x", "where": { "value": 2 } }],
+ *     "remove":  [{ "type": "cost-self-horror" }, { "type": "x", "where": { "value": 2 } }],
  *     "replace": [{ "from": { "type": "chaos-modifier", "where": { "treatAs": 0 } },
  *                   "to": [{ "type": "chaos-ignore-modifier" }] }]
  *   }

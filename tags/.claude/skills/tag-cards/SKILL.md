@@ -16,8 +16,8 @@ on the **noFit list** for the user.
 
 A player goes from a card they know to **cards that do the same job**, or browses by function. arkham.life
 builds its widgets on them. So ask of every card: *would a player holding it reach its peers through its
-tags and compounds?* Ward of Protection has `cancel-revelation` and `cost-horror-self`, which put it in
-`c-treachery-handling` and `c-self-harm-horror`, the two families a player replacing it would browse. A card
+tags and compounds?* Ward of Protection has `cancel-revelation` and `cost-self-horror`, which put it in
+`c-treachery-handling` and `c-self-horror`, the two families a player replacing it would browse. A card
 whose main job leads nowhere is under-tagged. A card listed where a player would be surprised to see it is
 mis-tagged.
 

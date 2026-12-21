@@ -450,7 +450,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "chaos-bag-add-curse", value: 1 },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
     ],
   },
@@ -1308,8 +1308,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-exhaust-self" },
-      { type: "cost-free-damage-self" },
-      { type: "cost-free-horror-self" },
+      { type: "cost-free-self-damage" },
+      { type: "cost-free-self-horror" },
       { type: "chaos-bag-add-bless", value: 2 },
       { type: "chaos-bag-add-curse", value: 2 },
       { type: "heal-damage-you", value: 1 },
@@ -1565,8 +1565,8 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "cost-reaction-damage-self" },
-      { type: "cost-reaction-horror-self" },
+      { type: "cost-reaction-self-damage" },
+      { type: "cost-reaction-self-horror" },
       { type: "cancel-revelation" },
       { type: "uses-accumulate", tokenName: "generic" },
       { type: "remove-from-game-self" },

@@ -8,14 +8,14 @@
   "_general": {
     "rulings": [
       "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-commit-gain-icon is read off \"gains a [wild] icon\".",
-      "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-harm cost — never a cost-*-damage/horror-self tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
+      "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-damage or self-horror cost — never a cost-*-self-damage/horror tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
       "Keywords, abilities, bold actions, timing-play-when and timing-after-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
       "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
       "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-fetch carry the archetype.",
       "A timing WINDOW id stays neutral even when most members are Forced: timing-when-leaves-play also has Tetsuo Mori's [reaction].",
       "TimingQualifier conventions: 'at the end of <phase/round/turn>' forced triggers → AtIf; 'when your turn begins' → When; 'would reveal/would advance' pre-windows → Before.",
       "Level variants of the same card may LEGITIMATELY diverge, since the higher level is better on purpose (Survival Instinct 01581 'disengage' vs 02235 'evade'). Never force them to match, but DO check same-name twins for accidental differences (values, missing halves).",
-      "Self-harm (cost-*-damage/horror-self) is only for VOLUNTARY player-ability cards (asset/event). Harm a card forces on you is not a self-harm cost.",
+      "Self-damage and self-horror (cost-*-self-damage/horror) are only for VOLUNTARY player-ability cards (asset/event). Harm a card forces on you is not such a cost.",
       "A card playing itself from hand on a special trigger (Cryptic Writings) is play-from-hand, NOT recursion — recursion tags need a non-hand zone.",
       "Discovery vs investigation payoff: timing-after-discover-clue fires on clue DISCOVERY including testless; timing-after-successfully-investigate requires a successful investigate TEST by someone.",
       "PLAY ≠ INTO PLAY: a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-other-zone / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play without playing it ('put it into play', 'enters play'). A search that then plays the card is play-area-play-from-other-zone{zone:'deck'}. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) is played too: play-area-play-from-hand with self: true.",
@@ -386,7 +386,7 @@
   },
   "cost-effect-discard-self": {
     "rulings": [
-      "The whole cost-effect-* family (2026-12-21, owner): what is paid after the colon, \"you may exhaust Machete to ...\", \"if you succeed, spend 1 or 2 charges\", \"as an additional cost to initiate this ability, you may spend 1 charge\" (Enchanted Blade). The cost-action/free/reaction-* tags are only for what is before the colon, which an effect that ignores costs skips (Word of Woe). Not \"increase its cost by 2\" before the colon (Intel Report), which is cost-reaction-spend-resource. Taking damage after the colon is cost-damage-self (Offering Bowl).",
+      "The whole cost-effect-* family (2026-12-21, owner): what is paid after the colon, \"you may exhaust Machete to ...\", \"if you succeed, spend 1 or 2 charges\", \"as an additional cost to initiate this ability, you may spend 1 charge\" (Enchanted Blade). The cost-action/free/reaction-* tags are only for what is before the colon, which an effect that ignores costs skips (Word of Woe). Not \"increase its cost by 2\" before the colon (Intel Report), which is cost-reaction-spend-resource. Taking damage after the colon is cost-self-damage (Offering Bowl).",
       "\"You may discard this to ...\" after the colon (2026-12-21). By the rules (Grimoire 1.034) additional costs can be paid while an effect resolves, so it is a cost, but not the ability's own: cost-action/free/reaction-discard-self is only for a discard before the colon. A discard that buys nothing is the effect itself, discard-from-play-self (Oathsworn's \"Discard Oathsworn instead\", Delay the Inevitable)."
     ]
   },
@@ -810,12 +810,12 @@
       "target says on what (2026-12-05): \"scenario-card\" when any scenario card, the agenda among them (Fortune or Fate), \"enemy\" for an enemy only (Tidal Memento). Only scenario-card is Agenda Doom: the agenda's clock."
     ]
   },
-  "cost-damage-self": {
+  "cost-self-damage": {
     "rulings": [
-      "Damage taken as the price of a card's effect counts, not only a cost before the colon, the same as cost-horror-self (owner 2026-12-06): Blood Curse's \"take 1 direct damage\", Fickle Fortune's direct damage. Blood Curse (3)'s \"a card with health at your location\" can be you: damage-to-investigator."
+      "Damage taken as the price of a card's effect counts, not only a cost before the colon, the same as cost-self-horror (owner 2026-12-06): Blood Curse's \"take 1 direct damage\", Fickle Fortune's direct damage. Blood Curse (3)'s \"a card with health at your location\" can be you: damage-to-investigator."
     ]
   },
-  "cost-horror-self": {
+  "cost-self-horror": {
     "rulings": [
       "Horror taken as the price of a card's effect counts, not only a cost before the colon (2026-12-04): Scrying's Terror/Omen horror, Feed the Mind's excess-hand horror, Promise of Power, Fickle Fortune."
     ],
@@ -1146,7 +1146,7 @@
   },
   "horror-to-investigator": {
     "rulings": [
-      "The horror twin of damage-to-investigator: \"Deal 1 horror to an investigator … at your location\" (Scroll of the Pharaohs) (owner 2026-12-06). Taking horror as a price you choose is cost-horror-self instead."
+      "The horror twin of damage-to-investigator: \"Deal 1 horror to an investigator … at your location\" (Scroll of the Pharaohs) (owner 2026-12-06). Taking horror as a price you choose is cost-self-horror instead."
     ]
   },
   "cost-play-exhaust-self": {

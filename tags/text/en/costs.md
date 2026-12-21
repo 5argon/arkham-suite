@@ -18,13 +18,13 @@ Discards itself to pay for an ability ([Beat Cop](/card/01018), [Knife](/card/01
 
 Discards itself as a cost: of an ability, from play ([Beat Cop](/card/01018)) or from hand ([Anchor Chain](/card/11081)), or while the effect resolves ([Broken Bottle](/card/12086)). Running out of uses (`discard-from-play-self-no-uses`) is not.
 
-### c-self-harm-damage
+### c-self-damage
 
 Pay with your own health to activate an ability.
 
 Damage to yourself, as a cost or from a chaos token.
 
-### c-self-harm-horror
+### c-self-horror
 
 Pay with your own sanity to activate an ability.
 
@@ -114,7 +114,7 @@ Makes itself cheaper on a condition, usually from a huge printed cost ([Extensiv
 
 The cost of a [free] ability, before the colon.
 
-### cost-free-damage-self
+### cost-free-self-damage
 
 A free triggered ability that costs taking damage on your investigator (e.g. [Sophie](/card/03009)).
 
@@ -144,7 +144,7 @@ A free triggered ability that costs supplies (e.g. [Canteen](/card/60573)).
 
 Spends a supply.
 
-### cost-free-horror-self
+### cost-free-self-horror
 
 A free triggered ability that costs taking horror on your investigator (e.g. [Painkillers](/card/02117)).
 
@@ -166,11 +166,11 @@ Spends an offering ([Jacob Morrison](/card/07309)).
 
 A free triggered ability that costs durability (e.g. [Jury-Rig](/card/08074)).
 
-### cost-damage-self
+### cost-self-damage
 
 Take damage as an additional cost to play or as an optional price in the effect, not as the cost of a free or reaction triggered ability (e.g. [Blood Eclipse](/card/53001)).
 
-### cost-horror-self
+### cost-self-horror
 
 Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. [Ward of Protection](/card/01065)).
 
@@ -252,7 +252,7 @@ You may spend resources while the effect resolves, for more of it ([Contingency]
 
 The cost of a [reaction] ability, before the colon.
 
-### cost-reaction-damage-self
+### cost-reaction-self-damage
 
 A reaction that costs taking damage on your investigator (e.g. [Ritual Dagger](/card/60475)).
 
@@ -264,7 +264,7 @@ A reaction that costs discarding this card (e.g. [Disc of Itzamna](/card/60207))
 
 A reaction that costs exhausting this card (e.g. [Rabbit's Foot](/card/01075)).
 
-### cost-reaction-horror-self
+### cost-reaction-self-horror
 
 A reaction that costs taking horror on your investigator, not horror placed on the card itself (e.g. [Meat Cleaver](/card/12085)).
 

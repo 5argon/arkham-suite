@@ -1547,10 +1547,6 @@
     }
    }
   },
-  "cost-damage-self": {
-   "prefix": "cost",
-   "description": "Take damage as an additional cost to play or as an optional price in the effect, not as the cost of a free or reaction triggered ability (e.g. Blood Eclipse)."
-  },
   "cost-discard-card": {
    "prefix": "cost",
    "description": "Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. Cornered).",
@@ -1649,10 +1645,6 @@
    "prefix": "cost",
    "description": "Spends secrets while its effect resolves, or turns them into something else (e.g. Old Book of Lore)."
   },
-  "cost-free-damage-self": {
-   "prefix": "cost",
-   "description": "A free triggered ability that costs taking damage on your investigator (e.g. Sophie)."
-  },
   "cost-free-discard-self": {
    "prefix": "cost",
    "description": "A free triggered ability that costs discarding this card (e.g. Stray Cat)."
@@ -1661,7 +1653,11 @@
    "prefix": "cost",
    "description": "A free triggered ability that costs exhausting this card (e.g. Arcane Initiate)."
   },
-  "cost-free-horror-self": {
+  "cost-free-self-damage": {
+   "prefix": "cost",
+   "description": "A free triggered ability that costs taking damage on your investigator (e.g. Sophie)."
+  },
+  "cost-free-self-horror": {
    "prefix": "cost",
    "description": "A free triggered ability that costs taking horror on your investigator (e.g. Painkillers)."
   },
@@ -1717,10 +1713,6 @@
    "prefix": "cost",
    "description": "A free triggered ability that costs supplies (e.g. Canteen)."
   },
-  "cost-horror-self": {
-   "prefix": "cost",
-   "description": "Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. Ward of Protection)."
-  },
   "cost-play-exhaust-self": {
    "prefix": "cost",
    "description": "As an additional cost to play a card, exhaust this card (e.g. Dayana Esperence for her attached event)."
@@ -1733,10 +1725,6 @@
    "prefix": "cost",
    "description": "As an additional cost to play a card, spend a secret from this card (e.g. Dayana Esperence)."
   },
-  "cost-reaction-damage-self": {
-   "prefix": "cost",
-   "description": "A reaction that costs taking damage on your investigator (e.g. Ritual Dagger)."
-  },
   "cost-reaction-discard-self": {
    "prefix": "cost",
    "description": "A reaction that costs discarding this card (e.g. Disc of Itzamna)."
@@ -1745,7 +1733,11 @@
    "prefix": "cost",
    "description": "A reaction that costs exhausting this card (e.g. Rabbit's Foot)."
   },
-  "cost-reaction-horror-self": {
+  "cost-reaction-self-damage": {
+   "prefix": "cost",
+   "description": "A reaction that costs taking damage on your investigator (e.g. Ritual Dagger)."
+  },
+  "cost-reaction-self-horror": {
    "prefix": "cost",
    "description": "A reaction that costs taking horror on your investigator, not horror placed on the card itself (e.g. Meat Cleaver)."
   },
@@ -1794,6 +1786,14 @@
   "cost-reaction-spend-supply": {
    "prefix": "cost",
    "description": "A reaction that costs supplies (e.g. Bandages)."
+  },
+  "cost-self-damage": {
+   "prefix": "cost",
+   "description": "Take damage as an additional cost to play or as an optional price in the effect, not as the cost of a free or reaction triggered ability (e.g. Blood Eclipse)."
+  },
+  "cost-self-horror": {
+   "prefix": "cost",
+   "description": "Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. Ward of Protection)."
   },
   "customizable": {
    "prefix": "customizable",
@@ -9613,36 +9613,36 @@
     }
    ]
   },
-  "c-self-harm-damage": {
+  "c-self-damage": {
    "category": "costs",
    "description": "Pay with your own health to activate an ability.",
    "members": [
     {
-     "tag": "cost-free-damage-self"
+     "tag": "cost-free-self-damage"
     },
     {
-     "tag": "cost-reaction-damage-self"
+     "tag": "cost-reaction-self-damage"
     },
     {
-     "tag": "cost-damage-self"
+     "tag": "cost-self-damage"
     },
     {
      "tag": "chaos-downside-damage"
     }
    ]
   },
-  "c-self-harm-horror": {
+  "c-self-horror": {
    "category": "costs",
    "description": "Pay with your own sanity to activate an ability.",
    "members": [
     {
-     "tag": "cost-free-horror-self"
+     "tag": "cost-free-self-horror"
     },
     {
-     "tag": "cost-reaction-horror-self"
+     "tag": "cost-reaction-self-horror"
     },
     {
-     "tag": "cost-horror-self"
+     "tag": "cost-self-horror"
     },
     {
      "tag": "chaos-downside-horror"

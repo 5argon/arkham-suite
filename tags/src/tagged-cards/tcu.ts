@@ -665,7 +665,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "condition-sanity", comparison: "max", value: 3 },
       { type: "heal-horror-you", value: 1 },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },

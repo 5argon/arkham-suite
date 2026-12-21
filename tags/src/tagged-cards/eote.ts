@@ -125,8 +125,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "stats-mod-boost-passive-willpower", value: 1 },
-      { type: "cost-damage-self" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-damage" },
+      { type: "cost-self-horror" },
       { type: "heal-horror-you", value: 3 },
       { type: "heal-damage-you", value: 3 },
       { type: "ability-action" },

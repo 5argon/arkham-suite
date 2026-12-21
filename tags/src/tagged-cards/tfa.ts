@@ -405,7 +405,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "damage-plus", value: "dynamic" },
-      { type: "cost-damage-self" },
+      { type: "cost-self-damage" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "action-bold-fight" },
@@ -631,7 +631,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-initiate-intellect", difficulty: 0 },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "deck-draw-you", value: "dynamic" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "ability-action" },
     ],
   },

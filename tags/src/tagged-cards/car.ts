@@ -61,7 +61,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-secret" },
       { type: "skill-commit-gain-icon", other: true },
       { type: "skill-test-condition-successful" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-investigate", trigger: "action" },
@@ -410,7 +410,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-secret", value: 4 },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "deck-reveal-encounter", value: "dynamic" },
       { type: "deck-discard-encounter" },
@@ -427,7 +427,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-secret", value: 4 },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "fight" },
@@ -446,7 +446,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-secret", value: 4 },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "investigate" },
       { type: "skill-test-condition-successful" },
@@ -464,7 +464,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "condition-horror-on-you" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },

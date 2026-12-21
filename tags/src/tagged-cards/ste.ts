@@ -113,7 +113,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-discard-self" },
-      { type: "cost-free-horror-self" },
+      { type: "cost-free-self-horror" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-free" },
     ],

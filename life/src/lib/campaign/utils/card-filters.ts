@@ -791,7 +791,7 @@ export const preventsDefeat = allOf(
 );
 
 /** Deals you damage or horror: as a cost (Ward of Protection, Smoking Pipe), or on a chaos token. */
-export const hurtsYourself = hasTag('c-self-harm-damage', 'c-self-harm-horror');
+export const hurtsYourself = hasTag('c-self-damage', 'c-self-horror');
 
 /** A result with no skill test, whatever your skills (Sneak Attack, Stray Cat, Lola Santiago). The tags
  *  leave out an effect during skill test timing, as the rules have it part of the test (Cheap Shot's

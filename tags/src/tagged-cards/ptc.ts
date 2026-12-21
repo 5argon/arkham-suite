@@ -40,7 +40,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "condition-damage-on-you", comparison: "min", value: 5 },
       { type: "investigator-restriction" },
-      { type: "cost-free-damage-self" },
+      { type: "cost-free-self-damage" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "timing-when-take-damage" },
       { type: "ability-free" },
@@ -1171,7 +1171,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "cancel-revelation" },
       { type: "location-your-investigator", anyLocation: true },
       { type: "keyword-fast" },
@@ -1204,7 +1204,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-look-you", value: 3, reorder: true },
       { type: "deck-look-investigator", value: 3, reorder: true },
       { type: "deck-look-encounter", value: 3, reorder: true },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "ability-free" },
     ],
   },

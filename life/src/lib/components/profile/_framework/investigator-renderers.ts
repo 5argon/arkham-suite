@@ -593,12 +593,12 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 		'regular',
 		allOf(hasTag('trait-support-firearm', 'uses-support-ammo'), lacksTrait('firearm'))
 	),
-	carolyn2HorrorTaking: backGrid('regular', hasTag('c-self-harm-horror', 'horror-to-investigator')),
+	carolyn2HorrorTaking: backGrid('regular', hasTag('c-self-horror', 'horror-to-investigator')),
 	andreExtraActions: backGrid('regular', hasTag('c-extra-actions')),
 	andreActionPayoff: backGrid('regular', isActionCountPayoff),
 	andreSucceedBy: backGrid('regular', isSucceedByPayoff),
 	andreSucceedBySupport: backGrid('regular', raisesSuccessMargin),
-	marie2DamageTaking: backGrid('regular', hasTag('c-self-harm-damage', 'damage-to-investigator')),
+	marie2DamageTaking: backGrid('regular', hasTag('c-self-damage', 'damage-to-investigator')),
 	marie2DamagePayoff: backGrid('regular', isDamageOnYouPayoff),
 	marie2HealsDamage: backGrid('regular', healsInvestigatorDamage),
 	marie2Charges: backGrid('regular', hasTag('uses-starting-charge')),
@@ -808,7 +808,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	jimSpiritDeck,
 	agnesSpellEvents: parallelFrontEvents('spell'),
 	agnesCostlySpellEvents: parallelFrontEvents('spell', costsBetween(2, Infinity)),
-	agnesHorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
+	agnesHorrorTaking: backGrid('regular', hasTag('c-self-horror')),
 	zoeyEngage: backGrid(
 		'regular',
 		anyOf(

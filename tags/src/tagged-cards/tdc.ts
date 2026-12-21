@@ -1624,7 +1624,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-trait-restriction", traits: ["Blessed", "Cursed", "Sorcerer"] },
       { type: "stats-mod-boost-passive-any", value: 1 },
       { type: "trait-support-spell", cardType: "event" },
-      { type: "cost-free-horror-self" },
+      { type: "cost-free-self-horror" },
       { type: "chaos-reveal-more" },
       { type: "chaos-resolve-choose" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },

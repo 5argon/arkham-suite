@@ -154,7 +154,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "test-you-perform" },
-      { type: "cost-free-horror-self" },
+      { type: "cost-free-self-horror" },
       { type: "commit-from-non-hand", source: "discard" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
       { type: "discard-pile-to-deck" },
@@ -916,7 +916,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cancel-revelation" },
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -940,7 +940,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "cost-horror-self" },
+      { type: "cost-self-horror" },
     ],
   },
   {
@@ -1104,7 +1104,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "condition-sanity", comparison: "max", value: 3 },
       { type: "heal-horror-you", value: 1 },
-      { type: "cost-reaction-horror-self" },
+      { type: "cost-reaction-self-horror" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
       { type: "ability-reaction" },
@@ -1223,7 +1223,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "condition-sanity", comparison: "max", value: 3 },
       { type: "heal-horror-you", value: 1 },
-      { type: "cost-reaction-horror-self" },
+      { type: "cost-reaction-self-horror" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
       { type: "ability-reaction" },
