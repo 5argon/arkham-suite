@@ -456,7 +456,7 @@ function groupInOrder<T>(items: T[], keyOf: (item: T) => string): [string, T[]][
 
 const playedIn = (cells: CardUsageCell[]): number => cells.filter((c) => c.decks > 0).length;
 
-/** How many decks ran a played card, as one of three sizes: once, a few times, many times. */
+/** How many decks ran a played card, as one of three tiers: once, a few times, many times. */
 export type UsageTier = 1 | 2 | 3;
 
 /** The most decks that still count as a few times: half the most decks any card without a core

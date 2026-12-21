@@ -1,4 +1,4 @@
-<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Squares can be sized by how many decks ran them, with a legend of the sizes. Each square hovers to its card line, and a filled one opens its decks. -->
+<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Squares can show how many decks ran them, a cross for one, half filled for a few and full for more, with a legend. Each square hovers to its card line, and a filled one opens its decks. -->
 <script lang="ts">
 	import { CardLine, Checkbox, HoverTooltip, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
@@ -91,15 +91,30 @@
 
 	/** Whole pixels, and whole pixel gaps between, so every square rounds alike. */
 	const SQUARE = 'block size-[11px] rounded-[2px]';
-	/** A smaller square inside the same space, so the grid doesn't move: an inset shadow fills the
-	 *  space around it with a frame colour. */
-	const FRAME = 'ring-primary-200 dark:ring-primary-700 ring-inset';
-	const TIER_SIZE: Record<UsageTier, string> = {
-		1: `${FRAME} ring-[3px]`,
-		2: `${FRAME} ring-[1.5px]`,
-		3: ''
-	};
-	const sizeOf = (decks: number): string => (sizeByDecks ? TIER_SIZE[usageTier(decks, cut)] : '');
+	/** The frame colour, for the empty half of a half-filled square. */
+	const FRAME = '[--frame:var(--color-primary-200)] dark:[--frame:var(--color-primary-700)]';
+	/** A small cross in the middle of the square, its lines about 1.5px. */
+	const CROSS =
+		'linear-gradient(45deg, transparent 40%, #000 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #000 40% 60%, transparent 60%)';
+	const CROSS_PLACE = '6px 6px';
+	const EMPTY_TOP = 'linear-gradient(to bottom, var(--frame) 50%, transparent 50%)';
+	/** How a square shows its tier in the same space, so the grid doesn't move: one deck is a cross cut
+	 *  out of its colour, a few fill its lower half, more fill it all. `colours` is a multi-class card's
+	 *  gradient, which the square's own colour class can't give. */
+	function tierStyle(tier: UsageTier, colours?: string): string | undefined {
+		const look = [tier === 2 ? EMPTY_TOP : '', colours ? colours : ''].filter(Boolean);
+		const style = look.length ? [`background-image: ${look.join(', ')}`] : [];
+		if (tier === 1)
+			for (const prefix of ['', '-webkit-'])
+				style.push(
+					`${prefix}mask-image: ${CROSS}`,
+					`${prefix}mask-size: ${CROSS_PLACE}`,
+					`${prefix}mask-position: center`,
+					`${prefix}mask-repeat: no-repeat`
+				);
+		return style.length ? style.join('; ') : undefined;
+	}
+	const tierOf = (decks: number): UsageTier => (sizeByDecks ? usageTier(decks, cut) : 3);
 	const legend = $derived<{ tier: UsageTier; label: string }[]>([
 		{ tier: 1, label: m.cards_decks({ count: 1 }) },
 		{
@@ -114,7 +129,7 @@
 	function splitFill(classes: string[]): string {
 		const step = 100 / classes.length;
 		const stops = classes.map((c, i) => `var(--color-${c}-500) ${i * step}% ${(i + 1) * step}%`);
-		return `background-image: linear-gradient(135deg, ${stops.join(', ')})`;
+		return `linear-gradient(135deg, ${stops.join(', ')})`;
 	}
 
 	const BAND_LABEL: Record<Exclude<LevelBand, 'all'>, () => string> = {
@@ -152,8 +167,11 @@
 			class="ring-primary-300 dark:ring-primary-700 {SQUARE} ring-1 ring-inset"
 		></span>
 	{:else}
-		{@const fill = `${c.classes.length > 1 ? '' : classTone(c.run).fill} ${sizeOf(c.decks)} ${SQUARE}`}
-		{@const style = c.classes.length > 1 ? splitFill(c.classes) : undefined}
+		{@const fill = `${c.classes.length > 1 ? '' : classTone(c.run).fill} ${FRAME} ${SQUARE}`}
+		{@const style = tierStyle(
+			tierOf(c.decks),
+			c.classes.length > 1 ? splitFill(c.classes) : undefined
+		)}
 		{#if modal.available}
 			<button
 				type="button"
@@ -208,7 +226,7 @@
 					<span class="text-primary-600 dark:text-primary-300 flex flex-wrap gap-x-3 text-xs">
 						{#each legend as l (l.tier)}
 							<span class="inline-flex items-center gap-1">
-								<span class="bg-primary-500 {TIER_SIZE[l.tier]} {SQUARE}"></span>
+								<span class="bg-primary-500 {FRAME} {SQUARE}" style={tierStyle(l.tier)}></span>
 								{l.label}
 							</span>
 						{/each}
