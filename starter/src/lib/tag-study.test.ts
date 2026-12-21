@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { compoundTags, tagTypes } from '@5argon/arkham-tags';
-import { categories, countOf } from './tag-explorer';
+import { categories, cardsWhere, countOf, tagParameters } from './tag-explorer';
+import { tagRepo } from './tag-cards';
 import { studyPrefix } from './tag-study';
 import { loadTagTexts, tagTextHtml } from './tag-text';
+
+const tagsOnCard = (code: string) => tagRepo.tagsOfCard(code) ?? [];
 
 const layouts = categories.flatMap(({ prefixes }) => prefixes).map(studyPrefix);
 
@@ -16,6 +19,20 @@ describe('the pages to learn the tags', () => {
 			])
 		];
 		expect([...shown].sort()).toEqual(tagTypes.filter(countOf).sort());
+	});
+
+	it('keep the tags that go on with the same word together, most used first', () => {
+		const { single } = studyPrefix('stats-mod');
+		const pumps = single.flatMap((tag, i) => (tag.startsWith('stats-mod-pump-') ? [i] : []));
+		expect(pumps.length).toBe(2);
+		expect(pumps[1] - pumps[0]).toBe(1);
+		expect(countOf(single[0])).toBe(Math.max(...single.map(countOf)));
+	});
+
+	it('count a tag from an upgrade among every card with the same tag', () => {
+		const extort = tagsOnCard('09059').find((tag) => tag.upgrade === 'Extort')!;
+		expect(tagParameters(extort)).toEqual({});
+		expect(cardsWhere(extort.type, tagParameters(extort)).length).toBe(countOf(extort.type));
 	});
 
 	it('have the icon of a free triggered ability, however the card data writes it', () => {

@@ -16,7 +16,8 @@ export interface TagLayout {
 	longerPrefixes: LongerPrefix[];
 }
 
-/** Prefixes whose tags follow the order things happen in. The rest have the most used ones first. */
+/** Prefixes whose tags follow the order things happen in. The rest have the most used ones first, see
+ *  `mostUsedFirst`. */
 const IN_ORDER: ReadonlySet<TagGroupId> = new Set(['timing', 'phase', 'duration']);
 
 /** This few tags aren't split up by longer prefixes. */
@@ -50,10 +51,24 @@ function longerPrefixesOf(prefix: TagGroupId, tags: TagType[]): LongerPrefix[] {
 	return tags.length > FEW ? byNextPart(`${prefix}-`, tags).filter(isGroup).flatMap(split) : [];
 }
 
+/** The most used first, keeping the ones that go on with the same word together (`stats-mod-pump-`): each
+ *  run where its most used one would be. */
+function mostUsedFirst(prefix: TagGroupId, tags: readonly TagType[]): TagType[] {
+	const nextPart = (tag: TagType) => tag.slice(prefix.length + 1).split('-')[0];
+	const top = new Map<string, number>();
+	for (const tag of tags)
+		top.set(nextPart(tag), Math.max(top.get(nextPart(tag)) ?? 0, countOf(tag)));
+	const runOf = (tag: TagType) => top.get(nextPart(tag)) ?? 0;
+	return [...tags].sort(
+		(a, b) =>
+			runOf(b) - runOf(a) || nextPart(a).localeCompare(nextPart(b), 'en') || countOf(b) - countOf(a)
+	);
+}
+
 /** The tags of a prefix that some card has, laid out. */
 export function studyPrefix(prefix: TagGroupId): TagLayout {
 	const used = tagsOfPrefix(prefix);
-	const tags = IN_ORDER.has(prefix) ? used : [...used].sort((a, b) => countOf(b) - countOf(a));
+	const tags = IN_ORDER.has(prefix) ? used : mostUsedFirst(prefix, used);
 	const longerPrefixes = longerPrefixesOf(prefix, tags);
 	const inLonger = new Set(longerPrefixes.flatMap((f) => f.tags));
 	return { longerPrefixes, single: tags.filter((t) => !inLonger.has(t)) };

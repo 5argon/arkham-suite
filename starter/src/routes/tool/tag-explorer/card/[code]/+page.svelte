@@ -18,7 +18,7 @@
 		cardsWhere,
 		packOf,
 		tagArgPairs,
-		tagArguments,
+		tagParameters,
 		tagHref,
 		tagLabel
 	} from '$lib/tag-explorer';
@@ -27,6 +27,7 @@
 	import CardAuditReport from '../../CardAuditReport.svelte';
 	import PlaceHeading from '../../PlaceHeading.svelte';
 	import TagChip from '../../TagChip.svelte';
+	import UpgradeSheet from '../../UpgradeSheet.svelte';
 
 	import type { Attachment } from 'svelte/attachments';
 	import type { PageProps } from './$types';
@@ -35,6 +36,9 @@
 
 	const card = $derived(data.card);
 	const tags = $derived<Tag[]>(tagRepo.tagsOfCard(card.code) ?? []);
+	const upgrades = $derived(tagRepo.cards.find((c) => c.code === card.code)?.upgrades ?? []);
+	/** What the printed card has. Each upgrade's tags are on the upgrade sheet. */
+	const printedTags = $derived(upgrades.length > 0 ? tags.filter((tag) => !tag.upgrade) : tags);
 	// Read from the memberships baked into the JSON, which honored each member's `where` at export.
 	const compounds = $derived<CompoundTagType[]>(tagRepo.compoundTagsOfCard(card.code));
 	// Hovering a compound chip rings the card's tags that make it belong.
@@ -120,6 +124,16 @@
 	/>
 </div>
 
+{#snippet tagChip(tag: Tag)}
+	<TagChip
+		name={tag.type}
+		args={tagArgPairs(tag).filter(({ key }) => key !== 'upgrade' || upgrades.length === 0)}
+		count={cardsWhere(tag.type, tagParameters(tag)).length}
+		emphasized={hoveredCompound !== null && tagMatchesCompound(tag, hoveredCompound)}
+		onClick={tagHref(tag.type, tagParameters(tag))}
+	/>
+{/snippet}
+
 <div class="mt-4 grid gap-6 lg:grid-cols-[300px_1fr]">
 	<div class="space-y-3">
 		<img
@@ -138,7 +152,7 @@
 		{/if}
 	</div>
 	<div>
-		<PlaceHeading kind={card.code} name={card.name} />
+		<PlaceHeading name={card.name} />
 
 		{#if text}
 			<div class="mb-4 max-w-prose"><CardTextBlock side={text.front} /></div>
@@ -149,17 +163,10 @@
 				{m.tool_tag_explorer_not_tagged()}
 			</p>
 		{:else}
+			{#if upgrades.length > 0}<UpgradeSheet chip={tagChip} {tags} {upgrades} />{/if}
 			<SectionSeparator inner title={m.tool_tag_explorer_base_tags()} />
 			<div class="mt-2 flex flex-wrap gap-2">
-				{#each tags as tag (tag.type + JSON.stringify(tag))}
-					<TagChip
-						name={tag.type}
-						args={tagArgPairs(tag)}
-						count={cardsWhere(tag.type, tagArguments(tag)).length}
-						emphasized={hoveredCompound !== null && tagMatchesCompound(tag, hoveredCompound)}
-						onClick={tagHref(tag.type, tagArguments(tag))}
-					/>
-				{/each}
+				{#each printedTags as tag (tag.type + JSON.stringify(tag))}{@render tagChip(tag)}{/each}
 			</div>
 
 			{#if compounds.length > 0}

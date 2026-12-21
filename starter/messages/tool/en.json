@@ -536,6 +536,16 @@
 	"tool_tsk_step_prologue": "Prologue: {title} at {place}",
 	"tool_tsk_step_scenario": "Play {title} at {place}",
 	"tool_tsk_step_at": "{title} at {place}",
+	"tool_tag_explorer_card_count_of_all": [
+		{
+			"declarations": ["input count", "input all", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} card, {all} with any parameters",
+				"countPlural=other": "{count} cards, {all} with any parameters"
+			}
+		}
+	],
 	"tool_tag_explorer_card_count": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -551,6 +561,17 @@
 	"tool_tag_explorer_tab_search": "Search",
 	"tool_tag_explorer_base_tag": "Base Tag",
 	"tool_tag_explorer_base_tags": "Base Tags",
+	"tool_tag_explorer_upgrade_sheet": "Upgrade Sheet",
+	"tool_tag_explorer_upgrade_boxes": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} box",
+				"countPlural=other": "{count} boxes"
+			}
+		}
+	],
 	"tool_tag_explorer_base_tags_by_prefix": "Base Tags by Prefix",
 	"tool_tag_explorer_compound_tag": "Compound Tag",
 	"tool_tag_explorer_prefix": "Prefix",
@@ -581,9 +602,7 @@
 	],
 	"tool_tag_explorer_whats": "Introduction to Card Tags",
 	"tool_tag_explorer_parameters": "Parameters",
-	"tool_tag_explorer_value_none": "none",
-	"tool_tag_explorer_value_yes": "yes",
-	"tool_tag_explorer_value_no": "no",
+	"tool_tag_explorer_value_none": "(undefined)",
 	"tool_tag_explorer_value_from": "from",
 	"tool_tag_explorer_value_to": "to",
 	"tool_tag_explorer_value_any": "any"

@@ -1,11 +1,13 @@
 <!--
 @component
 A base tag, compound tag or prefix by its name, going to its page unless `onClick` says otherwise. It
-says how many cards have it, and for a prefix also how many tags it has.
+says how many cards have it, with the total beside a count narrowed by its arguments, and for a prefix
+also how many tags it has.
 -->
 <script lang="ts">
 	import { CardTagChip, type CardTagChipArg } from '@5argon/arkham-life-ui';
 	import { resolve } from '$app/paths';
+	import * as m from '$lib/paraglide/messages.js';
 	import { countsInWords, countsOfName, hrefOf, kindOf } from '$lib/tag-explorer';
 
 	interface Prop {
@@ -25,12 +27,20 @@ says how many cards have it, and for a prefix also how many tags it has.
 		$props();
 
 	const counts = $derived(count === undefined ? countsOfName(name) : { cards: count });
+	/** With any arguments, beside a count narrowed by them. */
+	const allCount = $derived(count === undefined ? undefined : countsOfName(name).cards);
+	const countLabel = $derived(
+		allCount === undefined || allCount === count
+			? countsInWords(counts)
+			: m.tool_tag_explorer_card_count_of_all({ count: counts.cards, all: allCount })
+	);
 </script>
 
 <CardTagChip
 	{args}
+	{allCount}
 	count={counts.cards}
-	countLabel={countsInWords(counts)}
+	{countLabel}
 	{emphasized}
 	kind={kindOf(name)}
 	label={name}

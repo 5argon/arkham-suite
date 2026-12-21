@@ -31,7 +31,7 @@ find none can't be switched on.
 	onclick={onToggle}
 	type="button"
 >
-	<span class={clsx('font-medium', value === '' && 'italic')}>{valueName(value)}</span>
+	<span class={value === '' ? 'text-xs opacity-60' : 'font-medium'}>{valueName(value)}</span>
 	<span aria-hidden="true" class="inline-flex items-center gap-1 text-xs opacity-75">
 		<span class="text-[0.85em]"><FaIcon icon={FaIconType.CardViewModeScans} /></span>{cards}
 	</span>

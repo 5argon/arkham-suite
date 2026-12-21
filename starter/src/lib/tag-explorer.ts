@@ -43,6 +43,13 @@ export function tagArguments(tag: Tag): Record<string, unknown> {
 	return args;
 }
 
+/** What a tag says about the card, to find the cards that say the same: its arguments without the upgrade
+ *  that gives it, which only says where on the card it comes from. */
+export function tagParameters(tag: Tag): Record<string, unknown> {
+	const { upgrade: _upgrade, ...parameters } = tagArguments(tag);
+	return parameters;
+}
+
 export function serializeWhere(where: Record<string, unknown>): string {
 	return JSON.stringify(where);
 }
@@ -70,8 +77,7 @@ function tagMatchesWhere(tag: Tag, where: Record<string, unknown>): boolean {
 /** A parameter's value as readers see it. */
 export function valueName(value: string): string {
 	if (value === '') return m.tool_tag_explorer_value_none();
-	if (value === 'true') return m.tool_tag_explorer_value_yes();
-	return value === 'false' ? m.tool_tag_explorer_value_no() : value;
+	return value;
 }
 
 /** One value for each parameter, every way to pick them: a skull and a tablet `token` are two. */

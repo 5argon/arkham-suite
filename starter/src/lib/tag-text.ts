@@ -100,6 +100,9 @@ export function tagTextHtml(markdown: string): string {
 }
 
 /** A card's traits and text, shown when hovering its link. */
+/** The text of an upgrade on a customizable card's upgrade sheet, as HTML. */
+export const upgradeTextHtml = (text: string): string => parseArkhamDbCardText(text);
+
 export function tagCardText(code: string): CardTextHtml | undefined {
 	const text = printedText(code);
 	const traits = cardByCode(code)?.traits;
