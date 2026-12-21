@@ -503,5 +503,10 @@
     "rule": "untagged",
     "key": "06167",
     "note": "Versatile: deck size and deckbuilding, which no tag says"
+  },
+  {
+    "rule": "untagged",
+    "key": "06113",
+    "note": "Essence of the Dream: Bonded, which keyword-bonded reads off the text, and setting itself aside, which is never tagged"
   }
 ]

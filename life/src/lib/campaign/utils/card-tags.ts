@@ -99,11 +99,15 @@ function tagQuery(values: string[], none = false): string {
  *  brings. A bonded card can't be in a deck, so its tags count on the card that brings it. */
 const bondedCodes = (c: Card): readonly string[] => c.bondedCardsCardCodes ?? [];
 
+/** All of a bonded card's tags count on the card that brings it but `keyword-bonded`, as the tags package
+ *  rules (`passesToPartner`): the card that brings it is not bonded itself. */
+const passesToPartner = (id: string): boolean => id !== 'keyword-bonded';
+
 const hasAny = (ids: string[]) => (c: Card) => {
 	const tags = FORM_TAGS.get(c) ?? TAGS.get(c.code) ?? NO_TAGS;
 	return (
 		ids.some((id) => tags.has(id)) ||
-		bondedCodes(c).some((code) => ids.some((id) => TAGS.get(code)?.has(id)))
+		bondedCodes(c).some((code) => ids.some((id) => passesToPartner(id) && TAGS.get(code)?.has(id)))
 	);
 };
 
@@ -127,7 +131,11 @@ export function hasTagIn(scope: (c: Card) => boolean, ...ids: string[]): CardFil
 			own(c) ||
 			bondedCodes(c).some((code) => {
 				const bonded = cardByCode(code);
-				return !!bonded && scope(bonded) && ids.some((id) => TAGS.get(code)?.has(id));
+				return (
+					!!bonded &&
+					scope(bonded) &&
+					ids.some((id) => passesToPartner(id) && TAGS.get(code)?.has(id))
+				);
 			}),
 		tagQuery(ids)
 	);
@@ -188,7 +196,10 @@ function tagsWhere(types: string | string[], alternatives: WantedParameters[]) {
 				).some(
 					(t) =>
 						meets(t) && (upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade)
-				) || bondedCodes(c).some((code) => (PARAMETERS[code] ?? []).some(meets))
+				) ||
+				bondedCodes(c).some((code) =>
+					(PARAMETERS[code] ?? []).some((t) => passesToPartner(t.type) && meets(t))
+				)
 			);
 		},
 		values: ids.flatMap((id) => alternatives.map((d) => `${id}{${parametersQuery(d)}}`))

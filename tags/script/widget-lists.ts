@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { card as cardUtil, CardResolver, Product, type AhdbCard, type Card } from "@5argon/arkham-kohaku";
 import { loadCorpus, referenceDir, root } from "./lib.ts";
 import { entries, originalOf, type Entry } from "./release-data.ts";
+import { passesToPartner } from "../src/query.ts";
 
 // The ui package's source imports its own files as `.js`, for the sites' bundler.
 registerHooks({
@@ -141,7 +142,7 @@ function formsOf(card: Card): { printed: Form[]; taboo: Form | null } {
   // A deck with a card has the cards bonded to it too.
   const bonded = (card.bondedCardsCardCodes ?? []).flatMap((code) => {
     const other = byCode.get(code);
-    return other ? [{ card: other, tags: everyTag(entries.get(code)) }] : [];
+    return other ? [{ card: other, tags: everyTag(entries.get(code)).filter((t) => passesToPartner(t.type)) }] : [];
   });
   const printed: Form[] = [];
   if (card.customizationOptions && entry) {

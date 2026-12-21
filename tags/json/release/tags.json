@@ -521,10 +521,6 @@
    "prefix": "auto",
    "description": "Makes a skill test automatically succeed, or turns a failed test into a success (e.g. Stroke of Luck)."
   },
-  "bonded-card": {
-   "prefix": "bonded",
-   "description": "A bonded card: set aside outside your deck, brought in by its partner card, and set aside again instead of discarded (e.g. Soothing Melody)."
-  },
   "bonded-fetch": {
    "prefix": "bonded",
    "description": "Brings a card from your set-aside bonded cards into your hand, deck, or play (e.g. Hallowed Mirror); this is not a deck search."
@@ -3049,6 +3045,10 @@
      ]
     }
    }
+  },
+  "keyword-bonded": {
+   "prefix": "keyword",
+   "description": "A bonded card: set aside outside your deck, brought in by its partner card, and set aside again instead of discarded (e.g. Soothing Melody)."
   },
   "keyword-dreaming": {
    "prefix": "keyword",

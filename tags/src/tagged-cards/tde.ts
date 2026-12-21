@@ -240,7 +240,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, set it aside, out of play, and shuffle 3 set-aside copies of Segment of Onyx into your deck.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "uses-starting-charge", value: 3 },
       { type: "deck-shuffle-player" },
       { type: "cost-free-exhaust-self" },
@@ -254,8 +253,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's constant ability now reads: \"If this card has no charges, remove it from the game.\"",
       text: "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, remove it from the game.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.",
       tags: [
-        { type: "bonded-card" },
-        { type: "uses-starting-charge", value: 3 },
+          { type: "uses-starting-charge", value: 3 },
         { type: "remove-from-game-self" },
         { type: "cost-free-exhaust-self" },
         { type: "cost-free-spend-charge" },
@@ -331,7 +329,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "action-take-immediate", target: "investigator" },
-      { type: "bonded-card" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "gain-resource-investigator", value: 1 },
       { type: "remove-from-game-self" },
@@ -367,7 +364,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miss Doyle). Fast.\n<b>Forced</b> - After Hope enters play: Discard Zeal and Augur.\n[action] If Hope is ready, exhaust or discard him: <b>Evade.</b> Attempt to evade with a base [agility] value of 5. (If you discarded Hope, this test is automatically successful. Then, you may shuffle Hope into your deck to put Zeal or Augur into play from your discard pile.)",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-after-enters-play" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
@@ -383,7 +379,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miss Doyle). Fast.\n<b>Forced</b> - After Zeal enters play: Discard Hope and Augur.\n[action] If Zeal is ready, exhaust or discard her: <b>Fight.</b> Fight with a base [combat] value of 5. (If you discarded Zeal, this test is automatically successful. Then, you may shuffle Zeal into your deck to put Hope or Augur into play from your discard pile.)",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-after-enters-play" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
@@ -399,7 +394,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miss Doyle). Fast.\n<b>Forced</b> - After Augur enters play: Discard Hope and Zeal.\n[action] If Augur is ready, exhaust or discard her: <b>Investigate.</b> Investigate with a base [intellect] value of 5. (If you discarded Augur, this test is automatically successful. Then, you may shuffle Augur into your deck to put Hope or Zeal into play from your discard pile.)",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
       { type: "stats-mod-set-base", value: 5, action: "investigate" },
@@ -498,9 +492,7 @@ const taggedCards: TaggedCard[] = [
     name: "Essence of the Dream",
     text: "Bonded (Dream Diary).\nWhen Essence of the Dream would enter your discard pile or be shuffled into your deck, instead set Essence of the Dream aside, out of play (with your bonded cards).",
     cardType: "skill",
-    tags: [
-      { type: "bonded-card" },
-    ],
+    tags: [],
   },
   {
     code: "06114",
@@ -1122,7 +1114,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-symbol-payoff" },
-      { type: "bonded-card" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "cost-reaction-spend-charge" },
       { type: "cancel-chaos" },

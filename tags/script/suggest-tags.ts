@@ -12,7 +12,7 @@
  *   --floor           ignore neighbors below this TF-IDF cosine similarity (default 0.15)
  *   --json            also write the suggestions as JSON
  *
- * Bookkeeping tags (investigator-restriction, bonded-card, customizable) are never suggested. Weaknesses are never tagged, so they are left out both as
+ * Bookkeeping tags (investigator-restriction, customizable) are never suggested. Weaknesses are never tagged, so they are left out both as
  * cards to report and as neighbors.
  */
 import { writeFile } from "node:fs/promises";
@@ -26,7 +26,7 @@ const min = Number(flagValue(argv, "--min") ?? 3);
 const floor = Number(flagValue(argv, "--floor") ?? 0.15);
 const jsonOut = flagValue(argv, "--json");
 
-const NEVER = /^(investigator-(trait-)?restriction|bonded-card|customizable)$/;
+const NEVER = /^(investigator-(trait-)?restriction|customizable)$/;
 
 const corpus = (await loadCorpus()).filter((c) => !c.subtype);
 const index = tfidfIndex(corpus.map((c) => c.text));

@@ -72,7 +72,7 @@ for (const c of corpus) {
   }
 
   // untagged: a card whose text says more than its keywords has at least one written tag
-  const beyondKeywords = text.replace(/(^|\n|\. ?)(Fast|Permanent|Exceptional|Myriad|Researched|Starting|Reward|Advanced)\.(?= |\n|$)/g, "$1").trim();
+  const beyondKeywords = text.replace(/(^|\n|\. ?)(Fast|Permanent|Exceptional|Myriad|Researched|Starting|Reward|Advanced|Bonded \([^)]*\))\.(?= |\n|$)/g, "$1").trim();
   if (beyondKeywords && !writtenTags.get(c.code)?.length)
     report("WARN", "untagged", c, "has text and no tags: tag it, or allow it when no tag says what it does");
 

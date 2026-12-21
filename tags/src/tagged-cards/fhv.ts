@@ -68,7 +68,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Flux Stabilizer). Play only if Flux Stabilizer is on its <i>(Active)</i> side.\n<b>Fight.</b> Move all clues on assets you control to Kate Winthrop. For this attack, you may use [intellect] instead of [combat]. If you succeed and the attacked enemy is non-[[Elite]], you may exhaust it and move it to any location. Draw 1 card. Flip Flux Stabilizer <i>(keeping all tokens and attachments)</i>.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "location-move-clue" },
       { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
@@ -84,7 +83,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Flux Stabilizer). Play only if Flux Stabilizer is on its <i>(Active)</i> side.\n<b>Evade.</b> Move all clues on assets you control to Kate Winthrop. For this evasion attempt, you may use [intellect] instead of [agility]. If you succeed and the target of this evasion is non-[[Elite]], shuffle it into the encounter deck. Draw 1 card. Flip Flux Stabilizer <i>(keeping all tokens and attachments)</i>.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "stats-mod-use-instead", use: "intellect", instead: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "enemy-non-elite-only" },
@@ -482,7 +480,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Eyes of Valusia).\n[action] Spend 1-3 charges: <b>Fight.</b> For this attack, you may use [willpower] instead of [combat]. You get +2 skill value and deal +1 damage for each charge spent as part of this action's cost.\n[fast]: Search your bonded cards for Eyes of Valusia and swap it with Blade of Yoth, discarding all charges.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
@@ -526,7 +523,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miracle Wish). If Evanescent Ascension has no wishes, set it aside, out of play.\n[reaction] When an investigator at your location would fail a skill test, spend 1 wish and exhaust Evanescent Ascension: Resolve that investigator's [elder_sign] effect <i>(in addition to all other tokens revealed during this test)</i>.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-when-would-fail-test" },
       { type: "location-your-investigator" },
       { type: "cost-reaction-exhaust-self" },
@@ -619,7 +615,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Ravenous Myconid).\n<b>Investigate.</b> After this test resolves, place 1 resource on Ravenous Myconid, as growth, for each point you succeed by. Set Uncanny Growth aside, out of play. If you fail, return Uncanny Growth to your hand.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "skill-test-condition-fail" },
       { type: "recursion-self-to-hand" },
@@ -1237,7 +1232,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Rod of Carnamagos).\nAttached enemy cannot attack.\n<b>Forced</b> - When attached enemy leaves play: Set Abyssal Rot aside, out of play.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "enemy-cannot-attack" },
     ],
   },
@@ -1248,7 +1242,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "enemy-value-health" },
-      { type: "bonded-card" },
       { type: "timing-after-defeat-enemy" },
       { type: "gain-resource-you", value: "dynamic" },
     ],
@@ -1259,7 +1252,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Rod of Carnamagos).\nAttached enemy gets -1 fight and -1 evade.\n<b>Forced</b> - When attached enemy leaves play: Set Putrescent Rot aside, out of play.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "enemy-value-fight-reduction" },
       { type: "enemy-value-evade-reduction" },
     ],
@@ -1270,7 +1262,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Rod of Carnamagos).\n<b>Forced</b> - At the end of the round: Attached enemy takes 1 damage.\n<b>Forced</b> - When attached enemy leaves play: Set Scarlet Rot aside, out of play.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "damage-to-enemy-your-location", value: 1 },
     ],
@@ -1281,7 +1272,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Rod of Carnamagos).\nAttached enemy cannot move.\n<b>Forced</b> - When attached enemy leaves play: Set Virescent Rot aside, out of play.",
     cardType: "event",
     tags: [
-      { type: "bonded-card" },
       { type: "enemy-cannot-move" },
     ],
   },
@@ -1519,7 +1509,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Seal of the Elders).\n[reaction] When a [bless] token is revealed during a skill test at your location: Deal 1 horror to Keeper of the Key and discover 1 clue at your location or a connecting location.\n<b>Forced</b> - When Keeper of the Key would leave play: Set it aside, out of play.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "clue-discover-your-location", value: 1 },
@@ -1534,7 +1523,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Seal of the Elders).\n[reaction] When a [curse] token is revealed during a skill test at your location: Deal 1 damage to Servant of Brass and 2 damage to an enemy at your location or a connecting location.\n<b>Forced</b> - When Servant of Brass would leave play: Set it aside, out of play.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-reveal-token", token: ["curse"] },
       { type: "chaos-symbol-payoff" },
@@ -1927,7 +1915,6 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Broken Diadem). Limit 1 [[Mask]] per investigator.\n[reaction] When you reveal either a [bless] or [curse] token during a skill test, spend 1 offering and exhaust this card: Treat the revealed token as an [elder_sign] token instead, returning it to the chaos bag. Then, if this card has no offerings, search your bonded cards for Broken Diadem and swap it with this card.",
     cardType: "asset",
     tags: [
-      { type: "bonded-card" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-reveal-token", token: ["bless", "curse"] },
       { type: "cost-reaction-exhaust-self" },

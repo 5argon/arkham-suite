@@ -278,12 +278,6 @@ Can only go in the deck of an investigator with a trait it names, which makes it
 
 Bonded cards: set aside outside your deck and brought in by their partner card.
 
-### bonded-card
-
-A bonded card: set aside outside your deck, brought in by its partner card, and set aside again instead of discarded (e.g. [Soothing Melody](/card/05314)).
-
-Starts set aside, out of play, and goes back there instead of the discard pile or deck ([Soothing Melody](/card/05314), [Blood-Rite](/card/05317), [Wish Eater](/card/06277), [Essence of the Dream](/card/06113)).
-
 ### bonded-fetch
 
 Brings a card from your set-aside bonded cards into your hand, deck, or play (e.g. [Hallowed Mirror](/card/05313)); this is not a deck search.

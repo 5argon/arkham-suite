@@ -75,7 +75,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "test-you-perform" },
-      { type: "bonded-card" },
     ],
   },
   {

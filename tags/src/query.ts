@@ -4,6 +4,10 @@ import type { BaseTag, BaseTagType } from "./tags/index.ts";
 
 /** Questions about the compound definitions alone. Questions about cards are in `repository.ts`. */
 
+/** A card that brings bonded cards (Miracle Wish) counts as having their tags, all but `keyword-bonded`: it is not
+ *  bonded itself. */
+export const passesToPartner = (type: string): boolean => type !== "keyword-bonded";
+
 export function memberType(m: BaseTagType | CompoundMember): BaseTagType {
   return typeof m === "string" ? m : m.type;
 }

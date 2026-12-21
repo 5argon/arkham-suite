@@ -1,6 +1,6 @@
 import { card as cardUtil, Product, type Card } from '@5argon/arkham-kohaku';
 import type { BuildQlTag } from '@5argon/arkham-life-ui/buildql';
-import { createRepository, hydrate } from '@5argon/arkham-tags';
+import { createRepository, hydrate, passesToPartner } from '@5argon/arkham-tags';
 import rawCards from '@5argon/arkham-tags/cards.json';
 
 import { getAllCards } from '$lib/card-data';
@@ -82,10 +82,14 @@ const tagsByCode = new Map<string, BuildQlTag[]>(
 	])
 );
 
-/** The tags and compound tags of a card, and of the cards bonded to it: Miracle Wish brings Evanescent
- *  Ascension. */
-export const tagsOn = (card: Card): BuildQlTag[] =>
-	[card.code, ...(card.bondedCardsCardCodes ?? [])].flatMap((code) => tagsByCode.get(code) ?? []);
+/** The tags and compound tags of a card, and of the cards bonded to it but `keyword-bonded`: Miracle Wish
+ *  brings Evanescent Ascension. */
+export const tagsOn = (card: Card): BuildQlTag[] => [
+	...(tagsByCode.get(card.code) ?? []),
+	...(card.bondedCardsCardCodes ?? []).flatMap((code) =>
+		(tagsByCode.get(code) ?? []).filter((tag) => passesToPartner(tag.type))
+	)
+];
 
 let cardsByTag: Map<string, Card[]> | null = null;
 

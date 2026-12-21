@@ -190,6 +190,12 @@ Earned as a reward from a scenario, then a card a deck can include (e.g. [Aziza 
 
 Reward: earned from a scenario, then a card a deck can include.
 
+### keyword-bonded
+
+A bonded card: set aside outside your deck, brought in by its partner card, and set aside again instead of discarded (e.g. [Soothing Melody](/card/05314)).
+
+Starts set aside, out of play, and goes back there instead of the discard pile or deck ([Soothing Melody](/card/05314), [Blood-Rite](/card/05317), [Wish Eater](/card/06277), [Essence of the Dream](/card/06113)).
+
 ## aoo
 
 Attacks of opportunity: actions and plays that avoid provoking them.

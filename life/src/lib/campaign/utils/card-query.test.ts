@@ -38,12 +38,13 @@ const PARAMETERS = cardTagParameters as unknown as Record<string, BuildQlTag[]>;
 
 /** The fields as life reads them: a card's tags with their parameters, and the ids that have none. */
 const fields = cardFields({
-	// A card has the tags of the cards bonded to it too.
+	// A card has the tags of the cards bonded to it too, but `keyword-bonded`.
 	tags: (c) =>
 		[c.code, ...(c.bondedCardsCardCodes ?? [])].flatMap((code) => {
 			const own = PARAMETERS[code] ?? [];
 			const bare = (TAG_IDS[code] ?? []).filter((id) => !own.some((t) => t.type === id));
-			return [...own, ...bare.map((type) => ({ type }))];
+			const all = [...own, ...bare.map((type) => ({ type }))];
+			return code === c.code ? all : all.filter((t) => t.type !== 'keyword-bonded');
 		}),
 	access: (c, code) => {
 		const investigator = cardByCode(code);

@@ -73,7 +73,6 @@ export const cards = defineCategory({
     },
   },
   bonded: {
-    "bonded-card": {},
     "bonded-fetch": {},
   },
   dream: {

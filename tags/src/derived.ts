@@ -36,6 +36,7 @@ const KEYWORDS: [RegExp, Exclude<KeywordTag, "keyword-dreaming">][] = [
   [keyword("Researched"), "keyword-researched"],
   [keyword("Starting"), "keyword-starting"],
   [keyword("Reward"), "keyword-reward"],
+  [/(?:^|\n|[.)] )Bonded \(/, "keyword-bonded"],
 ];
 
 /** A card played only at a moment or under a condition: "Play when…", "Play after…", "Play only if…", "Play during a skill

@@ -1434,7 +1434,6 @@ const taggedCards: TaggedCard[] = [
       { type: "location-your-investigator" },
       { type: "location-your-ally" },
       { type: "deck-draw-you", value: 1 },
-      { type: "bonded-card" },
     ],
   },
   {
@@ -1474,7 +1473,6 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-resource-you", value: "dynamic" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "aoo-no-provoke" },
-      { type: "bonded-card" },
       { type: "location-your-enemy" },
       { type: "cost-effect-spend-resource", value: 1 },
     ],

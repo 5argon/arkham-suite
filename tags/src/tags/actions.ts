@@ -64,6 +64,7 @@ export const actions = defineCategory({
     "keyword-starting": {},
     "keyword-dreaming": { value: "number" },
     "keyword-reward": {},
+    "keyword-bonded": {},
   },
   aoo: {
     "aoo-no-provoke": { "action?": "test action" },

@@ -11,7 +11,7 @@
       "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-harm cost — never a cost-*-damage/horror-self tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
       "MYRIAD, Permanent, Exceptional and the other keywords are never written by hand: src/derived.ts reads ability-* and keyword-* off the text when the JSON is compiled.",
       "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
-      "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded-card behavior; bonded-card + bonded-fetch carry the archetype.",
+      "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-fetch carry the archetype.",
       "A timing WINDOW id stays neutral even when most members are Forced: timing-when-leaves-play also has Tetsuo Mori's [reaction].",
       "TimingQualifier conventions: 'at the end of <phase/round/turn>' forced triggers → AtIf; 'when your turn begins' → When; 'would reveal/would advance' pre-windows → Before.",
       "Level variants of the same card may LEGITIMATELY diverge, since the higher level is better on purpose (Survival Instinct 01581 'disengage' vs 02235 'evade'). Never force them to match, but DO check same-name twins for accidental differences (values, missing halves).",
@@ -332,9 +332,10 @@
       "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-acts-on-asset)."
     ]
   },
-  "bonded-card": {
+  "keyword-bonded": {
     "rulings": [
-      "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-fetch. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review)."
+      "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-fetch. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review).",
+      "Was bonded-card until 2026-12-21 (owner: Bonded is a keyword, so players look under keyword-). Read off the \"Bonded (X).\" keyword like the other keyword-* tags, never written by hand. The card that brings bonded cards takes every tag of theirs but this one (passesToPartner): it is not bonded itself."
     ]
   },
   "bonded-fetch": {
