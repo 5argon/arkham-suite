@@ -622,6 +622,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('blessedCursedCards'),
 			full('asIfCards'),
 			full('lastingEffectCards'),
+			full('delayedEffectCards'),
 			full('itemEvents'),
 			full('spiritAssetSkillCards'),
 			full('trickAssetSkillCards'),

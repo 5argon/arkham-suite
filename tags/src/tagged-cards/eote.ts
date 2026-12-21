@@ -795,6 +795,7 @@ const taggedCards: TaggedCard[] = [
       { type: "keyword-fast" },
       { type: "timing-play-when" },
       { type: "as-if", alters: ["in-hand"] },
+      { type: "delayed-effect", at: "next-phase" },
     ],
     taboo: { change: "This card gains: \"Max once per round.\"", same: true },
   },

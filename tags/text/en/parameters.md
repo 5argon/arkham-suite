@@ -40,6 +40,10 @@ What the card treats as different: where you are (`location`), that you're engag
 
 It is an asset that would be defeated, not you.
 
+## at
+
+When it happens: at the end of your turn (`end-of-turn`), the round (`end-of-round`) or the phase (`end-of-phase`), at the start of the next phase (`next-phase`), or at the end of the game (`end-of-game`).
+
 ## attack
 
 The bonus is for any attack, not only for this card's own.

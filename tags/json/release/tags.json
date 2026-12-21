@@ -138,6 +138,10 @@
    "category": "protection",
    "description": "Cards that defeat your own investigator on purpose."
   },
+  "delayed": {
+   "category": "timing",
+   "description": "Something set up to happen later, on its own, as the rulebook's delayed effects (1.039)."
+  },
   "discard": {
    "category": "assets",
    "description": "Cards discarding themselves from play, and discarding treacheries already in play."
@@ -2370,6 +2374,22 @@
   "defeat-self": {
    "prefix": "defeat",
    "description": "Defeats your own investigator on purpose as part of its effect (e.g. Ghastly Revelation)."
+  },
+  "delayed-effect": {
+   "prefix": "delayed",
+   "description": "Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn (e.g. Sleight of Hand). When is at.",
+   "parameters": {
+    "at": {
+     "description": "When it happens: at the end of your turn (end-of-turn), the round (end-of-round) or the phase (end-of-phase), at the start of the next phase (next-phase), or at the end of the game (end-of-game).",
+     "values": [
+      "end-of-game",
+      "end-of-phase",
+      "end-of-round",
+      "end-of-turn",
+      "next-phase"
+     ]
+    }
+   }
   },
   "discard-from-play-self": {
    "prefix": "discard",

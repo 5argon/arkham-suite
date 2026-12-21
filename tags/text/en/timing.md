@@ -354,6 +354,16 @@ The effect lasts until the end of the round (e.g. [Mind over Matter](/card/01036
 
 The effect lasts until the end of the turn (e.g. [Will to Survive](/card/01085)).
 
+## delayed
+
+Something set up to happen later, on its own, as the rulebook's delayed effects (1.039).
+
+### delayed-effect
+
+Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn (e.g. [Sleight of Hand](/card/03029)). When is `at`.
+
+Happens at that moment like a Forced ability, without being one printed on a card: at the end of your turn ([Hit and Run](/card/09066), [Backstab](/card/60329)), the round ([A Chance Encounter](/card/02270), [Tides of Fate](/card/07030)), the phase ([Joe Diamond](/card/05002)), at the start of the next phase ([Black Market](/card/08055)) or the end of the game ([Memories of Another Life](/card/11125)). Not when the current test ends ("after this test ends, draw 1 card"), which nearly every test card does.
+
 ## phase
 
 Skipping or repeating a phase.

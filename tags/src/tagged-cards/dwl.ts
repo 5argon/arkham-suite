@@ -1280,6 +1280,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-into-play-from-discard", trait: "Ally", cardType: "asset" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "recursion-asset" },
+      { type: "delayed-effect", at: "end-of-round" },
     ],
   },
   {

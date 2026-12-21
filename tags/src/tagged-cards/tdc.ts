@@ -2006,6 +2006,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "remove-from-game-self" },
       { type: "play-area-play-ignoring-cost", level: 0 },
+      { type: "delayed-effect", at: "end-of-game" },
     ],
   },
   {

@@ -1138,6 +1138,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-fail" },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-evade" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {

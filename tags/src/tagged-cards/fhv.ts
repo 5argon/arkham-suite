@@ -1095,6 +1095,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-investigator-your-location" },
       { type: "gain-resource-move-investigator" },
       { type: "keyword-fast" },
+      { type: "delayed-effect", at: "end-of-round" },
     ],
   },
   {
@@ -1541,6 +1542,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "action-bold-evade" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -1560,6 +1562,7 @@ const taggedCards: TaggedCard[] = [
       { type: "recursion-self-to-hand" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "action-bold-investigate" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -1580,6 +1583,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-fight" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {

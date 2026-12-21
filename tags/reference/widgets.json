@@ -410,6 +410,17 @@
    ]
   },
   {
+   "id": "delayedEffectCards",
+   "title": "Delayed Effect Card Usage",
+   "why": "Cards that set up something to happen later on its own: at the end of your turn, the round or the phase, at the start of the next phase, or at the end of the game (Sleight of Hand, Backstab returning to your hand). Not what happens when the current test ends, which nearly every test card does.",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"delayed-effect\"",
+     "cards": ["02270", "03029", "07030", "08055", "09066", "09074", "10072", "10100", "10101", "10102", "11125", "12079", "60323", "60324", "60328", "60329"]
+    }
+   ]
+  },
+  {
    "id": "asIfCards",
    "title": "\"As If\" Card Usage",
    "why": "Cards that say \"as if\": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).",

@@ -67,6 +67,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-move-investigator-self", alongside: true },
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "keyword-fast" },
+      { type: "delayed-effect", at: "end-of-round" },
     ],
   },
   {

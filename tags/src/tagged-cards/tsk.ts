@@ -1147,6 +1147,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-to-hand" },
       { type: "timing-during-your-turn" },
       { type: "keyword-fast" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -1295,6 +1296,7 @@ const taggedCards: TaggedCard[] = [
       { type: "recursion-self-to-hand" },
       { type: "aoo-no-provoke" },
       { type: "action-bold-investigate" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {

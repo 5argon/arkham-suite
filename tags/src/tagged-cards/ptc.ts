@@ -778,6 +778,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-to-hand" },
       { type: "timing-during-your-turn" },
       { type: "keyword-fast" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
     taboo: { change: "This card's ability now reads: \"Put a level 0-3 [[Item]] asset into play from your hand.\"", same: true },
   },

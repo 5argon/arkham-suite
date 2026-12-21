@@ -324,6 +324,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-fight" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -340,6 +341,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-evade" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -400,6 +402,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-investigate" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {
@@ -414,6 +417,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
       { type: "action-bold-fight" },
+      { type: "delayed-effect", at: "end-of-turn" },
     ],
   },
   {

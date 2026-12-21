@@ -28,6 +28,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-insight", cardType: "event" },
       { type: "discard-pile-to-deck", bottom: true },
       { type: "as-if", alters: ["in-hand"] },
+      { type: "delayed-effect", at: "end-of-phase" },
     ],
   },
   {

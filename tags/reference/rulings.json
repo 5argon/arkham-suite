@@ -1164,5 +1164,10 @@
         "reason": "only adds to a heal another card makes, so it heals nothing itself (owner)"
       }
     ]
+  },
+  "delayed-effect": {
+    "rulings": [
+      "Added 2026-12-22 (owner), the rulebook's delayed effects (1.039): an effect that sets up another for a later moment, resolving then like a Forced ability. Left out: what happens when the current test ends (\"after this test ends\", Daring, Silas Marsh), like \"for this test\" is left out of c-lasting-effect; \"the next time X\" (Hatchet Man, Gray's Anatomy), which is duration-next; and a printed Forced or reaction (Family Inheritance discarding its resources, Living Ink)."
+    ]
   }
 }

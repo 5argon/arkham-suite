@@ -426,6 +426,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "chaos-bag-replace", value: "dynamic", from: "bless", to: "curse" },
       { type: "keyword-fast" },
+      { type: "delayed-effect", at: "end-of-round" },
     ],
   },
   {

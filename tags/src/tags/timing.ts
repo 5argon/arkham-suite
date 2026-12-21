@@ -125,6 +125,14 @@ export const timing = defineCategory({
     "duration-until-end-round": {},
     "duration-until-end-turn": {},
   },
+  delayed: {
+    /**
+     * The effect sets up something to happen later, on its own, as the rulebook's delayed effects (1.039): "return it
+     * to your hand at the end of your turn" (Sleight of Hand). Not one when the current test ends, which nearly
+     * every test card does, nor a printed Forced ability.
+     */
+    "delayed-effect": { at: ["end-of-turn", "end-of-round", "end-of-phase", "next-phase", "end-of-game"] },
+  },
   phase: {
     "phase-skip": {},
     "phase-repeat": {},
