@@ -22,7 +22,7 @@
       "Test-free clue discovery is clue-discover-* alone. Whether a test comes first is Testless's job (c-testless).",
       "Signature investigators and their signature player cards are tagged for EVERY product, parallel investigators (Advanced and Replacement signatures, Directives, Leading Ladies) and novella promos included.",
       "WEAKNESSES ARE NEVER TAGGED (owner): signature, bonded and basic weaknesses, every card whose pack file has `subtype: \"weakness\" | \"basicweakness\"`, keep `tags: []`. Nobody picks a weakness for what it does, so it has no peers to lead to. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, enemy-non-weakness-only, …) are tagged as usual.",
-      "A compound is never a single tag under another name, nor a strict subset of another compound. c-exhausts is wide on purpose: ready synergies search by it. The bold actions have no compound for all of them (owner, 2026-12-20): c-test-action has the three that test, c-parley the parleys, and action-bold-* each one. Nor does one join everything that depends on your location (over 600 cards, too many to browse), everything that keeps your health or sanity up (c-heal-* and c-cancel-effect have the parts), all that cancels or ignores, or the victory display (owner, 2026-12-20).",
+      "A compound is never a single tag under another name, nor a strict subset of another compound. c-cost-exhaust-self is wide on purpose: ready synergies search by it. The bold actions have no compound for all of them (owner, 2026-12-20): c-test-action has the three that test, c-parley the parleys, and action-bold-* each one. Nor does one join everything that depends on your location (over 600 cards, too many to browse), everything that keeps your health or sanity up (c-heal-* and c-cancel-effect have the parts), all that cancels or ignores, or the victory display (owner, 2026-12-20).",
       "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; enemy-elite-reduced-effect vs enemy-non-elite-only; chaos-symbol-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
       "The question for every tag: does it lead a player from this card to its peers, the ones doing the same job?",
       "arkham.life is built on the tags: reference/widgets.json has the card list of each of its widgets, reviewed. `yarn changes` shows every card a change moves in one. When a card leaves a widget, the tag is wrong until the move is shown to be right.",
@@ -415,7 +415,7 @@
       "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: use-tokens moved onto BOARD entities as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
     ]
   },
-  "cost-alternate-payment": {
+  "cost-pay-for": {
     "rulings": [
       "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: card-local resources pay for trait-X cards (the EOTE wallet family: Prophetic/Sleuth/Bruiser/Crafty/Antiquary/Schoffner's; traits arg lists what it pays for). trait-support-* enum extended with Fortune/Charm/Armor/Tool/Creature for these; Favor/Ritual/Tactic-wallet halves use existing members where available."
     ]
@@ -1000,7 +1000,7 @@
   },
   "cost-commit-spend-resource": {
     "rulings": [
-      "Created 2026-12-04 for Jenny Barnes' Big Spending widget: an additional cost to COMMIT the card that spends resources (\"Watch this!\" ×3, value 3 with comparison max for \"up to 3\"). The commit-side twin of cost-play-spend-action; part of c-spend-resource."
+      "Created 2026-12-04 for Jenny Barnes' Big Spending widget: an additional cost to COMMIT the card that spends resources (\"Watch this!\" ×3, value 3 with comparison max for \"up to 3\"). The commit-side twin of cost-play-spend-action; part of c-cost-spend-resource."
     ]
   },
   "chaos-resolve-additional": {
@@ -1151,7 +1151,7 @@
   },
   "cost-play-exhaust-self": {
     "rulings": [
-      "An additional cost to play a card, paid by this card (Dayana Esperence exhausting for her attached event) (owner 2026-12-06). Exhausts (c-exhausts) stays for abilities."
+      "An additional cost to play a card, paid by this card (Dayana Esperence exhausting for her attached event) (owner 2026-12-06). Exhausts (c-cost-exhaust-self) stays for abilities."
     ]
   },
   "timing-phase-*": {

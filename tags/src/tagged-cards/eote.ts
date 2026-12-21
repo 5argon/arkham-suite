@@ -1036,7 +1036,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Item"] },
+      { type: "cost-pay-for", traits: ["Item"] },
       { type: "uses-starting-secret", value: 5 },
       { type: "discard-from-play-self-no-uses" },
       { type: "trait-support-item", cardType: "asset" },
@@ -1840,7 +1840,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Fortune", "Spell", "Spirit"] },
+      { type: "cost-pay-for", traits: ["Fortune", "Spell", "Spirit"] },
       { type: "trait-support-fortune" },
       { type: "uses-starting-resource", value: 2 },
       { type: "uses-replenish", useType: "resource", conditional: false },
@@ -1859,7 +1859,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Charm", "Tactic", "Tome"] },
+      { type: "cost-pay-for", traits: ["Charm", "Tactic", "Tome"] },
       { type: "trait-support-charm" },
       { type: "uses-starting-resource", value: 2 },
       { type: "uses-replenish", useType: "resource", conditional: false },
@@ -1878,7 +1878,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Armor", "Firearm", "Melee"] },
+      { type: "cost-pay-for", traits: ["Armor", "Firearm", "Melee"] },
       { type: "trait-support-armor" },
       { type: "uses-starting-resource", value: 2 },
       { type: "uses-replenish", useType: "resource", conditional: false },
@@ -1897,7 +1897,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Insight", "Tool", "Trick"] },
+      { type: "cost-pay-for", traits: ["Insight", "Tool", "Trick"] },
       { type: "trait-support-tool" },
       { type: "uses-starting-resource", value: 2 },
       { type: "uses-replenish", useType: "resource", conditional: false },
@@ -1916,7 +1916,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "cost-alternate-payment", traits: ["Favor", "Relic", "Ritual"] },
+      { type: "cost-pay-for", traits: ["Favor", "Relic", "Ritual"] },
       { type: "uses-starting-resource", value: 2 },
       { type: "uses-replenish", useType: "resource", conditional: false },
       { type: "trait-support-relic" },

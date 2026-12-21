@@ -208,7 +208,7 @@
    "why": "Cards that make cards cheaper: a discount (Charles Ross, Esq.), a play at no cost (Memories of Another Life), or paying from a card's stored resources (Schoffner's Catalogue). Not a card making only itself cheaper (Extensive Research, Quick Shot) or playing only itself or its copy at no cost (Tristan Botley, Easy Mark), nor moving resources between investigators (Teamwork).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct ?? [\"cost-discount\", \"cost-alternate-payment\"] | ct == \"play-area-play-ignoring-cost{self:!true}\")",
+     "rule": "lvl >= 0 & (ct ?? [\"cost-discount\", \"cost-pay-for\"] | ct == \"play-area-play-ignoring-cost{self:!true}\")",
      "cards": ["01686", "03023", "03033", "03149", "03158", "04108", "04236", "05196", "05235", "06329", "07019", "07191", "08019", "08064", "08072", "08120", "08121", "08122", "08123", "08124", "08128", "09028", "09039", "09041", "09067", "09072", "09095", "09119", "10026", "10070", "10103", "11023", "11037", "11116", "11117", "11125", "12052", "14030", "14071", "53010", "54011", "60220", "60332", "60412", "60422", "60463", "60470", "60561"]
     }
    ]
@@ -1370,7 +1370,7 @@
    "why": "Talents that turn your resources into skill value (Physical Training), not the Edge of the Earth ones that bring their own.",
    "lists": [
     {
-     "rule": "lvl >= 0 & tr == \"talent\" & ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\"",
+     "rule": "lvl >= 0 & tr == \"talent\" & ct == \"stats-mod-pump-resource\" & ct !== \"cost-pay-for\"",
      "cards": ["01517", "01534", "01549", "01562", "01577", "02185", "02187", "02189", "02193", "03107", "03109", "03111", "03113", "03115", "07152", "07264", "07266", "07270", "08027", "08040", "08056", "08069", "08081", "12017", "12035", "12047", "12063", "12076", "50001", "50003", "50005", "50007", "50009", "60131", "60178", "60211", "60277", "60311", "60380", "60428", "60476", "60511", "60579"]
     }
    ]
@@ -2166,12 +2166,12 @@
     {
      "investigator": "02003",
      "parallel": "90084",
-     "rule": "ia = \"02003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
+     "rule": "ia = \"02003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-pay-for\") | (t == \"event\" & co >= 5))",
      "cards": ["01517", "01524", "01534", "01549", "01562", "01577", "01578", "02032", "02189", "03111", "03233", "04196", "06281", "07121", "07152", "07266", "08056", "11054", "11061", "12017", "12035", "12047", "12063", "12076", "14030", "14048", "50005", "50006", "60211", "60216", "60311", "60380", "60383", "60511"]
     },
     {
      "investigator": "05003",
-     "rule": "ia = \"05003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-alternate-payment\") | (t == \"event\" & co >= 5))",
+     "rule": "ia = \"05003\" & lvl >= 0 & ((ct ?? [\"cost-free-spend-resource{source:!card,value:>=3}\", \"cost-free-spend-resource{source:!card,value:dynamic}\", \"cost-reaction-spend-resource{source:!card,value:>=3}\", \"cost-reaction-spend-resource{source:!card,value:dynamic}\", \"cost-action-spend-resource{source:!card,value:>=3}\", \"cost-action-spend-resource{source:!card,value:dynamic}\", \"cost-commit-spend-resource{source:!card,value:>=3}\", \"cost-commit-spend-resource{source:!card,value:dynamic}\", \"cost-effect-spend-resource{source:!card,value:>=3}\", \"cost-effect-spend-resource{source:!card,value:dynamic}\"] & ct !== \"gain-resource-you{refund:true}\") | (ct == \"stats-mod-pump-resource\" & ct !== \"cost-pay-for\") | (t == \"event\" & co >= 5))",
      "cards": ["01549", "01577", "01578", "02032", "02189", "03111", "03115", "03233", "04196", "06281", "07121", "07266", "08056", "10120", "10122", "11054", "11061", "11105", "11107", "12047", "12076", "14030", "50005", "50006", "50009", "60311", "60380", "60383", "60511"]
     }
    ]
@@ -2244,7 +2244,7 @@
     {
      "investigator": "02005",
      "parallel": "90046",
-     "rule": "ia = \"02005\" & lvl >= 0 & t == \"asset\" & ct == \"c-exhausts\" & ct !?? [\"remove-from-game-self\", \"control-transfer-asset\"]",
+     "rule": "ia = \"02005\" & lvl >= 0 & t == \"asset\" & ct == \"c-cost-exhaust-self\" & ct !?? [\"remove-from-game-self\", \"control-transfer-asset\"]",
      "cards": ["01531", "01545", "01546", "01558", "01561", "01563", "01573", "01575", "01582", "01691", "02116", "02117", "02232", "02302", "02309", "03024", "03028", "03032", "03112", "03149", "03151", "03198", "04017", "04018", "04023", "04035", "04107", "04159", "04197", "04236", "04274", "04276", "05024", "05028", "05036", "05116", "05117", "05119", "05151", "05153", "05155", "05159", "05191", "05195", "05233", "06030", "06159", "06332", "07018", "07019", "07021", "07029", "07033", "07111", "07121", "07122", "07229", "07271", "07272", "07309", "08033", "08097", "08104", "08105", "08106", "08107", "08114", "08115", "08118", "08127", "09041", "09059", "09063", "09082", "09083", "09084", "09085", "09099", "09102", "09114", "09119", "09120", "10019", "10021", "10040", "10041", "10042", "10066", "10068", "10085", "10108", "10121", "10122", "10123", "10126", "10133", "11020", "11021", "11033", "11034", "11037", "11038", "11050", "11051", "11052", "11065", "11069", "11081", "11082", "11083", "11084", "11089", "11102", "11111", "12018", "12020", "12030", "12033", "12046", "12048", "12058", "12060", "12061", "12074", "12083", "13093a", "14003", "14016", "14030", "14043", "14057", "14067", "14070", "50010", "53010", "54009", "54011", "60105", "60106", "60107", "60109", "60110", "60156", "60208", "60209", "60210", "60213", "60256", "60257", "60259", "60305", "60306", "60309", "60357", "60359", "60360", "60363", "60406", "60411", "60412", "60456", "60458", "60506", "60508", "60527", "60555", "60556", "60557", "60558", "60559", "60570", "60573", "60574", "73059"]
     }
    ]
@@ -2317,7 +2317,7 @@
    "lists": [
     {
      "investigator": "03005",
-     "rule": "ia = \"03005\" & lvl >= 0 & t == \"asset\" & ct ?? [\"c-discards-itself\", \"c-discard-self-cost\"]",
+     "rule": "ia = \"03005\" & lvl >= 0 & t == \"asset\" & ct ?? [\"c-discards-itself\", \"c-cost-discard-self\"]",
      "cards": ["01518", "01519", "01527", "01574", "01576", "01586", "02310", "03036", "03037", "04037", "04159", "04236", "04304", "05117", "05191", "06030", "07019", "07189", "07221", "07271", "07272", "08072", "08073", "08080", "08107", "08116", "09113", "09117", "09119", "10108", "10117", "11081", "11082", "11084", "11089", "12074", "12075", "12086", "12088", "52009", "52010", "53011", "60109", "60507", "60509", "60561", "60570", "60574", "60575"]
     }
    ]
@@ -3296,7 +3296,7 @@
    "lists": [
     {
      "investigator": "09018",
-     "rule": "ia = \"09018\" & lvl >= 0 & t == \"asset\" & tr == \"ally\" & ct == \"c-exhausts\"",
+     "rule": "ia = \"09018\" & lvl >= 0 & t == \"asset\" & tr == \"ally\" & ct == \"c-cost-exhaust-self\"",
      "cards": ["01528", "01555", "01563", "01582", "01691", "02232", "02302", "03112", "03149", "03151", "03198", "03271", "04018", "04035", "04196", "04197", "05151", "05153", "05155", "05274", "06030", "06244", "06281", "06282", "06324", "07111", "07262", "07267", "07309", "08086", "08091", "08099", "08104", "08106", "08127", "09033", "09034", "09038", "09054", "09072", "09076", "09092", "09114", "10041", "10062", "10097", "11027", "11033", "11051", "11062", "11069", "11083", "11104", "12018", "12030", "12046", "12060", "14030", "60107", "60128", "60156", "60170", "60177", "60213", "60223", "60309", "60332", "60479", "60508", "60527", "60555", "60556", "73059"]
     }
    ]

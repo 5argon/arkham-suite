@@ -71,7 +71,7 @@ export const costs = defineCategory({
       "exile?": "yes",
     },
     "cost-add-doom-self": { value: "number" },
-    "cost-alternate-payment": { "traits?": "texts" },
+    "cost-pay-for": { "traits?": "texts" },
     "cost-play-spend-action": {},
     "cost-play-exhaust-self": {},
     "cost-play-spend-secret": {},

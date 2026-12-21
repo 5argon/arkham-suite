@@ -1492,39 +1492,12 @@
   },
   "cost-add-doom-self": {
    "prefix": "cost",
-   "description": "Place doom on a card you control as a cost, trading doom for power (e.g. Blood Pact).",
+   "description": "Places doom on itself as a cost, trading doom for power (e.g. Blood Pact).",
    "parameters": {
     "value": {
      "description": "How much doom.",
      "values": [
       1
-     ]
-    }
-   }
-  },
-  "cost-alternate-payment": {
-   "prefix": "cost",
-   "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic).",
-   "parameters": {
-    "traits": {
-     "description": "The traits whose cards can be used to pay.",
-     "values": [
-      "Armor",
-      "Charm",
-      "Favor",
-      "Firearm",
-      "Fortune",
-      "Insight",
-      "Item",
-      "Melee",
-      "Relic",
-      "Ritual",
-      "Spell",
-      "Spirit",
-      "Tactic",
-      "Tome",
-      "Tool",
-      "Trick"
      ]
     }
    }
@@ -1712,6 +1685,33 @@
   "cost-free-spend-supply": {
    "prefix": "cost",
    "description": "A free triggered ability that costs supplies (e.g. Canteen)."
+  },
+  "cost-pay-for": {
+   "prefix": "cost",
+   "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic).",
+   "parameters": {
+    "traits": {
+     "description": "The traits whose cards can be used to pay.",
+     "values": [
+      "Armor",
+      "Charm",
+      "Favor",
+      "Firearm",
+      "Fortune",
+      "Insight",
+      "Item",
+      "Melee",
+      "Relic",
+      "Ritual",
+      "Spell",
+      "Spirit",
+      "Tactic",
+      "Tome",
+      "Tool",
+      "Trick"
+     ]
+    }
+   }
   },
   "cost-play-exhaust-self": {
    "prefix": "cost",
@@ -8413,6 +8413,135 @@
     }
    ]
   },
+  "c-cost-discard-self": {
+   "category": "costs",
+   "description": "Discards itself to pay for an ability (Beat Cop, Knife, Stray Cat): discarding for value. Discarding itself in any way is c-discards-itself.",
+   "members": [
+    {
+     "tag": "cost-free-discard-self"
+    },
+    {
+     "tag": "cost-reaction-discard-self"
+    },
+    {
+     "tag": "cost-action-discard-self"
+    },
+    {
+     "tag": "cost-effect-discard-self"
+    },
+    {
+     "tag": "action-trigger-from-hand",
+     "where": {
+      "discardInstead": true
+     }
+    }
+   ]
+  },
+  "c-cost-exhaust-self": {
+   "category": "costs",
+   "description": "Exhausts the card as a cost, before the colon of an ability or after it: the broad exhaust-engine surface.",
+   "members": [
+    {
+     "tag": "cost-action-exhaust-self"
+    },
+    {
+     "tag": "cost-reaction-exhaust-self"
+    },
+    {
+     "tag": "cost-free-exhaust-self"
+    },
+    {
+     "tag": "cost-effect-exhaust-self"
+    }
+   ]
+  },
+  "c-cost-spend-ammo": {
+   "category": "costs",
+   "description": "Spends ammo, at any timing (e.g. .45 Automatic).",
+   "members": [
+    {
+     "tag": "cost-action-spend-ammo"
+    },
+    {
+     "tag": "cost-reaction-spend-ammo"
+    }
+   ]
+  },
+  "c-cost-spend-charge": {
+   "category": "costs",
+   "description": "Spends charges, at any timing (e.g. Shrivelling).",
+   "members": [
+    {
+     "tag": "cost-action-spend-charge"
+    },
+    {
+     "tag": "cost-free-spend-charge"
+    },
+    {
+     "tag": "cost-reaction-spend-charge"
+    },
+    {
+     "tag": "cost-effect-spend-charge"
+    }
+   ]
+  },
+  "c-cost-spend-resource": {
+   "category": "costs",
+   "description": "Spends resources, as a cost or in its effect: a payoff for a 'big money' economy.",
+   "members": [
+    {
+     "tag": "cost-free-spend-resource"
+    },
+    {
+     "tag": "cost-reaction-spend-resource"
+    },
+    {
+     "tag": "cost-action-spend-resource"
+    },
+    {
+     "tag": "cost-commit-spend-resource"
+    },
+    {
+     "tag": "cost-effect-spend-resource"
+    }
+   ]
+  },
+  "c-cost-spend-secret": {
+   "category": "costs",
+   "description": "Spends secrets, at any timing (e.g. Mr. \"Rook\").",
+   "members": [
+    {
+     "tag": "cost-action-spend-secret"
+    },
+    {
+     "tag": "cost-free-spend-secret"
+    },
+    {
+     "tag": "cost-reaction-spend-secret"
+    },
+    {
+     "tag": "cost-effect-spend-secret"
+    },
+    {
+     "tag": "cost-play-spend-secret"
+    }
+   ]
+  },
+  "c-cost-spend-supply": {
+   "category": "costs",
+   "description": "Spends supplies, at any timing (e.g. First Aid).",
+   "members": [
+    {
+     "tag": "cost-action-spend-supply"
+    },
+    {
+     "tag": "cost-free-spend-supply"
+    },
+    {
+     "tag": "cost-reaction-spend-supply"
+    }
+   ]
+  },
   "c-curse": {
    "category": "chaos",
    "description": "Plays with curse tokens: adds, removes, seals, counts or pays them off.",
@@ -8497,30 +8626,6 @@
     },
     {
      "tag": "enemy-value-evade-reduction"
-    }
-   ]
-  },
-  "c-discard-self-cost": {
-   "category": "costs",
-   "description": "Discards itself to pay for an ability (Beat Cop, Knife, Stray Cat): discarding for value. Discarding itself in any way is c-discards-itself.",
-   "members": [
-    {
-     "tag": "cost-free-discard-self"
-    },
-    {
-     "tag": "cost-reaction-discard-self"
-    },
-    {
-     "tag": "cost-action-discard-self"
-    },
-    {
-     "tag": "cost-effect-discard-self"
-    },
-    {
-     "tag": "action-trigger-from-hand",
-     "where": {
-      "discardInstead": true
-     }
     }
    ]
   },
@@ -8718,7 +8823,7 @@
      }
     },
     {
-     "tag": "cost-alternate-payment"
+     "tag": "cost-pay-for"
     }
    ]
   },
@@ -8923,24 +9028,6 @@
      "where": {
       "tokenName": "evidence"
      }
-    }
-   ]
-  },
-  "c-exhausts": {
-   "category": "costs",
-   "description": "Exhausts the card as a cost, before the colon of an ability or after it: the broad exhaust-engine surface.",
-   "members": [
-    {
-     "tag": "cost-action-exhaust-self"
-    },
-    {
-     "tag": "cost-reaction-exhaust-self"
-    },
-    {
-     "tag": "cost-free-exhaust-self"
-    },
-    {
-     "tag": "cost-effect-exhaust-self"
     }
    ]
   },
@@ -9694,27 +9781,6 @@
      "where": {
       "comparison": "max"
      }
-    }
-   ]
-  },
-  "c-spend-resource": {
-   "category": "costs",
-   "description": "Spends resources, as a cost or in its effect: a payoff for a 'big money' economy.",
-   "members": [
-    {
-     "tag": "cost-free-spend-resource"
-    },
-    {
-     "tag": "cost-reaction-spend-resource"
-    },
-    {
-     "tag": "cost-action-spend-resource"
-    },
-    {
-     "tag": "cost-commit-spend-resource"
-    },
-    {
-     "tag": "cost-effect-spend-resource"
     }
    ]
   },

@@ -153,7 +153,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "timing-during-your-turn" },
-      { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "own-card" },
       { type: "action-trigger-ignoring-cost" },
       { type: "discard-pile-to-deck" },
       { type: "deck-shuffle-player" },

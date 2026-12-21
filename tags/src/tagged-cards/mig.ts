@@ -136,7 +136,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-supply", value: 5 },
       { type: "discard-from-play-self-no-uses" },
-      { type: "cost-alternate-payment" },
+      { type: "cost-pay-for" },
       { type: "location-your-investigator" },
     ],
   },

@@ -103,11 +103,7 @@ describe('the search tab', () => {
 	});
 
 	it('finds as many cards for a value as the number beside it says, whatever it holds', () => {
-		for (const type of [
-			'deck-search-you',
-			'cost-alternate-payment',
-			'cost-discard-card'
-		] as const) {
+		for (const type of ['deck-search-you', 'cost-pay-for', 'cost-discard-card'] as const) {
 			for (const { name, values } of parametersOf(type)) {
 				for (const { value, cards } of values) {
 					const what = `${type} ${name} ${value}`;

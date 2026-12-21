@@ -4,15 +4,31 @@ What you pay to use an ability or play a card, and where resources come from.
 
 ## Compounds
 
-### c-exhausts
+### c-cost-exhaust-self
 
 Exhausts the card as a cost, before the colon of an ability or after it: the broad exhaust-engine surface.
 
-### c-spend-resource
+### c-cost-spend-resource
 
 Spends resources, as a cost or in its effect: a payoff for a 'big money' economy.
 
-### c-discard-self-cost
+### c-cost-spend-charge
+
+Spends charges, at any timing (e.g. [Shrivelling](/card/01560)).
+
+### c-cost-spend-ammo
+
+Spends ammo, at any timing (e.g. [.45 Automatic](/card/01516)).
+
+### c-cost-spend-secret
+
+Spends secrets, at any timing (e.g. [Mr. "Rook"](/card/05153)).
+
+### c-cost-spend-supply
+
+Spends supplies, at any timing (e.g. [First Aid](/card/01519)).
+
+### c-cost-discard-self
 
 Discards itself to pay for an ability ([Beat Cop](/card/01018), [Knife](/card/01086), [Stray Cat](/card/01076)): discarding for value. Discarding itself in any way is `c-discards-itself`.
 
@@ -184,11 +200,11 @@ Discard other cards as a cost, whatever the ability's icon, from your hand ([act
 
 ### cost-add-doom-self
 
-Place doom on a card you control as a cost, trading doom for power (e.g. [Blood Pact](/card/07158)).
+Places doom on itself as a cost, trading doom for power (e.g. [Blood Pact](/card/07158)).
 
-Places doom on a card you control to activate an ability. Doom placed as an effect is `doom-add`.
+Places doom on itself to activate an ability. Doom on another card you control ([Word of Woe](/card/09012)), or placed as an effect, is `doom-add`.
 
-### cost-alternate-payment
+### cost-pay-for
 
 Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. [Prophetic](/card/08120)).
 

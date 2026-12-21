@@ -794,7 +794,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	),
 	charlieExhaustAllies: backGrid(
 		'regular',
-		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTag('c-exhausts'))
+		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTag('c-cost-exhaust-self'))
 	),
 	charlieTwoIconAllies: backGrid(
 		'regular',

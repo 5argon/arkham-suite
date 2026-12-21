@@ -562,10 +562,7 @@ export const isZeroCostEvent = allOf(ofCardType(CardType.Event), costsBetween(0,
 
 /** Pumps a stat with your resources (Streetwise), unlike one of Edge of the Earth's talents that three
  *  classes share, which brings its own. */
-const pumpsOwnResources = allOf(
-	hasTag('stats-mod-pump-resource'),
-	lacksTag('cost-alternate-payment')
-);
+const pumpsOwnResources = allOf(hasTag('stats-mod-pump-resource'), lacksTag('cost-pay-for'));
 
 /** Spends a lot of resources from your pool: an ability, committing a card, or an effect that spends 3 or more
  *  at once, or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"'s up to 3), not with
@@ -705,7 +702,7 @@ export const isSkullPayoff = allOf(
  *  exhausts (Bianca "Die Katz"). */
 export const isSelfExhaustingAsset = allOf(
 	ofCardType(CardType.Asset),
-	hasTag('c-exhausts'),
+	hasTag('c-cost-exhaust-self'),
 	lacksTag('remove-from-game-self', 'control-transfer-asset')
 );
 
@@ -751,7 +748,7 @@ export const isExpendableAsset = allOf(
  *  uses run out (Schoffner's Catalogue, Hunter's Instinct), or after its effect. */
 export const isSelfDiscardingAsset = allOf(
 	ofCardType(CardType.Asset),
-	hasTag('c-discards-itself', 'c-discard-self-cost')
+	hasTag('c-discards-itself', 'c-cost-discard-self')
 );
 
 /** An ally worth its price: health and sanity together at least twice its cost (Guard Dog's 6 for 3), a
@@ -857,7 +854,7 @@ export const gainsResources = hasTag('c-gain-resource');
 /** Makes a card cheaper: a discount, a play at no cost, or paying from a card's stored resources. Not a
  *  card playing only itself or its copy at no cost (Easy Mark, Tristan Botley). */
 export const givesDiscount = anyOf(
-	hasTag('cost-discount', 'cost-alternate-payment'),
+	hasTag('cost-discount', 'cost-pay-for'),
 	hasTagWhere('play-area-play-ignoring-cost', { self: { not: true } })
 );
 

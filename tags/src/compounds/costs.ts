@@ -5,7 +5,7 @@ export const costs = defineCompounds({
    * On arkham.life: "Ashcan" Pete, who readies an asset, and Charlie Kane, whose Bonnie Walsh readies an
    * Ally.
    */
-  "c-exhausts": {
+  "c-cost-exhaust-self": {
     tags: [
       "cost-action-exhaust-self",
       "cost-reaction-exhaust-self",
@@ -13,7 +13,7 @@ export const costs = defineCompounds({
       "cost-effect-exhaust-self",
     ],
   },
-  "c-spend-resource": {
+  "c-cost-spend-resource": {
     tags: [
       "cost-free-spend-resource",
       "cost-reaction-spend-resource",
@@ -22,8 +22,21 @@ export const costs = defineCompounds({
       "cost-effect-spend-resource",
     ],
   },
+  /** Each uses type spent at any timing, as `c-cost-spend-resource` is for resources. */
+  "c-cost-spend-charge": {
+    tags: ["cost-action-spend-charge", "cost-free-spend-charge", "cost-reaction-spend-charge", "cost-effect-spend-charge"],
+  },
+  "c-cost-spend-ammo": {
+    tags: ["cost-action-spend-ammo", "cost-reaction-spend-ammo"],
+  },
+  "c-cost-spend-secret": {
+    tags: ["cost-action-spend-secret", "cost-free-spend-secret", "cost-reaction-spend-secret", "cost-effect-spend-secret", "cost-play-spend-secret"],
+  },
+  "c-cost-spend-supply": {
+    tags: ["cost-action-spend-supply", "cost-free-spend-supply", "cost-reaction-spend-supply"],
+  },
   /** On arkham.life: William Yorick, who plays again what he discards. */
-  "c-discard-self-cost": {
+  "c-cost-discard-self": {
     tags: [
       "cost-free-discard-self",
       "cost-reaction-discard-self",
@@ -65,7 +78,7 @@ export const costs = defineCompounds({
       "cost-discount",
       // a play at no cost of only itself or its copy makes nothing else cheaper (Easy Mark)
       { type: "play-area-play-ignoring-cost", unless: { self: true } },
-      "cost-alternate-payment",
+      "cost-pay-for",
     ],
   },
   /** On arkham.life: "Skids" O'Toole and Bob Jenkins, who want income. */

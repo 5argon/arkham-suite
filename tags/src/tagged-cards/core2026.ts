@@ -928,7 +928,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "own-card" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "clue-discover-any-location", value: 1 },
     ],

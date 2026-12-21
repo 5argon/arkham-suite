@@ -512,7 +512,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-resource", value: 0 },
-      { type: "cost-alternate-payment", traits: ["Spell"] },
+      { type: "cost-pay-for", traits: ["Spell"] },
       { type: "trait-support-spell" },
       { type: "timing-after-discover-clue" },
       { type: "cost-reaction-exhaust-self" },
@@ -1849,7 +1849,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-trait-restriction", traits: ["Assistant", "Reporter", "Scholar"] },
       { type: "uses-starting-secret", value: 4 },
       { type: "stats-mod-boost-passive-intellect", value: 1 },
-      { type: "cost-alternate-payment", traits: ["Insight"] },
+      { type: "cost-pay-for", traits: ["Insight"] },
       { type: "trait-support-insight", cardType: "event" },
     ],
   },
