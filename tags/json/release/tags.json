@@ -9142,31 +9142,7 @@
     }
    ]
   },
-  "c-fail-by": {
-   "category": "tests",
-   "description": "Cares about how much you fail a test by: margin payoffs, and cards that shift the margin.",
-   "members": [
-    {
-     "tag": "skill-value-fail-by-dynamic"
-    },
-    {
-     "tag": "skill-value-fail-by-or-less"
-    },
-    {
-     "tag": "skill-value-fail-by-or-more"
-    },
-    {
-     "tag": "skill-value-fail-by-exactly"
-    },
-    {
-     "tag": "skill-value-margin-adjust",
-     "unless": {
-      "on": "success"
-     }
-    }
-   ]
-  },
-  "c-fail-forward": {
+  "c-fail-benefit": {
    "category": "tests",
    "description": "Turns failure into upside, or softens it: payoffs for failing, retries, getting the card back, or failing by another amount (Stella Clark). Not turning the failure into a success.",
    "members": [
@@ -9199,6 +9175,30 @@
     },
     {
      "tag": "condition-failed-tests"
+    }
+   ]
+  },
+  "c-fail-by": {
+   "category": "tests",
+   "description": "Cares about how much you fail a test by: margin payoffs, and cards that shift the margin.",
+   "members": [
+    {
+     "tag": "skill-value-fail-by-dynamic"
+    },
+    {
+     "tag": "skill-value-fail-by-or-less"
+    },
+    {
+     "tag": "skill-value-fail-by-or-more"
+    },
+    {
+     "tag": "skill-value-fail-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "unless": {
+      "on": "success"
+     }
     }
    ]
   },

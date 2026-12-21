@@ -30,7 +30,7 @@ Rewards succeeding by an exact amount, or adjusts the amount to reach it ([Book 
 
 Rewards succeeding by an exact amount, or adjusts the amount to reach it ([Book of Verse](/card/11005)). A card that sets a failed test to a success by 0 ([Scrape By](/card/12082), [Lab Coat](/card/09050)) only saves the test, so it is not one.
 
-### c-fail-forward
+### c-fail-benefit
 
 Turns failure into upside, or softens it: payoffs for failing, retries, getting the card back, or failing by another amount ([Stella Clark](/card/60501)). Not turning the failure into a success.
 

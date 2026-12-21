@@ -67,7 +67,7 @@ export const tests = defineCompounds({
     ],
   },
   /** On arkham.life: Stella Clark, who wants to fail. */
-  "c-fail-forward": {
+  "c-fail-benefit": {
     tags: [
       { type: "timing-after-fail-skill-test", unless: { penalty: true } },
       { type: "skill-test-condition-fail", unless: { penalty: true } },

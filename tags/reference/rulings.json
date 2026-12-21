@@ -734,7 +734,7 @@
   },
   "skill-value-fail-by-dynamic": {
     "rulings": [
-      "A punishment that scales per point failed by stays UNTAGGED — the fail-forward archetype must hold only player payoffs."
+      "A punishment that scales per point failed by stays UNTAGGED — c-fail-benefit must hold only player payoffs."
     ]
   },
   "clue-discover-additional-*": {

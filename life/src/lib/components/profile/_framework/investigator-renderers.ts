@@ -761,7 +761,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	luciusEvadeActions: backGrid('regular', performsEvade),
 	luciusEvadePayoff: backGrid('regular', isEvadePayoff),
 	winifredSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
-	stellaFailBenefit: backGrid('regular', hasTag('c-fail-forward')),
+	stellaFailBenefit: backGrid('regular', hasTag('c-fail-benefit')),
 	prestonServices: backGrid('regular', hasTrait('service')),
 	mandyDeckSearch: backGrid('regular', hasTag('c-deck-search')),
 	mandyEncounterDeckSearch: backGrid('regular', hasTag('deck-search-encounter')),

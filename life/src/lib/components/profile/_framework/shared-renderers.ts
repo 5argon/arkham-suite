@@ -1104,7 +1104,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	precisionCards: cardUtilization(hasTag('c-precision')),
 	evadePayoffCards: cardUtilization(isEvadePayoff),
 	damageCards: cardUtilization(hasTag('c-automatic-damage')),
-	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
+	failBenefitCards: cardUtilization(hasTag('c-fail-benefit')),
 	evidenceCards: cardScanUtilization(hasTag('c-evidence')),
 	firearmSupportCards: cardUtilization(hasTag('trait-support-firearm')),
 	...Object.fromEntries(ILLUSTRATORS.map((i) => [i.id, illustratorUsage(i)])),
