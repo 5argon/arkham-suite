@@ -151,10 +151,12 @@ tag. Don't tick "all of these are right" without a reason for each move in the g
 change yourself, give `changes.md` to a fresh agent that hasn't seen why you made it. A move you can't
 decide goes to the user. `yarn release` refuses while a move isn't ticked.
 
-A removed or renamed tag or compound is one move, not one for each card. Both are the user's call.
+A removed or renamed tag or compound is one move, not one for each card, and so is a parameter renamed with
+the same values. All of them are the user's call.
 
-A renamed tag that a widget asks stops the run: write the new id in the rules of
-`reference/widgets.json`, and in arkham.life's `card-filters.ts`.
+A renamed tag that a widget still asks stops the run. `yarn rename` writes the new id in the widgets' rules
+and in arkham.life's code; after a rename by hand, write it in the rules of `reference/widgets.json` and in
+arkham.life's `card-filters.ts`.
 
 ## A new taboo list
 
@@ -200,9 +202,59 @@ Compounds are in `src/compounds/<category>.ts`. A member can ask for parameters 
 too broad, and narrow or split it. A compound that only renames a tag, or repeats part of another, isn't
 worth having.
 
+## Changing the taxonomy
+
+Renaming, splitting, merging, or giving a tag a parameter changes what players type, so each one is the user's
+call. Look before proposing, change with the tools, then judge what moved as above.
+
+**Look**
+- `yarn roster <tag> --by <parameter>` splits a tag's cards by a parameter's values, and counts those that leave
+  it out. Use it to see whether a parameter is worth having, or a value is worth its own tag.
+- `yarn find "<regex>" [--with <id>] [--without <id>]` lists the cards whose text matches, with the matching
+  sentences and their tags. `--without` finds the cards worded like a tag's members that lack it, before a tag
+  is widened, narrowed or split. A `*` in an id takes every tag named so.
+
+**Change**
+- `yarn rename <old> <new>` renames a tag or a compound; `--parameter <old> <new> [<tag>...]` a parameter, of the
+  tags named or of every tag that takes it; `--prefix <old> <new>` a prefix. Without `--write` it shows what it
+  would change. It edits the definitions, the pack files with their taboo boxes, the compounds, the names in
+  `text/en`, the rulings, the lint allowlist, the widgets' rules and the sites' code. Only names change: the
+  owner's words stay as they are.
+- Read its "For a person" list and settle each one: a wildcard entry (`### cost-*`, a ruling on `x-*`,
+  `baseTagsStarting`) that covers one name and not the other, a mention in prose outside `text/en`, a ruling
+  that still says the old name in its own words, the words of a parameter that its other tags still read.
+- Then `yarn build`, `yarn changes`, tick, `yarn release`, `yarn digest`, and `yarn widget-cards` in `life`,
+  accepted only after the release.
+
+**Names**
+- A tag's name is in the card's words, or the rules' when the rules have one: constant, lasting effect, delayed
+  effect, type of uses. One plain name, never two synonyms stacked.
+- A prefix says what its tags share. `skill-icon-gain` is in `skill-icon`, not in a prefix named after when it
+  happens.
+- `-self` at the end is this card itself (`ready-self`, `cost-effect-discard-self`). Damage and horror you take
+  are the verbs `self-damage` and `self-horror`.
+- A compound is named after what its members share. One that gathers a cost across its timings leaves the
+  timing out and may start with `cost`: `c-cost-discard-self`.
+- A parameter's name says what it holds, read alone beside its tag: `usesType`, `toOthers`, `resourcesPerPoint`
+  beside `valuePerPump`. A bare `per` or `other` reads broken. A short word stays where it reads like the card:
+  `limit-in-play` with `per: location` ("Limit 1 Trap per location").
+- A value is a parameter only when each value has few cards and nobody wants one on its own: the chaos token
+  symbols are `token` on `chaos-reveal-token`. Skills, popular traits and uses types are tags of their own
+  (`trait-support-*`, `uses-starting-*`), even where one has a single card: a guessable cell of a family is
+  worth having. Never merge a family because it has many names or few cards.
+- A parameter narrows a tag to the one kind its card names, and is left out for any: `auto-success` with
+  `action`, `test-difficulty-condition` with `is`. A card that names two kinds has the tag once for each.
+- Tags for the same condition on different actions follow their siblings: `commit-during-attack`, `-evade`,
+  `-investigation` and `-parley` take any test of that kind, `commit-during-basic-action` only one that says
+  basic.
+- No capitals for emphasis in the texts: "more", not "MORE".
+
+A new tag or parameter gets words in `text/en` for the owner to rewrite, as in "New tags and compounds".
+
 ## Going over many cards
 
-For a whole pack or the whole game: `yarn corpus` writes one card per line to search, `yarn suggest --pack
+For a whole pack or the whole game: `yarn corpus` writes one card per line to search, `yarn find` searches
+the card text with each card's tags, `yarn suggest --pack
 <pack>` lists tags a card's look-alikes have and it lacks, `yarn roster <id>` without `--head` gives every
 member, and `yarn digest` writes the full digest. Split the cards among fresh agents with the glossary, and
 have them return ops in their final message. Check each claim against the card's text before applying it.

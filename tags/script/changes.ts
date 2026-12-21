@@ -8,7 +8,8 @@
  *
  * A person or an agent reads changes.md and ticks each move that is right. `yarn release` accepts. The
  * tags of a new card are shown but not judged here, only where they lead it: its compounds and widgets.
- * A tag or compound that was removed or renamed is one move, not one for each card it had.
+ * A tag or compound that was removed or renamed is one move, not one for each card it had, and so is a
+ * parameter renamed with the same values.
  */
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -20,11 +21,13 @@ import {
   isCompoundTagType,
   isBaseTagType,
   memberMatches,
+  parameterText,
+  placeOfBaseTag,
   plainText,
   type CardTaboo,
   type BaseTag,
 } from "../src/index.ts";
-import { loadCorpus, loadTexts, root } from "./lib.ts";
+import { loadCorpus, loadParameterTexts, loadTexts, root } from "./lib.ts";
 import { entries, originalOf } from "./release-data.ts";
 import { asksTags, cardOf, currentLists, loadWidgets, pool, saveWidgets, type Widget, type WidgetList } from "./widget-lists.ts";
 
@@ -61,12 +64,44 @@ for (const [id, had] of cardsBefore) {
 }
 const nameNow = (id: string): string => renamed.get(id) ?? id;
 
+/** A tag's parameters as one string, the same whatever order they are written in. */
+const valuesOf = ({ type: _, ...rest }: TagParameters[number]): string =>
+  JSON.stringify(Object.fromEntries(Object.entries(rest).sort(([a], [b]) => a.localeCompare(b))));
+const withName = (t: TagParameters[number], old: string, name: string): TagParameters[number] =>
+  Object.fromEntries(Object.entries(t).map(([k, v]) => [k === old ? name : k, v])) as TagParameters[number];
+/** Tag → old parameter → new one: a parameter its definition lost, and one it gained that nearly every card that had the
+ *  first has with the same value. */
+const renamedParameters = new Map<string, Map<string, string>>();
+{
+  const was = Object.entries(parameters).flatMap(([code, tags]) => tags.map((t) => ({ code, t: { ...t, type: nameNow(t.type) } })));
+  for (const type of new Set(was.map(({ t }) => t.type))) {
+    if (!isBaseTagType(type)) continue;
+    const mine = was.filter(({ t }) => t.type === type);
+    const takes = new Set(Object.keys(placeOfBaseTag(type).parameters).map((k) => k.replace(/\?$/, "")));
+    const had = new Set(mine.flatMap(({ t }) => Object.keys(t)).filter((k) => k !== "type" && k !== "upgrade"));
+    const gained = [...takes].filter((k) => !had.has(k));
+    for (const old of [...had].filter((k) => !takes.has(k))) {
+      const codes = [...new Set(mine.filter(({ t }) => old in t).map(({ code }) => code))];
+      const sameUnder = (name: string) =>
+        codes.filter((code) => {
+          const now = (entries.get(code)?.parameters ?? []) as unknown as TagParameters;
+          const values = (tags: TagParameters) => tags.filter((t) => t.type === type).map(valuesOf).sort().join(" ");
+          return values(mine.filter((m) => m.code === code).map(({ t }) => withName(t, old, name))) === values(now);
+        }).length;
+      const [best] = gained.map((name) => [name, sameUnder(name)] as const).sort(([, a], [, b]) => b - a);
+      if (best && best[1] >= codes.length * 0.8) (renamedParameters.get(type) ?? renamedParameters.set(type, new Map()).get(type)!).set(old, best[0]);
+    }
+  }
+}
+const parametersNow = (t: TagParameters[number]): TagParameters[number] =>
+  [...(renamedParameters.get(t.type) ?? [])].reduce((tag, [old, name]) => (old in tag ? withName(tag, old, name) : tag), t);
+
 const before = (code: string, taboo: boolean): Box | undefined => {
   const box =
     taboo && ids.taboo[code]
       ? { tags: ids.taboo[code].tags, parameters: tabooParameters[code] ?? [] }
       : ids.cards[code] && { tags: ids.cards[code], parameters: parameters[code] ?? [] };
-  return box && { tags: box.tags.map(nameNow), parameters: box.parameters.map((t) => ({ ...t, type: nameNow(t.type) })) };
+  return box && { tags: box.tags.map(nameNow), parameters: box.parameters.map((t) => parametersNow({ ...t, type: nameNow(t.type) })) };
 };
 const after = (code: string, taboo: boolean): Box | undefined => {
   const entry = entries.get(code);
@@ -98,7 +133,7 @@ const through = (id: string, box: Box | undefined): string => {
 const parametersOf = (box: Box, id: string): string =>
   box.parameters
     .filter((t) => t.type === id)
-    .map(({ type: _, ...rest }) => JSON.stringify(rest))
+    .map(valuesOf)
     .sort()
     .join(" ");
 
@@ -309,7 +344,20 @@ function renamedLine(id: string, codes: string[]): string {
   return box(tick, `the ${isCompound(id) ? "compound" : "tag"} **${id}** is now **${now}**. ${describe(now)}`);
 }
 const gone = [...cardsBefore].filter(([id]) => !isDefined(id)).sort(([a], [b]) => a.localeCompare(b));
-const removed = gone.map(([id, codes]) => (renamed.has(id) ? renamedLine : removedLine)(id, [...codes]));
+const parameterWords = await loadParameterTexts();
+/** One move for each parameter renamed, with every tag it was renamed on. */
+const parameterRenames = [...Map.groupBy([...renamedParameters].flatMap(([tag, names]) => [...names].map(([old, name]) => ({ tag, old, name }))), (r) => `${r.old} ${r.name}`).values()].map(
+  (renames) => {
+    const { old, name } = renames[0];
+    const tags = renames.map((r) => r.tag).sort();
+    const tick = idOf([tags], `renamed parameter ${old} ${name}`);
+    toJudge++;
+    if (!ticked.get(tick)?.on) open.push(`parameter ${old} is now ${name}`);
+    const words = plainText(parameterText(parameterWords, name, tags[0]) ?? "");
+    return { old, name, tags, line: box(tick, `the parameter **${old}** of ${tags.map((t) => `**${t}**`).join(", ")} is now **${name}**, with the same values. ${words}`.trim()) };
+  },
+);
+const removed = [...gone.map(([id, codes]) => (renamed.has(id) ? renamedLine : removedLine)(id, [...codes])), ...parameterRenames.map((r) => r.line)];
 
 // ---------- each list ----------
 
@@ -348,6 +396,7 @@ if (!groups.length && !removed.length) {
     ].join("\n"),
   );
   for (const [id] of gone) console.log(`  ${isCompound(id) ? "compound" : "tag"} ${id} is ${renamed.has(id) ? `now ${nameNow(id)}` : "removed"}`);
+  for (const { old, name, tags } of parameterRenames) console.log(`  parameter ${old} of ${tags.join(", ")} is now ${name}`);
   if (overview.length) console.log(overview.slice(0, 40).map((l) => `  ${l.replaceAll("**", "")}`).join("\n"));
   if (overview.length > 40) console.log(`  … ${overview.length - 40} more lists`);
   console.log(`\n${toJudge} moves to judge, ${open.length} not ticked yet: read changes.md`);

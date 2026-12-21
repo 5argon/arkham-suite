@@ -18,7 +18,9 @@
     "apply-ops": "node ./script/apply-tag-ops.ts",
     "check-taboo": "node ./script/check-taboo.ts",
     "changes": "yarn build && node ./script/check-taboo.ts && node ./script/changes.ts",
-    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-taboo.ts && node ./script/changes.ts --accept && node ./script/release-json.ts"
+    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-taboo.ts && node ./script/changes.ts --accept && node ./script/release-json.ts",
+    "rename": "node ./script/rename.ts",
+    "find": "node ./script/find.ts"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

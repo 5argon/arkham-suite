@@ -35,6 +35,7 @@ The tags are in `src/tagged-cards`, one file per pack. The editor completes tag 
 | Describe a tag better | Edit `text/en/<category>.md`, as below |
 | Take a corrected card text | `yarn sync-text` shows the cards the database words differently now. Check their tags, then `yarn sync-text --write` |
 | Follow a new taboo list | `yarn check-taboo --list` names the cards, and `yarn apply-taboo` writes their new text and tags |
+| Rename a tag, a compound, a prefix or a parameter | `yarn rename <old> <new>`, with `--parameter` or `--prefix` for those, shows every file it would change. Add `--write` to change them |
 
 Then, every time:
 
@@ -66,7 +67,8 @@ An entry named `### cost-action-*` is about every tag whose name starts so.
 
 | Command | Shows |
 | --- | --- |
-| `yarn roster <tag>` | What a tag or compound means, the rulings on it, and its cards |
+| `yarn roster <tag>` | What a tag or compound means, the rulings on it, and its cards. `--by <parameter>` splits them by its values |
+| `yarn find "<regex>"` | The cards whose text matches, with their tags. `--with` and `--without` keep those that have or lack a tag |
 | `yarn precedent <code>` | The tagged cards worded most like a card |
 | `yarn glossary` | Every tag and compound, one line each |
 | `yarn corpus` | Every card with its tags, one line each |
