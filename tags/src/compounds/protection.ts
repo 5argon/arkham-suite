@@ -30,6 +30,8 @@ export const protection = defineCompounds({
       { type: "stats-mod-add-stat", where: { other: true } },
       // canceling an attack on another investigator at your location (Dodge, Bulwark)
       { type: "cancel-attack", where: { others: true } },
+      // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))
+      "location-any-investigator",
     ],
   },
   /**
@@ -113,7 +115,7 @@ export const protection = defineCompounds({
       "ignore-lose-action",
       "ignore-lose-resource",
       "ignore-discard-from-hand",
-      "ignore-use-instead",
+      "ignore-use-instead-of",
       { type: "enemy-ignore-keyword", unless: { loses: true } },
       "location-ignore-effects",
       "aoo-ignore",

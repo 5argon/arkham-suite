@@ -21,7 +21,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "skill-test-condition-successful-during-an-attack" },
-      { type: "location-move-damage" },
+      { type: "damage-move-to-enemy" },
     ],
   },
   {
@@ -265,7 +265,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "tank-redirect-encounter" },
       { type: "stats-mod-boost-lasting-any", value: 2 },
-      { type: "location-your-investigator" },
+      { type: "location-any-investigator" },
       { type: "test-on-treachery" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -278,7 +278,6 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "timing-when-enemy-attacks" },
       { type: "enemy-non-elite-only" },
       { type: "location-your-investigator" },
@@ -311,7 +310,6 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "timing-phase-mythos-draw-encounter", timing: "when" },
       { type: "deck-search-encounter", range: { type: "top", cards: 9 } },
       { type: "enemy-engage-with-you" },
@@ -1068,7 +1066,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "damage-to-each-enemy", value: 2, ownFight: true },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "location-your-enemy" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -1173,7 +1171,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-self-horror" },
       { type: "cancel-revelation" },
-      { type: "location-your-investigator", anyLocation: true },
+      { type: "location-any-investigator" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],

@@ -72,7 +72,7 @@ Almost every mistake here came from matching a word on the card to a word in a t
 | "discard all cards in your threat area" | a cancel | `discard-treachery-in-play` is for a treachery named as one: not this either |
 | "place 1 of **your** clues on your location:" | `clue-place-your-location`, a benefit | `cost-reaction-spend-clue`, a cost |
 | "Move that investigator **to** a connecting location" | `location-connecting-investigator`, one who is there | a `location-move-investigator-*` |
-| "an enemy engaged with **another** investigator" | `enemy-engage-effect` | `enemy-engage-with-another` |
+| "an enemy engaged with **another** investigator" | `enemy-engage-with-you` | `enemy-engage-with-another` |
 | a boost that ends with the round | `stats-mod-boost-passive-*` | `stats-mod-boost-lasting-*` with a `duration-*` |
 
 ## Rules of the tags

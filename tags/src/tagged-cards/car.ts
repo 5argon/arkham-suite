@@ -154,7 +154,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "fight" },
       { type: "condition-clue-held", comparison: "min", value: 2 },
       { type: "damage-plus", value: 1 },
@@ -315,7 +315,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
@@ -429,7 +429,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-secret", value: 4 },
       { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "damage-plus", value: "dynamic" },

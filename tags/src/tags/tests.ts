@@ -95,11 +95,11 @@ export const tests = defineCategory({
       /** Only for this action. */
       "action?": "test action",
     },
-    "stats-mod-use-instead": {
+    "stats-mod-use-instead-of": {
       /** The skill that is used. */
       use: "skill",
       /** The skill it replaces. */
-      instead: "skill",
+      insteadOf: "skill",
       /** Only for this action. */
       "action?": "test action",
     },

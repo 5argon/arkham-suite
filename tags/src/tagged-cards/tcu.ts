@@ -156,7 +156,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "play-area-play-from-other-zone", zone: "attached", cardType: "event" },
       { type: "play-area-play-from-other-zone", zone: "attached", cardType: "skill" },
       { type: "commit-from-non-hand", source: "attached" },
@@ -195,7 +195,6 @@ const taggedCards: TaggedCard[] = [
     text: "Rita Young deck only.\nFast. Play only during your turn.\nReady and engage all enemies at your location. For the remainder of your turn, whenever you evade an enemy, instead of exhausting and disengaging from that enemy, you may deal it 1 damage. <i>(All other effects of the successful evasion still apply.)</i>",
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "investigator-restriction" },
       { type: "timing-during-your-turn" },
       { type: "enemy-engage-with-you-multiple" },
@@ -628,7 +627,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "enemy-non-elite-only" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "location-move-enemy-control" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
@@ -643,7 +642,7 @@ const taggedCards: TaggedCard[] = [
       tags: [
         { type: "chaos-reveal-token-symbol" },
         { type: "enemy-non-elite-only" },
-        { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+        { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
         { type: "skill-test-condition-successful-during-an-evade" },
         { type: "location-move-enemy-control" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
@@ -881,7 +880,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "enemy-value-fight-reduction" },
       { type: "enemy-value-evade-reduction" },
@@ -895,7 +894,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card now reads \"a symbol token\" instead of the list of indicated symbols.",
       text: "[action]: <b>Fight.</b> This attack uses [willpower] instead of [combat]. If a symbol token is revealed during this attack, the attacked enemy gets -1 fight and -1 evade for the remainder of the turn (to a minimum of 1).",
       tags: [
-        { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+        { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
         { type: "chaos-reveal-token-symbol" },
         { type: "enemy-value-fight-reduction" },
@@ -915,7 +914,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "remote-investigate" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -1401,7 +1400,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "defeat-self" },
       { type: "clue-discover-your-location", value: 3 },
-      { type: "location-move-clue" },
+      { type: "clue-move" },
       { type: "aoo-no-provoke" },
       { type: "trauma-suffer", value: 1, kind: "mental" },
     ],
@@ -1651,7 +1650,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -1667,7 +1666,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability now reads \"...If a symbol token is revealed during this attack, the attacked enemy gets -1 fight, -1 health, and -1 evade until the end of the phase (to a minimum of 1).",
       text: "[action]: <b>Fight.</b> This attack uses [willpower] instead of [combat]. You get +2 [willpower] for this attack. If a symbol token is revealed during this attack, the attacked enemy gets -1 fight, -1 health, and -1 evade until the end of the phase (to a minimum of 1).",
       tags: [
-        { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+        { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
         { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
         { type: "chaos-reveal-token-symbol" },
@@ -1689,7 +1688,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },

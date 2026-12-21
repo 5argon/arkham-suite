@@ -473,7 +473,7 @@ const playedFromHand = anyOf(
 export const isUnconditionalEvent = allOf(
 	ofCardType(CardType.Event),
 	playedFromHand,
-	lacksTag('timing-play-when', 'c-acts-on-enemy', 'c-acts-on-clue', 'c-acts-on-asset'),
+	lacksTag('timing-play-when', 'c-enemy-handling', 'c-clue-handling', 'c-asset-handling'),
 	lacksTagWhere('discard-treachery-in-play', { choice: '' }),
 	lacksTagWhere('play-area-play-from-other-zone', { only: true })
 );
@@ -943,7 +943,7 @@ const namesCardType = (cardType: 'asset' | 'event' | 'skill'): CardFilter =>
  *  Sacrificial Doll). */
 export const supportsAssets = anyOf(
 	hasTag(
-		'c-acts-on-asset',
+		'c-asset-handling',
 		'recursion-asset',
 		'buff-asset-health',
 		'buff-asset-sanity',
@@ -1343,7 +1343,8 @@ function taggedSkillSpotlights(has: (c: Card) => boolean): SpotlightCard[] {
 /** Discovers a clue: an additional one when investigating (Deduction), or one of its own (Contemplative). */
 const discoversClue = hasTag(
 	'clue-discover-additional-this-location',
-	'clue-discover-additional-other-location',
+	'clue-discover-additional-connecting-location',
+	'clue-discover-additional-any-location',
 	'clue-discover-your-location',
 	'clue-discover-connecting-location',
 	'clue-discover-any-location'

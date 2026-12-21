@@ -262,11 +262,11 @@ Ignore the "discard cards from hand" part of an encounter card or enemy attack (
 
 Ignore the "discard cards from your hand" aspect of an effect ([Deny Existence](/card/05032)).
 
-### ignore-use-instead
+### ignore-use-instead-of
 
 Ignore a card effect that forces you to use willpower in place of another skill (e.g. [Empower Self](/card/06241)).
 
-Ignore a forced stat substitution: "anytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect" ([Empower Self](/card/06241)). The inverse of `stats-mod-use-instead`. `stat` = the stat being kept (the one the substitution would have replaced).
+Ignore a forced stat substitution: "anytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect" ([Empower Self](/card/06241)). The inverse of `stats-mod-use-instead-of`. `stat` = the stat being kept (the one the substitution would have replaced).
 
 ### ignore-weakness-draw
 

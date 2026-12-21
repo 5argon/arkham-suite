@@ -224,7 +224,7 @@ A boost that stays for a while, so it goes with a `duration-*` tag (Encyclopedia
 
 Adds the value of a second skill on top of the skill being tested (e.g. [Lockpicks](/card/60305)).
 
-Adds a second skill to the test's. Swapping them is `stats-mod-use-instead`, a flat +N is a boost.
+Adds a second skill to the test's. Swapping them is `stats-mod-use-instead-of`, a flat +N is a boost.
 
 ### stats-mod-boost-in-test-*
 
@@ -320,9 +320,9 @@ Skill value from the resources you hold ("+1 skill value for every 5 resources",
 
 Sets a skill's base value to a fixed number instead of adding a bonus (e.g. [Duke](/card/02014)).
 
-Sets the base value of a skill ("attack with a base [combat] skill of 6"). Adding to it is a boost, using another skill is `stats-mod-use-instead`.
+Sets the base value of a skill ("attack with a base [combat] skill of 6"). Adding to it is a boost, using another skill is `stats-mod-use-instead-of`.
 
-### stats-mod-use-instead
+### stats-mod-use-instead-of
 
 Lets a test use one skill in place of another, such as agility instead of combat (e.g. [Backstab](/card/01051)).
 

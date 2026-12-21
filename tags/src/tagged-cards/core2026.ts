@@ -23,7 +23,6 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "cost-free-exhaust-self" },
       { type: "location-your-enemy" },
-      { type: "enemy-engage-effect" },
       { type: "enemy-engage-with-you" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -176,7 +175,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-reaction-exhaust-self" },
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-agility", value: 1, action: "fight" },
       { type: "cost-reaction-spend-ammo" },
       { type: "action-additional-attack" },
@@ -614,7 +613,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-ammo", value: 4 },
       { type: "cost-action-spend-ammo" },
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "enemy-target-exhausted" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
@@ -672,7 +671,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-supply", value: 6 },
       { type: "cost-action-spend-supply" },
-      { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "gain-resource-you", value: 1 },
       { type: "ability-action" },
@@ -813,7 +812,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-spend-charge" },
       { type: "damage-plus", value: 1 },
@@ -864,7 +863,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-spend-charge" },
       { type: "clue-discover-additional-this-location", value: 1 },
@@ -999,7 +998,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 4 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },

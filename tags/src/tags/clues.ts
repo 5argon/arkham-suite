@@ -16,6 +16,16 @@ const clueAdditional = defineParameters({
   value: "amount",
 });
 
+const clueAdditionalElsewhere = defineParameters({
+  ...clueAdditional,
+  /**
+   * True when the clue elsewhere REPLACES the normal clue at your location ("instead of discovering a clue
+   * at your location" — Seeking Answers, Professor William Webb), so the investigation nets no extra
+   * clue; false when it is on top of it.
+   */
+  instead: "boolean",
+});
+
 const clueDiscover = defineParameters({
   value: "amount",
   /**
@@ -29,15 +39,8 @@ const clueDiscover = defineParameters({
 export const clues = defineCategory({
   clue: {
     "clue-discover-additional-this-location": clueAdditional,
-    "clue-discover-additional-other-location": {
-      ...clueAdditional,
-      /**
-       * True when the remote clue REPLACES the normal clue at your location ("instead of discovering a clue
-       * at your location" — Seeking Answers, Professor William Webb), so the investigation nets no extra
-       * clue; false when it is on top of it.
-       */
-      instead: "boolean",
-    },
+    "clue-discover-additional-connecting-location": clueAdditionalElsewhere,
+    "clue-discover-additional-any-location": clueAdditionalElsewhere,
     "clue-discover-any-location": clueDiscover,
     "clue-discover-connecting-location": clueDiscover,
     "clue-discover-your-location": clueDiscover,
@@ -46,13 +49,13 @@ export const clues = defineCategory({
       /** The clue comes from the token bank, not from you (Mysteries Remain). */
       "fromBank?": "yes",
     },
+    "clue-move": {},
   },
   location: {
     "location-connecting-enemy": {},
     "location-connecting-investigator": {},
+    "location-any-investigator": {},
     "location-create-connection": {},
-    "location-move-clue": {},
-    "location-move-damage": {},
     "location-move-enemy-control": {},
     "location-move-enemy-displace": {},
     "location-move-enemy-to-you": {},
@@ -70,13 +73,7 @@ export const clues = defineCategory({
     "location-shroud-dependent": {},
     "location-shroud-reduction": { value: "amount" },
     "location-your-enemy": {},
-    "location-your-investigator": {
-      /**
-       * The investigator can be at any location ("an investigator at any location", Ward of Protection
-       * (2)); yours is one of them, so it still carries the tag.
-       */
-      "anyLocation?": "yes",
-    },
+    "location-your-investigator": {},
     "location-your-ally": {},
   },
   remote: {

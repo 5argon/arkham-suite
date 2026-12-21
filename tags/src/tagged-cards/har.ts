@@ -224,7 +224,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cost-discard-card", from: "hand" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: "dynamic" },
       { type: "action-bold-fight" },
@@ -337,7 +337,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "condition-clue-held" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "fight" },
       { type: "damage-plus", value: "dynamic" },
       { type: "action-bold-fight" },
@@ -367,7 +367,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
-      { type: "clue-discover-additional-other-location", value: 2, instead: true },
+      { type: "clue-discover-additional-connecting-location", value: 2, instead: true },
       { type: "action-bold-investigate" },
     ],
   },
@@ -394,7 +394,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-multiple" },
-      { type: "location-move-damage" },
+      { type: "damage-move-to-enemy" },
       { type: "location-your-enemy" },
       { type: "hand-size-dependent", comparison: "min" },
       { type: "ability-action" },

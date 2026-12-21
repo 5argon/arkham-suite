@@ -325,7 +325,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 4 },
       { type: "cost-effect-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "location-shroud-reduction", value: 2 },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
@@ -349,7 +349,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 4 },
       { type: "cost-effect-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "enemy-value-fight-reduction" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "damage-plus", value: 1 },

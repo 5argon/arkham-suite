@@ -10,7 +10,7 @@ Discovers clues, or more than one at a time (e.g. [Working a Hunch](/card/01037)
 
 Discover clue: discovers clues at a location, or more than one where it discovers them, by a test or not ([Working a Hunch](/card/01037), [Deduction](/card/01039)). `c-discover-clue-consequence` is the part that comes as a test's result.
 
-### c-acts-on-clue
+### c-clue-handling
 
 Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. [Seeking Answers](/card/02023), [Working a Hunch](/card/01037)).
 
@@ -46,7 +46,7 @@ Payoffs that fire after a successful investigation or a clue discovery.
 
 Rewards investigations you make with other cards ([Dr. Milan Christopher](/card/01033), [Scavenging](/card/01073), [Vault of Knowledge](/card/60202)). Not a boost while investigating ([Magnifying Glass](/card/01030), [Newspaper](/card/03313)), and not a card whose own investigation does more on a success ([Rite of Seeking](/card/02028), [Winging It](/card/04272), Pilfer, Clairvoyance), which is `skill-test-condition-successful` and `clue-discover-additional-this-location`.
 
-### c-off-stat-investigation
+### c-off-stat-investigate
 
 Investigate with a stat other than intellect: use another stat instead ([Rite of Seeking](/card/02028)) or add one on top ([Lockpicks](/card/60305)).
 
@@ -60,7 +60,13 @@ Moves you or the performing investigator ([Duke](/card/02014), [Pathfinder](/car
 
 ## clue
 
-Clues: discovering them (extra, or at other locations) and placing them.
+Clues: discovering them (extra, or at other locations), placing them and moving them.
+
+### c-warp
+
+Moves you to a location that doesn't connect to yours, or connects locations that aren't (e.g. [Astral Travel](/card/03034)).
+
+To any revealed location ([Pendant of the Queen](/card/06022)), one some connections away ([Esoteric Atlas](/card/60222)), the location of a card you attached ([Doppelgänger](/card/11058)), or between gates ([Open Gate](/card/06029)).
 
 ### clue-discover-additional-this-location
 
@@ -68,11 +74,17 @@ Discover additional clues beyond the normal amount, usually on a successful inve
 
 Discover more clues at the location than the normal amount, on a successful investigation ([Rite of Seeking](/card/02028), Divination's clue per charge spent) or on any discovery ([Newspaper (2)](/card/03313), [Trish Scarborough](/card/07003)). A standalone discovery effect is `clue-discover-*` instead.
 
-### clue-discover-additional-other-location
+### clue-discover-additional-connecting-location
 
-On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. [Seeking Answers](/card/02023)).
+On a successful investigation, discover clues at a connecting location, as well as or instead of the normal clue (e.g. [Seeking Answers](/card/02023)).
 
-A successful investigation discovers clues at another location: each revealed one ([Deciphered Reality](/card/02303)), a connecting one ([Seeking Answers](/card/02023)), the chosen enemy's ([Damning Testimony](/card/09059)). A discovery on its own is `clue-discover-*`.
+A successful investigation discovers clues at a connecting location ([Seeking Answers](/card/02023), [Professor William Webb](/card/08104)). Anywhere else is `clue-discover-additional-any-location`, and a discovery on its own is `clue-discover-*`.
+
+### clue-discover-additional-any-location
+
+On a successful investigation, discover clues at a location that can be anywhere, as well as or instead of the normal clue (e.g. [Shed a Light](/card/09108)).
+
+A successful investigation discovers clues at another location anywhere: each revealed one ([Deciphered Reality](/card/02303)), the chosen enemy's ([Damning Testimony](/card/09059)). A connecting one is `clue-discover-additional-connecting-location`, and a discovery on its own is `clue-discover-*`.
 
 ### clue-discover-any-location
 
@@ -92,15 +104,25 @@ Place clues on your location as an effect, usually your own clues and sometimes 
 
 Place a clue on your location as an effect, one of your own ([Forewarned](/card/03150), [Bizarre Diagnosis](/card/09046), [Analysis](/card/09049)) or from the token bank ([Mysteries Remain](/card/98005)). It is not discovering a clue (`clue-discover-*`) or extra clues during an investigation (`clue-discover-additional-*`). Placing your own clue as an ability cost is `cost-*-spend-clue` (Dr. Maleson).
 
+### clue-move
+
+Moves or places clues onto a location, investigator or card instead of discovering them (e.g. [Vantage Point](/card/04306)).
+
 ## location
 
-Locations: moving investigators, enemies, and clues; shroud; connections; and effects scoped to your or a connecting location.
+Locations: moving investigators and enemies; shroud; connections; and effects scoped to your or a connecting location.
 
 ### location-connecting-enemy
 
 The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. [Marksmanship](/card/04104)).
 
 Works on an enemy at a connecting location. Moving one to a connecting location is a move-* tag.
+
+### location-any-investigator
+
+The effect reaches an investigator at any location, wherever they are (e.g. [Ward of Protection](/card/03270)).
+
+An investigator at your location is `location-your-investigator`, and one at a connecting location is `location-connecting-investigator`.
 
 ### location-connecting-investigator
 
@@ -117,14 +139,6 @@ Connects locations that aren't ([Open Gate](/card/06029): "as if connected").
 ### location-move-*
 
 Moves something from one location to another.
-
-### location-move-clue
-
-Moves or places clues onto a location, investigator or card instead of discovering them (e.g. [Vantage Point](/card/04306)).
-
-### location-move-damage
-
-Moves damage from you or your cards onto an enemy (e.g. [Drain Essence](/card/10094)).
 
 ### location-move-enemy-control
 
@@ -198,7 +212,7 @@ The effect targets an enemy at your location, whether or not it is engaged with 
 
 ### location-your-investigator
 
-The effect targets or helps an investigator at your location, including effects that reach any investigator anywhere (e.g. [First Aid](/card/01019)).
+The effect targets or helps an investigator at your location (e.g. [First Aid](/card/01019)). One at any location is `location-any-investigator`.
 
 Often a multiplayer support card.
 

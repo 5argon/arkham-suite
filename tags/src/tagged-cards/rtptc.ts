@@ -124,7 +124,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "damage-to-each-enemy", value: 3, ownFight: true },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "location-your-enemy" },

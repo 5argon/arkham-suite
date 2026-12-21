@@ -29,7 +29,7 @@ export const tests = defineCompounds({
       "damage-to-engaged-enemy",
       "damage-to-evaded-enemy",
       "damage-redirect-attack",
-      "location-move-damage",
+      "damage-move-to-enemy",
       "auto-evade",
       "location-move-enemy-displace",
       "enemy-mitigation-defeat",

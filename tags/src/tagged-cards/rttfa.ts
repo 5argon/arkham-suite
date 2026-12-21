@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "damage-plus", value: 2 },
       { type: "cost-self-damage" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "action-bold-fight" },
     ],
@@ -110,7 +110,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-downside-discard" },
       { type: "uses-starting-charge", value: 5 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "evade" },
       { type: "location-move-investigator-self", alongside: true },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },

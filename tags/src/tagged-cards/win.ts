@@ -191,7 +191,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 2 },
       { type: "action-bold-investigate" },
@@ -381,7 +381,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "enemy-value-evade" },
       { type: "ability-reaction" },
@@ -395,7 +395,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "clue-discover-additional-this-location", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },
@@ -409,7 +409,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "recursion-self-to-hand" },

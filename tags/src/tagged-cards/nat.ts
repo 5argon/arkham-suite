@@ -183,7 +183,6 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "enemy-non-elite-only" },
       { type: "location-connecting-enemy" },
       { type: "location-move-enemy-to-you" },
@@ -304,7 +303,6 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "enemy-non-elite-only" },
       { type: "location-connecting-enemy" },
       { type: "location-move-enemy-to-you" },
@@ -406,7 +404,6 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "deck-draw-you", value: "dynamic" },
       { type: "location-your-enemy" },
       { type: "enemy-engage-with-you" },

@@ -95,7 +95,6 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "timing-during-your-turn" },
       { type: "enemy-engage-with-you" },
       { type: "location-your-enemy" },
@@ -124,7 +123,6 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-effect" },
       { type: "timing-during-your-turn" },
       { type: "enemy-engage-with-you" },
       { type: "location-your-enemy" },
@@ -181,7 +179,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "clue-discover-additional-other-location", value: 1, instead: true },
+      { type: "clue-discover-additional-connecting-location", value: 1, instead: true },
       { type: "action-bold-investigate" },
     ],
   },
@@ -251,7 +249,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-downside-action" },
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -312,7 +310,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "enemy-non-elite-only" },
       { type: "attach-enemy" },
@@ -434,7 +432,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "condition-clue-held" },
       { type: "damage-plus", value: "dynamic" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "action-bold-fight" },
     ],
   },
@@ -496,7 +494,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-symbol-payoff" },
       { type: "uses-starting-charge", value: 5 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "fight" },
       { type: "chaos-reveal-token", token: ["skull"] },
       { type: "damage-plus", value: 2 },
@@ -709,7 +707,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 4 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -1061,7 +1059,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "chaos-downside-action" },
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "clue-discover-additional-this-location", value: 2 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -1385,7 +1383,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-shroud-dependent" },
       { type: "skill-test-condition-successful" },
-      { type: "clue-discover-additional-other-location", value: "dynamic", instead: false },
+      { type: "clue-discover-additional-any-location", value: "dynamic", instead: false },
       { type: "action-bold-investigate" },
     ],
   },
@@ -1428,7 +1426,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 4 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },

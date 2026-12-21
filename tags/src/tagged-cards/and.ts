@@ -105,7 +105,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "location-connecting-enemy" },
       { type: "location-move-investigator-self", times: 2, alongside: true },
-      { type: "enemy-engage-effect" },
       { type: "enemy-engage-with-you" },
       { type: "ability-action" },
       { type: "action-bold-parley", trigger: "action" },
@@ -318,7 +317,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "location-connecting-enemy" },
       { type: "location-move-investigator-self", times: 3, alongside: true },
-      { type: "enemy-engage-effect" },
       { type: "enemy-engage-with-you" },
       { type: "deck-draw-you", value: 1 },
       { type: "discard-from-play-self-no-uses" },
@@ -345,7 +343,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "agility", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-add-stat", from: "intellect", action: "investigate" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
       { type: "location-move-investigator-self", alongside: true },
@@ -373,7 +371,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-add-stat", from: "combat", action: "fight" },
       { type: "enemy-target-exhausted" },
       { type: "damage-plus", value: 2 },

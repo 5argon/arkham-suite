@@ -69,7 +69,7 @@ export const protection = defineCategory({
     "ignore-lose-action": {},
     "ignore-lose-resource": {},
     "ignore-discard-from-hand": {},
-    "ignore-use-instead": { "stat?": "skill" },
+    "ignore-use-instead-of": { "stat?": "skill" },
     "ignore-weakness-draw": {},
   },
   defeat: {

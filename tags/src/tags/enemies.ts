@@ -15,7 +15,6 @@ export const enemies = defineCategory({
     "enemy-exhaust": {},
     "enemy-non-elite-only": {},
     "enemy-elite-reduced-effect": {},
-    "enemy-engage-effect": {},
     "enemy-engage-none": {},
     "enemy-engage-not-with-you": {},
     "enemy-engage-with-another": {},
@@ -66,6 +65,7 @@ export const enemies = defineCategory({
     },
     "damage-redirect-attack": {},
     "damage-spread": { value: "amount" },
+    "damage-move-to-enemy": {},
     "damage-redirect-own-attack": {
       /** The attack is the card's own Fight ability (.45 Thompson), not one of another card (Oops!). */
       "ownFight?": "yes",

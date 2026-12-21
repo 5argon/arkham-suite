@@ -32,10 +32,6 @@ It answers a test that you already passed, instead of helping you with one.
 
 The same ability does something else too: [Duke](/card/02014) investigates after the move, [Physical Fitness](/card/60164) heals after it. Left out when the move is all it does, or one choice among others ([Rita Young](/card/05005)).
 
-## anyLocation
-
-The investigator can be at any location, not only at yours.
-
 ## asset
 
 It is an asset that would be defeated, not you.
@@ -176,13 +172,13 @@ It spends sealed tokens without saying the word "seal".
 
 What it replaces.
 
-### clue-discover-additional-other-location
+### clue-discover-additional-*
 
 `true` when the clue replaces the one at your location, so you don't get more clues. `false` when it is on top of it.
 
-### stats-mod-use-instead
+## insteadOf
 
-The skill that is replaced.
+The skill that is replaced: `use` is the one used instead of it.
 
 ## keyword
 

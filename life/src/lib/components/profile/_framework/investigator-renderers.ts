@@ -812,7 +812,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	zoeyEngage: backGrid(
 		'regular',
 		anyOf(
-			hasTag('enemy-engage-effect'),
+			hasTag('enemy-engage-with-you', 'enemy-engage-with-you-multiple'),
 			hasTagWhere('action-additional', { canOnlyBeUsedTo: 'engage' })
 		)
 	),

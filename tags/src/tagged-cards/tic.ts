@@ -405,8 +405,8 @@ const taggedCards: TaggedCard[] = [
       { type: "aoo-no-provoke" },
       { type: "timing-after-enters-play" },
       { type: "cost-action-exhaust-self" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "ability-action" },
       { type: "ability-reaction" },
       { type: "action-bold-fight", trigger: "action" },
@@ -565,7 +565,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-connecting-enemy" },
       { type: "location-move-investigator-self", times: 2, alongside: true },
-      { type: "enemy-engage-effect" },
       { type: "enemy-engage-with-you" },
       { type: "enemy-value-horror" },
       { type: "chaos-bag-add-bless", value: "dynamic" },
@@ -584,7 +583,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "chaos-ignore-modifier" },
-      { type: "location-your-investigator", anyLocation: true },
+      { type: "location-any-investigator" },
       { type: "ability-reaction" },
       { type: "keyword-permanent" },
     ],
@@ -687,7 +686,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "chaos-symbol-payoff" },
       { type: "chaos-reveal-token", token: ["curse"] },
@@ -708,7 +707,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "chaos-reveal-token", token: ["curse"] },
@@ -729,7 +728,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "enemy-non-elite-only" },
       { type: "location-move-enemy-displace" },
@@ -829,7 +828,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-spend-sealed" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "chaos-seal-token", token: ["bless"] },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
@@ -920,8 +919,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-action-exhaust-self" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat", action: "fight" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "cost-add-doom-self", value: 1 },
       { type: "doom-check" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
@@ -1242,7 +1241,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "chaos-symbol-payoff" },
@@ -1264,7 +1263,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
@@ -1286,7 +1285,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-charge", value: 3 },
       { type: "cost-action-spend-charge" },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "enemy-non-elite-only" },

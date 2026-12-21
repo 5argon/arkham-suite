@@ -94,7 +94,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-downside-action" },
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },

@@ -9,14 +9,15 @@ export const clues = defineCompounds({
       "clue-discover-connecting-location",
       "clue-discover-any-location",
       "clue-discover-additional-this-location",
-      "clue-discover-additional-other-location",
+      "clue-discover-additional-connecting-location",
+      "clue-discover-additional-any-location",
     ],
   },
   /**
    * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
    * hunch, the top card of Norman Withers and Patrice Hathaway.
    */
-  "c-acts-on-clue": {
+  "c-clue-handling": {
     tags: [
       "action-bold-investigate",
       "remote-investigate",
@@ -43,7 +44,8 @@ export const clues = defineCompounds({
       { type: "test-difficulty-reduce", where: { action: "investigate" } },
       "location-shroud-reduction",
       "clue-discover-additional-this-location",
-      "clue-discover-additional-other-location",
+      "clue-discover-additional-connecting-location",
+      "clue-discover-additional-any-location",
     ],
   },
   /** On arkham.life: Trish Scarborough, whose reaction follows clues discovered as a test's result. */
@@ -53,7 +55,8 @@ export const clues = defineCompounds({
       { type: "clue-discover-connecting-location", unless: { noTest: true } },
       { type: "clue-discover-any-location", unless: { noTest: true } },
       "clue-discover-additional-this-location",
-      "clue-discover-additional-other-location",
+      "clue-discover-additional-connecting-location",
+      "clue-discover-additional-any-location",
     ],
     onlyWith: [
       ...onAResult,
@@ -63,7 +66,8 @@ export const clues = defineCompounds({
     tags: [
       "clue-discover-connecting-location",
       "clue-discover-any-location",
-      "clue-discover-additional-other-location",
+      "clue-discover-additional-connecting-location",
+      "clue-discover-additional-any-location",
       "remote-investigate",
     ],
   },
@@ -84,11 +88,15 @@ export const clues = defineCompounds({
       "timing-after-discover-clue",
     ],
   },
-  "c-off-stat-investigation": {
+  "c-off-stat-investigate": {
     tags: [
-      { type: "stats-mod-use-instead", where: { instead: "intellect" } },
+      { type: "stats-mod-use-instead-of", where: { insteadOf: "intellect" } },
       { type: "stats-mod-add-stat", where: { action: "investigate" } },
     ],
+  },
+  /** A move that skips the connections, or locations joined that aren't (Open Gate). */
+  "c-warp": {
+    tags: ["remote-move", "location-create-connection"],
   },
   /** On arkham.life: Monterey Jack and Ursula Downs, who move around. */
   "c-mobility": {

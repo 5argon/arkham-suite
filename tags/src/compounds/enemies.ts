@@ -6,7 +6,7 @@ export const enemies = defineCompounds({
    * On arkham.life: Left out of the events played as a bonus with nothing to wait for: Joe Diamond's
    * hunch, the top card of Norman Withers and Patrice Hathaway.
    */
-  "c-acts-on-enemy": {
+  "c-enemy-handling": {
     tags: [
       "action-bold-fight",
       "action-bold-evade",
@@ -25,7 +25,6 @@ export const enemies = defineCompounds({
       "enemy-engage-with-you-multiple",
       "enemy-engage-disengage",
       "enemy-engage-target-engaged",
-      "enemy-engage-effect",
       "enemy-evade-multiple",
       "enemy-target-exhausted",
       "enemy-target-attacking",
@@ -69,7 +68,7 @@ export const enemies = defineCompounds({
       { type: "damage-to-evaded-enemy", unless: { ownFight: true } },
       "damage-redirect-attack",
       { type: "damage-redirect-own-attack", unless: { ownFight: true } },
-      "location-move-damage",
+      "damage-move-to-enemy",
     ],
   },
   "c-multi-enemy": {
@@ -81,11 +80,15 @@ export const enemies = defineCompounds({
       { type: "enemy-engage-disengage", where: { fromAll: true } },
     ],
   },
-  "c-off-stat-combat": {
+  "c-off-stat-fight": {
     tags: [
-      { type: "stats-mod-use-instead", where: { instead: "combat" } },
-      { type: "stats-mod-use-instead", where: { instead: "agility" } },
+      { type: "stats-mod-use-instead-of", where: { insteadOf: "combat" } },
       { type: "stats-mod-add-stat", where: { action: "fight" } },
+    ],
+  },
+  "c-off-stat-evade": {
+    tags: [
+      { type: "stats-mod-use-instead-of", where: { insteadOf: "agility" } },
       { type: "stats-mod-add-stat", where: { action: "evade" } },
     ],
   },

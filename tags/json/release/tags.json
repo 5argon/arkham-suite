@@ -13,7 +13,7 @@
    "description": "Finding clues, moving around, and what is at a location."
   },
   "enemies": {
-   "name": "Enemies and fighting",
+   "name": "Enemy handling",
    "description": "Fighting, evading and engaging enemies, and stopping what they do."
   },
   "tests": {
@@ -96,7 +96,7 @@
   },
   "clue": {
    "category": "clues",
-   "description": "Clues: discovering them (extra, or at other locations) and placing them."
+   "description": "Clues: discovering them (extra, or at other locations), placing them and moving them."
   },
   "commit": {
    "category": "tests",
@@ -120,7 +120,7 @@
   },
   "damage": {
    "category": "enemies",
-   "description": "Dealing damage: extra damage, spreading it, redirecting it, or dealing it to investigators."
+   "description": "Dealing damage: extra damage, spreading it, redirecting it, moving yours onto an enemy, or dealing it to investigators."
   },
   "deck": {
    "category": "cards",
@@ -196,7 +196,7 @@
   },
   "location": {
    "category": "clues",
-   "description": "Locations: moving investigators, enemies, and clues; shroud; connections; and effects scoped to your or a connecting location."
+   "description": "Locations: moving investigators and enemies; shroud; connections; and effects scoped to your or a connecting location."
   },
   "multiclass": {
    "category": "traits",
@@ -1028,16 +1028,35 @@
     }
    }
   },
-  "clue-discover-additional-other-location": {
+  "clue-discover-additional-any-location": {
    "prefix": "clue",
-   "description": "On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. Seeking Answers).",
+   "description": "On a successful investigation, discover clues at a location that can be anywhere, as well as or instead of the normal clue (e.g. Shed a Light).",
    "parameters": {
     "value": {
      "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
      "values": [
       1,
-      2,
       "dynamic"
+     ]
+    },
+    "instead": {
+     "description": "true when the clue replaces the one at your location, so you don't get more clues. false when it is on top of it.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
+  },
+  "clue-discover-additional-connecting-location": {
+   "prefix": "clue",
+   "description": "On a successful investigation, discover clues at a connecting location, as well as or instead of the normal clue (e.g. Seeking Answers).",
+   "parameters": {
+    "value": {
+     "description": "How many clues. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2
      ]
     },
     "instead": {
@@ -1117,6 +1136,10 @@
      ]
     }
    }
+  },
+  "clue-move": {
+   "prefix": "clue",
+   "description": "Moves or places clues onto a location, investigator or card instead of discovering them (e.g. Vantage Point)."
   },
   "clue-place-your-location": {
    "prefix": "clue",
@@ -1839,6 +1862,10 @@
     }
    }
   },
+  "damage-move-to-enemy": {
+   "prefix": "damage",
+   "description": "Moves damage from you or your cards onto an enemy (e.g. Drain Essence)."
+  },
   "damage-plus": {
    "prefix": "damage",
    "description": "An attack or other damage effect deals extra damage (e.g. .45 Automatic).",
@@ -2546,10 +2573,6 @@
     }
    }
   },
-  "enemy-engage-effect": {
-   "prefix": "enemy",
-   "description": "Causes one or more enemies to become engaged through a card effect rather than the basic engage action (e.g. Taunt)."
-  },
   "enemy-engage-none": {
    "prefix": "enemy",
    "description": "Only works while you are not engaged with any enemies (e.g. Pathfinder)."
@@ -2985,7 +3008,7 @@
    "prefix": "ignore",
    "description": "Ignore the \"lose resources\" part of an encounter card or enemy attack (e.g. Deny Existence)."
   },
-  "ignore-use-instead": {
+  "ignore-use-instead-of": {
    "prefix": "ignore",
    "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self).",
    "parameters": {
@@ -3121,6 +3144,10 @@
     }
    }
   },
+  "location-any-investigator": {
+   "prefix": "location",
+   "description": "The effect reaches an investigator at any location, wherever they are (e.g. Ward of Protection)."
+  },
   "location-clue-exist": {
    "prefix": "location",
    "description": "Only works, or gets stronger, while there is at least 1 clue on your location (e.g. Preposterous Sketches)."
@@ -3160,14 +3187,6 @@
   "location-ignore-effects": {
    "prefix": "location",
    "description": "Ignores effects or keywords on your location that would trigger while you act there (e.g. Read the Signs)."
-  },
-  "location-move-clue": {
-   "prefix": "location",
-   "description": "Moves or places clues onto a location, investigator or card instead of discovering them (e.g. Vantage Point)."
-  },
-  "location-move-damage": {
-   "prefix": "location",
-   "description": "Moves damage from you or your cards onto an enemy (e.g. Drain Essence)."
   },
   "location-move-enemy-control": {
    "prefix": "location",
@@ -3263,15 +3282,7 @@
   },
   "location-your-investigator": {
    "prefix": "location",
-   "description": "The effect targets or helps an investigator at your location, including effects that reach any investigator anywhere (e.g. First Aid).",
-   "parameters": {
-    "anyLocation": {
-     "description": "The investigator can be at any location, not only at yours.",
-     "values": [
-      true
-     ]
-    }
-   }
+   "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is location-any-investigator."
   },
   "multiclass-class-count": {
    "prefix": "multiclass",
@@ -4362,7 +4373,7 @@
     }
    }
   },
-  "stats-mod-use-instead": {
+  "stats-mod-use-instead-of": {
    "prefix": "stats-mod",
    "description": "Lets a test use one skill in place of another, such as agility instead of combat (e.g. Backstab).",
    "parameters": {
@@ -4375,8 +4386,8 @@
       "willpower"
      ]
     },
-    "instead": {
-     "description": "The skill that is replaced.",
+    "insteadOf": {
+     "description": "The skill that is replaced: use is the one used instead of it.",
      "values": [
       "agility",
       "combat",
@@ -6354,7 +6365,10 @@
      "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     },
     {
      "tag": "clue-discover-your-location",
@@ -7301,7 +7315,10 @@
      "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     },
     {
      "tag": "clue-discover-your-location",
@@ -7744,228 +7761,6 @@
     }
    ]
   },
-  "c-acts-on-asset": {
-   "category": "assets",
-   "description": "Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. Trusted, Extra Ammunition). Not one that can give resources instead (Emergency Cache) or attach to an investigator (Spectral Shield).",
-   "members": [
-    {
-     "tag": "attach-asset"
-    },
-    {
-     "tag": "uses-support-ammo",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-charge",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-evidence",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-secret",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "uses-support-supply",
-     "unless": {
-      "choice": true
-     }
-    },
-    {
-     "tag": "ready-asset"
-    },
-    {
-     "tag": "action-trigger-ignoring-cost",
-     "unless": {
-      "zone": "discard"
-     }
-    },
-    {
-     "tag": "control-your-card"
-    },
-    {
-     "tag": "play-area-to-hand",
-     "unless": {
-      "self": true
-     }
-    },
-    {
-     "tag": "cost-discard-card",
-     "where": {
-      "from": "play"
-     },
-     "unless": {
-      "optional": true
-     }
-    },
-    {
-     "tag": "tank-move-damage-horror",
-     "where": {
-      "scope": "offload"
-     }
-    }
-   ]
-  },
-  "c-acts-on-clue": {
-   "category": "clues",
-   "description": "Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. Seeking Answers, Working a Hunch).",
-   "members": [
-    {
-     "tag": "action-bold-investigate"
-    },
-    {
-     "tag": "remote-investigate"
-    },
-    {
-     "tag": "location-shroud-reduction"
-    },
-    {
-     "tag": "clue-discover-any-location"
-    },
-    {
-     "tag": "clue-discover-connecting-location"
-    },
-    {
-     "tag": "clue-discover-your-location"
-    },
-    {
-     "tag": "location-clue-exist"
-    }
-   ]
-  },
-  "c-acts-on-enemy": {
-   "category": "enemies",
-   "description": "Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. Backstab, Elusive). Not one that only names enemies (Barricade).",
-   "members": [
-    {
-     "tag": "action-bold-fight"
-    },
-    {
-     "tag": "action-bold-evade"
-    },
-    {
-     "tag": "action-bold-engage"
-    },
-    {
-     "tag": "auto-evade"
-    },
-    {
-     "tag": "attach-enemy"
-    },
-    {
-     "tag": "location-your-enemy"
-    },
-    {
-     "tag": "location-connecting-enemy"
-    },
-    {
-     "tag": "damage-to-enemy-your-location"
-    },
-    {
-     "tag": "damage-to-enemy-connecting-location"
-    },
-    {
-     "tag": "damage-to-each-enemy"
-    },
-    {
-     "tag": "damage-to-evaded-enemy"
-    },
-    {
-     "tag": "damage-to-engaged-enemy"
-    },
-    {
-     "tag": "damage-to-attacking-enemy"
-    },
-    {
-     "tag": "enemy-engage-with-you"
-    },
-    {
-     "tag": "enemy-engage-with-you-multiple"
-    },
-    {
-     "tag": "enemy-engage-disengage"
-    },
-    {
-     "tag": "enemy-engage-target-engaged"
-    },
-    {
-     "tag": "enemy-engage-effect"
-    },
-    {
-     "tag": "enemy-evade-multiple"
-    },
-    {
-     "tag": "enemy-target-exhausted"
-    },
-    {
-     "tag": "enemy-target-attacking"
-    },
-    {
-     "tag": "enemy-mitigation-defeat"
-    },
-    {
-     "tag": "enemy-mitigation-back-to-encounter-deck"
-    },
-    {
-     "tag": "enemy-mitigation-discard"
-    },
-    {
-     "tag": "enemy-does-not-ready"
-    },
-    {
-     "tag": "enemy-exhaust"
-    },
-    {
-     "tag": "location-move-enemy-displace"
-    },
-    {
-     "tag": "location-move-enemy-control"
-    },
-    {
-     "tag": "location-move-enemy-to-you"
-    },
-    {
-     "tag": "enemy-value-health"
-    },
-    {
-     "tag": "enemy-value-remaining-health"
-    },
-    {
-     "tag": "enemy-value-fight"
-    },
-    {
-     "tag": "enemy-value-evade"
-    },
-    {
-     "tag": "enemy-value-damage"
-    },
-    {
-     "tag": "enemy-value-horror"
-    },
-    {
-     "tag": "enemy-value-fight-reduction"
-    },
-    {
-     "tag": "enemy-value-evade-reduction"
-    },
-    {
-     "tag": "test-you-perform",
-     "where": {
-      "action": "fight"
-     }
-    }
-   ]
-  },
   "c-additional-slot": {
    "category": "assets",
    "description": "Grants an extra play slot (arcane, hand, ally, accessory, tarot) so you can field more assets (Book of Shadows, Charisma).",
@@ -8053,6 +7848,78 @@
     }
    ]
   },
+  "c-asset-handling": {
+   "category": "assets",
+   "description": "Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. Trusted, Extra Ammunition). Not one that can give resources instead (Emergency Cache) or attach to an investigator (Spectral Shield).",
+   "members": [
+    {
+     "tag": "attach-asset"
+    },
+    {
+     "tag": "uses-support-ammo",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-charge",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-evidence",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-secret",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-supply",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "ready-asset"
+    },
+    {
+     "tag": "action-trigger-ignoring-cost",
+     "unless": {
+      "zone": "discard"
+     }
+    },
+    {
+     "tag": "control-your-card"
+    },
+    {
+     "tag": "play-area-to-hand",
+     "unless": {
+      "self": true
+     }
+    },
+    {
+     "tag": "cost-discard-card",
+     "where": {
+      "from": "play"
+     },
+     "unless": {
+      "optional": true
+     }
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "offload"
+     }
+    }
+   ]
+  },
   "c-attack-mitigation": {
    "category": "enemies",
    "description": "Stops an enemy attack from landing on you: cancels, \"cannot attack you\", redirecting the damage to another enemy.",
@@ -8121,7 +7988,7 @@
      }
     },
     {
-     "tag": "location-move-damage"
+     "tag": "damage-move-to-enemy"
     }
    ]
   },
@@ -8359,6 +8226,33 @@
     },
     {
      "tag": "cost-reaction-spend-clue"
+    }
+   ]
+  },
+  "c-clue-handling": {
+   "category": "clues",
+   "description": "Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. Seeking Answers, Working a Hunch).",
+   "members": [
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "remote-investigate"
+    },
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "location-clue-exist"
     }
    ]
   },
@@ -8670,7 +8564,10 @@
      "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     }
    ]
   },
@@ -8700,7 +8597,10 @@
      "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     }
    ]
   },
@@ -8910,6 +8810,126 @@
      "tag": "encounter-blank-text",
      "where": {
       "target": "enemy"
+     }
+    }
+   ]
+  },
+  "c-enemy-handling": {
+   "category": "enemies",
+   "description": "Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. Backstab, Elusive). Not one that only names enemies (Barricade).",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-evade"
+    },
+    {
+     "tag": "action-bold-engage"
+    },
+    {
+     "tag": "auto-evade"
+    },
+    {
+     "tag": "attach-enemy"
+    },
+    {
+     "tag": "location-your-enemy"
+    },
+    {
+     "tag": "location-connecting-enemy"
+    },
+    {
+     "tag": "damage-to-enemy-your-location"
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location"
+    },
+    {
+     "tag": "damage-to-each-enemy"
+    },
+    {
+     "tag": "damage-to-evaded-enemy"
+    },
+    {
+     "tag": "damage-to-engaged-enemy"
+    },
+    {
+     "tag": "damage-to-attacking-enemy"
+    },
+    {
+     "tag": "enemy-engage-with-you"
+    },
+    {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage"
+    },
+    {
+     "tag": "enemy-engage-target-engaged"
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-target-exhausted"
+    },
+    {
+     "tag": "enemy-target-attacking"
+    },
+    {
+     "tag": "enemy-mitigation-defeat"
+    },
+    {
+     "tag": "enemy-mitigation-back-to-encounter-deck"
+    },
+    {
+     "tag": "enemy-mitigation-discard"
+    },
+    {
+     "tag": "enemy-does-not-ready"
+    },
+    {
+     "tag": "enemy-exhaust"
+    },
+    {
+     "tag": "location-move-enemy-displace"
+    },
+    {
+     "tag": "location-move-enemy-control"
+    },
+    {
+     "tag": "location-move-enemy-to-you"
+    },
+    {
+     "tag": "enemy-value-health"
+    },
+    {
+     "tag": "enemy-value-remaining-health"
+    },
+    {
+     "tag": "enemy-value-fight"
+    },
+    {
+     "tag": "enemy-value-evade"
+    },
+    {
+     "tag": "enemy-value-damage"
+    },
+    {
+     "tag": "enemy-value-horror"
+    },
+    {
+     "tag": "enemy-value-fight-reduction"
+    },
+    {
+     "tag": "enemy-value-evade-reduction"
+    },
+    {
+     "tag": "test-you-perform",
+     "where": {
+      "action": "fight"
      }
     }
    ]
@@ -9297,7 +9317,7 @@
      "tag": "ignore-discard-from-hand"
     },
     {
-     "tag": "ignore-use-instead"
+     "tag": "ignore-use-instead-of"
     },
     {
      "tag": "enemy-ignore-keyword",
@@ -9423,7 +9443,10 @@
      "tag": "clue-discover-additional-this-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     }
    ]
   },
@@ -9520,26 +9543,14 @@
     }
    ]
   },
-  "c-off-stat-combat": {
+  "c-off-stat-evade": {
    "category": "enemies",
-   "description": "Fight with a stat other than combat, or evade with one other than agility: use it instead, or add it on top (Mind over Matter, Spectral Razor).",
+   "description": "Evade with a stat other than agility: use it instead, or add it on top (e.g. Slip Away).",
    "members": [
     {
-     "tag": "stats-mod-use-instead",
+     "tag": "stats-mod-use-instead-of",
      "where": {
-      "instead": "combat"
-     }
-    },
-    {
-     "tag": "stats-mod-use-instead",
-     "where": {
-      "instead": "agility"
-     }
-    },
-    {
-     "tag": "stats-mod-add-stat",
-     "where": {
-      "action": "fight"
+      "insteadOf": "agility"
      }
     },
     {
@@ -9550,14 +9561,32 @@
     }
    ]
   },
-  "c-off-stat-investigation": {
+  "c-off-stat-fight": {
+   "category": "enemies",
+   "description": "Fight with a stat other than combat: use it instead, or add it on top (e.g. Spectral Razor).",
+   "members": [
+    {
+     "tag": "stats-mod-use-instead-of",
+     "where": {
+      "insteadOf": "combat"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "fight"
+     }
+    }
+   ]
+  },
+  "c-off-stat-investigate": {
    "category": "clues",
    "description": "Investigate with a stat other than intellect: use another stat instead (Rite of Seeking) or add one on top (Lockpicks).",
    "members": [
     {
-     "tag": "stats-mod-use-instead",
+     "tag": "stats-mod-use-instead-of",
      "where": {
-      "instead": "intellect"
+      "insteadOf": "intellect"
      }
     },
     {
@@ -9666,7 +9695,10 @@
      "tag": "clue-discover-any-location"
     },
     {
-     "tag": "clue-discover-additional-other-location"
+     "tag": "clue-discover-additional-connecting-location"
+    },
+    {
+     "tag": "clue-discover-additional-any-location"
     },
     {
      "tag": "remote-investigate"
@@ -9892,6 +9924,9 @@
      "where": {
       "others": true
      }
+    },
+    {
+     "tag": "location-any-investigator"
     }
    ]
   },
@@ -9984,7 +10019,7 @@
      "tag": "damage-redirect-attack"
     },
     {
-     "tag": "location-move-damage"
+     "tag": "damage-move-to-enemy"
     },
     {
      "tag": "auto-evade"
@@ -10150,6 +10185,18 @@
     },
     {
      "tag": "uses-starting-lead"
+    }
+   ]
+  },
+  "c-warp": {
+   "category": "clues",
+   "description": "Moves you to a location that doesn't connect to yours, or connects locations that aren't (e.g. Astral Travel).",
+   "members": [
+    {
+     "tag": "remote-move"
+    },
+    {
+     "tag": "location-create-connection"
     }
    ]
   },

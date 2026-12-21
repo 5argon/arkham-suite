@@ -181,10 +181,10 @@
       "The Monster Slayer shape: effect only works 'against a NON-Elite enemy'. Do not confuse with enemy-elite-reduced-effect (the Persuasion 'if Elite, <lesser effect> instead' shape) — Tennessee Sour Mash 05191 had wrongly copied Persuasion's pair."
     ]
   },
-  "enemy-engage-effect": {
+  "enemy-engage-with-you": {
     "rulings": [
-      "The card CAUSES engagement as an effect (Taunt, 'Get over here!', Heroic Rescue, On the Hunt — the 9 force-engagers). NOT for conditions on an already-engaged enemy, and NOT the basic [Engage] action.",
-      "Bold or not: any text that makes an enemy engage counts (Dakota Garofalo, Taunt)."
+      "FORCE an enemy to engage you, only (Taunt, Heroic Rescue, On the Hunt). Targeting/conditions on an enemy ALREADY engaged with you → enemy-engage-target-engaged (the 2026-07-03 split).",
+      "Bold or not: any text that makes an enemy engage you counts (Dakota Garofalo, Taunt, Runic Axe's Hunt). It was also enemy-engage-effect until 2026-12-21, which held exactly these cards and none that engages someone else."
     ],
     "notMembers": [
       {
@@ -197,11 +197,6 @@
         "reason": "only react to engaging",
         "instead": "timing-after-engage-enemy"
       }
-    ]
-  },
-  "enemy-engage-with-you": {
-    "rulings": [
-      "FORCE an enemy to engage you, only (Taunt, Heroic Rescue, On the Hunt). Targeting/conditions on an enemy ALREADY engaged with you → enemy-engage-target-engaged (the 2026-07-03 split)."
     ]
   },
   "enemy-engage-target-engaged": {
@@ -289,9 +284,9 @@
       "Copies sharing ONE slot (Empower Self trio, copies:3). Not slot-additional (extra slot) and not slot-convert (type change)."
     ]
   },
-  "ignore-use-instead": {
+  "ignore-use-instead-of": {
     "rulings": [
-      "Ignore a forced 'use X instead of Y' substitution (Empower Self trio); stat arg = the protected stat. The inverse of stats-mod-use-instead."
+      "Ignore a forced 'use X instead of Y' substitution (Empower Self trio); stat arg = the protected stat. The inverse of stats-mod-use-instead-of."
     ]
   },
   "commit-during-basic-action": {
@@ -329,7 +324,7 @@
     "rulings": [
       "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities).",
       "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play.",
-      "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-acts-on-asset)."
+      "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-asset-handling)."
     ]
   },
   "keyword-bonded": {
@@ -713,8 +708,7 @@
   "location-your-investigator": {
     "rulings": [
       "'during a skill test at your location' / 'a chaos token revealed at your location' triggers carry the scope even when the card is a Fast event (swept 2026-09-05: Darrell Simmons, Book of Living Myths, Ofuda, Miracle Wish, Seal of the Elders, Keeper of the Key, Dawn Star).",
-      "An \"any investigator (at any location)\" scope also carries this tag — it includes your location, and the tag is how teammate-help cards are browsed (2026-09-26: Ward of Protection (2), Psychic Sensitivity, Money Talks (2), Sacred Covenant, Ravenous Myconid, \"Let me handle this!\").",
-      "Such a card carries anyLocation: true (2026-12-05), so what depends on where you are (Luke Robinson) can leave it out: Money Talks (2), Ward of Protection (2), Psychic Sensitivity, Sacred Covenant, Ravenous Myconid. \"A card at your location\" is spelled out as the kinds it can be, as before: Moonlight Ritual's doom is location-your-enemy, Leading Lady (Enchantress)'s \"player card at your location\" location-your-investigator."
+      "Only your location (owner 2026-12-21). An investigator at any location has location-any-investigator instead, which replaced this tag's anyLocation parameter and the 2026-09-26 rule that such cards carry this tag too: Money Talks (2), Ward of Protection (2), Psychic Sensitivity, Sacred Covenant, Ravenous Myconid, \"Let me handle this!\". They stay findable as teammate help through c-support, which takes location-any-investigator."
     ]
   },
   "location-your-enemy": {
@@ -744,7 +738,7 @@
   },
   "clue-discover-additional-*": {
     "rulings": [
-      "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-discover-additional-* (this-location = more clues here; other-location = clues elsewhere, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — they are investigate riders, not discoveries of their own. Deciphered Reality's old clue-discover-additional-revealed-locations became clue-discover-additional-other-location."
+      "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-discover-additional-* (this-location = more clues here; connecting-location / any-location = clues elsewhere, split 2026-12-21 from other-location to match clue-discover-connecting/any-location, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — they are investigate riders, not discoveries of their own. Deciphered Reality's old clue-discover-additional-revealed-locations became clue-discover-additional-other-location, then clue-discover-additional-any-location."
     ]
   },
   "chaos-ignore-modifier": {
@@ -892,7 +886,7 @@
   },
   "cancel-damage": {
     "rulings": [
-      "Cancel-* is the word cancel. Ignoring an aspect of an effect is ignore-* (ruled 2026-12-05: Deny Existence was cancel-* with ignore: true): ignore-damage, ignore-horror, ignore-lose-action, ignore-lose-resource, ignore-discard-from-hand, ignore-use-instead (Empower Self), and ignore-weakness-draw for All In's weaknesses shuffled back without resolving. Cancel Effect is every cancel-* but chaos tokens, Ignore Effect takes the ignore-* in those words (not All In); the wider Cancel compound (Diana Stanley) has both."
+      "Cancel-* is the word cancel. Ignoring an aspect of an effect is ignore-* (ruled 2026-12-05: Deny Existence was cancel-* with ignore: true): ignore-damage, ignore-horror, ignore-lose-action, ignore-lose-resource, ignore-discard-from-hand, ignore-use-instead-of (Empower Self), and ignore-weakness-draw for All In's weaknesses shuffled back without resolving. Cancel Effect is every cancel-* but chaos tokens, Ignore Effect takes the ignore-* in those words (not All In); the wider Cancel compound (Diana Stanley) has both."
     ]
   },
   "cancel-own-effect": {
@@ -1126,12 +1120,15 @@
   },
   "location-move-enemy-displace": {
     "notMembers": [
-      { "card": "Predator or Prey (09107)", "reason": "its enemies move toward the nearest investigator, the opposite of being pushed away (owner 2026-12-20)" }
+      {
+        "card": "Predator or Prey (09107)",
+        "reason": "its enemies move toward the nearest investigator, the opposite of being pushed away (owner 2026-12-20)"
+      }
     ]
   },
   "c-evade": {
     "rulings": [
-      "Every way of evading, and what helps an evasion attempt by name: a boost, another skill added or less difficulty, with action: evade (Trench Coat, Kymani Jones, Flashlight (3)) (owner 2026-12-20). A boost to agility in general is c-agility-boost, and using another skill instead of agility is c-off-stat-combat."
+      "Every way of evading, and what helps an evasion attempt by name: a boost, another skill added or less difficulty, with action: evade (Trench Coat, Kymani Jones, Flashlight (3)) (owner 2026-12-20). A boost to agility in general is c-agility-boost, and using another skill instead of agility is c-off-stat-evade."
     ]
   },
   "c-evade-payoff": {

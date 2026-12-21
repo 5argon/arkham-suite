@@ -41,7 +41,8 @@ const moreThanAFight: Member[] = [
 /** More out of an investigation than 1 clue. */
 const moreThanAnInvestigation: Member[] = [
   "clue-discover-additional-this-location",
-  "clue-discover-additional-other-location",
+  "clue-discover-additional-connecting-location",
+  "clue-discover-additional-any-location",
   // beside a test's result (Interrogate)
   { type: "clue-discover-your-location", unless: { noTest: true }, onlyWith: onAResult },
   { type: "clue-discover-connecting-location", unless: { noTest: true }, onlyWith: onAResult },

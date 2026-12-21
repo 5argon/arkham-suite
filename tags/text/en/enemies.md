@@ -1,4 +1,4 @@
-# Enemies and fighting
+# Enemy handling
 
 Fighting, evading and engaging enemies, and stopping what they do.
 
@@ -10,7 +10,7 @@ Hurts other investigators with its own effect: a blast that hits everyone at a l
 
 Damage or horror that its effect deals to other investigators, as well as to you ([Dynamite Blast](/card/01524), ["Devil"](/card/10119), [Medical Texts](/card/01535)). Not a failed attack that hits the investigator engaged with the enemy ([Shotgun](/card/01529), `damage-instead-fail-range`), nor only your own investigator (`self`).
 
-### c-acts-on-enemy
+### c-enemy-handling
 
 Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. [Backstab](/card/01051), [Elusive](/card/01050)). Not one that only names enemies (Barricade).
 
@@ -34,11 +34,17 @@ Deals with multiple enemies at once: area damage, mass evade, mass disengage, or
 
 Area damage, and evading, disengaging from or engaging several at once ([Dynamite Blast](/card/01024), [Elusive](/card/01050), [Cat Burglar](/card/01055)).
 
-### c-off-stat-combat
+### c-off-stat-fight
 
-Fight with a stat other than combat, or evade with one other than agility: use it instead, or add it on top ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
+Fight with a stat other than combat: use it instead, or add it on top (e.g. [Spectral Razor](/card/06201)).
 
-Fights without [combat] or evades without [agility], or adds another skill ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
+Fights without [combat], or adds another skill to an attack ([Spectral Razor](/card/06201), [Mind over Matter](/card/01036)). Evading the same way is `c-off-stat-evade`.
+
+### c-off-stat-evade
+
+Evade with a stat other than agility: use it instead, or add it on top (e.g. [Slip Away](/card/04232)).
+
+Evades without [agility], or adds another skill to an evasion attempt ([Slip Away](/card/04232), [Mind over Matter](/card/01036)). Fighting the same way is `c-off-stat-fight`.
 
 ### c-fight
 
@@ -131,12 +137,6 @@ Still works on an Elite enemy, but gives a weaker result against it than against
 ### enemy-engage-*
 
 Engages or disengages an enemy, or asks who it is engaged with.
-
-### enemy-engage-effect
-
-Causes one or more enemies to become engaged through a card effect rather than the basic engage action (e.g. [Taunt](/card/02017)).
-
-An ability makes an enemy engage someone, not the [Engage] basic action ([Taunt](/card/02017), Get over here!, [Heroic Rescue](/card/03106), [On the Hunt](/card/03263)). The with-you, with-you-multiple and with-another tags say who and how many.
 
 ### enemy-engage-none
 
@@ -282,7 +282,7 @@ Uses an enemy's printed health as a number ([Ancestral Token](/card/10019), [Bla
 
 ## damage
 
-Dealing damage: extra damage, spreading it, redirecting it, or dealing it to investigators.
+Dealing damage: extra damage, spreading it, redirecting it, moving yours onto an enemy, or dealing it to investigators.
 
 "Deal N damage to an enemy", in those words, not an attack's damage. Whether a test comes first is not part of the tag: `c-testless` works that out from the card's other tags.
 
@@ -325,6 +325,10 @@ Damage assigned among several enemies ([Flamethrower](/card/04305): "assign up t
 Moves your own attack's damage onto a different enemy (e.g. [Oops!](/card/02113)); an enemy's attack turned on another enemy is `damage-redirect-attack`.
 
 Turns your own attack's damage onto a different enemy ([Oops!](/card/02113), [.45 Thompson (5)](/card/05187)). An enemy's attack is `damage-redirect-attack` (Aquinnah).
+
+### damage-move-to-enemy
+
+Moves damage from you or your cards onto an enemy (e.g. [Drain Essence](/card/10094)).
 
 ### damage-to-enemy-your-location
 

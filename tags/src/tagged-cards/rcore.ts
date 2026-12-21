@@ -356,8 +356,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-during-your-turn" },
       { type: "duration-until-end-round" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "combat" },
-      { type: "stats-mod-use-instead", use: "intellect", instead: "agility" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat" },
+      { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "agility" },
       { type: "keyword-fast" },
     ],
   },
@@ -556,7 +556,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "stats-mod-use-instead", use: "agility", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "action-bold-fight" },
     ],
@@ -668,7 +668,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-starting-charge", value: 4 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "combat", action: "fight" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-horror", value: 1 },
@@ -758,7 +758,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-downside-action", value: 1 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "action-lose" },
@@ -801,7 +801,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-downside-action", value: 1 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "agility", action: "evade" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "damage-to-evaded-enemy", value: 2 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "action-lose" },
@@ -1197,7 +1197,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
-      { type: "clue-discover-additional-other-location", value: 2, instead: true },
+      { type: "clue-discover-additional-connecting-location", value: 2, instead: true },
       { type: "action-bold-investigate" },
     ],
   },
@@ -1262,7 +1262,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-downside-action" },
       { type: "uses-starting-charge", value: 3 },
-      { type: "stats-mod-use-instead", use: "willpower", instead: "intellect", action: "investigate" },
+      { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
