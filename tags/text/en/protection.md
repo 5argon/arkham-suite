@@ -6,19 +6,19 @@ Healing damage and horror, taking hits for others, and canceling or ignoring bad
 
 ### c-support
 
-Helps OTHER investigators, not just yourself: healing them, sharing draws and searches, or making their cards better.
+Helps other investigators, not just yourself: healing them, sharing draws and searches, or making their cards better.
 
 Helps other investigators: drawing, searching, healing, moving them, giving them resources or actions, committing to their tests, taking hits for them. Healing only your own cards ("an Ally asset you control", [Extra Rations](/card/60570)) is not.
 
 ### c-heal-damage
 
-Removes DAMAGE: from you, another investigator, an ally/asset, or this card ([Vincent Lee](/card/09004)).
+Removes damage: from you, another investigator, an ally/asset, or this card ([Vincent Lee](/card/09004)).
 
 From you, another investigator, an asset or this card ([Vincent Lee](/card/09004)).
 
 ### c-heal-horror
 
-Removes HORROR: from you, another investigator, an ally/asset, or this card (e.g. [Peter Sylvestre](/card/02033)).
+Removes horror: from you, another investigator, an ally/asset, or this card (e.g. [Peter Sylvestre](/card/02033)).
 
 From you, another investigator, an asset or this card. Paying off a heal ([Private Practice](/card/60257)) is `timing-after-heal-horror`.
 
@@ -76,7 +76,7 @@ Heals damage from an Ally or other asset, keeping it in play longer (e.g. [Inspi
 
 This card heals damage from itself, restoring its own soak over time (e.g. [Jessica Hyde](/card/06118)).
 
-Heals damage from ITSELF, so it is not in `c-support`. From you is `heal-damage-you`, from any ally asset `heal-damage-ally`.
+Heals damage from itself, so it is not in `c-support`. From you is `heal-damage-you`, from any ally asset `heal-damage-ally`.
 
 ### heal-horror-*
 
@@ -98,7 +98,7 @@ Heals horror from an Ally or other asset, keeping it in play longer (e.g. [Inspi
 
 This card heals horror from itself, restoring its own soak over time (e.g. [Peter Sylvestre](/card/02033)).
 
-Heals horror from ITSELF ([Peter Sylvestre](/card/02033)), so it is not in `c-support`. From you is `heal-horror-you`, from any ally asset `heal-horror-ally`.
+Heals horror from itself ([Peter Sylvestre](/card/02033)), so it is not in `c-support`. From you is `heal-horror-you`, from any ally asset `heal-horror-ally`.
 
 ## buff
 
@@ -124,7 +124,7 @@ Enemies cannot attack you for a while, usually until the end of the round (e.g. 
 
 Enemies cannot engage you for a while, letting you move past them freely (e.g. [Stealth](/card/03028)).
 
-"Enemies cannot engage you" ([Stealth](/card/03028)). It is on YOU, like `buff-cannot-attack-you`, not on one enemy.
+"Enemies cannot engage you" ([Stealth](/card/03028)). It is on you, like `buff-cannot-attack-you`, not on one enemy.
 
 ### buff-investigator-health
 
@@ -164,7 +164,7 @@ Accept damage/horror dealt to others (e.g. at your location) onto yourself.
 
 Moves damage or horror already on player cards onto other player cards, rather than healing it (e.g. [Solemn Vow](/card/06020)).
 
-Moves damage or horror that is ALREADY on cards. Taking what is dealt is `tank-redirect-*`, removing it `heal-*`. `scope`: "cross-investigator" between two investigators' cards ([Solemn Vow](/card/06020)), "self" within your own ([Tommy Muldoon](/card/06001), ["Devil"](/card/10119)), "offload" from you onto others' cards ([Wrong Place, Right Time](/card/10115)). Only "cross-investigator" protects others, so only that is in ProtectorTank and Support.
+Moves damage or horror that is already on cards. Taking what is dealt is `tank-redirect-*`, removing it `heal-*`. `scope`: "cross-investigator" between two investigators' cards ([Solemn Vow](/card/06020)), "self" within your own ([Tommy Muldoon](/card/06001), ["Devil"](/card/10119)), "offload" from you onto others' cards ([Wrong Place, Right Time](/card/10115)). Only "cross-investigator" protects others, so only that is in ProtectorTank and Support.
 
 ## cancel
 
@@ -180,7 +180,7 @@ Cancel an enemy attack, including attacks of opportunity (e.g. [Dodge](/card/010
 
 Cancel a revealed chaos token, or the card effect it triggers, often returning it to the bag and revealing a new one (e.g. [Counterspell](/card/04110)).
 
-Cancel a CHAOS TOKEN, in those words. Ignoring one is `chaos-ignore-*`; `chaos-resolve-choose`.
+Cancel a chaos token, in those words. Ignoring one is `chaos-ignore-*`; `chaos-resolve-choose`.
 
 ### cancel-damage
 
@@ -224,13 +224,13 @@ Cancel doom as it is placed. `target` says on what: "scenario-card" any scenario
 
 Cancels an effect of one of your own cards, such as what a symbol would trigger (e.g. [Eldritch Inspiration](/card/05033)).
 
-Cancel an effect of one of YOUR OWN cards: [Eldritch Inspiration](/card/05033) cancelling what a symbol on a Mystic card would trigger. The token itself still counts, so it is not `cancel-chaos`.
+Cancel an effect of one of your own cards: [Eldritch Inspiration](/card/05033) cancelling what a symbol on a Mystic card would trigger. The token itself still counts, so it is not `cancel-chaos`.
 
 ## ignore
 
 Ignoring part of an effect, in those words, so it resolves without that part for you (e.g. [Deny Existence](/card/05032)).
 
-You IGNORE an aspect of an effect, in those words: it still resolves, without that part for you ([Deny Existence](/card/05032)). A drawn weakness sent back without resolving is lightly made the same ([All In](/card/04309)). Cancelling is `cancel-*`; [Diana Stanley](/card/05004) takes either (`c-cancel-effect`, `c-ignore-effect`).
+You ignore an aspect of an effect, in those words: it still resolves, without that part for you ([Deny Existence](/card/05032)). A drawn weakness sent back without resolving is lightly made the same ([All In](/card/04309)). Cancelling is `cancel-*`; [Diana Stanley](/card/05004) takes either (`c-cancel-effect`, `c-ignore-effect`).
 
 ### ignore-damage
 
@@ -266,7 +266,7 @@ Ignore the "discard cards from your hand" aspect of an effect ([Deny Existence](
 
 Ignore a card effect that forces you to use willpower in place of another skill (e.g. [Empower Self](/card/06241)).
 
-Ignore a FORCED stat substitution: "anytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect" ([Empower Self](/card/06241)). The inverse of `stats-mod-use-instead`. `stat` = the stat being kept (the one the substitution would have replaced).
+Ignore a forced stat substitution: "anytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect" ([Empower Self](/card/06241)). The inverse of `stats-mod-use-instead`. `stat` = the stat being kept (the one the substitution would have replaced).
 
 ### ignore-weakness-draw
 
@@ -282,4 +282,4 @@ Cards that defeat your own investigator on purpose.
 
 Defeats your own investigator on purpose as part of its effect (e.g. [Ghastly Revelation](/card/05275)).
 
-The card DEFEATS your own investigator ("You are defeated") as a deliberate effect/sacrifice: ["I'll see you in hell!"](/card/03189), [Ghastly Revelation](/card/05275), [Ultimate Sacrifice](/card/60480). Not "if you would be defeated" prevention ([Cheat Death](/card/03310)).
+The card defeats your own investigator ("You are defeated") as a deliberate effect/sacrifice: ["I'll see you in hell!"](/card/03189), [Ghastly Revelation](/card/05275), [Ultimate Sacrifice](/card/60480). Not "if you would be defeated" prevention ([Cheat Death](/card/03310)).

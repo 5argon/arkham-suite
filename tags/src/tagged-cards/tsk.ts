@@ -340,6 +340,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-another-instead" },
       { type: "enemy-engage-with-another", upgrade: "Notched Sight" },
       { type: "stats-mod-boost-passive-combat", value: 2, action: "fight", upgrade: "Extended Stock" },
+      { type: "trait-support-upgrade", upgrade: "Counterbalance" },
       { type: "timing-after-play-card", trait: "Upgrade", upgrade: "Counterbalance" },
       { type: "deck-draw-you", value: 1, upgrade: "Counterbalance" },
       { type: "cost-discount-self", value: 1, upgrade: "Leather Grip" },

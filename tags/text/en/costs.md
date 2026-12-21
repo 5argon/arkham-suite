@@ -16,19 +16,19 @@ Spends resources, as a cost or in its effect: a payoff for a 'big money' economy
 
 Discards itself to pay for an ability ([Beat Cop](/card/01018), [Knife](/card/01086), [Stray Cat](/card/01076)): discarding for value. Discarding itself in any way is `c-discards-itself`.
 
-Discards itself as a COST: of an ability, from play ([Beat Cop](/card/01018)) or from hand ([Anchor Chain](/card/11081)), or while the effect resolves ([Broken Bottle](/card/12086)). Running out of uses (`discard-from-play-self-no-uses`) is not.
+Discards itself as a cost: of an ability, from play ([Beat Cop](/card/01018)) or from hand ([Anchor Chain](/card/11081)), or while the effect resolves ([Broken Bottle](/card/12086)). Running out of uses (`discard-from-play-self-no-uses`) is not.
 
 ### c-self-harm-damage
 
-Pay with your own HEALTH to activate an ability.
+Pay with your own health to activate an ability.
 
-DAMAGE to yourself, as a cost or from a chaos token.
+Damage to yourself, as a cost or from a chaos token.
 
 ### c-self-harm-horror
 
-Pay with your own SANITY to activate an ability.
+Pay with your own sanity to activate an ability.
 
-HORROR to yourself, as a cost ([Ward of Protection](/card/01065)) or from a chaos token ([Shrivelling](/card/01060)).
+Horror to yourself, as a cost ([Ward of Protection](/card/01065)) or from a chaos token ([Shrivelling](/card/01060)).
 
 ### c-economy
 
@@ -44,15 +44,15 @@ The part of `c-economy` that is income. A refund of what the card spent is not (
 
 ### c-big-money
 
-Cares about HAVING a large resource pool: converting resources into power or scaling with how many you hold. (Merely generating resources is `c-economy`.)
+Cares about having a large resource pool: converting resources into power or scaling with how many you hold. (Merely generating resources is `c-economy`.)
 
-HAVING many resources: turning them into power, or scaling with them. Gaining them is `c-economy`.
+Having many resources: turning them into power, or scaling with them. Gaining them is `c-economy`.
 
 ## cost
 
 What an ability costs: exhausting, discarding, spending uses or resources, taking damage or horror. Also discounts.
 
-Costs of a FREE TRIGGERED ABILITY ([free]): what comes before the colon, so "[free] Discard X: ..." is `cost-free-discard-self`. Not the "Fast." KEYWORD, which says when a card can be played and is read off the text (`keyword-fast`).
+Costs of a free triggered ability ([free]): what comes before the colon, so "[free] Discard X: ..." is `cost-free-discard-self`. Not the "Fast." Keyword, which says when a card can be played and is read off the text (`keyword-fast`).
 
 ### cost-action-*
 
@@ -84,13 +84,13 @@ An [action] ability that spends a secret.
 
 An action ability that costs charges, usually a spell (e.g. [Shrivelling](/card/01060)); a firearm spending ammo is `cost-action-spend-ammo`.
 
-An [action] ability that spends a CHARGE of this card. Ammo is `cost-action-spend-ammo`.
+An [action] ability that spends a charge of this card. Ammo is `cost-action-spend-ammo`.
 
 ### cost-action-spend-ammo
 
 An action ability that costs ammo, usually a firearm's attack (e.g. [.45 Automatic](/card/01016)).
 
-An [action] ability that spends an AMMO of this card.
+An [action] ability that spends an ammo of this card.
 
 ### cost-action-spend-supply
 
@@ -102,13 +102,13 @@ An [action] ability that spends a supply of this card.
 
 Reduces the cost of other cards you or others play (e.g. [Ever Vigilant](/card/03023)); a card lowering only its own cost is `cost-discount-self`.
 
-Makes OTHER cards cheaper ([Fence](/card/04108), [Chuck Fergus](/card/09072), [Ever Vigilant](/card/03023), [Robes of Endless Night](/card/60412)), so it is in `c-economy`. A card that makes only ITSELF cheaper is `cost-discount-self`.
+Makes other cards cheaper ([Fence](/card/04108), [Chuck Fergus](/card/09072), [Ever Vigilant](/card/03023), [Robes of Endless Night](/card/60412)), so it is in `c-economy`. A card that makes only itself cheaper is `cost-discount-self`.
 
 ### cost-discount-self
 
 Reduces its own cost to play, usually offsetting a high printed cost (e.g. [Extensive Research](/card/60216)).
 
-Makes ITSELF cheaper on a condition, usually from a huge printed cost ([Extensive Research](/card/60216)'s 10). It helps no other card, so it is not in `c-economy`.
+Makes itself cheaper on a condition, usually from a huge printed cost ([Extensive Research](/card/60216)'s 10). It helps no other card, so it is not in `c-economy`.
 
 ### cost-free-*
 
@@ -154,7 +154,7 @@ Takes horror yourself.
 
 A free triggered ability that costs one of your clues, placed on your location (e.g. [Quick Study](/card/04154)).
 
-Spends or places one of your OWN clues.
+Spends or places one of your own clues.
 
 ### cost-free-spend-offering
 
@@ -174,13 +174,13 @@ Take damage as an additional cost to play or as an optional price in the effect,
 
 Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. [Ward of Protection](/card/01065)).
 
-Takes horror yourself in the effect, NOT before the colon of a [free] or [reaction] ability ([Ward of Protection](/card/01065): "Cancel ... you take 1 horror").
+Takes horror yourself in the effect, not before the colon of a [free] or [reaction] ability ([Ward of Protection](/card/01065): "Cancel ... you take 1 horror").
 
 ### cost-discard-card
 
 Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. [Cornered](/card/04160)).
 
-Discard OTHER cards as a cost, whatever the ability's icon, from your hand ([action] [Archaic Glyphs](/card/03025), [free] ["Ashcan" Pete](/card/02005), [reaction] [Wendy Adams](/card/01005)) or an asset you control ([Sacrifice](/card/04234), [Summoned Servitor](/card/09080)). Discarding THIS card is `cost-*-discard-self`.
+Discard other cards as a cost, whatever the ability's icon, from your hand ([action] [Archaic Glyphs](/card/03025), [free] ["Ashcan" Pete](/card/02005), [reaction] [Wendy Adams](/card/01005)) or an asset you control ([Sacrifice](/card/04234), [Summoned Servitor](/card/09080)). Discarding this card is `cost-*-discard-self`.
 
 ### cost-add-doom-self
 
@@ -192,7 +192,7 @@ Places doom on a card you control to activate an ability. Doom placed as an effe
 
 Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. [Prophetic](/card/08120)).
 
-Resources ON this card can pay for cards of these `traits` ([Prophetic](/card/08120), [Sleuth](/card/08121), [Bruiser](/card/08122), [Crafty](/card/08123), [Antiquary](/card/08124), [Schoffner's Catalogue](/card/08072)).
+Resources on this card can pay for cards of these `traits` ([Prophetic](/card/08120), [Sleuth](/card/08121), [Bruiser](/card/08122), [Crafty](/card/08123), [Antiquary](/card/08124), [Schoffner's Catalogue](/card/08072)).
 
 ### cost-play-*
 
@@ -202,7 +202,7 @@ A cost on top of the printed one to play the card.
 
 As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. [Bank Job](/card/10069)).
 
-"Double": an action as an ADDITIONAL COST TO PLAY this card. The `cost-*-spend-*` tags are for costs before a colon.
+"Double": an action as an additional cost to play this card. The `cost-*-spend-*` tags are for costs before a colon.
 
 ### cost-play-exhaust-self
 
@@ -220,7 +220,7 @@ As an additional cost to play a card, spend a secret from this card ([Dayana Esp
 
 As an additional cost to commit it to a skill test, spend resources from your pool (e.g. ["Watch this!"](/card/03233)).
 
-As an ADDITIONAL COST TO COMMIT this card to a skill test, spend resources from your pool (["Watch this!"](/card/03233): "spend up to 3 resources"). A commit cost, not an ability cost: `cost-*-spend-resource` are costs before a colon.
+As an additional cost to commit this card to a skill test, spend resources from your pool (["Watch this!"](/card/03233): "spend up to 3 resources"). A commit cost, not an ability cost: `cost-*-spend-resource` are costs before a colon.
 
 ### cost-effect-discard-self
 
@@ -268,7 +268,7 @@ A reaction that costs exhausting this card (e.g. [Rabbit's Foot](/card/01075)).
 
 A reaction that costs taking horror on your investigator, not horror placed on the card itself (e.g. [Meat Cleaver](/card/12085)).
 
-YOU take the horror, or an investigator it can be assigned to ([Forbidden Knowledge](/card/01058)). NOT horror placed on THIS card, which is its own sanity and no tag (Aquinnah). The same goes for *-damage-self.
+You take the horror, or an investigator it can be assigned to ([Forbidden Knowledge](/card/01058)). Not horror placed on this card, which is its own sanity and no tag (Aquinnah). The same goes for *-damage-self.
 
 ### cost-reaction-spend-charge
 
@@ -282,7 +282,7 @@ A reaction that costs resources, from your pool or from resources such as eviden
 
 A reaction that costs one of your clues, placed on your location (e.g. [Dr. William T. Maleson](/card/02302)).
 
-Spends or places one of your OWN clues. Placing one as a benefit is clue-place.
+Spends or places one of your own clues. Placing one as a benefit is clue-place.
 
 ### cost-reaction-spend-secret
 
@@ -298,7 +298,7 @@ A reaction that costs supplies (e.g. [Bandages](/card/08073)).
 
 A reaction that costs ammo, such as a counter-shot or follow-up attack (e.g. [Service Revolver](/card/60158)).
 
-Spends an AMMO ([Service Revolver](/card/60158), the follow-up shot of [Thompson Submachine Gun](/card/60182) and [Isabelle's Twin .45s](/card/12014)).
+Spends an ammo ([Service Revolver](/card/60158), the follow-up shot of [Thompson Submachine Gun](/card/60182) and [Isabelle's Twin .45s](/card/12014)).
 
 ## gain
 
@@ -316,13 +316,13 @@ Gives an enemy the retaliate keyword, so a failed attack against it provokes an 
 
 Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. [String Along](/card/11052)).
 
-An enemy gains ALERT, so it attacks on failed evasions ([Daring](/card/06111)).
+An enemy gains Alert, so it attacks on failed evasions ([Daring](/card/06111)).
 
 ### gain-fast-other
 
 Another card gains fast, so playing it doesn't cost an action (e.g. [Fence](/card/04108)).
 
-Another card gains FAST ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)). Playing a card through a [free] or [reaction] ability, like [Joey "The Rat" Vigil](/card/02265), doesn't make it fast: that is `play-area-play-from-hand`. A card that IS fast is `keyword-fast`.
+Another card gains Fast ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)). Playing a card through a [free] or [reaction] ability, like [Joey "The Rat" Vigil](/card/02265), doesn't make it fast: that is `play-area-play-from-hand`. A card that is fast is `keyword-fast`.
 
 ### gain-resource-you
 

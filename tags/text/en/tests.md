@@ -34,7 +34,7 @@ Rewards succeeding by an exact amount, or adjusts the amount to reach it ([Book 
 
 Turns failure into upside, or softens it: payoffs for failing, retries, getting the card back, or failing by another amount ([Stella Clark](/card/60501)). Not turning the failure into a success.
 
-Makes something of a FAILED test: a payoff, the card or its ammo back, another try, another margin, or its effects canceled ([Stella Clark](/card/60501)). Not a result that is bad for you (`penalty`), and not turning the failure into a success ([Lucky!](/card/01080), [Lab Coat](/card/09050)).
+Makes something of a failed test: a payoff, the card or its ammo back, another try, another margin, or its effects canceled ([Stella Clark](/card/60501)). Not a result that is bad for you (`penalty`), and not turning the failure into a success ([Lucky!](/card/01080), [Lab Coat](/card/09050)).
 
 ### c-difficulty-reduction
 
@@ -50,19 +50,19 @@ Boosts [willpower] by name. "+N skill value" is `c-skill-value-boost`.
 
 ### c-intellect-boost
 
-Makes you better at INVESTIGATING: any intellect boost, whether for one test, passive, or lasting.
+Makes you better at investigating: any intellect boost, whether for one test, passive, or lasting.
 
 Boosts [intellect] by name. "+N skill value" is `c-skill-value-boost`.
 
 ### c-combat-boost
 
-Makes you better at FIGHTING: any combat boost, whether for one test, passive, or lasting.
+Makes you better at fighting: any combat boost, whether for one test, passive, or lasting.
 
 Boosts [combat] by name. "+N skill value" is `c-skill-value-boost`.
 
 ### c-agility-boost
 
-Makes you better at EVADING: any agility boost, whether for one test, passive, or lasting.
+Makes you better at evading: any agility boost, whether for one test, passive, or lasting.
 
 Boosts [agility] by name. "+N skill value" is `c-skill-value-boost`.
 
@@ -134,13 +134,13 @@ Lowers the difficulty of a test itself, not a shroud, and not by raising your sk
 
 Raises a skill test's difficulty, usually as a cost or drawback (e.g. [Double or Nothing](/card/02026)).
 
-RAISES a test's difficulty as a cost or drawback ([Drawing Thin](/card/05159), [Quick Learner](/card/60530)'s first action, [Fake Credentials](/card/10066) per suspicion).
+Raises a test's difficulty as a cost or drawback ([Drawing Thin](/card/05159), [Quick Learner](/card/60530)'s first action, [Fake Credentials](/card/10066) per suspicion).
 
 ### test-difficulty-condition
 
 Only works when the test's difficulty meets a condition, such as being higher than your base skill value (e.g. [Rise to the Occasion](/card/02192)).
 
-GATES on the test's difficulty value itself: "only if the difficulty of that test is higher than your base skill value" ([Rise to the Occasion](/card/02192), [Signum Crucis](/card/07197)), "only if the difficulty of this test is currently 0" ([Exploit Weakness](/card/09105), [Shed a Light](/card/09108)). A condition, so it carries no value; the reduce/increase siblings CHANGE the difficulty instead.
+Gates on the test's difficulty value itself: "only if the difficulty of that test is higher than your base skill value" ([Rise to the Occasion](/card/02192), [Signum Crucis](/card/07197)), "only if the difficulty of this test is currently 0" ([Exploit Weakness](/card/09105), [Shed a Light](/card/09108)). A condition, so it carries no value; the reduce/increase siblings change the difficulty instead.
 
 ## skill-test-condition
 
@@ -154,7 +154,7 @@ Has an effect that happens only if the skill test succeeds (e.g. [Fearless](/car
 
 Has an effect that happens only if the skill test fails, either a consolation or a penalty (e.g. [Take Heart](/card/04201)).
 
-Does something when a test FAILS. `penalty` when that something is bad for you ([Medical Texts](/card/01035) dealing damage, Grift's attack), or only undoes the card's own gain ([Out the Door](/card/60370)); without it failing has an upside, such as getting the card back ([Stall for Time](/card/10114)) or the ammo ([.18 Derringer](/card/60505)).
+Does something when a test fails. `penalty` when that something is bad for you ([Medical Texts](/card/01035) dealing damage, Grift's attack), or only undoes the card's own gain ([Out the Door](/card/60370)); without it failing has an upside, such as getting the card back ([Stall for Time](/card/10114)) or the ammo ([.18 Derringer](/card/60505)).
 
 ### skill-test-condition-successful-during-an-attack
 
@@ -164,7 +164,7 @@ Has an effect that happens only if an attack succeeds, such as extra damage (e.g
 
 Has an effect that happens only if an evasion attempt succeeds (e.g. [Blinding Light](/card/01066)).
 
-When a test made during an EVADE succeeds.
+When a test made during an evade succeeds.
 
 ## skill-value
 
@@ -178,7 +178,7 @@ Asks how much you succeed by.
 
 The effect grows with how much you succeed by, "for each point you succeed by" (e.g. [Shotgun](/card/01029)).
 
-The effect SCALES with the margin you succeed by: "for each point you succeed by" (the Shotguns' damage, [Hold Up](/card/10026)'s resources). Margin tags mark a margin the card REWARDS; a penalty keyed to a margin (Divination's "if you succeed by 0, discard a card") is untagged.
+The effect scales with the margin you succeed by: "for each point you succeed by" (the Shotguns' damage, [Hold Up](/card/10026)'s resources). Margin tags mark a margin the card rewards; a penalty keyed to a margin (Divination's "if you succeed by 0, discard a card") is untagged.
 
 ### skill-value-succeed-by-or-more
 
@@ -212,19 +212,19 @@ Pays off only when you fail by an exact amount (e.g. [Crystal Pendulum](/card/60
 
 Shifts or sets how much a skill test succeeds or fails by, setting up exact-margin payoffs (e.g. [Steady-Handed](/card/10053)).
 
-SHIFT how much a test succeeds or fails by without flipping the result: [Steady-Handed](/card/10053) ("succeed by 1 more or 1 less"), [Inquisitive](/card/11101), [Daring Maneuver](/card/03030) ("when you would succeed... +2"), [Granny Orne](/card/60508) ("fails by either 1 less or 1 more"). Or set it ([Lab Coat](/card/09050): "You succeed by 0, instead"). The enabler for exact-margin payoffs. `on` is the result it works on: "success" joins `c-succeed-by` and `c-precision`, "fail" joins `c-fail-by`, "any" ([Artistic Inspiration](/card/11034), before the result is known) joins all of them. [Lab Coat](/card/09050) works on a failure but leaves a success, so it is "success".
+Shift how much a test succeeds or fails by without flipping the result: [Steady-Handed](/card/10053) ("succeed by 1 more or 1 less"), [Inquisitive](/card/11101), [Daring Maneuver](/card/03030) ("when you would succeed... +2"), [Granny Orne](/card/60508) ("fails by either 1 less or 1 more"). Or set it ([Lab Coat](/card/09050): "You succeed by 0, instead"). The enabler for exact-margin payoffs. `on` is the result it works on: "success" joins `c-succeed-by` and `c-precision`, "fail" joins `c-fail-by`, "any" ([Artistic Inspiration](/card/11034), before the result is known) joins all of them. [Lab Coat](/card/09050) works on a failure but leaves a success, so it is "success".
 
 ## stats-mod
 
 Changing your skill values: boosts for one test, lasting or always-on boosts, pumps, substitutions, and set values.
 
-A boost that STAYS for a while, so it goes with a `duration-*` tag (Encyclopedia: "+2 until the end of the phase"). For one test it is `stats-mod-boost-in-test-*`, always on `stats-mod-boost-passive-*`.
+A boost that stays for a while, so it goes with a `duration-*` tag (Encyclopedia: "+2 until the end of the phase"). For one test it is `stats-mod-boost-in-test-*`, always on `stats-mod-boost-passive-*`.
 
 ### stats-mod-add-stat
 
 Adds the value of a second skill on top of the skill being tested (e.g. [Lockpicks](/card/60305)).
 
-ADDS a second skill to the test's. Swapping them is `stats-mod-use-instead`, a flat +N is a boost.
+Adds a second skill to the test's. Swapping them is `stats-mod-use-instead`, a flat +N is a boost.
 
 ### stats-mod-boost-in-test-*
 
@@ -308,19 +308,19 @@ The more you spend, the more you get.
 
 Spend any number of uses from the card (ammo, charges, secrets or offerings) for a bigger bonus (e.g. [M1918 BAR](/card/04229)).
 
-The pump spends USE tokens from the card. `useType` names the pool: ammo ([M1918 BAR](/card/04229), [Gatling Gun](/card/11064)), charge ([Enchanted Blade](/card/05193), [Blade of Yoth](/card/10036)), secret ([The Necronomicon](/card/60233)), offering ([Soul Sanctification](/card/09123)). Ammo and charges are told apart, as in `cost-*-spend-*`.
+The pump spends use tokens from the card. `useType` names the pool: ammo ([M1918 BAR](/card/04229), [Gatling Gun](/card/11064)), charge ([Enchanted Blade](/card/05193), [Blade of Yoth](/card/10036)), secret ([The Necronomicon](/card/60233)), offering ([Soul Sanctification](/card/09123)). Ammo and charges are told apart, as in `cost-*-spend-*`.
 
 ### stats-mod-from-resource
 
 Adds to or sets your skill value based on how many resources you have, without spending them (e.g. [Well Connected](/card/05028)).
 
-Skill value from the resources you HOLD ("+1 skill value for every 5 resources", "equal to half your resources"). Per resource SPENT is `stats-mod-pump-resource`.
+Skill value from the resources you hold ("+1 skill value for every 5 resources", "equal to half your resources"). Per resource spent is `stats-mod-pump-resource`.
 
 ### stats-mod-set-base
 
 Sets a skill's base value to a fixed number instead of adding a bonus (e.g. [Duke](/card/02014)).
 
-Sets the BASE value of a skill ("attack with a base [combat] skill of 6"). Adding to it is a boost, using another skill is `stats-mod-use-instead`.
+Sets the base value of a skill ("attack with a base [combat] skill of 6"). Adding to it is a boost, using another skill is `stats-mod-use-instead`.
 
 ### stats-mod-use-instead
 
@@ -370,25 +370,25 @@ Committing it does more, or is only allowed, in this kind of test.
 
 Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. [Sharp Vision](/card/06204)).
 
-Only while committed to a BASIC action's test: "While X is committed during a basic <fight/evade/investigate> action, it gains ..." ([Brute Force](/card/06166), [Sharp Vision](/card/06204), [Expeditious Retreat](/card/06246)). Reacting to basic actions in general ([Close the Circle](/card/08062)) is not this.
+Only while committed to a basic action's test: "While X is committed during a basic <fight/evade/investigate> action, it gains ..." ([Brute Force](/card/06166), [Sharp Vision](/card/06204), [Expeditious Retreat](/card/06246)). Reacting to basic actions in general ([Close the Circle](/card/08062)) is not this.
 
 ### commit-during-attack
 
 Can only be committed to, or only gets its bonus during, a test made during an attack (e.g. [Fighting Lessons](/card/09030)).
 
-Only, or better, on a test made during an ATTACK, an ability's attack included ([Daring](/card/06111): "Commit only to a skill test during an attack or evasion attempt"). A basic fight only is `commit-during-basic-action`.
+Only, or better, on a test made during an attack, an ability's attack included ([Daring](/card/06111): "Commit only to a skill test during an attack or evasion attempt"). A basic fight only is `commit-during-basic-action`.
 
 ### commit-during-evade
 
 Can only be committed to, or only gets its bonus during, a test made during an evasion attempt (e.g. [Daring](/card/06111)).
 
-The same for an EVASION attempt ([Daring](/card/06111)).
+The same for an evasion attempt ([Daring](/card/06111)).
 
 ### commit-count-condition
 
 Only works or scales based on how many cards you committed to the test (e.g. [Sea Change Harpoon](/card/07014)).
 
-Depends on the NUMBER of cards or skills committed ("if you committed 1 or more skills to this skill test").
+Depends on the number of cards or skills committed ("if you committed 1 or more skills to this skill test").
 
 ### commit-any-test
 
@@ -404,7 +404,7 @@ Skill icons for committing: cards that gain icons.
 
 A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. [Leadership](/card/02260)).
 
-A committed card GAINS skill icons, by itself or from another card, often scaling. Raising the skill value itself is a `stats-mod-*` boost.
+A committed card gains skill icons, by itself or from another card, often scaling. Raising the skill value itself is a `stats-mod-*` boost.
 
 ## auto
 
@@ -414,7 +414,7 @@ Automatic results with no skill test: automatically succeed, or automatically ev
 
 The card automatically evades an enemy: as its whole effect, or as a bonus after a successful test such as an attack (e.g. [Cheap Shot](/card/03194)).
 
-The card says an enemy is AUTOMATICALLY EVADED: as its whole effect ([Stray Cat](/card/01076)), or as a bonus after a successful test of any kind ([Cheap Shot](/card/03194) after an attack, ["Make 'em sing"](/card/60160) after a parley). Whether that enemy was ever tested against is worked out by `c-testless` from the other tags.
+The card says an enemy is automatically evaded: as its whole effect ([Stray Cat](/card/01076)), or as a bonus after a successful test of any kind ([Cheap Shot](/card/03194) after an attack, ["Make 'em sing"](/card/60160) after a parley). Whether that enemy was ever tested against is worked out by `c-testless` from the other tags.
 
 ### auto-success
 

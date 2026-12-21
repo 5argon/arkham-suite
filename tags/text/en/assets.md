@@ -26,7 +26,7 @@ Any kind of slot ([Book of Shadows](/card/01070), [Charisma](/card/02158)).
 
 Slot juggling: converting a slot's type, copies sharing one slot, or a card ignoring its slot entirely ([Abigail Foreman](/card/06324), [Trigger Man](/card/09076)).
 
-Converts, shares or ignores slots ([Abigail Foreman](/card/06324), [Trigger Man](/card/09076)). EXTRA slots are `c-additional-slot`.
+Converts, shares or ignores slots ([Abigail Foreman](/card/06324), [Trigger Man](/card/09076)). Extra slots are `c-additional-slot`.
 
 ### c-uses
 
@@ -108,13 +108,13 @@ Plays a card, for its cost, from a zone other than your hand, or lets another in
 
 Plays or puts into play a card from another investigator's deck, discard pile or hand (e.g. [A Chance Encounter](/card/02270)).
 
-Puts into play or uses ANOTHER investigator's card, from their deck ([Flare](/card/02115)) or discard pile ([A Chance Encounter](/card/02270)). Helping them search their OWN deck is `deck-search-investigator`.
+Puts into play or uses another investigator's card, from their deck ([Flare](/card/02115)) or discard pile ([A Chance Encounter](/card/02270)). Helping them search their own deck is `deck-search-investigator`.
 
 ### play-area-play-ignoring-cost
 
 Plays a card without paying its resource cost (e.g. [Easy Mark](/card/06026)).
 
-Plays a card WITHOUT its resource cost ("its resource cost is considered paid", [Shining Trapezohedron](/card/06329)), so it is in `c-economy`. A lower cost is `cost-discount`, an ability's cost is `action-activate-ignoring-cost`.
+Plays a card without its resource cost ("its resource cost is considered paid", [Shining Trapezohedron](/card/06329)), so it is in `c-economy`. A lower cost is `cost-discount`, an ability's cost is `action-activate-ignoring-cost`.
 
 ## attach
 
@@ -162,13 +162,13 @@ Who controls a card: targeting your own cards, or giving an asset to another inv
 
 The effect targets a card you control, such as one of your assets, rather than something chosen by location (e.g. [Moonlight Ritual](/card/02267)).
 
-Works on an asset or investigator YOU CONTROL, wherever it is ([Moonlight Ritual](/card/02267)).
+Works on an asset or investigator you control, wherever it is ([Moonlight Ritual](/card/02267)).
 
 ### control-transfer-asset
 
 Move control of an asset between investigators: give it, take it, or play it under someone else's control (e.g. [Teamwork](/card/02018)).
 
-An ASSET changes hands: given ([Teamwork](/card/02018), [Solemn Vow](/card/06020)), or left to be taken ([Pitchfork](/card/10110)). Resources are `gain-resource-move-investigator`.
+An asset changes hands: given ([Teamwork](/card/02018), [Solemn Vow](/card/06020)), or left to be taken ([Pitchfork](/card/10110)). Resources are `gain-resource-move-investigator`.
 
 ## slot
 
@@ -204,13 +204,13 @@ A slot of one type can hold cards of another ("arcane slots can hold accessory-s
 
 Lets certain assets take up none of the slots they normally would (e.g. [Detective's Colt 1911s](/card/05009)).
 
-A card takes up NO slot ([Abigail Foreman](/card/06324)'s attached Tome).
+A card takes up no slot ([Abigail Foreman](/card/06324)'s attached Tome).
 
 ### slot-share
 
 Several copies of this card fit together in a single slot (e.g. [Empower Self](/card/06241)).
 
-Several copies take up ONE slot ("Up to 3 [Empower Self](/card/06241) cards take up a single arcane slot"). `copies` is how many.
+Several copies take up one slot ("Up to 3 [Empower Self](/card/06241) cards take up a single arcane slot"). `copies` is how many.
 
 ## uses
 
@@ -220,13 +220,13 @@ Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilli
 
 Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. [Decorated Skull](/card/04026)).
 
-Collects resources from the token pool on THIS card under another name, `tokenName` (evidence, leads, offering), to be spent later. It starts with none. A printed amount is `uses-starting-*`, tokens on another card `uses-support-*`.
+Collects resources from the token pool on this card under another name, `tokenName` (evidence, leads, offering), to be spent later. It starts with none. A printed amount is `uses-starting-*`, tokens on another card `uses-support-*`.
 
 ### uses-board-marker
 
 Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. [Archive of Conduits](/card/08033)).
 
-Puts its tokens on the BOARD, on locations, enemies or investigators, to be used later ([Archive of Conduits](/card/08033), [Darrell's Kodak](/card/09016)). On other PLAYER cards is uses-support.
+Puts its tokens on the board, on locations, enemies or investigators, to be used later ([Archive of Conduits](/card/08033), [Darrell's Kodak](/card/09016)). On other player cards is uses-support.
 
 ### uses-replenish
 
@@ -238,7 +238,7 @@ Refills a pool of uses, each round or on a trigger (`conditional`). `useType` is
 
 Places a use token back on itself, often refunding one after a failed attack (e.g. [.18 Derringer](/card/60505)).
 
-Puts uses on ITSELF ([.18 Derringer](/card/60505), [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"). On OTHER cards is uses-support, a refill up to a limit `uses-replenish`.
+Puts uses on itself ([.18 Derringer](/card/60505), [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"). On other cards is uses-support, a refill up to a limit `uses-replenish`.
 
 ### uses-starting-*
 
@@ -390,4 +390,4 @@ Discards itself once it runs out of uses or sealed tokens (e.g. [First Aid](/car
 
 Discard a treachery that is already in play, such as one in a threat area; removal, not a cancel (e.g. [Alter Fate](/card/53009)).
 
-Discard a treachery that is ALREADY in play (ongoing/attached), named as one or by a treachery trait ([Alter Fate](/card/53009), [Logical Reasoning](/card/03191)'s Terror card), or a chosen encounter card ([Otherworld Codex](/card/06158)). Removal, NOT a cancel. "Discard all cards in your threat area" ([Cheat Death](/card/03310)) names no treachery: not this.
+Discard a treachery that is already in play (ongoing/attached), named as one or by a treachery trait ([Alter Fate](/card/53009), [Logical Reasoning](/card/03191)'s Terror card), or a chosen encounter card ([Otherworld Codex](/card/06158)). Removal, not a cancel. "Discard all cards in your threat area" ([Cheat Death](/card/03310)) names no treachery: not this.

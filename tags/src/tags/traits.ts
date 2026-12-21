@@ -36,6 +36,7 @@ export const traits = defineCategory({
     "trait-support-tool": traitSupport,
     "trait-support-talent": traitSupport,
     "trait-support-tarot": traitSupport,
+    "trait-support-upgrade": traitSupport,
   },
   multiclass: {
     "multiclass-class-count": {

@@ -272,6 +272,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-discount", value: 2 },
       { type: "trait-support-firearm", cardType: "asset" },
+      { type: "trait-support-upgrade", cardType: "event" },
       { type: "play-area-play-from-hand", trait: "Firearm", cardType: "asset" },
       { type: "play-area-play-from-hand", trait: "Upgrade", cardType: "event" },
     ],

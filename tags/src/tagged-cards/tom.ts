@@ -109,6 +109,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-enters-play" },
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "trait-support-firearm" },
+      { type: "trait-support-upgrade" },
       { type: "deck-shuffle-player" },
     ],
   },
@@ -396,6 +397,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-firearm" },
+      { type: "trait-support-upgrade" },
     ],
   },
   {

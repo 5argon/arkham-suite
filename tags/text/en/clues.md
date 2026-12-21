@@ -26,7 +26,7 @@ Clue Consequence: clues discovered as a skill test's result, in ST.7 ([Interroga
 
 Gathers clues from a location other than your own: investigate or discover at a connecting, revealed, or any location ([Seeking Answers](/card/02023), [In the Know](/card/03027)).
 
-Clues from a location OTHER than yours ([Seeking Answers](/card/02023)). How many is `clue-discover-additional-*`.
+Clues from a location other than yours ([Seeking Answers](/card/02023)). How many is `clue-discover-additional-*`.
 
 ### c-clue-drop
 
@@ -38,19 +38,19 @@ Clue dropping, as players call it. Not several clues at once ([Captivating Disco
 
 Payoffs that fire after a successful investigation or a clue discovery.
 
-Rewards investigations you make with OTHER cards ([Dr. Milan Christopher](/card/01033), [Scavenging](/card/01073), [Vault of Knowledge](/card/60202)). Not a boost while investigating ([Magnifying Glass](/card/01030), [Newspaper](/card/03313)), and not a card whose OWN investigation does more on a success ([Rite of Seeking](/card/02028), [Winging It](/card/04272), Pilfer, Clairvoyance), which is `skill-test-condition-successful` and `clue-discover-additional-this-location`.
+Rewards investigations you make with other cards ([Dr. Milan Christopher](/card/01033), [Scavenging](/card/01073), [Vault of Knowledge](/card/60202)). Not a boost while investigating ([Magnifying Glass](/card/01030), [Newspaper](/card/03313)), and not a card whose own investigation does more on a success ([Rite of Seeking](/card/02028), [Winging It](/card/04272), Pilfer, Clairvoyance), which is `skill-test-condition-successful` and `clue-discover-additional-this-location`.
 
 ### c-off-stat-investigation
 
 Investigate with a stat other than intellect: use another stat instead ([Rite of Seeking](/card/02028)) or add one on top ([Lockpicks](/card/60305)).
 
-Investigates without [intellect] ([Rite of Seeking](/card/02028)), or ADDS another skill ([Lockpicks](/card/60305)).
+Investigates without [intellect] ([Rite of Seeking](/card/02028)), or adds another skill ([Lockpicks](/card/60305)).
 
 ### c-mobility
 
 Moves you or another investigator, gives a Move, or connects locations: repositioning, or moving as part of another action (e.g. [Pathfinder](/card/02108)).
 
-MOVES you or the performing investigator ([Duke](/card/02014), [Pathfinder](/card/02108)). [Elusive](/card/01050) is in this and in `c-evade`. [Duke](/card/02014) escapes nothing, so only in this.
+Moves you or the performing investigator ([Duke](/card/02014), [Pathfinder](/card/02108)). [Elusive](/card/01050) is in this and in `c-evade`. [Duke](/card/02014) escapes nothing, so only in this.
 
 ## clue
 
@@ -60,13 +60,13 @@ Clues: discovering them (extra, or at other locations) and placing them.
 
 Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. [Deduction](/card/01039)).
 
-Discover MORE clues at the location than the normal amount, on a successful investigation ([Rite of Seeking](/card/02028), Divination's clue per charge spent) or on any discovery ([Newspaper (2)](/card/03313), [Trish Scarborough](/card/07003)). A standalone discovery effect is `clue-discover-*` instead.
+Discover more clues at the location than the normal amount, on a successful investigation ([Rite of Seeking](/card/02028), Divination's clue per charge spent) or on any discovery ([Newspaper (2)](/card/03313), [Trish Scarborough](/card/07003)). A standalone discovery effect is `clue-discover-*` instead.
 
 ### clue-discover-additional-other-location
 
 On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. [Seeking Answers](/card/02023)).
 
-A SUCCESSFUL investigation discovers clues at ANOTHER location: each revealed one ([Deciphered Reality](/card/02303)), a connecting one ([Seeking Answers](/card/02023)), the chosen enemy's ([Damning Testimony](/card/09059)). A discovery on its own is `clue-discover-*`.
+A successful investigation discovers clues at another location: each revealed one ([Deciphered Reality](/card/02303)), a connecting one ([Seeking Answers](/card/02023)), the chosen enemy's ([Damning Testimony](/card/09059)). A discovery on its own is `clue-discover-*`.
 
 ### clue-discover-any-location
 
@@ -84,7 +84,7 @@ Discover clues at your location directly, not as the result of a successful inve
 
 Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. [Forewarned](/card/03150)).
 
-PLACE a clue on your location as an EFFECT, one of your own ([Forewarned](/card/03150), [Bizarre Diagnosis](/card/09046), [Analysis](/card/09049)) or from the token bank ([Mysteries Remain](/card/98005)). It is not DISCOVERING a clue (`clue-discover-*`) or extra clues during an investigation (`clue-discover-additional-*`). Placing your own clue as an ability COST is `cost-*-spend-clue` (Dr. Maleson).
+Place a clue on your location as an effect, one of your own ([Forewarned](/card/03150), [Bizarre Diagnosis](/card/09046), [Analysis](/card/09049)) or from the token bank ([Mysteries Remain](/card/98005)). It is not discovering a clue (`clue-discover-*`) or extra clues during an investigation (`clue-discover-additional-*`). Placing your own clue as an ability cost is `cost-*-spend-clue` (Dr. Maleson).
 
 ## location
 
@@ -94,19 +94,19 @@ Locations: moving investigators, enemies, and clues; shroud; connections; and ef
 
 The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. [Marksmanship](/card/04104)).
 
-Works on an enemy AT a connecting location. Moving one TO a connecting location is a move-* tag.
+Works on an enemy at a connecting location. Moving one to a connecting location is a move-* tag.
 
 ### location-connecting-investigator
 
 The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. [Guardian Angel](/card/07006)).
 
-Works on an investigator AT a connecting location. Moving one there is move-investigator-*.
+Works on an investigator at a connecting location. Moving one there is move-investigator-*.
 
 ### location-create-connection
 
 Creates a connection between locations that aren't normally connected, letting investigators move between them (e.g. [Open Gate](/card/06029)).
 
-CONNECTS locations that aren't ([Open Gate](/card/06029): "as if connected").
+Connects locations that aren't ([Open Gate](/card/06029): "as if connected").
 
 ### location-move-*
 
@@ -124,7 +124,7 @@ Moves damage from you or your cards onto an enemy (e.g. [Drain Essence](/card/10
 
 Moves an enemy to a location of your choice, or controls where enemies move (e.g. [Lure](/card/02156)).
 
-Move an enemy to a destination of YOUR choice, or redirect its pathing ([Lure](/card/02156), [Banish](/card/05113), [Aetheric Current](/card/10006)), not a one-step push (`location-move-enemy-displace`).
+Move an enemy to a destination of your choice, or redirect its pathing ([Lure](/card/02156), [Banish](/card/05113), [Aetheric Current](/card/10006)), not a one-step push (`location-move-enemy-displace`).
 
 ### location-move-enemy-displace
 
@@ -146,7 +146,7 @@ You move to another location through a card effect, often without spending a mov
 
 The investigator performing the skill test moves, so this skill can help a teammate reposition (e.g. [Survival Instinct](/card/01081)).
 
-The PERFORMING investigator moves ("the evading/investigating/performing investigator"), who may be another player: `c-support`. Only you is `location-move-investigator-self` (Guts).
+The performing investigator moves ("the evading/investigating/performing investigator"), who may be another player: `c-support`. Only you is `location-move-investigator-self` (Guts).
 
 ### location-clue-exist
 
@@ -180,7 +180,7 @@ Uses a location's shroud value as a number, such as a difficulty, cost or condit
 
 Lowers a location's shroud, making it easier to investigate (e.g. [Flashlight](/card/01087)).
 
-LOWER a location's shroud ([Flashlight](/card/01087) -2, [Lantern](/card/03036) -1, [Otherworldly Compass](/card/04194) -X, [The Skeleton Key](/card/04270) setting it to 1). `value` is the reduction; "dynamic" when it varies or is a set value.
+Lower a location's shroud ([Flashlight](/card/01087) -2, [Lantern](/card/03036) -1, [Otherworldly Compass](/card/04194) -X, [The Skeleton Key](/card/04270) setting it to 1). `value` is the reduction; "dynamic" when it varies or is a set value.
 
 ### location-your-*
 
@@ -222,4 +222,4 @@ Moves to any revealed location, not just a connecting one.
 
 Play an event as if you were at another location, such as a connecting one (e.g. [Luke Robinson](/card/06004)).
 
-Plays an EVENT as if at another location ([Luke Robinson](/card/06004), [Miguel de la Cruz](/card/60551)).
+Plays an event as if at another location ([Luke Robinson](/card/06004), [Miguel de la Cruz](/card/60551)).

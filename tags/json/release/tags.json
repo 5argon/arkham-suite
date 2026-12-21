@@ -5265,6 +5265,18 @@
     }
    }
   },
+  "trait-support-upgrade": {
+   "prefix": "trait",
+   "description": "Finds, plays or brings back Upgrade cards, the events that attach to an asset (e.g. Protective Vest).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "event"
+     ]
+    }
+   }
+  },
   "trait-support-weapon": {
    "prefix": "trait",
    "description": "Finds, plays or upgrades Weapon assets (e.g. Prepared for the Worst).",
@@ -5925,7 +5937,7 @@
  "compounds": {
   "c-action-compression": {
    "category": "actions",
-   "description": "Do MORE PER ACTION: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is c-extra-actions, not compression.)",
+   "description": "Do more per action: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is c-extra-actions, not compression.)",
    "members": [
     {
      "tag": "action-activate-ignoring-cost"
@@ -6216,7 +6228,7 @@
   },
   "c-agility-boost": {
    "category": "tests",
-   "description": "Makes you better at EVADING: any agility boost, whether for one test, passive, or lasting.",
+   "description": "Makes you better at evading: any agility boost, whether for one test, passive, or lasting.",
    "members": [
     {
      "tag": "stats-mod-boost-in-test-agility"
@@ -6351,7 +6363,7 @@
   },
   "c-big-money": {
    "category": "costs",
-   "description": "Cares about HAVING a large resource pool: converting resources into power or scaling with how many you hold. (Merely generating resources is c-economy.)",
+   "description": "Cares about having a large resource pool: converting resources into power or scaling with how many you hold. (Merely generating resources is c-economy.)",
    "members": [
     {
      "tag": "stats-mod-from-resource"
@@ -6576,7 +6588,7 @@
   },
   "c-combat-boost": {
    "category": "tests",
-   "description": "Makes you better at FIGHTING: any combat boost, whether for one test, passive, or lasting.",
+   "description": "Makes you better at fighting: any combat boost, whether for one test, passive, or lasting.",
    "members": [
     {
      "tag": "stats-mod-boost-in-test-combat"
@@ -7029,7 +7041,7 @@
   },
   "c-evade": {
    "category": "enemies",
-   "description": "The EVADE mechanic: Evade actions, automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are c-evade-payoff.",
+   "description": "The evade mechanic: Evade actions, automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are c-evade-payoff.",
    "members": [
     {
      "tag": "action-bold-evade"
@@ -7146,7 +7158,7 @@
   },
   "c-extra-actions": {
    "category": "actions",
-   "description": "Grants additional actions for the turn: MORE actions, not more per action (distinct from action compression).",
+   "description": "Grants additional actions for the turn: more actions, not more per action (distinct from action compression).",
    "members": [
     {
      "tag": "action-additional"
@@ -7275,7 +7287,7 @@
   },
   "c-heal-damage": {
    "category": "protection",
-   "description": "Removes DAMAGE: from you, another investigator, an ally/asset, or this card (Vincent Lee).",
+   "description": "Removes damage: from you, another investigator, an ally/asset, or this card (Vincent Lee).",
    "members": [
     {
      "tag": "heal-damage-you"
@@ -7293,7 +7305,7 @@
   },
   "c-heal-horror": {
    "category": "protection",
-   "description": "Removes HORROR: from you, another investigator, an ally/asset, or this card (e.g. Peter Sylvestre).",
+   "description": "Removes horror: from you, another investigator, an ally/asset, or this card (e.g. Peter Sylvestre).",
    "members": [
     {
      "tag": "heal-horror-you"
@@ -7362,7 +7374,7 @@
   },
   "c-intellect-boost": {
    "category": "tests",
-   "description": "Makes you better at INVESTIGATING: any intellect boost, whether for one test, passive, or lasting.",
+   "description": "Makes you better at investigating: any intellect boost, whether for one test, passive, or lasting.",
    "members": [
     {
      "tag": "stats-mod-boost-in-test-intellect"
@@ -7431,7 +7443,7 @@
   },
   "c-multi-enemy": {
    "category": "enemies",
-   "description": "Deals with MULTIPLE enemies at once: area damage, mass evade, mass disengage, or mass engage (Dynamite Blast, Elusive, Cat Burglar).",
+   "description": "Deals with multiple enemies at once: area damage, mass evade, mass disengage, or mass engage (Dynamite Blast, Elusive, Cat Burglar).",
    "members": [
     {
      "tag": "damage-to-each-enemy"
@@ -7665,7 +7677,7 @@
   },
   "c-self-harm-damage": {
    "category": "costs",
-   "description": "Pay with your own HEALTH to activate an ability.",
+   "description": "Pay with your own health to activate an ability.",
    "members": [
     {
      "tag": "cost-free-damage-self"
@@ -7683,7 +7695,7 @@
   },
   "c-self-harm-horror": {
    "category": "costs",
-   "description": "Pay with your own SANITY to activate an ability.",
+   "description": "Pay with your own sanity to activate an ability.",
    "members": [
     {
      "tag": "cost-free-horror-self"
@@ -7791,7 +7803,7 @@
   },
   "c-support": {
    "category": "protection",
-   "description": "Helps OTHER investigators, not just yourself: healing them, sharing draws and searches, or making their cards better.",
+   "description": "Helps other investigators, not just yourself: healing them, sharing draws and searches, or making their cards better.",
    "members": [
     {
      "tag": "deck-draw-investigator"

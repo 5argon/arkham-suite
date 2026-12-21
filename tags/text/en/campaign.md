@@ -24,25 +24,25 @@ Swap cards of your deck for others between scenarios ([Adaptable](/card/02110)).
 
 Earns or gives you experience (e.g. [Charon's Obol](/card/03308)).
 
-Earns or gains EXPERIENCE: at deck creation ([In the Thick of It](/card/08125), [Ascetic](/card/11095)) or as scenarios end ([Charon's Obol](/card/03308), [The Great Work](/card/11068a), ["Let God sort them out..."](/card/06160)). Victory points a card banks by adding itself to the victory display are `victory-display-self`.
+Earns or gains experience: at deck creation ([In the Thick of It](/card/08125), [Ascetic](/card/11095)) or as scenarios end ([Charon's Obol](/card/03308), [The Great Work](/card/11068a), ["Let God sort them out..."](/card/06160)). Victory points a card banks by adding itself to the victory display are `victory-display-self`.
 
 ### campaign-upgrade-discount
 
 Upgrading cards costs less experience (e.g. [Arcane Research](/card/04109)).
 
-UPGRADING cards costs less experience ([Arcane Research](/card/04109), [Down the Rabbit Hole](/card/08059), [Shrewd Analysis](/card/04106)).
+Upgrading cards costs less experience ([Arcane Research](/card/04109), [Down the Rabbit Hole](/card/08059), [Shrewd Analysis](/card/04106)).
 
 ### campaign-purchase-discount
 
 Purchasing cards costs less experience (e.g. [Pelt Shipment](/card/10109)).
 
-PURCHASING cards costs less experience, new ones ([Pelt Shipment](/card/10109)) or exiled ones again ([Déjà Vu](/card/60531)).
+Purchasing cards costs less experience, new ones ([Pelt Shipment](/card/10109)) or exiled ones again ([Déjà Vu](/card/60531)).
 
 ### campaign-upgrade-sheet
 
 Marks a checkbox on an upgrade sheet without spending experience (e.g. [Refine](/card/09121)).
 
-Marks a checkbox on an UPGRADE SHEET without spending experience ([Refine](/card/09121), [The Raven Quill](/card/09042)).
+Marks a checkbox on an upgrade sheet without spending experience ([Refine](/card/09121), [The Raven Quill](/card/09042)).
 
 ## customizable
 
@@ -84,10 +84,10 @@ The victory display: adding this card or an encounter card to it.
 
 Adds itself to the victory display, often scoring victory points or extra experience (e.g. [Delve Too Deep](/card/02111)).
 
-Adds ITSELF to the victory display ([Delve Too Deep](/card/02111)).
+Adds itself to the victory display ([Delve Too Deep](/card/02111)).
 
 ### victory-display-add-encounter
 
 Adds an encounter card, such as a defeated enemy or a passed treachery, to the victory display (e.g. [The Eye of Truth](/card/06325)).
 
-Adds an ENCOUNTER card to the victory display ([The Eye of Truth](/card/06325)). Itself is `victory-display-self`.
+Adds an encounter card to the victory display ([The Eye of Truth](/card/06325)). Itself is `victory-display-self`.

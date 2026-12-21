@@ -24,7 +24,7 @@ Cards that support a trait: finding, discounting, powering up, or rewarding Tome
 
 Can gain the Relic trait itself, through an upgrade (e.g. [Runic Axe](/card/09022)).
 
-The card ITSELF gains the Relic trait, by an upgrade ([Runic Axe](/card/09022), [Hunter's Armor](/card/09021)). Another card gaining it is the giver's effect.
+The card itself gains the Relic trait, by an upgrade ([Runic Axe](/card/09022), [Hunter's Armor](/card/09021)). Another card gaining it is the giver's effect.
 
 ### trait-support-*
 
@@ -125,6 +125,10 @@ Plays Talent assets at a discount or cashes them in for resources (e.g. the para
 ### trait-support-tarot
 
 Finds, boosts or has room for Tarot cards (e.g. [Moon Pendant](/card/54012)).
+
+### trait-support-upgrade
+
+Finds, plays or brings back Upgrade cards, the events that attach to an asset (e.g. [Protective Vest](/card/60159)).
 
 ## multiclass
 

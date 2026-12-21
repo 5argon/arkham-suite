@@ -737,6 +737,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-during-your-turn" },
       { type: "attach-asset" },
       { type: "trait-support-item", cardType: "asset" },
+      { type: "trait-support-upgrade" },
       { type: "discard-pile-to-hand" },
       { type: "recursion-asset" },
     ],

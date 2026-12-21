@@ -12,15 +12,15 @@ Test action: a Fight, Investigate or Evade, a skill test unless it evades automa
 
 ### c-extra-actions
 
-Grants additional actions for the turn: MORE actions, not more per action (distinct from action compression).
+Grants additional actions for the turn: more actions, not more per action (distinct from action compression).
 
 More actions. More out of each one is `c-action-compression`.
 
 ### c-action-compression
 
-Do MORE PER ACTION: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is `c-extra-actions`, not compression.)
+Do more per action: cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is `c-extra-actions`, not compression.)
 
-MORE PER ACTION: cheaper or free abilities, an extra attack, readying to act again. More actions are `c-extra-actions`.
+More per action: cheaper or free abilities, an extra attack, readying to act again. More actions are `c-extra-actions`.
 
 ### c-parley
 
@@ -60,7 +60,7 @@ A Forced ability.
 
 Taking, gaining, or losing actions: extra actions, immediate actions, and cards whose ability performs a fight, evade, investigate, move, parley, or engage.
 
-An ability that performs the action, bold on the card ("<b>Fight.</b>"), or without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you TAKE the action is `action-take-immediate`.
+An ability that performs the action, bold on the card ("<b>Fight.</b>"), or without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you take the action is `action-take-immediate`.
 
 ### action-activate-ignoring-cost
 
@@ -72,7 +72,7 @@ Resolves another card's [action] or [free] ability without paying its cost ([Han
 
 Use an asset's ability while the card is still in your hand, without playing it first (e.g. [Anchor Chain](/card/11081)).
 
-Activate an asset's printed [action] ability while it is still IN YOUR HAND (the [Anchor Chain](/card/11081) / [Hand Hook](/card/11082) / [Nautical Charts](/card/11084) cycle).
+Activate an asset's printed [action] ability while it is still in your hand (the [Anchor Chain](/card/11081) / [Hand Hook](/card/11082) / [Nautical Charts](/card/11084) cycle).
 
 ### action-additional
 
@@ -82,13 +82,13 @@ Gain extra actions for a turn, for you or another investigator, sometimes usable
 
 Attack again as part of the same card or ability, without spending another action (e.g. [One-Two Punch](/card/60117)).
 
-An extra ATTACK while one card resolves ("fight that enemy again"). An action to use as you like is `action-additional`.
+An extra attack while one card resolves ("fight that enemy again"). An action to use as you like is `action-additional`.
 
 ### action-take-immediate
 
 Take an action right away, outside the normal action sequence (e.g. [Swift Reflexes](/card/05156)); extra actions to spend during your turn are `action-additional`.
 
-Take an action IMMEDIATELY, outside the order of the turn ("take an action as if it were your turn": [Quick Thinking](/card/02229), [Swift Reflexes](/card/05156), [Haste](/card/06239), [The Stars Are Right](/card/06028)). More actions for the turn are `action-additional` ([Leo De Luca](/card/01048)). Both are in `c-extra-actions`.
+Take an action immediately, outside the order of the turn ("take an action as if it were your turn": [Quick Thinking](/card/02229), [Swift Reflexes](/card/05156), [Haste](/card/06239), [The Stars Are Right](/card/06028)). More actions for the turn are `action-additional` ([Leo De Luca](/card/01048)). Both are in `c-extra-actions`.
 
 ### action-bold-*
 
@@ -136,7 +136,7 @@ End your turn as a drawback/tradeoff for a powerful effect (distinct from losing
 
 Works with parleying without being a parley: a bonus while parleying, a trigger on one, or playing parley events again (e.g. [Fine Clothes](/card/02272)).
 
-Works with PARLEYS without being one: a bonus while parleying ([Fine Clothes](/card/02272), [On the Beat](/card/60173)), a trigger on one ([Snitch](/card/10078), [British Bull Dog](/card/10065)) or playing parley events again ([Eldritch Tongue](/card/10128)). The card's own parley is `action-bold-parley`.
+Works with parleys without being one: a bonus while parleying ([Fine Clothes](/card/02272), [On the Beat](/card/60173)), a trigger on one ([Snitch](/card/10078), [British Bull Dog](/card/10065)) or playing parley events again ([Eldritch Tongue](/card/10128)). The card's own parley is `action-bold-parley`.
 
 ## keyword
 
@@ -204,4 +204,4 @@ This action does not provoke attacks of opportunity. The optional `action` disti
 
 You may ignore attacks of opportunity (e.g. [Prophesiae Profana](/card/08045)).
 
-You may IGNORE attacks of opportunity ([Prophesiae Profana](/card/08045)): an effect is ignored, unlike an action that provokes none.
+You may ignore attacks of opportunity ([Prophesiae Profana](/card/08045)): an effect is ignored, unlike an action that provokes none.

@@ -30,7 +30,7 @@ Automatic damage, as players call it: damage dealt without an attack of the card
 
 ### c-multi-enemy
 
-Deals with MULTIPLE enemies at once: area damage, mass evade, mass disengage, or mass engage ([Dynamite Blast](/card/01024), [Elusive](/card/01050), [Cat Burglar](/card/01055)).
+Deals with multiple enemies at once: area damage, mass evade, mass disengage, or mass engage ([Dynamite Blast](/card/01024), [Elusive](/card/01050), [Cat Burglar](/card/01055)).
 
 Area damage, and evading, disengaging from or engaging several at once ([Dynamite Blast](/card/01024), [Elusive](/card/01050), [Cat Burglar](/card/01055)).
 
@@ -38,11 +38,11 @@ Area damage, and evading, disengaging from or engaging several at once ([Dynamit
 
 Fight with a stat other than combat, or evade with one other than agility: use it instead, or add it on top ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
 
-Fights without [combat] or evades without [agility], or ADDS another skill ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
+Fights without [combat] or evades without [agility], or adds another skill ([Mind over Matter](/card/01036), [Spectral Razor](/card/06201)).
 
 ### c-evade
 
-The EVADE mechanic: Evade actions, automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are `c-evade-payoff`.
+The evade mechanic: Evade actions, automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are `c-evade-payoff`.
 
 Evades with an action, automatically, several at once or more easily, or disengages ([Elusive](/card/01050), [Stealth](/card/03028)). Rewards for having evaded are `c-evade-payoff`.
 
@@ -50,7 +50,7 @@ Evades with an action, automatically, several at once or more easily, or disenga
 
 Rewarded for evading in general: a trigger after you evade ([Pickpocketing](/card/01046)). Cards that do the evading are `c-evade`.
 
-Rewards evading IN GENERAL, with a trigger after evading ([Pickpocketing](/card/01046)). Cards that do the evading are `c-evade`.
+Rewards evading in general, with a trigger after evading ([Pickpocketing](/card/01046)). Cards that do the evading are `c-evade`.
 
 ### c-evade-consequence
 
@@ -68,7 +68,7 @@ Pulls enemies to you ([Taunt](/card/02017)), reacts to engaging ([Zoey's Cross](
 
 Deals with an enemy without damaging or evading it: discards or defeats it outright, shuffles it back, pushes it away, stops it from attacking, engaging, moving or readying, exhausts it, or blanks its text ([Bait and Switch](/card/02034), [Mind Wipe](/card/01068)).
 
-Gets rid of it or pushes it away ([Bait and Switch](/card/02034), [Warning Shot](/card/05229)), or puts a lasting NEGATIVE effect on it: it can't attack, move or ready, gains aloof ([Hiding Spot](/card/03038)), has to exhaust, or is blanked ([Mind Wipe](/card/01068)). Ignoring one of its keywords is `enemy-ignore-keyword`.
+Gets rid of it or pushes it away ([Bait and Switch](/card/02034), [Warning Shot](/card/05229)), or puts a lasting negative effect on it: it can't attack, move or ready, gains aloof ([Hiding Spot](/card/03038)), has to exhaust, or is blanked ([Mind Wipe](/card/01068)). Ignoring one of its keywords is `enemy-ignore-keyword`.
 
 ### c-attack-mitigation
 
@@ -130,7 +130,7 @@ Engages or disengages an enemy, or asks who it is engaged with.
 
 Causes one or more enemies to become engaged through a card effect rather than the basic engage action (e.g. [Taunt](/card/02017)).
 
-An ability makes an enemy ENGAGE someone, not the [Engage] basic action ([Taunt](/card/02017), Get over here!, [Heroic Rescue](/card/03106), [On the Hunt](/card/03263)). The with-you, with-you-multiple and with-another tags say WHO and HOW MANY.
+An ability makes an enemy engage someone, not the [Engage] basic action ([Taunt](/card/02017), Get over here!, [Heroic Rescue](/card/03106), [On the Hunt](/card/03263)). The with-you, with-you-multiple and with-another tags say who and how many.
 
 ### enemy-engage-none
 
@@ -148,7 +148,7 @@ The effect targets, or changes when used against, an enemy engaged with another 
 
 Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. [Heroic Rescue](/card/03106)). Effects on enemies already engaged with you are `enemy-engage-target-engaged`.
 
-FORCES an enemy to engage you ([Taunt](/card/02017), [Heroic Rescue](/card/03106), [On the Hunt](/card/03263), ["Get over here!"](/card/60114)). Working on one already engaged with you is engage-target-engaged.
+Forces an enemy to engage you ([Taunt](/card/02017), [Heroic Rescue](/card/03106), [On the Hunt](/card/03263), ["Get over here!"](/card/60114)). Working on one already engaged with you is engage-target-engaged.
 
 ### enemy-engage-target-engaged
 
@@ -172,13 +172,13 @@ An enemy stays engaged where it would disengage: "do not disengage from that ene
 
 Evades several or all enemies at once, such as each enemy engaged with you or at your location (e.g. [Cunning Distraction](/card/01078)).
 
-Evades EACH enemy engaged with you or at your location.
+Evades each enemy engaged with you or at your location.
 
 ### enemy-engage-with-you-multiple
 
 Engages several or all enemies at your location with you at once, pulling the whole fight onto you (e.g. [Taunt](/card/02017)).
 
-Engages SEVERAL enemies at your location at once.
+Engages several enemies at your location at once.
 
 ### enemy-mitigation-*
 
@@ -192,7 +192,7 @@ Discards an enemy outright, removing it from play without defeating it (e.g. [Di
 
 Defeats an enemy outright regardless of its remaining health, with no test, a special test, or a successful attack (e.g. [Monster Slayer](/card/02300)).
 
-DEFEAT an enemy outright, regardless of its remaining health: with no test (["I'll see you in hell!"](/card/03189)), after a special test ([Waylay](/card/03237), [Whispers of Doom](/card/11072)), or as the payoff of a successful attack ([Monster Slayer](/card/02300)).
+Defeat an enemy outright, regardless of its remaining health: with no test (["I'll see you in hell!"](/card/03189)), after a special test ([Waylay](/card/03237), [Whispers of Doom](/card/11072)), or as the payoff of a successful attack ([Monster Slayer](/card/02300)).
 
 ### enemy-mitigation-back-to-encounter-deck
 
@@ -202,31 +202,31 @@ Shuffles an enemy back into the encounter deck, or places it on the top or botto
 
 Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. [Handcuffs](/card/04265)).
 
-Only enemies of a printed TRAIT (Monster, Humanoid, ...). Weakness (`enemy-non-weakness-only`) and Elite (`enemy-non-elite-only`, `enemy-elite-reduced-effect`) are not traits.
+Only enemies of a printed trait (Monster, Humanoid, ...). Weakness (`enemy-non-weakness-only`) and Elite (`enemy-non-elite-only`, `enemy-elite-reduced-effect`) are not traits.
 
 ### enemy-non-weakness-only
 
 Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. [Close Call](/card/01083)).
 
-Only NON-WEAKNESS enemies. Weakness is not a trait, so it is not `enemy-trait-restriction`.
+Only non-weakness enemies. Weakness is not a trait, so it is not `enemy-trait-restriction`.
 
 ### enemy-target-exhausted
 
 Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. [Sneak Attack](/card/01052)).
 
-Only an EXHAUSTED enemy, or better against one ([Sneak Attack](/card/01052)).
+Only an exhausted enemy, or better against one ([Sneak Attack](/card/01052)).
 
 ### enemy-ignore-keyword
 
 Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. [.45 Automatic](/card/03190)).
 
-Ignores ONE keyword of an enemy ([.45 Automatic (2)](/card/03190) ignores Retaliate). Blanking the whole card is `encounter-blank-text`.
+Ignores one keyword of an enemy ([.45 Automatic (2)](/card/03190) ignores Retaliate). Blanking the whole card is `encounter-blank-text`.
 
 ### enemy-target-attacking
 
 A counterattack: your attack targets the enemy that attacked you (e.g. [Counterpunch](/card/60112)).
 
-An attack of yours TARGETS the enemy that attacked you: the counterattack ("This attack targets the attacking enemy": [Counterpunch](/card/60112), [Survival Knife](/card/04017), [Service Revolver](/card/60158)). Dealing damage to the attacker is `damage-to-attacking-enemy`; both are in `c-thorns`.
+An attack of yours targets the enemy that attacked you: the counterattack ("This attack targets the attacking enemy": [Counterpunch](/card/60112), [Survival Knife](/card/04017), [Service Revolver](/card/60158)). Dealing damage to the attacker is `damage-to-attacking-enemy`; both are in `c-thorns`.
 
 ### enemy-value-*
 
@@ -266,13 +266,13 @@ Uses an enemy's horror value as a number, such as healing, a test's difficulty o
 
 Cares about damage on an enemy or its remaining health, as a finisher that needs it low or a bonus that scales with it (e.g. [Garrote Wire](/card/06280)).
 
-Depends on the damage ON an enemy or its remaining health: at an amount ([Garrote Wire](/card/06280), "exact" and 1), or scaling, without arguments ([Followed](/card/06114)).
+Depends on the damage on an enemy or its remaining health: at an amount ([Garrote Wire](/card/06280), "exact" and 1), or scaling, without arguments ([Followed](/card/06114)).
 
 ### enemy-value-health
 
 Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty (e.g. [Ancestral Token](/card/10019)).
 
-Uses an enemy's PRINTED health as a number ([Ancestral Token](/card/10019), [Blackmail File](/card/10064)).
+Uses an enemy's printed health as a number ([Ancestral Token](/card/10019), [Blackmail File](/card/10064)).
 
 ## damage
 
@@ -284,7 +284,7 @@ Dealing damage: extra damage, spreading it, redirecting it, or dealing it to inv
 
 An attack or other damage effect deals extra damage (e.g. [.45 Automatic](/card/01016)).
 
-Deals MORE damage. `attack: "any"` when it adds to an attack (or other damage) that is not the card's own ([Vicious Blow](/card/01025), [Marksmanship](/card/04104), [Enchant Weapon](/card/07261), [Hunter's Mark](/card/11026): and can go with any weapon.
+Deals more damage. `attack: "any"` when it adds to an attack (or other damage) that is not the card's own ([Vicious Blow](/card/01025), [Marksmanship](/card/04104), [Enchant Weapon](/card/07261), [Hunter's Mark](/card/11026): and can go with any weapon.
 
 ### damage-instead-range
 
@@ -306,19 +306,19 @@ Deals damage to an investigator, yourself or others, as an effect or penalty (e.
 
 Turns an enemy's attack damage onto another enemy instead of you (e.g. [Aquinnah](/card/01082)); redirecting your own attack is `damage-redirect-own-attack`.
 
-Turns an attacking ENEMY's damage onto a DIFFERENT enemy ("deal this attack's damage to a different enemy", [Aquinnah](/card/01082)). Your own attack's is `damage-redirect-own-attack`.
+Turns an attacking enemy's damage onto a different enemy ("deal this attack's damage to a different enemy", [Aquinnah](/card/01082)). Your own attack's is `damage-redirect-own-attack`.
 
 ### damage-spread
 
 Divide damage as you choose among several enemies at once (e.g. [Flamethrower](/card/04305)).
 
-Damage assigned among SEVERAL enemies ([Flamethrower](/card/04305): "assign up to 4 damage among enemies engaged with you"). `value` is the total.
+Damage assigned among several enemies ([Flamethrower](/card/04305): "assign up to 4 damage among enemies engaged with you"). `value` is the total.
 
 ### damage-redirect-own-attack
 
 Moves your own attack's damage onto a different enemy (e.g. [Oops!](/card/02113)); an enemy's attack turned on another enemy is `damage-redirect-attack`.
 
-Turns YOUR OWN attack's damage onto a different enemy ([Oops!](/card/02113), [.45 Thompson (5)](/card/05187)). An ENEMY's attack is `damage-redirect-attack` (Aquinnah).
+Turns your own attack's damage onto a different enemy ([Oops!](/card/02113), [.45 Thompson (5)](/card/05187)). An enemy's attack is `damage-redirect-attack` (Aquinnah).
 
 ### damage-to-enemy-your-location
 
@@ -342,7 +342,7 @@ Deal damage to an enemy at a connecting location or farther away ([Dynamite Blas
 
 Deal damage to an enemy that attacks (e.g. [Guard Dog](/card/01021)).
 
-Deal damage to the attacking enemy ([Guard Dog](/card/01021)). A card responding to an ATTACK takes this one even when it engages the attacker first ([Heroic Rescue](/card/03106), [Hypnotic Gaze](/card/02153)).
+Deal damage to the attacking enemy ([Guard Dog](/card/01021)). A card responding to an attack takes this one even when it engages the attacker first ([Heroic Rescue](/card/03106), [Hypnotic Gaze](/card/02153)).
 
 ### damage-to-evaded-enemy
 

@@ -146,7 +146,7 @@ Triggers when an enemy spawns at your location (e.g. [Disc of Itzamna](/card/602
 
 Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. [Snare Trap](/card/03199)).
 
-An enemy ENTERS a location (moves into or spawns at it): the Trap cycle's attached location ([Snare Trap](/card/03199), [Decoy Trap](/card/60562)), your location ([Gather Intel](/card/12036)). An enemy spawning specifically is `timing-when-enemy-spawns-your-location`.
+An enemy enters a location (moves into or spawns at it): the Trap cycle's attached location ([Snare Trap](/card/03199), [Decoy Trap](/card/60562)), your location ([Gather Intel](/card/12036)). An enemy spawning specifically is `timing-when-enemy-spawns-your-location`.
 
 ### timing-when-leaves-play
 
@@ -158,13 +158,13 @@ Window: a card leaves play, said in those words or as being discarded ([Key of Y
 
 Triggers when a card is defeated, usually the card itself (e.g. [Rookie Cop](/card/60157)), or one it watches (e.g. [Tommy Muldoon](/card/06001)'s assets).
 
-Window: a card is DEFEATED, usually the card itself ([Rookie Cop](/card/60157), [Bodyguard](/card/12016), [Leather Coat](/card/60521)'s exile), or one it watches ([Tommy Muldoon](/card/06001)'s assets, [Decorated Skull](/card/04026) after an investigator, Ally asset or enemy). "Would be defeated" is prevention, not this (Oathsworn). Defeating an enemy yourself is `timing-after-defeat-enemy`.
+Window: a card is defeated, usually the card itself ([Rookie Cop](/card/60157), [Bodyguard](/card/12016), [Leather Coat](/card/60521)'s exile), or one it watches ([Tommy Muldoon](/card/06001)'s assets, [Decorated Skull](/card/04026) after an investigator, Ally asset or enemy). "Would be defeated" is prevention, not this (Oathsworn). Defeating an enemy yourself is `timing-after-defeat-enemy`.
 
 ### timing-when-would-be-defeated
 
 Triggers when you would be defeated, to keep you in the game (e.g. [Perseverance](/card/04111)).
 
-Window: you WOULD be defeated, by damage, horror or both ("damage and/or horror that would defeat you": [Perseverance](/card/04111), [Talisman of Protection](/card/08116); "when you would be defeated": [Cheat Death](/card/03310), [St. Hubert's Key](/card/03269)). `asset` when it is an asset that would be defeated ([Oathsworn](/card/14011)). Once the card is defeated it is `timing-when-defeated`.
+Window: you would be defeated, by damage, horror or both ("damage and/or horror that would defeat you": [Perseverance](/card/04111), [Talisman of Protection](/card/08116); "when you would be defeated": [Cheat Death](/card/03310), [St. Hubert's Key](/card/03269)). `asset` when it is an asset that would be defeated ([Oathsworn](/card/14011)). Once the card is defeated it is `timing-when-defeated`.
 
 ### timing-when-take-damage
 
@@ -182,13 +182,13 @@ The horror twin of `timing-when-take-damage`, with the same `source` narrowing.
 
 Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. [Lucky!](/card/01080)); once it has failed is `timing-after-fail-skill-test`.
 
-When a test WOULD fail, while a boost can still save it ([Lucky!](/card/01080)). Once it has failed it is `timing-after-fail-skill-test`.
+When a test would fail, while a boost can still save it ([Lucky!](/card/01080)). Once it has failed it is `timing-after-fail-skill-test`.
 
 ### timing-when-search-deck
 
 Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. [Mandy Thompson](/card/06002)).
 
-When an investigator WOULD search a deck, the encounter deck included ([Mandy Thompson](/card/06002)). Being FOUND is `deck-search-reaction`.
+When an investigator would search a deck, the encounter deck included ([Mandy Thompson](/card/06002)). Being found is `deck-search-reaction`.
 
 ### timing-after-*
 
@@ -228,7 +228,7 @@ Reaction/play window after an enemy is evaded (you evade, or an enemy at your lo
 
 Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. [Sticky Fingers](/card/12048)).
 
-"After you SUCCESSFULLY evade" ([Sticky Fingers](/card/12048), [Lucius Galloway](/card/11004)): only a successful evasion attempt. An enemy evaded automatically is evaded but not successfully evaded, so it triggers only `timing-after-evade-enemy`. "Successfully evaded or defeated" ([Microscope](/card/10042)) takes this one.
+"After you successfully evade" ([Sticky Fingers](/card/12048), [Lucius Galloway](/card/11004)): only a successful evasion attempt. An enemy evaded automatically is evaded but not successfully evaded, so it triggers only `timing-after-evade-enemy`. "Successfully evaded or defeated" ([Microscope](/card/10042)) takes this one.
 
 ### timing-after-defeat-enemy
 
@@ -270,13 +270,13 @@ Reaction window "after you discard 1 or more cards from your hand" ([Lawrence Ca
 
 Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. [Press Pass](/card/09055)).
 
-Reaction window after your clues are PLACED on your location, or spent ([Research Notes](/card/09045), [Press Pass](/card/09055)): a payoff for the clue-dropping cards (`clue-place-your-location`, `cost-*-spend-clue`), not discovery, which is `timing-after-discover-clue`.
+Reaction window after your clues are placed on your location, or spent ([Research Notes](/card/09045), [Press Pass](/card/09055)): a payoff for the clue-dropping cards (`clue-place-your-location`, `cost-*-spend-clue`), not discovery, which is `timing-after-discover-clue`.
 
 ### timing-after-draw-card
 
 Triggers when or after you draw cards from your deck (e.g. [Dream-Enhancing Serum](/card/06159)); not encounter draws, nor a card reacting to being drawn itself.
 
-Reaction window "after you draw a card" (conditions may narrow WHICH card: [Dream-Enhancing Serum](/card/06159) fires on drawing a duplicate). NOT for a card reacting to drawing ITSELF ([Cryptic Writings](/card/60215): a play-from-hand trigger) and NOT for encounter draws (["You handle this one!"](/card/04028)).
+Reaction window "after you draw a card" (conditions may narrow which card: [Dream-Enhancing Serum](/card/06159) fires on drawing a duplicate). Not for a card reacting to drawing itself ([Cryptic Writings](/card/60215): a play-from-hand trigger) and not for encounter draws (["You handle this one!"](/card/04028)).
 
 ### timing-after-draw-self
 
@@ -288,7 +288,7 @@ The card reacts to being drawn itself: "[reaction] After you draw [Cryptic Writi
 
 Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. [Oculus Mortuum](/card/11038)).
 
-Reaction window after you SEAL, CANCEL, or IGNORE a chaos token, the payoff for token control in The Drowned City ([Agatha Crane](/card/11007)'s turn-end trigger, [Oculus Mortuum](/card/11038) accumulating evidence). Distinct from the control effects themselves (`chaos-seal-*`, `cancel-chaos`, `chaos-ignore-*`), which these cards reward rather than perform.
+Reaction window after you seal, cancel, or ignore a chaos token, the payoff for token control in The Drowned City ([Agatha Crane](/card/11007)'s turn-end trigger, [Oculus Mortuum](/card/11038) accumulating evidence). Distinct from the control effects themselves (`chaos-seal-*`, `cancel-chaos`, `chaos-ignore-*`), which these cards reward rather than perform.
 
 ### timing-during-your-turn
 
@@ -328,7 +328,7 @@ The effect applies during the enemy phase (e.g. [Lure](/card/02156)).
 
 A one-shot effect that applies to your next skill test, attack, or similar event, then ends (e.g. [Fieldwork](/card/03024)).
 
-A one-shot effect that applies to the NEXT occurrence of something (usually your next skill test or attack) and then ends: [Fieldwork](/card/03024), [Iron Sights](/card/60163), [One in the Chamber](/card/09029), [The Red Clock](/card/08053). Distinct from the until-end-* family, which lasts the whole window.
+A one-shot effect that applies to the next occurrence of something (usually your next skill test or attack) and then ends: [Fieldwork](/card/03024), [Iron Sights](/card/60163), [One in the Chamber](/card/09029), [The Red Clock](/card/08053). Distinct from the until-end-* family, which lasts the whole window.
 
 ### duration-until-end-phase
 
@@ -350,7 +350,7 @@ Skipping or repeating a phase.
 
 Skips a phase or a step of one, such as drawing encounter cards in the mythos phase (e.g. [The Gold Pocket Watch](/card/02305)).
 
-Skip a phase or a phase STEP ([The Gold Pocket Watch](/card/02305); [A Watchful Peace](/card/07269) and [Deliverance](/card/11079) skip the mythos "draw encounter cards" step).
+Skip a phase or a phase step ([The Gold Pocket Watch](/card/02305); [A Watchful Peace](/card/07269) and [Deliverance](/card/11079) skip the mythos "draw encounter cards" step).
 
 ### phase-repeat
 
@@ -402,25 +402,25 @@ Gates or scales on the number of cards in the investigator's hand.
 
 Only works when the enemy is the only one engaged with you (e.g. [Machete](/card/01020)).
 
-The enemy must be the ONLY one engaged with you ([Machete](/card/01020)).
+The enemy must be the only one engaged with you ([Machete](/card/01020)).
 
 ### condition-clue-held
 
 Only works or scales based on how many clues you control (e.g. [Newspaper](/card/02155)).
 
-Depends on the clues YOU hold: at a threshold ([Newspaper](/card/02155), 2 or more), or scaling with them ([Search for the Truth](/card/02008)), without `comparison` and `value`.
+Depends on the clues you hold: at a threshold ([Newspaper](/card/02155), 2 or more), or scaling with them ([Search for the Truth](/card/02008)), without `comparison` and `value`.
 
 ### condition-copies
 
 Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. [Three Aces](/card/06199)).
 
-Depends on several COPIES of a card, its own unless `of` says otherwise: [Segment of Onyx](/card/06021) (3 in play), [Three Aces](/card/06199) (3 committed), [Fortuitous Discovery](/card/06034) (in the discard pile), [Dream-Enhancing Serum](/card/06159), [Mind's Eye](/card/06328), [Spiritual Resolve](/card/06323), [Easy Mark](/card/06026) (in hand). `of: "chosen"` is another card you pick ([Lucid Dreaming](/card/06205)). `zone` is where they are counted.
+Depends on several copies of a card, its own unless `of` says otherwise: [Segment of Onyx](/card/06021) (3 in play), [Three Aces](/card/06199) (3 committed), [Fortuitous Discovery](/card/06034) (in the discard pile), [Dream-Enhancing Serum](/card/06159), [Mind's Eye](/card/06328), [Spiritual Resolve](/card/06323), [Easy Mark](/card/06026) (in hand). `of: "chosen"` is another card you pick ([Lucid Dreaming](/card/06205)). `zone` is where they are counted.
 
 ### condition-failed-tests
 
 Scales with how many skill tests were failed (e.g. [Lifeline](/card/09110)).
 
-Scales with how many skill tests an investigator FAILED ([Lifeline](/card/09110)).
+Scales with how many skill tests an investigator failed ([Lifeline](/card/09110)).
 
 ### condition-actions
 

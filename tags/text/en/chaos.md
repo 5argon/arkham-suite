@@ -124,13 +124,13 @@ Ignore a revealed chaos token's modifier (e.g. [Dawn Star](/card/10131)). Treati
 
 Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. [Sure Gamble](/card/01056), [Jim Culver](/card/02004)).
 
-CHANGE a revealed token's modifier to something else: flip its sign ([Sure Gamble](/card/01056), ["Hit me!"](/card/08112)) or treat it as a value (`treatAs`: Skeptic's +1, [Jim Culver](/card/02004)'s 0). "Ignore the modifier" is `chaos-ignore-modifier`.
+Change a revealed token's modifier to something else: flip its sign ([Sure Gamble](/card/01056), ["Hit me!"](/card/08112)) or treat it as a value (`treatAs`: Skeptic's +1, [Jim Culver](/card/02004)'s 0). "Ignore the modifier" is `chaos-ignore-modifier`.
 
 ### chaos-resolve-choose
 
 Reveal extra chaos tokens, then choose which ones to resolve and ignore the rest (e.g. [Olive McBride](/card/04197)).
 
-Several tokens are revealed, you CHOOSE which to resolve and IGNORE the rest ([Grotesque Statue](/card/60421), [Olive McBride](/card/04197)).
+Several tokens are revealed, you choose which to resolve and ignore the rest ([Grotesque Statue](/card/60421), [Olive McBride](/card/04197)).
 
 ### chaos-reveal-*
 
@@ -140,13 +140,13 @@ Changes how tokens are revealed.
 
 Acts just before chaos tokens are revealed for a test: add tokens, name a symbol to ignore, or reveal extra or early (e.g. [Blessed Blade](/card/07018)).
 
-Acts in the window just BEFORE chaos tokens are revealed for a test: add tokens ([Guided by Faith](/card/10025)), name a symbol to ignore ([Defiance](/card/02190)), or reveal extra ([Breath of the Sleeper](/card/11066)) or early ([Scrying Mirror](/card/60406)).
+Acts in the window just before chaos tokens are revealed for a test: add tokens ([Guided by Faith](/card/10025)), name a symbol to ignore ([Defiance](/card/02190)), or reveal extra ([Breath of the Sleeper](/card/11066)) or early ([Scrying Mirror](/card/60406)).
 
 ### chaos-treat-token-as
 
 Treat a revealed chaos token as a different token, such as an elder sign or a "0" token (e.g. [Eucatastrophe](/card/05324), [Snipe](/card/08087)).
 
-Treat a revealed token as a DIFFERENT token (`to`): [Eucatastrophe](/card/05324) and [Father Mateo](/card/04004) turn it into an [elder_sign], [Jim Culver](/card/02004) may treat an [elder_sign] as a [skull], [Snipe](/card/08087) treats symbols as a "0" token.
+Treat a revealed token as a different token (`to`): [Eucatastrophe](/card/05324) and [Father Mateo](/card/04004) turn it into an [elder_sign], [Jim Culver](/card/02004) may treat an [elder_sign] as a [skull], [Snipe](/card/08087) treats symbols as a "0" token.
 
 ### chaos-resolve-additional
 
@@ -156,7 +156,7 @@ Resolve a chaos token effect an additional time, or resolve an elder sign effect
 
 Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. [Song of the Dead](/card/02112)).
 
-A BONUS when a certain symbol is revealed ([Song of the Dead](/card/02112)'s "+2 damage if [skull]"). Something bad is `chaos-downside-*`.
+A bonus when a certain symbol is revealed ([Song of the Dead](/card/02112)'s "+2 damage if [skull]"). Something bad is `chaos-downside-*`.
 
 ### chaos-predict
 
@@ -184,13 +184,13 @@ A token by the sign of its modifier, in the card's words: "a chaos token with a 
 
 Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. [Olive McBride](/card/04197)).
 
-Reveal MORE tokens than the skill test asks for ([Grotesque Statue](/card/60421), ["Eat lead!"](/card/52002), [Katarina Sojka](/card/11069)). Replacing the revealed token with another is `chaos-reveal-another-instead`.
+Reveal more tokens than the skill test asks for ([Grotesque Statue](/card/60421), ["Eat lead!"](/card/52002), [Katarina Sojka](/card/11069)). Replacing the revealed token with another is `chaos-reveal-another-instead`.
 
 ### chaos-reveal-manual
 
 The card itself asks you to reveal chaos tokens, outside a skill test's own reveal (e.g. [Voice of Ra](/card/60416)).
 
-The card ITSELF asks to reveal tokens, with no skill test revealing them ([Voice of Ra](/card/60416), [Rod of Carnamagos](/card/10085), [Hypnotic Gaze](/card/02153)). [Jacqueline Fine](/card/60401) works on these as well as on a test's.
+The card itself asks to reveal tokens, with no skill test revealing them ([Voice of Ra](/card/60416), [Rod of Carnamagos](/card/10085), [Hypnotic Gaze](/card/02153)). [Jacqueline Fine](/card/60401) works on these as well as on a test's.
 
 ### chaos-reveal-another-instead
 
@@ -204,28 +204,28 @@ When a chaos token would be revealed, resolve a token sealed on a card instead o
 
 Seal certain tokens, taking them out of the chaos bag (e.g. [The Chthonian Stone](/card/04030)).
 
-Which ones it can seal, like "Seal (+1 or 0)" on [Misdirection](/card/11043), or tokens of your CHOICE, searched out of the bag ([Protective Incantation](/card/04031), [Unrelenting](/card/07196)).
+Which ones it can seal, like "Seal (+1 or 0)" on [Misdirection](/card/11043), or tokens of your choice, searched out of the bag ([Protective Incantation](/card/04031), [Unrelenting](/card/07196)).
 
 ### chaos-seal-revealed
 
 Seal a token that was revealed, during a skill test or at random from the bag, rather than one you chose (e.g. [Premonition](/card/04199)).
 
-Seal a token that was REVEALED, during a test ([Dial of Ancients](/card/11046)) or drawn at random from the bag (both Premonitions), rather than one searched out by choice (`chaos-seal-token`).
+Seal a token that was revealed, during a test ([Dial of Ancients](/card/11046)) or drawn at random from the bag (both Premonitions), rather than one searched out by choice (`chaos-seal-token`).
 
 ### chaos-recycle-token
 
 Return a revealed bless or curse token to the chaos bag after the test instead of to the token pool (e.g. [Sacred Covenant](/card/07110)).
 
-A revealed [bless] or [curse] token goes back INTO the chaos bag instead of the token pool ([Book of Psalms](/card/07017), [Blessed Blade](/card/10034), [Tempt Fate](/card/07037)).
+A revealed [bless] or [curse] token goes back into the chaos bag instead of the token pool ([Book of Psalms](/card/07017), [Blessed Blade](/card/10034), [Tempt Fate](/card/07037)).
 
 ### chaos-spend-sealed
 
 Release sealed chaos tokens, or return them to the token pool, to pay for or power an effect (e.g. [Shield of Faith](/card/07221)).
 
-Releases SEALED tokens or returns them to the pool, as a cost or in an effect ("release a chaos token sealed on it:", "returning 3 sealed [bless] tokens to the token pool"). Sealing them is `chaos-seal-*`.
+Releases sealed tokens or returns them to the pool, as a cost or in an effect ("release a chaos token sealed on it:", "returning 3 sealed [bless] tokens to the token pool"). Sealing them is `chaos-seal-*`.
 
 ### chaos-bag-count-condition
 
 Only works or scales based on how many bless or curse tokens are in the chaos bag (e.g. [The Stygian Eye](/card/07263)).
 
-Depends on the NUMBER of [bless] or [curse] tokens in the chaos bag ("if there are 10 [curse] tokens in the chaos bag", "X = the number of [bless] tokens in the bag").
+Depends on the number of [bless] or [curse] tokens in the chaos bag ("if there are 10 [curse] tokens in the chaos bag", "X = the number of [bless] tokens in the bag").

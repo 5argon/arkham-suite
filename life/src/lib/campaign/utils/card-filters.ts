@@ -930,7 +930,8 @@ const CARD_TYPE_TAGS = [
 		'armor',
 		'tool',
 		'talent',
-		'tarot'
+		'tarot',
+		'upgrade'
 	].map((trait) => `trait-support-${trait}`)
 ];
 
