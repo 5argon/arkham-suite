@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "chaos-reveal-more" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
@@ -79,7 +79,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "uses-starting-secret", value: 4 },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-secret" },
@@ -163,7 +163,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "stats-mod-boost-passive-willpower", value: 1 },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-predict" },
@@ -211,7 +211,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-enemy-attacks" },
       { type: "cancel-attack", others: true },
       { type: "chaos-reveal-manual" },
@@ -227,7 +227,7 @@ const taggedCards: TaggedCard[] = [
       text: "Fast. Play when an enemy attacks an investigator at your location.\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal the attacking enemy's damage to itself.",
       tags: [
         { type: "chaos-reveal-token-symbol" },
-        { type: "location-your-investigator" },
+        { type: "target-investigator-your-location" },
         { type: "timing-when-enemy-attacks" },
         { type: "cancel-attack", others: true },
         { type: "chaos-reveal-manual" },
@@ -389,7 +389,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-enemy-attacks" },
       { type: "cancel-attack", others: true },
       { type: "chaos-reveal-manual" },
@@ -406,7 +406,7 @@ const taggedCards: TaggedCard[] = [
       text: "Fast. Play when an enemy attacks an investigator at your location.\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal damage to the attacking enemy equal to its damage or horror.",
       tags: [
         { type: "chaos-reveal-token-symbol" },
-        { type: "location-your-investigator" },
+        { type: "target-investigator-your-location" },
         { type: "timing-when-enemy-attacks" },
         { type: "cancel-attack", others: true },
         { type: "chaos-reveal-manual" },
@@ -521,7 +521,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-support-charge", supportType: "place" },
       { type: "trait-support-spell", cardType: "asset" },
       { type: "trait-support-relic", cardType: "asset" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
     ],
   },
   {

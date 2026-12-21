@@ -112,24 +112,6 @@ Moves or places clues onto a location, investigator or card instead of discoveri
 
 Locations: moving investigators and enemies; shroud; connections; and effects scoped to your or a connecting location.
 
-### location-connecting-enemy
-
-The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. [Marksmanship](/card/04104)).
-
-Works on an enemy at a connecting location. Moving one to a connecting location is a move-* tag.
-
-### location-any-investigator
-
-The effect reaches an investigator at any location, wherever they are (e.g. [Ward of Protection](/card/03270)).
-
-An investigator at your location is `location-your-investigator`, and one at a connecting location is `location-connecting-investigator`.
-
-### location-connecting-investigator
-
-The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. [Guardian Angel](/card/07006)).
-
-Works on an investigator at a connecting location. Moving one there is move-investigator-*.
-
 ### location-create-connection
 
 Creates a connection between locations that aren't normally connected, letting investigators move between them (e.g. [Open Gate](/card/06029)).
@@ -201,26 +183,6 @@ Uses a location's shroud value as a number, such as a difficulty, cost or condit
 Lowers a location's shroud, making it easier to investigate (e.g. [Flashlight](/card/01087)).
 
 Lower a location's shroud ([Flashlight](/card/01087) -2, [Lantern](/card/03036) -1, [Otherworldly Compass](/card/04194) -X, [The Skeleton Key](/card/04270) setting it to 1). `value` is the reduction; "dynamic" when it varies or is a set value.
-
-### location-your-*
-
-Reaches someone at your location.
-
-### location-your-enemy
-
-The effect targets an enemy at your location, whether or not it is engaged with you (e.g. [Beat Cop](/card/01018)).
-
-### location-your-investigator
-
-The effect targets or helps an investigator at your location (e.g. [First Aid](/card/01019)). One at any location is `location-any-investigator`.
-
-Often a multiplayer support card.
-
-### location-your-ally
-
-The effect targets an Ally asset at your location, yours or another investigator's (e.g. [Inspiring Presence](/card/03228)).
-
-Any ally at your location, not only yours.
 
 ## remote
 

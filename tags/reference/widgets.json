@@ -399,6 +399,17 @@
    ]
   },
   {
+   "id": "asIfCards",
+   "title": "\"As If\" Card Usage",
+   "why": "Cards that say \"as if\": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"as-if\"",
+     "cards": ["01568", "02229", "03027", "03264", "04037", "04195", "04199", "05156", "05158", "05279", "05320", "05322", "06024", "06027", "06029", "07190", "07195", "07271", "07272", "07304", "08051", "08055", "08070", "08097", "09051", "09061", "09109", "09120", "10020", "10033", "10128", "11065", "11075", "11076", "11078", "14021", "14028", "50008", "53011", "60272", "60564", "60576"]
+    }
+   ]
+  },
+  {
    "id": "itemEvents",
    "title": "Item Event Usage",
    "lists": [
@@ -2752,7 +2763,7 @@
    "lists": [
     {
      "investigator": "06004",
-     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"location-connecting-enemy\", \"location-connecting-investigator\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\")",
+     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\")",
      "cards": ["02022", "03232", "07154", "08084", "08129", "12037", "12041", "60466"]
     }
    ]
@@ -2967,7 +2978,7 @@
    "lists": [
     {
      "investigator": "07003",
-     "rule": "ia = \"07003\" & lvl >= 0 & (ct ?? [\"location-enemy-exist\", \"enemy-engage-stay\", \"enemy-does-not-ready\", \"enemy-target-exhausted\"] | (ct == \"deck-search-encounter\" & ct == \"enemy-engage-with-you\"))",
+     "rule": "ia = \"07003\" & lvl >= 0 & (ct ?? [\"location-enemy-exist\", \"enemy-engage-stay\", \"enemy-does-not-ready\", \"target-enemy-exhausted\"] | (ct == \"deck-search-encounter\" & ct == \"enemy-engage-with-you\"))",
      "cards": ["01552", "04232", "06281", "07025", "07157", "07305", "09062", "09068", "09073", "09078", "10067", "11036", "11052", "11053", "11064", "11110", "11120", "12045", "14040", "60324", "60358", "60366", "60367", "60377", "60378"]
     }
    ]
@@ -3784,7 +3795,7 @@
    "lists": [
     {
      "investigator": "60551",
-     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"location-connecting-enemy\", \"location-connecting-investigator\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\") & (ct !== \"action-bold-evade\" | ct == \"action-bold-fight\")",
+     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\") & (ct !== \"action-bold-evade\" | ct == \"action-bold-fight\")",
      "cards": ["05323", "08129", "10112", "60524", "60564", "60567", "60576"]
     }
    ]

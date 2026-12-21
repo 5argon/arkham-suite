@@ -112,7 +112,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-passive-combat", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-resource", value: 1 },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "heal-damage-ally", value: 1 },
       { type: "heal-horror-self", value: 1 },
       { type: "trait-support-item", cardType: "asset" },
@@ -179,7 +179,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-add-stat", from: "intellect", action: "evade" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-does-not-ready" },
       { type: "action-bold-evade" },
     ],
@@ -266,7 +266,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-supply", value: 4 },
       { type: "cost-action-spend-supply" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "heal-horror-investigator", value: 2 },
       { type: "test-initiate-willpower", difficulty: 2 },
       { type: "skill-test-condition-successful" },
@@ -335,7 +335,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-add-stat", from: "intellect", action: "evade" },
       { type: "skill-value-succeed-by-or-more", value: 1 },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-does-not-ready" },
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "recursion-self-to-hand" },

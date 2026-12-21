@@ -79,8 +79,8 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-resource-investigator", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
       { type: "heal-horror-ally", value: 1 },
-      { type: "location-your-investigator" },
-      { type: "location-your-ally" },
+      { type: "target-investigator-your-location" },
+      { type: "target-ally-your-location" },
       { type: "timing-after-heal-horror" },
     ],
   },
@@ -92,6 +92,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "stats-mod-boost-passive-any", value: 1 },
+      { type: "as-if", alters: ["tokens"] },
     ],
   },
   {

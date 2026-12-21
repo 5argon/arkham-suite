@@ -41,7 +41,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "condition-clue-held" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "heal-horror-investigator", value: 2 },
       { type: "discard-treachery-in-play" },
     ],
@@ -127,7 +127,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-damage", value: 2 },
       { type: "damage-to-investigator", value: 2 },
@@ -142,7 +142,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "location-shroud-reduction", value: 1 },
       { type: "cost-action-discard-self" },
       { type: "damage-to-enemy-your-location", value: 1 },

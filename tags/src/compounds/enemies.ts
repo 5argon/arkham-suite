@@ -13,8 +13,8 @@ export const enemies = defineCompounds({
       "action-bold-engage",
       "auto-evade",
       "attach-enemy",
-      "location-your-enemy",
-      "location-connecting-enemy",
+      "target-enemy-your-location",
+      "target-enemy-connecting-location",
       "damage-to-enemy-your-location",
       "damage-to-enemy-connecting-location",
       "damage-to-each-enemy",
@@ -24,10 +24,10 @@ export const enemies = defineCompounds({
       "enemy-engage-with-you",
       "enemy-engage-with-you-multiple",
       "enemy-engage-disengage",
-      "enemy-engage-target-engaged",
+      "target-enemy-engaged-with-you",
       "enemy-evade-multiple",
-      "enemy-target-exhausted",
-      "enemy-target-attacking",
+      "target-enemy-exhausted",
+      "target-enemy-attacking",
       "enemy-mitigation-defeat",
       "enemy-mitigation-back-to-encounter-deck",
       "enemy-mitigation-discard",
@@ -195,7 +195,7 @@ export const enemies = defineCompounds({
   "c-thorns": {
     tags: [
       "damage-to-attacking-enemy",
-      "enemy-target-attacking",
+      "target-enemy-attacking",
     ],
   },
 });

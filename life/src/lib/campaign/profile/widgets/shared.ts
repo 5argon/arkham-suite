@@ -106,7 +106,9 @@ const WHY: Record<string, string> = {
 	evadeEvents: 'Events that make an evasion attempt, bold or not (Doppelgänger).',
 	investigateEvents: 'Events with a bold Investigate.',
 	parleyEvents: 'Events with a bold Parley.',
-	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.'
+	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.',
+	asIfCards:
+		'Cards that say "as if": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).'
 };
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
@@ -906,6 +908,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'playerCards',
 		['cardsHome', 'cardsTraits'],
 		'cardsTraits',
+		wide
+	),
+	def(
+		'asIfCards',
+		'as-if-card-usage',
+		m.widget_as_if_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
 		wide
 	),
 	def(

@@ -31,7 +31,7 @@ export const protection = defineCompounds({
       // canceling an attack on another investigator at your location (Dodge, Bulwark)
       { type: "cancel-attack", where: { others: true } },
       // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))
-      "location-any-investigator",
+      "target-investigator-any-location",
     ],
   },
   /**

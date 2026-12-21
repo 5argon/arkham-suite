@@ -52,9 +52,6 @@ export const clues = defineCategory({
     "clue-move": {},
   },
   location: {
-    "location-connecting-enemy": {},
-    "location-connecting-investigator": {},
-    "location-any-investigator": {},
     "location-create-connection": {},
     "location-move-enemy-control": {},
     "location-move-enemy-displace": {},
@@ -72,9 +69,6 @@ export const clues = defineCategory({
     "location-ignore-effects": {},
     "location-shroud-dependent": {},
     "location-shroud-reduction": { value: "amount" },
-    "location-your-enemy": {},
-    "location-your-investigator": {},
-    "location-your-ally": {},
   },
   remote: {
     "remote-investigate": {},

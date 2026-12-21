@@ -71,8 +71,8 @@ Almost every mistake here came from matching a word on the card to a word in a t
 | On the Hunt: "**Instead**, search the top 9…" | `cancel-encounter-draw` | a search: the draw is replaced |
 | "discard all cards in your threat area" | a cancel | `discard-treachery-in-play` is for a treachery named as one: not this either |
 | "place 1 of **your** clues on your location:" | `clue-place-your-location`, a benefit | `cost-reaction-spend-clue`, a cost |
-| "Move that investigator **to** a connecting location" | `location-connecting-investigator`, one who is there | a `location-move-investigator-*` |
-| "an enemy engaged with **another** investigator" | `enemy-engage-with-you` | `enemy-engage-with-another` |
+| "Move that investigator **to** a connecting location" | `target-investigator-connecting-location`, one who is there | a `location-move-investigator-*` |
+| "an enemy engaged with **another** investigator" | `enemy-engage-with-you` | `target-enemy-engaged-with-another` |
 | a boost that ends with the round | `stats-mod-boost-passive-*` | `stats-mod-boost-lasting-*` with a `duration-*` |
 
 ## Rules of the tags
@@ -111,7 +111,7 @@ hinges on one):
   are different tags.
 - `uses`: `uses-starting-*` printed, `uses-replenish` refilled up to a limit, `uses-support-*` on OTHER
   cards, `uses-self-place` on itself, `uses-accumulate` from none.
-- `location-connecting-*`: something AT a connecting location, never a move there.
+- `target-*-connecting-location`: something AT a connecting location, never a move there.
 - `trait-support-*`: the card helps that trait. Having the trait is not enough.
 
 **Parameters**

@@ -9,6 +9,7 @@ import { costs } from "./costs.ts";
 import { encounter } from "./encounter.ts";
 import { enemies } from "./enemies.ts";
 import { protection } from "./protection.ts";
+import { targeting } from "./targeting.ts";
 import { tests } from "./tests.ts";
 import { timing } from "./timing.ts";
 import { traits } from "./traits.ts";
@@ -19,6 +20,7 @@ export const tagCategories = {
   costs,
   clues,
   enemies,
+  targeting,
   tests,
   chaos,
   cards,

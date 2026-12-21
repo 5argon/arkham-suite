@@ -368,8 +368,8 @@ export const reachesConnectingEvent = allOf(
 	isPlayedEvent,
 	anyOf(
 		hasTag(
-			'location-connecting-enemy',
-			'location-connecting-investigator',
+			'target-enemy-connecting-location',
+			'target-investigator-connecting-location',
 			'clue-discover-connecting-location',
 			'damage-to-enemy-connecting-location',
 			'location-move-investigator-self',
@@ -427,7 +427,7 @@ export const wantsEnemyAround = anyOf(
 		'location-enemy-exist',
 		'enemy-engage-stay',
 		'enemy-does-not-ready',
-		'enemy-target-exhausted'
+		'target-enemy-exhausted'
 	),
 	allOf(hasTag('deck-search-encounter'), hasTag('enemy-engage-with-you'))
 );

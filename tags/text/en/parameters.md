@@ -32,6 +32,10 @@ It answers a test that you already passed, instead of helping you with one.
 
 The same ability does something else too: [Duke](/card/02014) investigates after the move, [Physical Fitness](/card/60164) heals after it. Left out when the move is all it does, or one choice among others ([Rita Young](/card/05005)).
 
+## alters
+
+What the card treats as different: where you are (`location`), that you're engaged (`engaged`), that locations connect (`connected`), that a card is in your hand (`in-hand`), that it's your turn (`your-turn`), a blank text box (`blank`), a token just revealed (`revealed`), tokens on another card (`tokens`), a token as another (`token`), a value (`value`), or a card as another card (`card`).
+
 ## asset
 
 It is an asset that would be defeated, not you.
@@ -416,7 +420,7 @@ The kind of token that piles up on it.
 
 The trait that the other card has.
 
-### enemy-trait-restriction
+### target-enemy-trait
 
 The trait that the enemy has to have.
 

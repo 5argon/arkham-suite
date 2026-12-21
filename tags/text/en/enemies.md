@@ -126,14 +126,6 @@ Exhausts an enemy, so it won't attack or engage until it readies (e.g. [Snare Tr
 
 Forces an enemy to exhaust.
 
-### enemy-non-elite-only
-
-Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. [Disc of Itzamna](/card/60207)). A weaker version against Elites is `enemy-elite-reduced-effect`.
-
-### enemy-elite-reduced-effect
-
-Still works on an Elite enemy, but gives a weaker result against it than against a non-Elite (e.g. [Spectral Razor](/card/06201)).
-
 ### enemy-engage-*
 
 Engages or disengages an enemy, or asks who it is engaged with.
@@ -142,25 +134,11 @@ Engages or disengages an enemy, or asks who it is engaged with.
 
 Only works while you are not engaged with any enemies (e.g. [Pathfinder](/card/02108)).
 
-### enemy-engage-not-with-you
-
-The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. [Springfield M1903](/card/02226)).
-
-### enemy-engage-with-another
-
-The effect targets, or changes when used against, an enemy engaged with another investigator (e.g. [Blackjack](/card/02016)).
-
 ### enemy-engage-with-you
 
-Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. [Heroic Rescue](/card/03106)). Effects on enemies already engaged with you are `enemy-engage-target-engaged`.
+Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. [Heroic Rescue](/card/03106)). Effects on enemies already engaged with you are `target-enemy-engaged-with-you`.
 
 Forces an enemy to engage you ([Taunt](/card/02017), [Heroic Rescue](/card/03106), [On the Hunt](/card/03263), ["Get over here!"](/card/60114)). Working on one already engaged with you is engage-target-engaged.
-
-### enemy-engage-target-engaged
-
-The effect targets, or scales with, enemies already engaged with you (e.g. [Mano a Mano](/card/03229)).
-
-Works on "an enemy engaged with you" ([Flamethrower](/card/04305), [Mano a Mano](/card/03229), [Oops!](/card/02113)). It makes none engage, so it is not in `c-engagement`.
 
 ### enemy-engage-disengage
 
@@ -204,35 +182,11 @@ Defeat an enemy outright, regardless of its remaining health: with no test (["I'
 
 Shuffles an enemy back into the encounter deck, or places it on the top or bottom, getting rid of it for now (e.g. [Close Call](/card/01083)).
 
-### enemy-trait-restriction
-
-Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. [Handcuffs](/card/04265)).
-
-Only enemies of a printed trait (Monster, Humanoid, ...). Weakness (`enemy-non-weakness-only`) and Elite (`enemy-non-elite-only`, `enemy-elite-reduced-effect`) are not traits.
-
-### enemy-non-weakness-only
-
-Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. [Close Call](/card/01083)).
-
-Only non-weakness enemies. Weakness is not a trait, so it is not `enemy-trait-restriction`.
-
-### enemy-target-exhausted
-
-Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. [Sneak Attack](/card/01052)).
-
-Only an exhausted enemy, or better against one ([Sneak Attack](/card/01052)).
-
 ### enemy-ignore-keyword
 
 Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. [.45 Automatic](/card/03190)).
 
 Ignores one keyword of an enemy ([.45 Automatic (2)](/card/03190) ignores Retaliate). Blanking the whole card is `encounter-blank-text`.
-
-### enemy-target-attacking
-
-A counterattack: your attack targets the enemy that attacked you (e.g. [Counterpunch](/card/60112)).
-
-An attack of yours targets the enemy that attacked you: the counterattack ("This attack targets the attacking enemy": [Counterpunch](/card/60112), [Survival Knife](/card/04017), [Service Revolver](/card/60158)). Dealing damage to the attacker is `damage-to-attacking-enemy`; both are in `c-thorns`.
 
 ### enemy-value-*
 
@@ -334,7 +288,7 @@ Moves damage from you or your cards onto an enemy (e.g. [Drain Essence](/card/10
 
 Deal damage to an enemy at your location (e.g. [Beat Cop](/card/01018)).
 
-Deal damage to an enemy at your location ([Beat Cop](/card/01018)). Pairs with `location-your-enemy`.
+Deal damage to an enemy at your location ([Beat Cop](/card/01018)). Pairs with `target-enemy-your-location`.
 
 ### damage-to-each-enemy
 

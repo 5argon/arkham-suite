@@ -9,7 +9,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "tank-redirect-damage-horror" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-defeated" },
       { type: "dream-remove", value: 1 },
       { type: "ability-reaction" },
@@ -40,7 +40,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "dream-remove", value: 1 },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
     ],
   },
   {
@@ -51,7 +51,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-asset" },
-      { type: "location-your-ally" },
+      { type: "target-ally-your-location" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "buff-asset-health", value: 1 },
       { type: "buff-asset-sanity", value: 1 },
@@ -97,7 +97,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-secret" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-draw-investigator", value: 1 },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "ability-free" },
       { type: "ability-reaction" },
       { type: "keyword-dreaming", value: 2 },
@@ -131,6 +131,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-other-zone", zone: "deck", cardType: "asset", level: 0 },
       { type: "dream-play" },
       { type: "deck-shuffle-player" },
+      { type: "as-if", alters: ["card"] },
     ],
   },
   {
@@ -161,6 +162,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-support-secret", supportType: "move" },
       { type: "ability-action" },
       { type: "ability-forced" },
+      { type: "as-if", alters: ["card"] },
     ],
   },
   {
@@ -187,7 +189,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "deck-search-investigator", range: { type: "top", cards: 9 } },
       { type: "trait-support-item" },
       { type: "gain-resource-investigator", value: "dynamic" },
@@ -202,7 +204,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "stats-mod-add-stat", from: "agility", action: "fight", other: true },
       { type: "skill-value-succeed-by-or-more", value: 2 },
@@ -219,7 +221,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
-      { type: "enemy-target-exhausted" },
+      { type: "target-enemy-exhausted" },
       { type: "damage-plus", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "gain-resource-you", value: 1 },
@@ -255,8 +257,8 @@ const taggedCards: TaggedCard[] = [
       { type: "dream-place", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
       { type: "heal-horror-ally", value: 1 },
-      { type: "location-your-investigator" },
-      { type: "location-your-ally" },
+      { type: "target-investigator-your-location" },
+      { type: "target-ally-your-location" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-parley", trigger: "action" },
@@ -289,7 +291,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-take-damage" },
       { type: "timing-when-take-horror" },
       { type: "cost-discount-self", value: "dynamic" },
@@ -423,7 +425,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-fail", penalty: true },
       { type: "dream-flip-asset", value: 2 },
       { type: "skill-test-condition-successful-during-an-attack" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "cost-effect-exhaust-self" },
       { type: "auto-evade" },
       { type: "ability-action" },

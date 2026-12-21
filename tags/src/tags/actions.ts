@@ -66,6 +66,13 @@ export const actions = defineCategory({
     "keyword-reward": {},
     "keyword-bonded": {},
   },
+  "as-if": {
+    /** The card says "as if": something resolves as if the game state were different (rulebook 1.012). */
+    "as-if": {
+      /** What it treats as different: where you are, that you are engaged, that a card is in your hand, and so on. */
+      alters: { several: ["location", "engaged", "connected", "in-hand", "your-turn", "blank", "revealed", "tokens", "token", "value", "card"] },
+    },
+  },
   aoo: {
     "aoo-no-provoke": { "action?": "test action" },
     "aoo-ignore": {},

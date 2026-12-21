@@ -26,7 +26,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "timing-when-enemy-attacks" },
       { type: "damage-plus", value: 1 },
-      { type: "enemy-target-attacking" },
+      { type: "target-enemy-attacking" },
       { type: "ability-action" },
       { type: "ability-reaction" },
       { type: "action-bold-fight", trigger: "action" },
@@ -41,7 +41,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "uses-support-secret", supportType: "place" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "location-clue-exist" },
     ],
   },
@@ -74,9 +74,9 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-charge" },
       { type: "deck-draw-you", value: "dynamic" },
       { type: "gain-resource-you", value: "dynamic" },
-      { type: "location-your-enemy" },
-      { type: "location-your-investigator" },
-      { type: "location-your-ally" },
+      { type: "target-enemy-your-location" },
+      { type: "target-investigator-your-location" },
+      { type: "target-ally-your-location" },
       { type: "ability-action" },
       { type: "ability-reaction" },
     ],
@@ -143,7 +143,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "discard-treachery-in-play" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
     ],
   },
   {
@@ -177,6 +177,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-supply" },
       { type: "discard-from-play-self" },
       { type: "ability-reaction" },
+      { type: "as-if", alters: ["in-hand"] },
     ],
   },
   {

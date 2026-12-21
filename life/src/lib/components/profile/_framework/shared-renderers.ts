@@ -863,6 +863,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		]
 	})),
 	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed')),
+	asIfCards: cardUtilization(hasTag('as-if')),
 	spellTraitCards: cardScanUtilization(hasTrait('spell')),
 	illicitTraitCards: cardScanUtilization(hasTrait('illicit')),
 	ritualTraitCards: cardScanUtilization(hasTrait('ritual')),

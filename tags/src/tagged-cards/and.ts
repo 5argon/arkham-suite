@@ -87,7 +87,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-renown", value: 4 },
       { type: "location-enemy-exist" },
       { type: "discard-from-play-self-no-uses" },
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "gain-resource-you", value: 2 },
       { type: "ability-action" },
       { type: "action-bold-parley", trigger: "action" },
@@ -103,7 +103,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-starting-rumor", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
-      { type: "location-connecting-enemy" },
+      { type: "target-enemy-connecting-location" },
       { type: "location-move-investigator-self", times: 2, alongside: true },
       { type: "enemy-engage-with-you" },
       { type: "ability-action" },
@@ -161,7 +161,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "auto-evade" },
       { type: "cost-effect-exhaust-self" },
       { type: "ability-action" },
@@ -188,8 +188,8 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-enemy" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-your-location" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-engage-disengage" },
       { type: "gain-aloof" },
       { type: "clue-discover-your-location", value: 1 },
@@ -207,7 +207,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-agility", value: 2, action: "evade" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-does-not-ready" },
       { type: "action-bold-evade" },
     ],
@@ -220,7 +220,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
-      { type: "enemy-target-exhausted" },
+      { type: "target-enemy-exhausted" },
       { type: "damage-plus", value: 1 },
       { type: "action-bold-fight" },
     ],
@@ -315,7 +315,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-starting-rumor", value: 3 },
       { type: "cost-action-exhaust-self" },
-      { type: "location-connecting-enemy" },
+      { type: "target-enemy-connecting-location" },
       { type: "location-move-investigator-self", times: 3, alongside: true },
       { type: "enemy-engage-with-you" },
       { type: "deck-draw-you", value: 1 },
@@ -359,7 +359,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-add-stat", from: "willpower", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-does-not-ready" },
       { type: "action-bold-evade" },
     ],
@@ -373,7 +373,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-add-stat", from: "combat", action: "fight" },
-      { type: "enemy-target-exhausted" },
+      { type: "target-enemy-exhausted" },
       { type: "damage-plus", value: 2 },
       { type: "action-bold-fight" },
     ],

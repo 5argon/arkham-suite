@@ -133,7 +133,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-reaction-exhaust-self" },
       { type: "location-move-investigator-self" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "ability-reaction" },
     ],
   },
@@ -156,7 +156,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-after-enemy-attacks" },
-      { type: "enemy-target-attacking" },
+      { type: "target-enemy-attacking" },
       { type: "action-bold-fight" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -171,7 +171,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-when-enemy-attacks" },
       { type: "cancel-attack", others: true },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -183,8 +183,8 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "enemy-non-elite-only" },
-      { type: "location-connecting-enemy" },
+      { type: "target-enemy-non-elite" },
+      { type: "target-enemy-connecting-location" },
       { type: "location-move-enemy-to-you" },
       { type: "enemy-engage-with-you" },
       { type: "action-bold-engage" },
@@ -237,7 +237,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "gain-resource-you", value: 2 },
       { type: "gain-resource-investigator", value: 2 },
     ],
@@ -290,7 +290,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-enemy-attacks" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
-      { type: "enemy-target-attacking" },
+      { type: "target-enemy-attacking" },
       { type: "action-bold-fight" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -303,8 +303,8 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "enemy-non-elite-only" },
-      { type: "location-connecting-enemy" },
+      { type: "target-enemy-non-elite" },
+      { type: "target-enemy-connecting-location" },
       { type: "location-move-enemy-to-you" },
       { type: "enemy-engage-with-you" },
       { type: "action-bold-fight" },
@@ -332,7 +332,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "enemy-engage-target-engaged" },
+      { type: "target-enemy-engaged-with-you" },
       { type: "aoo-no-provoke" },
       { type: "damage-to-engaged-enemy", value: 2 },
       { type: "timing-play-when" },
@@ -405,7 +405,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "deck-draw-you", value: "dynamic" },
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "enemy-engage-with-you" },
       { type: "enemy-engage-with-you-multiple" },
       { type: "damage-to-engaged-enemy", value: 1 },

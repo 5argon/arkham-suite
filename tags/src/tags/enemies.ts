@@ -13,13 +13,8 @@ export const enemies = defineCategory({
     "enemy-cannot-attack": {},
     "enemy-cannot-move": {},
     "enemy-exhaust": {},
-    "enemy-non-elite-only": {},
-    "enemy-elite-reduced-effect": {},
     "enemy-engage-none": {},
-    "enemy-engage-not-with-you": {},
-    "enemy-engage-with-another": {},
     "enemy-engage-with-you": {},
-    "enemy-engage-target-engaged": {},
     "enemy-engage-disengage": {
       "withoutExhaust?": "yes",
       /** From EVERY enemy engaged with you at once (Elusive, Cat Burglar). */
@@ -31,19 +26,12 @@ export const enemies = defineCategory({
     "enemy-mitigation-discard": {},
     "enemy-mitigation-defeat": {},
     "enemy-mitigation-back-to-encounter-deck": {},
-    "enemy-trait-restriction": {
-      /** Such as "Monster". */
-      trait: "text",
-    },
-    "enemy-non-weakness-only": {},
-    "enemy-target-exhausted": {},
     "enemy-ignore-keyword": {
       /** Such as "Retaliate". */
       keyword: "text",
       /** The enemy LOSES the keyword for a while (Ofuda) instead of you ignoring it. */
       "loses?": "yes",
     },
-    "enemy-target-attacking": {},
     "enemy-value-damage": {},
     "enemy-value-evade": {},
     "enemy-value-evade-reduction": {},

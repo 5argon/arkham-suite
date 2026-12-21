@@ -21,9 +21,9 @@
       "PLAY ≠ INTO PLAY: a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-other-zone / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play without playing it ('put it into play', 'enters play'). A search that then plays the card is play-area-play-from-other-zone{zone:'deck'}. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) is played too: play-area-play-from-hand with self: true.",
       "Test-free clue discovery is clue-discover-* alone. Whether a test comes first is Testless's job (c-testless).",
       "Signature investigators and their signature player cards are tagged for EVERY product, parallel investigators (Advanced and Replacement signatures, Directives, Leading Ladies) and novella promos included.",
-      "WEAKNESSES ARE NEVER TAGGED (owner): signature, bonded and basic weaknesses, every card whose pack file has `subtype: \"weakness\" | \"basicweakness\"`, keep `tags: []`. Nobody picks a weakness for what it does, so it has no peers to lead to. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, enemy-non-weakness-only, …) are tagged as usual.",
+      "WEAKNESSES ARE NEVER TAGGED (owner): signature, bonded and basic weaknesses, every card whose pack file has `subtype: \"weakness\" | \"basicweakness\"`, keep `tags: []`. Nobody picks a weakness for what it does, so it has no peers to lead to. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, target-enemy-non-weakness, …) are tagged as usual.",
       "A compound is never a single tag under another name, nor a strict subset of another compound. c-cost-exhaust-self is wide on purpose: ready synergies search by it. The bold actions have no compound for all of them (owner, 2026-12-20): c-test-action has the three that test, c-parley the parleys, and action-bold-* each one. Nor does one join everything that depends on your location (over 600 cards, too many to browse), everything that keeps your health or sanity up (c-heal-* and c-cancel-effect have the parts), all that cancels or ignores, or the victory display (owner, 2026-12-20).",
-      "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; enemy-elite-reduced-effect vs enemy-non-elite-only; chaos-symbol-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
+      "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; target-enemy-elite-weaker vs target-enemy-non-elite; chaos-symbol-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
       "The question for every tag: does it lead a player from this card to its peers, the ones doing the same job?",
       "arkham.life is built on the tags: reference/widgets.json has the card list of each of its widgets, reviewed. `yarn changes` shows every card a change moves in one. When a card leaves a widget, the tag is wrong until the move is shown to be right.",
       "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (owner): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: \"test-difficulty-reduce\", value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain-relic, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. Only a value that doesn't hang on how often you do it: Ancient Power's \"up to three times\" has no tag (owner, 2026-12-21). ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
@@ -166,31 +166,31 @@
       "cardType (2026-12-14) = the card type the text names right after the trait (\"[[Weapon]] asset\", \"[[Spell]] event\", \"[[Tactic]] and/or [[Supply]] events\"); left out when it says \"card\" or names no type. arkham.life's asset, event and skill support widgets read it."
     ]
   },
-  "enemy-trait-restriction": {
+  "target-enemy-trait": {
     "rulings": [
-      "REQUIRES a real printed trait (Monster, Humanoid, …). 'Weakness' and 'Elite' are card classifications, NOT traits: non-weakness → enemy-non-weakness-only; Elite conditions → enemy-non-elite-only or enemy-elite-reduced-effect. Never emit this tag with no trait arg."
+      "REQUIRES a real printed trait (Monster, Humanoid, …). 'Weakness' and 'Elite' are card classifications, NOT traits: non-weakness → target-enemy-non-weakness; Elite conditions → target-enemy-non-elite or target-enemy-elite-weaker. Never emit this tag with no trait arg."
     ]
   },
-  "enemy-non-weakness-only": {
+  "target-enemy-non-weakness": {
     "rulings": [
       "'non-weakness enemy' conditions (Close Call 01583, Persuasion 04105)."
     ]
   },
-  "enemy-non-elite-only": {
+  "target-enemy-non-elite": {
     "rulings": [
-      "The Monster Slayer shape: effect only works 'against a NON-Elite enemy'. Do not confuse with enemy-elite-reduced-effect (the Persuasion 'if Elite, <lesser effect> instead' shape) — Tennessee Sour Mash 05191 had wrongly copied Persuasion's pair."
+      "The Monster Slayer shape: effect only works 'against a NON-Elite enemy'. Do not confuse with target-enemy-elite-weaker (the Persuasion 'if Elite, <lesser effect> instead' shape) — Tennessee Sour Mash 05191 had wrongly copied Persuasion's pair."
     ]
   },
   "enemy-engage-with-you": {
     "rulings": [
-      "FORCE an enemy to engage you, only (Taunt, Heroic Rescue, On the Hunt). Targeting/conditions on an enemy ALREADY engaged with you → enemy-engage-target-engaged (the 2026-07-03 split).",
+      "FORCE an enemy to engage you, only (Taunt, Heroic Rescue, On the Hunt). Targeting/conditions on an enemy ALREADY engaged with you → target-enemy-engaged-with-you (the 2026-07-03 split).",
       "Bold or not: any text that makes an enemy engage you counts (Dakota Garofalo, Taunt, Runic Axe's Hunt). It was also enemy-engage-effect until 2026-12-21, which held exactly these cards and none that engages someone else."
     ],
     "notMembers": [
       {
         "card": "Blackjack (02016)",
         "reason": "conditions on an enemy engaged with ANOTHER investigator; causes no engagement",
-        "instead": "enemy-engage-with-another"
+        "instead": "target-enemy-engaged-with-another"
       },
       {
         "card": "Hunter's Instinct, Stouthearted",
@@ -199,12 +199,12 @@
       }
     ]
   },
-  "enemy-engage-target-engaged": {
+  "target-enemy-engaged-with-you": {
     "rulings": [
       "Targets or conditions on an enemy engaged with you (Oops! 02113/60518, Fire Extinguisher 02114, Flamethrower 04305, Mano a Mano, Necronomicon 60233, Trench Knife)."
     ]
   },
-  "location-connecting-*": {
+  "target-*-connecting-location": {
     "rulings": [
       "An investigator/enemy located AT a connecting location — a targeting SCOPE only (Jim's Trumpet; 'Get over here!', Telescopic Sight, Decoy, Marksmanship). MOVING TO a connecting location is a normal location-move-* effect, never this tag (Shortcut, Pathfinder, Think on Your Feet were all stripped)."
     ]
@@ -543,9 +543,9 @@
       "'After this test ends' riders get this window with timing:after — even on a SKILL card (Prescient 60419). The 'skill cards use skill-test-condition-*, not timing tags' convention covers success/fail conditions only; an explicit step-boundary reference like 'after this test ends' is still this timing tag."
     ]
   },
-  "location-your-*": {
+  "target-*-your-location": {
     "rulings": [
-      "A pure targeting SCOPE, beneficial or harmful: Medical Texts 01535 'if you fail, deal 1 damage to that investigator' carries location-your-investigator for its harmful branch too. Don't drop scope tags because the effect is negative."
+      "A pure targeting SCOPE, beneficial or harmful: Medical Texts 01535 'if you fail, deal 1 damage to that investigator' carries target-investigator-your-location for its harmful branch too. Don't drop scope tags because the effect is negative."
     ]
   },
   "buff-cannot-attack-you": {
@@ -705,15 +705,15 @@
       "A Forced 'at the end of the round: Discard X' is timing-phase-upkeep-ends{at/if} + discard-from-play-self, not a duration (Colt Vest Pocket, Intrepid, Lure L1 convention; Lure L2's duration tag trimmed 2026-09-05)."
     ]
   },
-  "location-your-investigator": {
+  "target-investigator-your-location": {
     "rulings": [
       "'during a skill test at your location' / 'a chaos token revealed at your location' triggers carry the scope even when the card is a Fast event (swept 2026-09-05: Darrell Simmons, Book of Living Myths, Ofuda, Miracle Wish, Seal of the Elders, Keeper of the Key, Dawn Star).",
-      "Only your location (owner 2026-12-21). An investigator at any location has location-any-investigator instead, which replaced this tag's anyLocation parameter and the 2026-09-26 rule that such cards carry this tag too: Money Talks (2), Ward of Protection (2), Psychic Sensitivity, Sacred Covenant, Ravenous Myconid, \"Let me handle this!\". They stay findable as teammate help through c-support, which takes location-any-investigator."
+      "Only your location (owner 2026-12-21). An investigator at any location has target-investigator-any-location instead, which replaced this tag's anyLocation parameter and the 2026-09-26 rule that such cards carry this tag too: Money Talks (2), Ward of Protection (2), Psychic Sensitivity, Sacred Covenant, Ravenous Myconid, \"Let me handle this!\". They stay findable as teammate help through c-support, which takes target-investigator-any-location."
     ]
   },
-  "location-your-enemy": {
+  "target-enemy-your-location": {
     "rulings": [
-      "'Deal N damage to an enemy at your location' always pairs damage-to-enemy-your-location with location-your-enemy (swept 2026-09-05: Coup de Grâce, Blood-Rite, Dr. Charles West III, Quick Shot)."
+      "'Deal N damage to an enemy at your location' always pairs damage-to-enemy-your-location with target-enemy-your-location (swept 2026-09-05: Coup de Grâce, Blood-Rite, Dr. Charles West III, Quick Shot)."
     ]
   },
   "location-clue-zero": {
@@ -721,9 +721,9 @@
       "'After the last clue is discovered at/from your location' pairs timing-after-discover-clue with location-clue-zero (swept 2026-09-05: Hawk-Eye Folding Camera, Hiking Boots, Dowsing Rod (4), Misdirection, Lost Arcana, Monterey Jack)."
     ]
   },
-  "enemy-elite-reduced-effect": {
+  "target-enemy-elite-weaker": {
     "rulings": [
-      "'+1 damage (+2 damage instead if the enemy is non-[[Elite]])' (Spectral Razor ×2) and 'up to 2 damage instead if the chosen enemy is non-[[Elite]]' (Drain Essence) are enemy-elite-reduced-effect: the effect still works on an Elite, just less. enemy-non-elite-only is for effects that do NOTHING against an Elite (Monster Slayer, Ofuda)."
+      "'+1 damage (+2 damage instead if the enemy is non-[[Elite]])' (Spectral Razor ×2) and 'up to 2 damage instead if the chosen enemy is non-[[Elite]]' (Drain Essence) are target-enemy-elite-weaker: the effect still works on an Elite, just less. target-enemy-non-elite is for effects that do NOTHING against an Elite (Monster Slayer, Ofuda)."
     ]
   },
   "cost-action-exhaust-self": {
@@ -789,7 +789,7 @@
       "One tag for every \"next X\" one-shot; window = the turn / phase / round it must happen in (duration-next-skill-test-this-turn/-this-phase merged in 2026-09-26). A \"next skill test this round\" buff is duration-next{window:\"round\"}, not duration-until-end-round (Experimental Psychology)."
     ]
   },
-  "enemy-target-attacking": {
+  "target-enemy-attacking": {
     "rulings": [
       "Counterattacks — an attack of yours that targets the enemy that attacked you. With damage-to-attacking-enemy it forms Thorns; a bare \"after an enemy attacks you\" trigger with another payoff is not thorns."
     ]
@@ -947,7 +947,7 @@
   },
   "location-enemy-exist": {
     "rulings": [
-      "The mirror of location-enemy-zero (ruled 2026-12-05): gated or scaled on enemies at your location, \"if there is an enemy at your location\" (Scene of the Crime, Fame), \"for each enemy at your location\" (Dial of Ancients, Gatling Gun's combined fight), \"a location with an enemy\" (Fox Mask, On Their Heels, Trish Scarborough); exhausted: true for an exhausted one (Forensic Kit, Clean Sneak, Kymani Jones). Targeting an enemy at your location is location-your-enemy, not this."
+      "The mirror of location-enemy-zero (ruled 2026-12-05): gated or scaled on enemies at your location, \"if there is an enemy at your location\" (Scene of the Crime, Fame), \"for each enemy at your location\" (Dial of Ancients, Gatling Gun's combined fight), \"a location with an enemy\" (Fox Mask, On Their Heels, Trish Scarborough); exhausted: true for an exhausted one (Forensic Kit, Clean Sneak, Kymani Jones). Targeting an enemy at your location is target-enemy-your-location, not this."
     ]
   },
   "enemy-engage-stay": {

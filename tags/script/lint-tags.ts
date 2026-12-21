@@ -165,11 +165,11 @@ for (const c of corpus) {
     report("WARN", "own-action-defeat", c, "timing-after-defeat-enemy on a card with its own Fight — own-action riders don't get the window");
 
   // trait-restriction-args: Weakness/Elite are not traits; bare tag is banned
-  for (const t of c.tags.filter(typeEq("enemy-trait-restriction"))) {
+  for (const t of c.tags.filter(typeEq("target-enemy-trait"))) {
     const trait = String(t.trait ?? "");
-    if (!trait) report("ERROR", "trait-restriction-args", c, "enemy-trait-restriction with no trait arg");
+    if (!trait) report("ERROR", "trait-restriction-args", c, "target-enemy-trait with no trait arg");
     else if (/^(elite|weakness)$/i.test(trait))
-      report("ERROR", "trait-restriction-args", c, `enemy-trait-restriction trait '${trait}' — use enemy-non-elite-only, enemy-elite-reduced-effect or enemy-non-weakness-only`);
+      report("ERROR", "trait-restriction-args", c, `target-enemy-trait trait '${trait}' — use target-enemy-non-elite, target-enemy-elite-weaker or target-enemy-non-weakness`);
   }
 
   // "Roland Banks deck only." names an investigator, "[[Miskatonic]], [[Scholar]] deck only." traits
@@ -296,7 +296,7 @@ if (!onlyPack) {
 if (!onlyPack) {
   const { categories } = await loadTexts();
   const ids = [...baseTagTypes, ...compoundTags.map((c) => c.type)] as string[];
-  const exists = (id: string) => (id.endsWith("*") ? ids.some((x) => x.startsWith(id.slice(0, -1))) : ids.includes(id));
+  const exists = (id: string) => (id.includes("*") ? ids.some((x) => namePatternFits(id, x)) : ids.includes(id));
   const carriers = new Map<string, Set<string>>();
   for (const [code, entry] of entries) for (const id of entry.tags) (carriers.get(id) ?? carriers.set(id, new Set()).get(id)!).add(code);
   const nameOf = new Map(corpus.map((c) => [c.code, c.name]));
@@ -308,7 +308,7 @@ if (!onlyPack) {
     if (!text.name || !text.short) flag("WARN", "text-missing", "has no name or no words for the category");
     for (const p of Object.keys(prefixes)) if (!text.prefixes[p]?.short) flag("WARN", "text-missing", `has no words for the prefix ${p}`);
     for (const id of wanted) if (!text.tags[id]?.short) flag("WARN", "text-missing", `has no words for ${id}`);
-    for (const id of Object.keys(text.tags)) if (!wanted.includes(id) && !(id.endsWith("*") && exists(id))) flag("ERROR", "text-unknown", `describes ${id}, which is not in src/tags/${category}.ts or src/compounds/${category}.ts`);
+    for (const id of Object.keys(text.tags)) if (!wanted.includes(id) && !(id.includes("*") && exists(id))) flag("ERROR", "text-unknown", `describes ${id}, which is not in src/tags/${category}.ts or src/compounds/${category}.ts`);
     for (const p of Object.keys(text.prefixes)) if (!prefixes[p]) flag("ERROR", "text-unknown", `describes the prefix ${p}, which is not in src/tags/${category}.ts`);
 
     const parts: [string, { short: string; long: string }][] = [[category, text], ...Object.entries(text.prefixes), ...Object.entries(text.tags)];

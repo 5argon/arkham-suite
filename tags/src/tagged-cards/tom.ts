@@ -71,7 +71,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
       { type: "ability-free" },
@@ -85,7 +85,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "tank-redirect-damage-horror" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-defeated" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-reaction" },
@@ -103,7 +103,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
-      { type: "enemy-target-attacking" },
+      { type: "target-enemy-attacking" },
       { type: "ability-reaction" },
       { type: "action-bold-fight", trigger: "reaction" },
     ],
@@ -130,7 +130,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "test-initiate-combat", difficulty: "dynamic" },
       { type: "enemy-value-remaining-health" },
       { type: "skill-test-condition-successful" },
@@ -147,10 +147,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-after-defeat-enemy" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "gain-resource-investigator", value: "dynamic" },
       { type: "enemy-value-health" },
-      { type: "location-your-enemy" },
+      { type: "target-enemy-your-location" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -210,7 +210,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-after-enemy-attacks" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "auto-evade" },
       { type: "attach-enemy" },
       { type: "enemy-does-not-ready" },
@@ -277,7 +277,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-free-exhaust-self" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "ability-free" },
     ],
@@ -372,7 +372,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-passive-combat", value: 1 },
       { type: "tank-redirect-damage-horror" },
-      { type: "location-your-investigator" },
+      { type: "target-investigator-your-location" },
       { type: "timing-when-take-damage", self: true },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },

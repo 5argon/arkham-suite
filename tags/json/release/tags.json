@@ -16,6 +16,10 @@
    "name": "Enemy handling",
    "description": "Fighting, evading and engaging enemies, and stopping what they do."
   },
+  "targeting": {
+   "name": "Targeting",
+   "description": "Who or what an effect can be used on, and where: a valid target, as the rulebook calls it (1.142)."
+  },
   "tests": {
    "name": "Skill tests",
    "description": "Passing skill tests, failing them, and what happens either way."
@@ -65,6 +69,10 @@
   "aoo": {
    "category": "actions",
    "description": "Attacks of opportunity: actions and plays that avoid provoking them."
+  },
+  "as-if": {
+   "category": "actions",
+   "description": "Resolving something as if the game state were different (rulebook 1.012): where you are, whose turn it is, what is in your hand, and so on. Being somewhere or engaged \"as if\" only changes what you can target: an evasion \"as if\" engaged can target that enemy, but it isn't engaged with you."
   },
   "attach": {
    "category": "assets",
@@ -249,6 +257,10 @@
   "tank": {
    "category": "protection",
    "description": "Protecting teammates: taking their attacks, encounter cards, or damage and horror onto yourself or your cards."
+  },
+  "target": {
+   "category": "targeting",
+   "description": "What an effect can target: an enemy, an investigator or an Ally, where they are, and which ones it can't."
   },
   "test": {
    "category": "tests",
@@ -486,6 +498,28 @@
     "action": {
      "description": "The action that doesn't provoke attacks of opportunity. Left out when it isn't about one kind of action.",
      "values": []
+    }
+   }
+  },
+  "as-if": {
+   "prefix": "as-if",
+   "description": "The card says \"as if\": something resolves as if the game state were different, such as being at another location or a card being in your hand (e.g. Guerrilla Tactics). What it treats as different is alters.",
+   "parameters": {
+    "alters": {
+     "description": "What the card treats as different: where you are (location), that you're engaged (engaged), that locations connect (connected), that a card is in your hand (in-hand), that it's your turn (your-turn), a blank text box (blank), a token just revealed (revealed), tokens on another card (tokens), a token as another (token), a value (value), or a card as another card (card).",
+     "values": [
+      "blank",
+      "card",
+      "connected",
+      "engaged",
+      "in-hand",
+      "location",
+      "revealed",
+      "token",
+      "tokens",
+      "value",
+      "your-turn"
+     ]
     }
    }
   },
@@ -2551,10 +2585,6 @@
    "prefix": "enemy",
    "description": "Keeps an enemy from readying, so it stays exhausted through the next upkeep phase or while the card is attached (e.g. Slip Away)."
   },
-  "enemy-elite-reduced-effect": {
-   "prefix": "enemy",
-   "description": "Still works on an Elite enemy, but gives a weaker result against it than against a non-Elite (e.g. Spectral Razor)."
-  },
   "enemy-engage-disengage": {
    "prefix": "enemy",
    "description": "Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. Elusive).",
@@ -2577,25 +2607,13 @@
    "prefix": "enemy",
    "description": "Only works while you are not engaged with any enemies (e.g. Pathfinder)."
   },
-  "enemy-engage-not-with-you": {
-   "prefix": "enemy",
-   "description": "The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. Springfield M1903)."
-  },
   "enemy-engage-stay": {
    "prefix": "enemy",
    "description": "An enemy stays engaged with you where it would disengage (e.g. String Along)."
   },
-  "enemy-engage-target-engaged": {
-   "prefix": "enemy",
-   "description": "The effect targets, or scales with, enemies already engaged with you (e.g. Mano a Mano)."
-  },
-  "enemy-engage-with-another": {
-   "prefix": "enemy",
-   "description": "The effect targets, or changes when used against, an enemy engaged with another investigator (e.g. Blackjack)."
-  },
   "enemy-engage-with-you": {
    "prefix": "enemy",
-   "description": "Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. Heroic Rescue). Effects on enemies already engaged with you are enemy-engage-target-engaged."
+   "description": "Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. Heroic Rescue). Effects on enemies already engaged with you are target-enemy-engaged-with-you."
   },
   "enemy-engage-with-you-multiple": {
    "prefix": "enemy",
@@ -2642,37 +2660,6 @@
   "enemy-mitigation-discard": {
    "prefix": "enemy",
    "description": "Discards an enemy outright, removing it from play without defeating it (e.g. Disc of Itzamna)."
-  },
-  "enemy-non-elite-only": {
-   "prefix": "enemy",
-   "description": "Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. Disc of Itzamna). A weaker version against Elites is enemy-elite-reduced-effect."
-  },
-  "enemy-non-weakness-only": {
-   "prefix": "enemy",
-   "description": "Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. Close Call)."
-  },
-  "enemy-target-attacking": {
-   "prefix": "enemy",
-   "description": "A counterattack: your attack targets the enemy that attacked you (e.g. Counterpunch)."
-  },
-  "enemy-target-exhausted": {
-   "prefix": "enemy",
-   "description": "Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. Sneak Attack)."
-  },
-  "enemy-trait-restriction": {
-   "prefix": "enemy",
-   "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs).",
-   "parameters": {
-    "trait": {
-     "description": "The trait that the enemy has to have.",
-     "values": [
-      "Creature",
-      "Geist",
-      "Humanoid",
-      "Monster"
-     ]
-    }
-   }
   },
   "enemy-value-damage": {
    "prefix": "enemy",
@@ -3144,10 +3131,6 @@
     }
    }
   },
-  "location-any-investigator": {
-   "prefix": "location",
-   "description": "The effect reaches an investigator at any location, wherever they are (e.g. Ward of Protection)."
-  },
   "location-clue-exist": {
    "prefix": "location",
    "description": "Only works, or gets stronger, while there is at least 1 clue on your location (e.g. Preposterous Sketches)."
@@ -3155,14 +3138,6 @@
   "location-clue-zero": {
    "prefix": "location",
    "description": "Only works when your location has no clues, or triggers when its last clue is discovered (e.g. Connect the Dots)."
-  },
-  "location-connecting-enemy": {
-   "prefix": "location",
-   "description": "The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. Marksmanship)."
-  },
-  "location-connecting-investigator": {
-   "prefix": "location",
-   "description": "The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. Guardian Angel)."
   },
   "location-create-connection": {
    "prefix": "location",
@@ -3271,18 +3246,6 @@
      ]
     }
    }
-  },
-  "location-your-ally": {
-   "prefix": "location",
-   "description": "The effect targets an Ally asset at your location, yours or another investigator's (e.g. Inspiring Presence)."
-  },
-  "location-your-enemy": {
-   "prefix": "location",
-   "description": "The effect targets an enemy at your location, whether or not it is engaged with you (e.g. Beat Cop)."
-  },
-  "location-your-investigator": {
-   "prefix": "location",
-   "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is location-any-investigator."
   },
   "multiclass-class-count": {
    "prefix": "multiclass",
@@ -4429,6 +4392,77 @@
   "tank-redirect-encounter": {
    "prefix": "tank",
    "description": "Draw or resolve an encounter card in place of another investigator (e.g. \"Let me handle this!\")."
+  },
+  "target-ally-your-location": {
+   "prefix": "target",
+   "description": "The effect targets an Ally asset at your location, yours or another investigator's (e.g. Inspiring Presence)."
+  },
+  "target-enemy-attacking": {
+   "prefix": "target",
+   "description": "A counterattack: your attack targets the enemy that attacked you (e.g. Counterpunch)."
+  },
+  "target-enemy-connecting-location": {
+   "prefix": "target",
+   "description": "The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. Marksmanship)."
+  },
+  "target-enemy-elite-weaker": {
+   "prefix": "target",
+   "description": "Still works on an Elite enemy, but gives a weaker result against it than against a non-Elite (e.g. Spectral Razor)."
+  },
+  "target-enemy-engaged-with-another": {
+   "prefix": "target",
+   "description": "The effect targets, or changes when used against, an enemy engaged with another investigator (e.g. Blackjack)."
+  },
+  "target-enemy-engaged-with-you": {
+   "prefix": "target",
+   "description": "The effect targets, or scales with, enemies already engaged with you (e.g. Mano a Mano)."
+  },
+  "target-enemy-exhausted": {
+   "prefix": "target",
+   "description": "Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. Sneak Attack)."
+  },
+  "target-enemy-non-elite": {
+   "prefix": "target",
+   "description": "Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. Disc of Itzamna). A weaker version against Elites is target-enemy-elite-weaker."
+  },
+  "target-enemy-non-weakness": {
+   "prefix": "target",
+   "description": "Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. Close Call)."
+  },
+  "target-enemy-not-engaged-with-you": {
+   "prefix": "target",
+   "description": "The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. Springfield M1903)."
+  },
+  "target-enemy-trait": {
+   "prefix": "target",
+   "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the enemy has to have.",
+     "values": [
+      "Creature",
+      "Geist",
+      "Humanoid",
+      "Monster"
+     ]
+    }
+   }
+  },
+  "target-enemy-your-location": {
+   "prefix": "target",
+   "description": "The effect targets an enemy at your location, whether or not it is engaged with you (e.g. Beat Cop)."
+  },
+  "target-investigator-any-location": {
+   "prefix": "target",
+   "description": "The effect reaches an investigator at any location, wherever they are (e.g. Ward of Protection)."
+  },
+  "target-investigator-connecting-location": {
+   "prefix": "target",
+   "description": "The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. Guardian Angel)."
+  },
+  "target-investigator-your-location": {
+   "prefix": "target",
+   "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is target-investigator-any-location."
   },
   "test-difficulty-condition": {
    "prefix": "test-difficulty",
@@ -8834,10 +8868,10 @@
      "tag": "attach-enemy"
     },
     {
-     "tag": "location-your-enemy"
+     "tag": "target-enemy-your-location"
     },
     {
-     "tag": "location-connecting-enemy"
+     "tag": "target-enemy-connecting-location"
     },
     {
      "tag": "damage-to-enemy-your-location"
@@ -8867,16 +8901,16 @@
      "tag": "enemy-engage-disengage"
     },
     {
-     "tag": "enemy-engage-target-engaged"
+     "tag": "target-enemy-engaged-with-you"
     },
     {
      "tag": "enemy-evade-multiple"
     },
     {
-     "tag": "enemy-target-exhausted"
+     "tag": "target-enemy-exhausted"
     },
     {
-     "tag": "enemy-target-attacking"
+     "tag": "target-enemy-attacking"
     },
     {
      "tag": "enemy-mitigation-defeat"
@@ -9926,7 +9960,7 @@
      }
     },
     {
-     "tag": "location-any-investigator"
+     "tag": "target-investigator-any-location"
     }
    ]
   },
@@ -10043,7 +10077,7 @@
      "tag": "damage-to-attacking-enemy"
     },
     {
-     "tag": "enemy-target-attacking"
+     "tag": "target-enemy-attacking"
     }
    ]
   },

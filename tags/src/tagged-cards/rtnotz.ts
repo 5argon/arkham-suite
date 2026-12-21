@@ -50,7 +50,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "enemy-non-elite-only" },
+      { type: "target-enemy-non-elite" },
       { type: "enemy-cannot-move-into-location" },
       { type: "discard-from-play-self" },
       { type: "ability-forced" },
@@ -101,12 +101,13 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "enemy-non-elite-only" },
-      { type: "location-your-enemy" },
+      { type: "target-enemy-non-elite" },
+      { type: "target-enemy-your-location" },
       { type: "duration-until-end-phase" },
       { type: "encounter-blank-text", target: "enemy" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
+      { type: "as-if", alters: ["blank"] },
     ],
   },
   {

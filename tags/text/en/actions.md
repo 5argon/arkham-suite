@@ -220,6 +220,14 @@ A bonded card: set aside outside your deck, brought in by its partner card, and 
 
 Starts set aside, out of play, and goes back there instead of the discard pile or deck ([Soothing Melody](/card/05314), [Blood-Rite](/card/05317), [Wish Eater](/card/06277), [Essence of the Dream](/card/06113)).
 
+## as-if
+
+Resolving something as if the game state were different (rulebook 1.012): where you are, whose turn it is, what is in your hand, and so on. Being somewhere or engaged "as if" only changes what you can target: an evasion "as if" engaged can target that enemy, but it isn't engaged with you.
+
+### as-if
+
+The card says "as if": something resolves as if the game state were different, such as being at another location or a card being in your hand (e.g. [Guerrilla Tactics](/card/60564)). What it treats as different is `alters`.
+
 ## aoo
 
 Attacks of opportunity: actions and plays that avoid provoking them.
