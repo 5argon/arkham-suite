@@ -661,9 +661,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				fullWidth: true
 			},
 			{
-				id: 'calvinNearDeath',
-				slug: 'near-death-payoff-card-usage',
-				label: m.widget_near_death,
+				id: 'calvinCritical',
+				slug: 'critical-payoff-card-usage',
+				label: m.widget_critical,
 				why: 'Cards better the more hurt you are: little health or sanity left (Desperate Search, Meat Cleaver), or scaling with the damage or horror on you (Fight or Flight).',
 				fullWidth: true
 			}

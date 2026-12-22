@@ -2496,13 +2496,13 @@
    ]
   },
   {
-   "id": "calvinNearDeath",
-   "title": "Near Death Payoff Card Usage",
+   "id": "calvinCritical",
+   "title": "Critical Payoff Card Usage",
    "why": "Cards better the more hurt you are: little health or sanity left (Desperate Search, Meat Cleaver), or scaling with the damage or horror on you (Fight or Flight).",
    "lists": [
     {
      "investigator": "04005",
-     "rule": "ia = \"04005\" & lvl >= 0 & ct == \"c-near-death\"",
+     "rule": "ia = \"04005\" & lvl >= 0 & ct == \"c-critical\"",
      "cards": ["03116", "03117", "03118", "03119", "03155", "05114", "10125", "12085", "60572"]
     }
    ]

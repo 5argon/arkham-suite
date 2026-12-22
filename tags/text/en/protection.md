@@ -28,11 +28,11 @@ Heals an ally asset (damage or horror), keeping your allies alive ([First Aid](/
 
 [First Aid](/card/03230), [Emergency Aid](/card/02105), [Inspiring Presence](/card/03228).
 
-### c-near-death
+### c-critical
 
 Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. [Desperate Search](/card/03117), [Fight or Flight](/card/03155)).
 
-Near death: better the more hurt you are, with little health or sanity left ([Desperate Search](/card/03117), [Sacrificial Doll](/card/60458)), or scaling with the damage or horror on you ([Fight or Flight](/card/03155), [Rough](/card/60572)).
+Critical counts both ways to be defeated, by damage or by horror: a card with little health or sanity left ([Desperate Search](/card/03117), [Sacrificial Doll](/card/60458)), or one that scales with the damage or horror on you ([Fight or Flight](/card/03155), [Rough](/card/60572)).
 
 ### c-tank
 

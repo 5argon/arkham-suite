@@ -8548,6 +8548,36 @@
     }
    ]
   },
+  "c-critical": {
+   "category": "protection",
+   "description": "Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. Desperate Search, Fight or Flight).",
+   "members": [
+    {
+     "tag": "condition-sanity",
+     "where": {
+      "comparison": "max"
+     }
+    },
+    {
+     "tag": "condition-health",
+     "where": {
+      "comparison": "max"
+     }
+    },
+    {
+     "tag": "condition-damage-on-you",
+     "unless": {
+      "comparison": "max"
+     }
+    },
+    {
+     "tag": "condition-horror-on-you",
+     "unless": {
+      "comparison": "max"
+     }
+    }
+   ]
+  },
   "c-curse": {
    "category": "chaos",
    "description": "Plays with curse tokens: adds, removes, seals, counts or pays them off.",
@@ -9657,36 +9687,6 @@
      "tag": "enemy-engage-disengage",
      "where": {
       "fromAll": true
-     }
-    }
-   ]
-  },
-  "c-near-death": {
-   "category": "protection",
-   "description": "Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. Desperate Search, Fight or Flight).",
-   "members": [
-    {
-     "tag": "condition-sanity",
-     "where": {
-      "comparison": "max"
-     }
-    },
-    {
-     "tag": "condition-health",
-     "where": {
-      "comparison": "max"
-     }
-    },
-    {
-     "tag": "condition-damage-on-you",
-     "unless": {
-      "comparison": "max"
-     }
-    },
-    {
-     "tag": "condition-horror-on-you",
-     "unless": {
-      "comparison": "max"
      }
     }
    ]

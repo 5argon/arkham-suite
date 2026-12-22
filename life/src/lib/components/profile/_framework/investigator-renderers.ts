@@ -572,7 +572,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	calvinToughAssets: backGrid('regular', isToughAsset),
 	calvinDefeatPrevention: backGrid('regular', preventsDefeat),
 	calvinSelfHarm: backGrid('regular', hurtsYourself),
-	calvinNearDeath: backGrid('regular', hasTag('c-near-death')),
+	calvinCritical: backGrid('regular', hasTag('c-critical')),
 	tankingCards: backGrid('regular', hasTag('c-tank')),
 	healHorrorPayoff: backGrid('regular', hasTag('timing-after-heal-horror')),
 	healDamagePayoff: backGrid('regular', hasTag('timing-after-heal-damage')),

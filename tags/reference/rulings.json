@@ -1012,7 +1012,7 @@
   },
   "condition-health": {
     "rulings": [
-      "Created 2026-12-04 for Calvin Wright's Near Death widget: the remaining-health twin of condition-sanity (Sacrificial Doll {comparison:max, value:3}). Total remaining health and sanity (Steadfast) is neither, and stays untagged."
+      "Created 2026-12-04 for Calvin Wright's Critical Payoff Card Usage widget: the remaining-health twin of condition-sanity (Sacrificial Doll {comparison:max, value:3}). Total remaining health and sanity (Steadfast) is neither, and stays untagged."
     ]
   },
   "condition-damage-on-you": {

@@ -65,7 +65,7 @@ export const protection = defineCompounds({
     ],
   },
   /** On arkham.life: Calvin Wright, who gets stronger near defeat. */
-  "c-near-death": {
+  "c-critical": {
     tags: [
       { type: "condition-sanity", where: { comparison: "max" } },
       { type: "condition-health", where: { comparison: "max" } },

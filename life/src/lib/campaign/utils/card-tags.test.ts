@@ -168,9 +168,9 @@ describe('card tags', () => {
 		expect(hurtsYourself(named('Perseverance'))).toBe(false);
 		// Better the more hurt you are; not better while healthy.
 		for (const name of ['Fight or Flight', 'Sacrificial Doll', 'Desperate Search', 'Rough']) {
-			expect(hasTag('c-near-death')(named(name)), name).toBe(true);
+			expect(hasTag('c-critical')(named(name)), name).toBe(true);
 		}
-		expect(hasTag('c-near-death')(named('Anatomical Diagrams'))).toBe(false);
+		expect(hasTag('c-critical')(named('Anatomical Diagrams'))).toBe(false);
 		// A result with no test. An effect in skill test timing is the test's, an automatic success
 		// too; so is one waiting on a test's outcome.
 		for (const name of ['Sneak Attack', 'Stray Cat', 'Lola Santiago', 'Lantern']) {

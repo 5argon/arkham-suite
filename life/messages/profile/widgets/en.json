@@ -265,7 +265,7 @@
 	"widget_tough_assets": "Health / Sanity Asset Usage",
 	"widget_defeat_prevention": "Defeat Prevention Card Usage",
 	"widget_self_harm": "Self Damage / Horror Card Usage",
-	"widget_near_death": "Near Death Payoff Card Usage",
+	"widget_critical": "Critical Payoff Card Usage",
 	"widget_tanking_cards": "Tanking Card Usage",
 	"widget_passive_boost_assets": "Passive Stat Boost Asset Usage",
 	"widget_uses_charge_asset_usage": "Uses Charge Asset Usage",
