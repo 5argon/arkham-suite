@@ -22,11 +22,15 @@ A centered row of product graphic buttons, wrapping as needed.
 		 * Shown under each tile.
 		 */
 		caption?: Snippet<[Product]>;
+		/**
+		 * Wraps across the whole width, as /player does, instead of three to a row.
+		 */
+		wide?: boolean;
 	}
-	const { products, onClick, active, locked, caption }: Prop = $props();
+	const { products, onClick, active, locked, caption, wide = false }: Prop = $props();
 </script>
 
-<div class="product-tiles">
+<div class="product-tiles" class:wide>
 	{#each products as product (product)}
 		<div class="tile">
 			<ProductButton
@@ -52,6 +56,10 @@ A centered row of product graphic buttons, wrapping as needed.
 		justify-content: center;
 		max-width: 764px;
 		margin-inline: auto;
+	}
+
+	.product-tiles.wide {
+		max-width: none;
 	}
 
 	.tile {

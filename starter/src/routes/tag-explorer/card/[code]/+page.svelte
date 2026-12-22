@@ -163,17 +163,10 @@
 				{m.tag_explorer_not_tagged()}
 			</p>
 		{:else}
-			{#if upgrades.length > 0}<UpgradeSheet chip={tagChip} {tags} {upgrades} />{/if}
-			<SectionSeparator inner title={m.tag_explorer_base_tags()} />
-			<div class="mt-2 flex flex-wrap gap-2">
-				{#each printedTags as tag (tag.type + JSON.stringify(tag))}{@render tagChip(tag)}{/each}
-			</div>
-
+			<!-- Above the tags they ring on hover, so the hover card doesn't cover them. -->
 			{#if compounds.length > 0}
-				<div class="mt-4">
-					<SectionSeparator title={m.tag_explorer_compound_tags()} inner />
-				</div>
-				<div class="mt-2 flex flex-wrap gap-2">
+				<SectionSeparator title={m.tag_explorer_compound_tags()} inner />
+				<div class="mt-2 mb-4 flex flex-wrap gap-2">
 					{#each compounds as c (c)}
 						<TagChip
 							name={c}
@@ -183,6 +176,12 @@
 					{/each}
 				</div>
 			{/if}
+
+			{#if upgrades.length > 0}<UpgradeSheet chip={tagChip} {tags} {upgrades} />{/if}
+			<SectionSeparator inner title={m.tag_explorer_base_tags()} />
+			<div class="mt-2 flex flex-wrap gap-2">
+				{#each printedTags as tag (tag.type + JSON.stringify(tag))}{@render tagChip(tag)}{/each}
+			</div>
 		{/if}
 
 		{#key card.code}

@@ -96,11 +96,13 @@ one card.
 {#snippet rows(shelves: Shelf[])}
 	{#each available(shelves) as { title, products } (title)}
 		{#if title}<SectionSeparator inner {title} />{/if}
-		<div class="my-2">
+		<!-- The tiles take the width the layout's MarginFull leaves out, as on /player. -->
+		<div class="my-2 md:-mx-4 lg:-mx-16">
 			<ProductTiles
 				{caption}
 				onClick={(product) => packHref(packOfProduct.get(product)!.code)}
 				{products}
+				wide
 			/>
 		</div>
 	{/each}

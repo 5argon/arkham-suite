@@ -89,6 +89,8 @@
 		}
 	],
 	"tag_explorer_base_tags_by_prefix": "Base Tags by Prefix",
+	"tag_explorer_expand_prefixes": "Expand All Prefixes",
+	"tag_explorer_group_by_prefix": "Group by Prefix",
 	"tag_explorer_compound_tag": "Compound Tag",
 	"tag_explorer_prefix": "Prefix",
 	"tag_explorer_category": "Category",

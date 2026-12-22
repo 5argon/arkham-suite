@@ -51,7 +51,7 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 
 <OpenGraph
 	description={m.tag_explorer_description()}
-	image="image/resource/card.webp"
+	image="image/resource/tag-explorer.webp"
 	title={m.tag_explorer_title()}
 	url="/tag-explorer"
 />

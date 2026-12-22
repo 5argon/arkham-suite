@@ -67,7 +67,7 @@
 	{#if dev}
 		<ThumbnailCardButton
 			description={m.resource_tag_explorer_description()}
-			imageUrl="image/resource/card.webp"
+			imageUrl="image/resource/tag-explorer.webp"
 			onClick="/tag-explorer"
 			title={m.resource_tag_explorer_title()}
 		/>
