@@ -16,11 +16,15 @@ A picture and a page of markdown, explaining something a button on a page offers
 		 */
 		image?: string;
 		source: string;
+		/**
+		 * Kept in the page while closed, so a heavy page still shows it fading in.
+		 */
+		keepMounted?: boolean;
 	}
-	const { isOpen, onClose, title, image, source }: Prop = $props();
+	const { isOpen, onClose, title, image, source, keepMounted }: Prop = $props();
 </script>
 
-<Modal {isOpen} {onClose} maxWidth="lg" {title}>
+<Modal {isOpen} {keepMounted} {onClose} maxWidth="lg" {title}>
 	<div class="flex flex-col items-center gap-4">
 		{#if image}
 			<img alt={title} class="w-full max-w-[500px] rounded" src={image} />

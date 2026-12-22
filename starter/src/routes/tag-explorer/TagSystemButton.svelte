@@ -19,6 +19,7 @@ Explains the tags in a popup: what each kind is, how their names work and how ca
 
 <MarkdownExplainerModal
 	{isOpen}
+	keepMounted
 	onClose={() => (isOpen = false)}
 	source={tagSystemMd}
 	title={m.tag_explorer_whats()}

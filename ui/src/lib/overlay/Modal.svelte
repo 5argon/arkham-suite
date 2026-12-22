@@ -7,6 +7,7 @@ pattern, so whatever is made for the page looks the same in it.
 <script lang="ts">
 	import { lockPageScroll } from '../utility/scroll-lock.js';
 	import type { Snippet } from 'svelte';
+	import clsx from 'clsx';
 	import { fade, scale } from 'svelte/transition';
 	import { FaIconType } from '../icon/fa-icon-type.js';
 	import Button from '../button/Button.svelte';
@@ -23,6 +24,10 @@ pattern, so whatever is made for the page looks the same in it.
 		locked?: boolean;
 		maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 		title?: string;
+		/** Stays in the page while closed, hidden, and only shows when opened. On a page with a lot laid
+		 *  out, like the Tag Explorer's front page, adding the modal holds back its first frame until
+		 *  the fade is mostly over. Its content stays built and keeps where it was scrolled to. */
+		keepMounted?: boolean;
 	}
 
 	const {
@@ -33,7 +38,8 @@ pattern, so whatever is made for the page looks the same in it.
 		disableOverlayClose = false,
 		locked = false,
 		maxWidth = 'md',
-		title
+		title,
+		keepMounted = false
 	}: Prop = $props();
 
 	const maxWidthClass = $derived(
@@ -79,7 +85,66 @@ pattern, so whatever is made for the page looks the same in it.
 	}
 </script>
 
-{#if isOpen}
+{#snippet frame()}
+	<div class="flex items-center gap-3 py-1.5 pr-1.5 pl-4">
+		{#if title}
+			<h3
+				class="text-secondary-900 dark:text-secondary-100 min-w-0 flex-1 text-base leading-snug font-semibold sm:text-lg"
+			>
+				{title}
+			</h3>
+		{:else}
+			<div class="flex-1"></div>
+		{/if}
+		{#if !locked}
+			<Button label={m.button_close()} hideLabel onClick={onClose} icon={FaIconType.Clear} />
+		{/if}
+	</div>
+
+	<div
+		class="page-bg bg-primary-100 dark:bg-primary-900 border-primary-300/70 dark:border-primary-950 mx-1.5 flex-1 overflow-y-auto overscroll-contain rounded-md border p-4 sm:p-5 {footer
+			? ''
+			: 'mb-1.5'}"
+	>
+		{@render children()}
+	</div>
+
+	{#if footer}
+		<div class="px-4 py-3">
+			{@render footer()}
+		</div>
+	{/if}
+{/snippet}
+
+{#if keepMounted}
+	<div
+		bind:this={modalElement}
+		class={clsx(
+			'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 duration-200 ease-linear [--header-height:0px] [--page-text-inset:0px]',
+			isOpen
+				? 'visible opacity-100 transition-opacity'
+				: 'invisible opacity-0 transition-[opacity,visibility]'
+		)}
+		inert={!isOpen}
+		{@attach isOpen && lockPageScroll}
+		onpointerdown={handleOverlayPointerDown}
+		onclick={handleOverlayClick}
+		onkeydown={handleKeydown}
+		role="dialog"
+		aria-modal="true"
+		tabindex="-1"
+	>
+		<div
+			class={clsx(
+				'bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 relative flex max-h-[90vh] w-full flex-col rounded-lg border shadow-xl transition-transform duration-200 ease-out',
+				maxWidthClass,
+				isOpen ? 'scale-100' : 'scale-95'
+			)}
+		>
+			{@render frame()}
+		</div>
+	</div>
+{:else if isOpen}
 	<div
 		bind:this={modalElement}
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 [--header-height:0px] [--page-text-inset:0px]"
@@ -96,34 +161,7 @@ pattern, so whatever is made for the page looks the same in it.
 			class="bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 relative flex max-h-[90vh] w-full flex-col rounded-lg border shadow-xl {maxWidthClass}"
 			transition:scale={{ duration: 200, start: 0.95 }}
 		>
-			<div class="flex items-center gap-3 py-1.5 pr-1.5 pl-4">
-				{#if title}
-					<h3
-						class="text-secondary-900 dark:text-secondary-100 min-w-0 flex-1 text-base leading-snug font-semibold sm:text-lg"
-					>
-						{title}
-					</h3>
-				{:else}
-					<div class="flex-1"></div>
-				{/if}
-				{#if !locked}
-					<Button label={m.button_close()} hideLabel onClick={onClose} icon={FaIconType.Clear} />
-				{/if}
-			</div>
-
-			<div
-				class="page-bg bg-primary-100 dark:bg-primary-900 border-primary-300/70 dark:border-primary-950 mx-1.5 flex-1 overflow-y-auto overscroll-contain rounded-md border p-4 sm:p-5 {footer
-					? ''
-					: 'mb-1.5'}"
-			>
-				{@render children()}
-			</div>
-
-			{#if footer}
-				<div class="px-4 py-3">
-					{@render footer()}
-				</div>
-			{/if}
+			{@render frame()}
 		</div>
 	</div>
 {/if}
