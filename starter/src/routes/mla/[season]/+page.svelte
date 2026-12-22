@@ -4,16 +4,18 @@
 		ButtonGroup,
 		FaIconType,
 		GraphicButton,
+		InvestigatorList,
 		MarginText,
 		PageLead,
 		productImageUrl,
 		SectionSeparator
 	} from '@5argon/arkham-life-ui';
-	import { ProductIcon } from '@5argon/arkham-icon';
+	import { EncounterSetIcon, ProductIcon } from '@5argon/arkham-icon';
 	import { color } from '@5argon/arkham-kohaku';
 
 	import { snapshot } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { getAllCards } from '$lib/card-data';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import MlaRoundDetail from '$lib/design/components/mla/MlaRoundDetail.svelte';
 	import { mlaDate } from '$lib/mla';
@@ -34,6 +36,14 @@
 	});
 
 	const seasonParam = $derived(`s${data.season.number}`);
+
+	const cardByCode = new Map(getAllCards().map((card) => [card.code, card]));
+	const investigators = $derived(
+		data.investigators.flatMap((code) => {
+			const card = cardByCode.get(code);
+			return card ? [card] : [];
+		})
+	);
 </script>
 
 <OpenGraph
@@ -52,10 +62,6 @@
 <div class="mb-6 flex justify-center">
 	<ButtonGroup>
 		<Button
-			label={m.mla_investigators_button()}
-			onClick={resolve('/mla/[season]/investigators', { season: seasonParam })}
-		/>
-		<Button
 			icon={FaIconType.ExternalLink}
 			label={m.mla_official_rules()}
 			onClick={data.links.rules}
@@ -66,6 +72,19 @@
 			onClick={data.links.playlist}
 		/>
 	</ButtonGroup>
+</div>
+
+<SectionSeparator title={m.mla_investigators_button()} />
+
+<div class="mx-auto mb-4 max-w-3xl">
+	<InvestigatorList {investigators} highlightStatsAtLeast={4} dimStatsAtMost={2} />
+</div>
+
+<div class="mb-6 flex justify-center">
+	<Button
+		label={m.mla_investigators_button()}
+		onClick={resolve('/mla/[season]/investigators', { season: seasonParam })}
+	/>
 </div>
 
 <SectionSeparator title={m.mla_rounds()} />
@@ -79,14 +98,16 @@
 				small
 				text={round.scenarioName}
 				subtext={round.name}
-				graphic={round.product ? productImageUrl(round.product) : ''}
+				graphic={round.art ?? (round.product ? productImageUrl(round.product) : '')}
 				accentColor={round.product
 					? color.getColor(color.productToColors(round.product), 950, false)
 					: undefined}
 				active={selectedRound === null ? undefined : selectedRound === round.id}
 				onClick={() => (selectedRound = selectedRound === round.id ? null : round.id)}
 			>
-				{#if round.product}
+				{#if round.encounterSet}
+					<EncounterSetIcon encounterSet={round.encounterSet} />
+				{:else if round.product}
 					<ProductIcon product={round.product} />
 				{/if}
 			</GraphicButton>

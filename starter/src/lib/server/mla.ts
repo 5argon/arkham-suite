@@ -48,16 +48,33 @@ export function mlaSeasonSummaries(): MlaSeasonSummary[] {
 
 const standaloneScenarios = new Set<string>(Object.values(StandaloneScenario));
 
-function scenarioInfo(scenario: MlaMatch['scenario']): { name: string; product?: Product } {
+/**
+ * The Guardians of the Abyss scenarios would share their product's picture: each has its own, as on
+ * arkham.life.
+ */
+const standaloneArt: Partial<Record<StandaloneScenario, string>> = {
+	[StandaloneScenario.GuardiansEternalSlumber]: '/image/mla/the-eternal-slumber.webp',
+	[StandaloneScenario.GuardiansNightsUsurper]: '/image/mla/the-nights-usurper.webp'
+};
+
+function scenarioInfo(scenario: MlaMatch['scenario']): {
+	name: string;
+	product?: Product;
+	art?: string;
+	encounterSet?: EncounterSet;
+} {
 	if (standaloneScenarios.has(scenario)) {
 		const standalone = scenario as StandaloneScenario;
 		const entries = Object.entries(productToStandaloneScenarios) as [
 			Product,
 			StandaloneScenario[]
 		][];
+		const set = standaloneScenarioRepresentativeSet[standalone];
 		return {
-			name: stringUtils.encounterSetName(standaloneScenarioRepresentativeSet[standalone]),
-			product: entries.find(([, scenarios]) => scenarios.includes(standalone))?.[0]
+			name: stringUtils.encounterSetName(set),
+			product: entries.find(([, scenarios]) => scenarios.includes(standalone))?.[0],
+			art: standaloneArt[standalone],
+			encounterSet: set
 		};
 	}
 	const set = getScenarioData(scenario as Scenario).representativeSet;
@@ -87,6 +104,14 @@ export interface MlaRoundView {
 	name: string;
 	scenarioName: string;
 	product?: Product;
+	/**
+	 * The scenario's own picture, used instead of its product's.
+	 */
+	art?: string;
+	/**
+	 * A standalone scenario's own icon, shown instead of its product's.
+	 */
+	encounterSet?: EncounterSet;
 	xp: number;
 	timeLimitMinutes?: number;
 	metrics: MlaMetricView[];
@@ -115,6 +140,8 @@ export function mlaStageViews({ db, en }: MlaSeason): MlaStageView[] {
 			name: text.name,
 			scenarioName: scenario.name,
 			product: scenario.product,
+			art: scenario.art,
+			encounterSet: scenario.encounterSet,
 			xp: match.xp,
 			timeLimitMinutes: match.timeLimitMinutes,
 			metrics: match.metrics.map((metric) => ({

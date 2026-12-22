@@ -26,6 +26,7 @@ export { default as ImageIconAssetSlots } from './ImageIconAssetSlots.svelte';
 export { default as ImageIconClass } from './ImageIconClass.svelte';
 export { default as ImageIconClassSlots } from './ImageIconClassSlots.svelte';
 export { default as ImageIconCommit } from './ImageIconCommit.svelte';
+export { default as InvestigatorList } from './InvestigatorList.svelte';
 export { default as InvestigatorPicker } from './InvestigatorPicker.svelte';
 export { default as ParallelSides } from './ParallelSides.svelte';
 export { default as SelectedClassBanner } from './SelectedClassBanner.svelte';

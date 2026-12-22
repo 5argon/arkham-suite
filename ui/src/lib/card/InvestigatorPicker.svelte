@@ -9,10 +9,8 @@ apart. Each row also opens the card's front and back in full screen.
 <script lang="ts">
 	import type { Card, CardCode } from '@5argon/arkham-kohaku';
 	import clsx from 'clsx';
-	import CardLine from './CardLine.svelte';
 	import CardMagnifiedModal from './CardMagnifiedModal.svelte';
-	import HealthSanity from './HealthSanity.svelte';
-	import ImageIconCommit from './ImageIconCommit.svelte';
+	import InvestigatorSummary from './InvestigatorSummary.svelte';
 	import FaIcon from '../icon/FaIcon.svelte';
 	import { FaIconType } from '../icon/fa-icon-type.js';
 	import * as m from '../paraglide/messages.js';
@@ -62,17 +60,7 @@ apart. Each row also opens the card's front and back in full screen.
 				>
 					<FaIcon duotone={!on} icon={on ? FaIconType.CheckBoxChecked : FaIconType.CheckBox} />
 				</span>
-				<span class="flex min-w-0 flex-col items-start gap-1">
-					<CardLine noReserveCardTypeIcon hideIcons card={investigator} />
-					<span class="flex items-center gap-2">
-						<HealthSanity health={investigator.health} sanity={investigator.sanity} />
-						<ImageIconCommit
-							card={investigator}
-							highlightAtLeast={highlightStatsAtLeast}
-							dimAtMost={dimStatsAtMost}
-						/>
-					</span>
-				</span>
+				<InvestigatorSummary {investigator} {highlightStatsAtLeast} {dimStatsAtMost} />
 			</button>
 			<button
 				type="button"

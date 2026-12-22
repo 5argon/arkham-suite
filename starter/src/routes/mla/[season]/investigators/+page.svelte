@@ -42,9 +42,9 @@
 	 * Cards a deck may pick from the pool: no investigators, signatures or weaknesses.
 	 */
 	const pickable = $derived(
-		data.pool.flatMap(({ code, quantity }) => {
+		data.pool.flatMap(({ code }) => {
 			const card = cardOf(code);
-			return card && cardUtils.deckbuildingPlayerCardsFilter(card) ? [{ card, quantity }] : [];
+			return card && cardUtils.deckbuildingPlayerCardsFilter(card) ? [card] : [];
 		})
 	);
 
@@ -99,16 +99,17 @@
 	);
 
 	/**
-	 * The pool cards every one of them can use, the whole pool for nobody.
+	 * The pool cards every one of them can use, the whole pool for nobody. A list of cards, each
+	 * counted once whatever its quantity in the pool.
 	 */
 	const usableBy = (group: Investigator[]): CardItem[] =>
 		pickable
-			.filter(({ card }) =>
+			.filter((card) =>
 				group.every((investigator) =>
 					cardUtils.canUseWithMetaExpansion(investigator.card, {}, card)
 				)
 			)
-			.map(({ card, quantity }) => ({ card, quantity, id: card.code }));
+			.map((card) => ({ card, quantity: 1, id: card.code }));
 
 	const firstCards = $derived(usableBy(picked.slice(0, 1)));
 	const secondCards = $derived(duo ? usableBy(picked.slice(1)) : []);
@@ -193,12 +194,12 @@
 	<ButtonGroup>
 		<Button
 			icon={FaIconType.ExternalLink}
-			label={m.mla_card_pool_sheet()}
+			label={m.mla_official_card_pool_documentation()}
 			onClick={data.links.cardPoolSheet}
 		/>
 		<Button
 			icon={FaIconType.ExternalLink}
-			label={m.mla_arkham_sealed()}
+			label={m.mla_start_deckbuilding()}
 			onClick={data.links.arkhamSealed}
 		/>
 		<Button
@@ -272,9 +273,13 @@
 	{/if}
 	<FlexibleCardDisplay
 		cards={cardItems}
-		defaultSettings={{ grouping: ['class'], sortingOrder: ['level', 'type', 'name'] }}
+		defaultSettings={{
+			grouping: ['default', 'slot'],
+			sortingOrder: ['class', 'type', 'level', 'name']
+		}}
 		defaultViewMode="icons"
 		hideChecklistMode
+		hideQuantity
 		{magnifiedAside}
 	/>
 </MarginFull>

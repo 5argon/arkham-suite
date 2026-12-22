@@ -15,6 +15,7 @@ export const load: PageServerLoad = ({ params }) => {
 		season: { number: db.season, name: en.name, summary: en.summary, start: db.start, end: db.end },
 		rules: [...en.rules, ...db.cardChanges.map((change) => en.cardChanges[change.id])],
 		classChallengeNote: en.classChallenges.once,
+		investigators: db.investigators.map((investigator) => investigator.code),
 		stages: mlaStageViews(season),
 		links: { rules: db.links.rules, playlist: db.links.playlist }
 	};
