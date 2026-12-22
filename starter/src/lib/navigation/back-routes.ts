@@ -128,6 +128,41 @@ export const backRoutes = {
 		parent: '/starter'
 	},
 	'/supply': { label: () => m.common_back_to_supply(), parent: '/' },
+	'/tag-explorer': {
+		label: ({ backName }) =>
+			backName ? m.common_back_to({ name: backName }) : m.common_back_to_tag_explorer(),
+		parent: '/'
+	},
+	'/tag-explorer/card/[code]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
+	'/tag-explorer/category/[category]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
+	'/tag-explorer/compound/[compound]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
+	'/tag-explorer/pack/[pack]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
+	'/tag-explorer/prefix/[prefix]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
+	'/tag-explorer/tag/[tag]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag-explorer',
+		ownParent: ownBackParent
+	},
 	'/team': { label: () => m.common_back_to_team(), parent: '/' },
 	'/team/[slug]': {
 		label: ({ team }) => m.common_back_to({ name: team!.name }),
@@ -138,41 +173,6 @@ export const backRoutes = {
 	'/tool/card': { label: () => m.common_back_to_card_table(), parent: '/' },
 	'/tool/gather': { label: () => m.common_back_to_gather(), parent: '/' },
 	'/tool/limited': { label: () => m.common_back_to_limited(), parent: '/' },
-	'/tool/tag-explorer': {
-		label: ({ backName }) =>
-			backName ? m.common_back_to({ name: backName }) : m.common_back_to_tag_explorer(),
-		parent: '/'
-	},
-	'/tool/tag-explorer/card/[code]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
-	'/tool/tag-explorer/category/[category]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
-	'/tool/tag-explorer/compound/[compound]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
-	'/tool/tag-explorer/pack/[pack]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
-	'/tool/tag-explorer/prefix/[prefix]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
-	'/tool/tag-explorer/tag/[tag]': {
-		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tool/tag-explorer',
-		ownParent: ownBackParent
-	},
 	'/tool/team-builder': { label: () => m.common_back_to_team_builder(), parent: '/' },
 	'/tool/team-builder/view': {
 		label: () => m.common_back_to_shared_team(),

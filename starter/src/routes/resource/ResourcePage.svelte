@@ -63,6 +63,15 @@
 		onClick="/ultimatums-and-boons"
 		title={m.resource_ultimatums_and_boons_title()}
 	/>
+	<!-- Dev only until the tag texts are reviewed. -->
+	{#if dev}
+		<ThumbnailCardButton
+			description={m.resource_tag_explorer_description()}
+			imageUrl="image/resource/card.webp"
+			onClick="/tag-explorer"
+			title={m.resource_tag_explorer_title()}
+		/>
+	{/if}
 </div>
 
 <InnerHeading title={m.resource_heading_deckbuilding_tools()} />
@@ -73,15 +82,6 @@
 		onClick="/tool/who"
 		title={m.resource_who_can_use_title()}
 	/>
-	<!-- Not public yet: only reached by its URL. -->
-	{#if dev}
-		<ThumbnailCardButton
-			description={m.resource_tag_explorer_description()}
-			imageUrl="image/resource/card.webp"
-			onClick="/tool/tag-explorer"
-			title={m.resource_tag_explorer_title()}
-		/>
-	{/if}
 	<ThumbnailCardButton
 		description={m.resource_upgrade_planner_description()}
 		imageUrl="image/resource/upgrade.webp"

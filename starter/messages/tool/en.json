@@ -5,11 +5,6 @@
 	"tool_who_query": "Query",
 	"tool_who_result": "Result",
 	"tool_who_copy_discord": "Copy Text with Discord Emoji",
-	"tool_tag_explorer_title": "Tag Explorer",
-	"tool_tag_explorer_page_title": "arkham-starter.com | Tool | Tag Explorer",
-	"tool_tag_explorer_compound_tags": "Compound Tags",
-	"tool_tag_explorer_members": "Base Tags in {name}",
-	"tool_tag_explorer_cards": "Cards",
 	"tool_assembler_title": "Team Assembler",
 	"tool_gather_title": "Deck Gather",
 	"tool_gather_all_cards": [
@@ -166,16 +161,6 @@
 	"tool_assembler_unique_investigator_classes": "Unique Classes Only",
 	"tool_assembler_no_filter_matches": "No {playerCount} player combinations match the filters. Turn off a filter to see more.",
 	"tool_evergreen_team_overlap_count": "{used} copies used across the team, but only {available} available",
-	"tool_tag_explorer_jump_label": "Jump to a Card",
-	"tool_tag_explorer_jump_placeholder": "Search by card name...",
-	"tool_tag_explorer_prev": "Previous",
-	"tool_tag_explorer_next": "Next",
-	"tool_tag_explorer_not_tagged": "No tag",
-	"tool_tag_explorer_without": "without",
-	"tool_tag_explorer_remove_tag": "Remove {name}",
-	"tool_tag_explorer_add_tag": "Add a Tag",
-	"tool_tag_explorer_found": "Cards",
-	"tool_tag_explorer_search_with_tag": "Search with This Tag",
 	"tool_tsk_title": "The Scarlet Keys : Campaign Planner",
 	"tool_tsk_description": "Hand-plan The Scarlet Keys campaign step by step. The app tracks time, trust, keys, allies, achievements, and the Congress of the Keys ending at every decision.",
 	"tool_tsk_heavy_spoiler_warning": "Heavy Spoiler Warning",
@@ -493,120 +478,10 @@
 	"tool_upgrade_divider_row": "Divider Row",
 	"tool_upgrade_export": "Export",
 	"tool_upgrade_latest_taboo": "Latest Taboo",
-	"tool_tag_explorer_description": "What player cards do, as tags. Learn what each tag means, and see every card that has it.",
-	"tool_tag_explorer_compare": "Compare With",
-	"tool_tag_explorer_no_tags_match": "No tags match \"{query}\".",
-	"tool_tag_explorer_copy_report": "Copy report as Markdown",
-	"tool_tag_explorer_paste_report_in": "Then paste it in the",
-	"tool_tag_explorer_discord_post": "Mythos Busters Discord post",
-	"tool_tag_explorer_report_errors": "Report errors",
-	"tool_tag_explorer_reason": "Reason",
-	"tool_tag_explorer_reason_placeholder": "Why is the tagging wrong, and what should it be?",
-	"tool_tag_explorer_error_intro_before_name": "Mark cards for",
-	"tool_tag_explorer_error_intro_after_name": ", give a reason, then copy a Markdown report. The report always lists all {count} member cards. Use invert when most are wrong.",
-	"tool_tag_explorer_invert_before_correct": "The cards I pick are the",
-	"tool_tag_explorer_invert_correct": "correct",
-	"tool_tag_explorer_invert_after_correct": "ones, so report every other member as wrong",
-	"tool_tag_explorer_correct_cards": "Correct cards (the exceptions)",
-	"tool_tag_explorer_wrongly_tagged_cards": "Wrongly tagged cards",
-	"tool_tag_explorer_report_tag_audit": "Base Tag audit: {name}",
-	"tool_tag_explorer_report_compound_audit": "Compound Tag audit: {name}",
-	"tool_tag_explorer_report_wrong_cards": "Wrongly tagged cards:",
-	"tool_tag_explorer_report_wrong_cards_inverted": "Wrongly tagged cards (all members except the ones marked correct):",
-	"tool_tag_explorer_report_none_selected": "(none selected)",
-	"tool_tag_explorer_report_reason": "Reason:",
-	"tool_tag_explorer_report_none_given": "(none given)",
-	"tool_tag_explorer_report_all_tag_cards": "All {count} cards with this base tag:",
-	"tool_tag_explorer_report_all_compound_cards": "All {count} cards with this compound tag:",
-	"tool_tag_explorer_report_card_audit": "Card audit: {name}",
-	"tool_tag_explorer_report_current_tags": "Current tags:",
-	"tool_tag_explorer_report_none": "(none)",
-	"tool_tag_explorer_report_compound_tags": "Compound Tags:",
-	"tool_tag_explorer_report_whats_wrong": "What's wrong:",
-	"tool_tag_explorer_report_tagging_error": "Report a tagging error",
-	"tool_tag_explorer_card_report_placeholder": "e.g. this should be a self-heal, not an ally heal; missing the 'search' tag; the boost amount is wrong...",
-	"tool_tag_explorer_card_report_intro_before_name": "Describe what's wrong with",
-	"tool_tag_explorer_card_report_intro_after_name": "'s tags, then copy a Markdown report.",
-	"tool_tag_explorer_card_back_alt": "{name} (back)",
-	"tool_tag_explorer_filtered_to": "Filtered to",
-	"tool_tag_explorer_show_all": "Show all {name} ({count})",
 	"tool_tsk_step_travel_only": "Travel to {place} and do nothing",
 	"tool_tsk_step_side_story": "Side story: {name} at {place}",
 	"tool_tsk_step_finale": "Finale: {title} at {place}",
 	"tool_tsk_step_prologue": "Prologue: {title} at {place}",
 	"tool_tsk_step_scenario": "Play {title} at {place}",
-	"tool_tsk_step_at": "{title} at {place}",
-	"tool_tag_explorer_card_count_of_all": [
-		{
-			"declarations": ["input count", "input all", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} card, {all} with any parameters",
-				"countPlural=other": "{count} cards, {all} with any parameters"
-			}
-		}
-	],
-	"tool_tag_explorer_card_count": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} card",
-				"countPlural=other": "{count} cards"
-			}
-		}
-	],
-	"tool_tag_explorer_tab_tags": "Browse Tags",
-	"tool_tag_explorer_tab_cards": "Cards",
-	"tool_tag_explorer_tab_search": "Search",
-	"tool_tag_explorer_base_tag": "Base Tag",
-	"tool_tag_explorer_base_tags": "Base Tags",
-	"tool_tag_explorer_upgrade_sheet": "Upgrade Sheet",
-	"tool_tag_explorer_upgrade_boxes": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} box",
-				"countPlural=other": "{count} boxes"
-			}
-		}
-	],
-	"tool_tag_explorer_base_tags_by_prefix": "Base Tags by Prefix",
-	"tool_tag_explorer_compound_tag": "Compound Tag",
-	"tool_tag_explorer_prefix": "Prefix",
-	"tool_tag_explorer_category": "Category",
-	"tool_tag_explorer_find_label": "Find a Tag",
-	"tool_tag_explorer_find_placeholder": "e.g. evade, heal horror, discard pile",
-	"tool_tag_explorer_wants": "Cards with",
-	"tool_tag_explorer_wants_all": "All of these",
-	"tool_tag_explorer_wants_any": "Any of these",
-	"tool_tag_explorer_wants_none": "None of these",
-	"tool_tag_explorer_fits": "Cards that fit",
-	"tool_tag_explorer_fits_every": "Every group",
-	"tool_tag_explorer_fits_any": "Any group",
-	"tool_tag_explorer_add_group": "Add Another Group",
-	"tool_tag_explorer_remove_group": "Remove this group",
-	"tool_tag_explorer_linked_list": "The cards of a list on arkham.life, by these tags:",
-	"tool_tag_explorer_new_search": "New Search",
-	"tool_tag_explorer_compound_with": "Compound Tags Containing {name}",
-	"tool_tag_explorer_tag_count": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} tag",
-				"countPlural=other": "{count} tags"
-			}
-		}
-	],
-	"tool_tag_explorer_whats": "Introduction to Card Tags",
-	"tool_tag_explorer_parameters": "Parameters",
-	"tool_tag_explorer_value_none": "(undefined)",
-	"tool_tag_explorer_value_from": "from",
-	"tool_tag_explorer_value_to": "to",
-	"tool_tag_explorer_value_any": "any",
-	"tool_tag_explorer_value_at_least": "{from} or more",
-	"tool_tag_explorer_value_at_most": "up to {to}",
-	"tool_tag_explorer_value_between": "{from} to {to}"
+	"tool_tsk_step_at": "{title} at {place}"
 }

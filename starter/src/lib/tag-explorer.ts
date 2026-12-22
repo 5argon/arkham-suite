@@ -79,7 +79,7 @@ function tagMatchesWhere(tag: BaseTag, where: Record<string, unknown>): boolean 
 
 /** A parameter's value as readers see it. */
 export function valueName(value: string): string {
-	if (value === '') return m.tool_tag_explorer_value_none();
+	if (value === '') return m.tag_explorer_value_none();
 	return value;
 }
 
@@ -125,7 +125,7 @@ export function tagLabel(tag: BaseTag): string {
 	return args ? `${tag.type} · ${args}` : tag.type;
 }
 
-const tagExplorerHref = '/tool/tag-explorer';
+const tagExplorerHref = '/tag-explorer';
 
 /** The tabs of the front page, which the other pages belong to. */
 export const explorerTabs = ['tags', 'cards', 'search'] as const;
@@ -220,9 +220,9 @@ export function kindOf(name: string): CardTagKind {
 
 export const kindName = (name: string): string =>
 	({
-		base: m.tool_tag_explorer_base_tag,
-		compound: m.tool_tag_explorer_compound_tag,
-		prefix: m.tool_tag_explorer_prefix
+		base: m.tag_explorer_base_tag,
+		compound: m.tag_explorer_compound_tag,
+		prefix: m.tag_explorer_prefix
 	})[kindOf(name)]();
 
 /** The page of a tag, a compound tag or a prefix. */
@@ -253,13 +253,13 @@ export const countsOfTags = (tags: readonly BaseTagType[]): Required<TagCounts> 
 /** "7 tags, 114 cards", or only the cards. */
 export const countsInWords = ({ cards, tags }: TagCounts): string =>
 	[
-		...(tags === undefined ? [] : [m.tool_tag_explorer_tag_count({ count: tags })]),
-		m.tool_tag_explorer_card_count({ count: cards })
+		...(tags === undefined ? [] : [m.tag_explorer_tag_count({ count: tags })]),
+		m.tag_explorer_card_count({ count: cards })
 	].join(', ');
 
 /** What a page loads to say where it is: in the header, and for the back button. */
 function placed(tab: ExplorerTab, above: Crumb[], backName: string, kind?: string) {
-	const name = tab === 'cards' ? m.tool_tag_explorer_tab_cards() : m.tool_tag_explorer_tab_tags();
+	const name = tab === 'cards' ? m.tag_explorer_tab_cards() : m.tag_explorer_tab_tags();
 	const trail = [{ name, href: tabHref(tab) }, ...above];
 	return { place: { tab, trail, kind }, backName, backParent: trail.at(-1)! };
 }
@@ -269,11 +269,11 @@ type CategoryNames = Record<CategoryId, { name: string }>;
 const categoryCrumb = (id: CategoryId, categories: CategoryNames): Crumb => ({
 	name: categories[id].name,
 	href: categoryHref(id),
-	kind: m.tool_tag_explorer_category()
+	kind: m.tag_explorer_category()
 });
 
 export const placeOfCategory = (id: CategoryId, categories: CategoryNames) =>
-	placed('tags', [], categories[id].name, m.tool_tag_explorer_category());
+	placed('tags', [], categories[id].name, m.tag_explorer_category());
 
 export const placeOfPrefix = (prefix: TagPrefix, categories: CategoryNames) =>
 	placed(
@@ -290,7 +290,7 @@ export function placeOfBaseTag(type: BaseTagType, categories: CategoryNames) {
 	const prefix = prefixOf(type);
 	const above = [categoryCrumb(definitionOf(type).category, categories)];
 	if (prefix) {
-		const kind = m.tool_tag_explorer_prefix();
+		const kind = m.tag_explorer_prefix();
 		above.push({ name: `${prefix}-`, href: prefixHref(prefix), kind });
 	}
 	return placed('tags', above, type, kindName(type));
@@ -314,9 +314,9 @@ export function cardHref(code: string): string {
 export function formatArgValue(value: unknown): string {
 	if (isBetween(value)) {
 		const { from, to } = value;
-		if (from === undefined) return m.tool_tag_explorer_value_at_most({ to: to! });
-		if (to === undefined) return m.tool_tag_explorer_value_at_least({ from });
-		return m.tool_tag_explorer_value_between({ from, to });
+		if (from === undefined) return m.tag_explorer_value_at_most({ to: to! });
+		if (to === undefined) return m.tag_explorer_value_at_least({ from });
+		return m.tag_explorer_value_between({ from, to });
 	}
 	return parameterValues(value).map(valueName).join(', ');
 }

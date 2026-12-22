@@ -32,7 +32,8 @@
 			"./messages/ultimatums_and_boons/{languageTag}.json",
 			"./messages/utility_mini/{languageTag}.json",
 			"./messages/precon/{languageTag}.json",
-			"./messages/tool/{languageTag}.json"
+			"./messages/tool/{languageTag}.json",
+			"./messages/tag_explorer/{languageTag}.json"
 		]
 	},
 	"sourceLanguageTag": "en",

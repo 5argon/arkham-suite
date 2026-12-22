@@ -1,0 +1,128 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"tag_explorer_title": "Tag Explorer",
+	"tag_explorer_page_title": "arkham-starter.com | Tag Explorer",
+	"tag_explorer_compound_tags": "Compound Tags",
+	"tag_explorer_members": "Base Tags in {name}",
+	"tag_explorer_cards": "Cards",
+	"tag_explorer_jump_label": "Jump to a Card",
+	"tag_explorer_jump_placeholder": "Search by card name...",
+	"tag_explorer_prev": "Previous",
+	"tag_explorer_next": "Next",
+	"tag_explorer_not_tagged": "No tag",
+	"tag_explorer_without": "without",
+	"tag_explorer_remove_tag": "Remove {name}",
+	"tag_explorer_add_tag": "Add a Tag",
+	"tag_explorer_found": "Cards",
+	"tag_explorer_search_with_tag": "Search with This Tag",
+	"tag_explorer_description": "What player cards do, as tags. Learn what each tag means, and see every card that has it.",
+	"tag_explorer_compare": "Compare With",
+	"tag_explorer_no_tags_match": "No tags match \"{query}\".",
+	"tag_explorer_copy_report": "Copy report as Markdown",
+	"tag_explorer_paste_report_in": "Then paste it in the",
+	"tag_explorer_discord_post": "Mythos Busters Discord post",
+	"tag_explorer_report_errors": "Report errors",
+	"tag_explorer_reason": "Reason",
+	"tag_explorer_reason_placeholder": "Why is the tagging wrong, and what should it be?",
+	"tag_explorer_error_intro_before_name": "Mark cards for",
+	"tag_explorer_error_intro_after_name": ", give a reason, then copy a Markdown report. The report always lists all {count} member cards. Use invert when most are wrong.",
+	"tag_explorer_invert_before_correct": "The cards I pick are the",
+	"tag_explorer_invert_correct": "correct",
+	"tag_explorer_invert_after_correct": "ones, so report every other member as wrong",
+	"tag_explorer_correct_cards": "Correct cards (the exceptions)",
+	"tag_explorer_wrongly_tagged_cards": "Wrongly tagged cards",
+	"tag_explorer_report_tag_audit": "Base Tag audit: {name}",
+	"tag_explorer_report_compound_audit": "Compound Tag audit: {name}",
+	"tag_explorer_report_wrong_cards": "Wrongly tagged cards:",
+	"tag_explorer_report_wrong_cards_inverted": "Wrongly tagged cards (all members except the ones marked correct):",
+	"tag_explorer_report_none_selected": "(none selected)",
+	"tag_explorer_report_reason": "Reason:",
+	"tag_explorer_report_none_given": "(none given)",
+	"tag_explorer_report_all_tag_cards": "All {count} cards with this base tag:",
+	"tag_explorer_report_all_compound_cards": "All {count} cards with this compound tag:",
+	"tag_explorer_report_card_audit": "Card audit: {name}",
+	"tag_explorer_report_current_tags": "Current tags:",
+	"tag_explorer_report_none": "(none)",
+	"tag_explorer_report_compound_tags": "Compound Tags:",
+	"tag_explorer_report_whats_wrong": "What's wrong:",
+	"tag_explorer_report_tagging_error": "Report a tagging error",
+	"tag_explorer_card_report_placeholder": "e.g. this should be a self-heal, not an ally heal; missing the 'search' tag; the boost amount is wrong...",
+	"tag_explorer_card_report_intro_before_name": "Describe what's wrong with",
+	"tag_explorer_card_report_intro_after_name": "'s tags, then copy a Markdown report.",
+	"tag_explorer_card_back_alt": "{name} (back)",
+	"tag_explorer_filtered_to": "Filtered to",
+	"tag_explorer_show_all": "Show all {name} ({count})",
+	"tag_explorer_card_count_of_all": [
+		{
+			"declarations": ["input count", "input all", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} card, {all} with any parameters",
+				"countPlural=other": "{count} cards, {all} with any parameters"
+			}
+		}
+	],
+	"tag_explorer_card_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} card",
+				"countPlural=other": "{count} cards"
+			}
+		}
+	],
+	"tag_explorer_tab_tags": "Browse Tags",
+	"tag_explorer_tab_cards": "Cards",
+	"tag_explorer_tab_search": "Search",
+	"tag_explorer_base_tag": "Base Tag",
+	"tag_explorer_base_tags": "Base Tags",
+	"tag_explorer_upgrade_sheet": "Upgrade Sheet",
+	"tag_explorer_upgrade_boxes": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} box",
+				"countPlural=other": "{count} boxes"
+			}
+		}
+	],
+	"tag_explorer_base_tags_by_prefix": "Base Tags by Prefix",
+	"tag_explorer_compound_tag": "Compound Tag",
+	"tag_explorer_prefix": "Prefix",
+	"tag_explorer_category": "Category",
+	"tag_explorer_find_label": "Find a Tag",
+	"tag_explorer_find_placeholder": "e.g. evade, heal horror, discard pile",
+	"tag_explorer_wants": "Cards with",
+	"tag_explorer_wants_all": "All of these",
+	"tag_explorer_wants_any": "Any of these",
+	"tag_explorer_wants_none": "None of these",
+	"tag_explorer_fits": "Cards that fit",
+	"tag_explorer_fits_every": "Every group",
+	"tag_explorer_fits_any": "Any group",
+	"tag_explorer_add_group": "Add Another Group",
+	"tag_explorer_remove_group": "Remove this group",
+	"tag_explorer_linked_list": "The cards of a list on arkham.life, by these tags:",
+	"tag_explorer_new_search": "New Search",
+	"tag_explorer_compound_with": "Compound Tags Containing {name}",
+	"tag_explorer_tag_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} tag",
+				"countPlural=other": "{count} tags"
+			}
+		}
+	],
+	"tag_explorer_whats": "Introduction to Card Tags",
+	"tag_explorer_parameters": "Parameters",
+	"tag_explorer_value_none": "(undefined)",
+	"tag_explorer_value_from": "from",
+	"tag_explorer_value_to": "to",
+	"tag_explorer_value_any": "any",
+	"tag_explorer_value_at_least": "{from} or more",
+	"tag_explorer_value_at_most": "up to {to}",
+	"tag_explorer_value_between": "{from} to {to}"
+}
