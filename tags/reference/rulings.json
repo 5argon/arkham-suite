@@ -23,7 +23,7 @@
       "Signature investigators and their signature player cards are tagged for EVERY product, parallel investigators (Advanced and Replacement signatures, Directives, Leading Ladies) and novella promos included.",
       "WEAKNESSES ARE NEVER TAGGED (owner): signature, bonded and basic weaknesses, every card whose pack file has `subtype: \"weakness\" | \"basicweakness\"`, keep `tags: []`. Nobody picks a weakness for what it does, so it has no peers to lead to. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, target-enemy-non-weakness, …) are tagged as usual.",
       "A compound is never a single tag under another name, nor a strict subset of another compound. c-cost-exhaust-self is wide on purpose: ready synergies search by it. The bold actions have no compound for all of them (owner, 2026-12-20): c-test-action has the three that test, c-parley the parleys, and action-bold-* each one. Nor does one join everything that depends on your location (over 600 cards, too many to browse), everything that keeps your health or sanity up (c-heal-* and c-cancel-effect have the parts), all that cancels or ignores, or the victory display (owner, 2026-12-20).",
-      "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; target-enemy-elite-weaker vs target-enemy-non-elite; chaos-symbol-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
+      "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; target-enemy-elite-weaker vs target-enemy-non-elite; chaos-reveal-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
       "The question for every tag: does it lead a player from this card to its peers, the ones doing the same job?",
       "arkham.life is built on the tags: reference/widgets.json has the card list of each of its widgets, reviewed. `yarn changes` shows every card a change moves in one. When a card leaves a widget, the tag is wrong until the move is shown to be right.",
       "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (owner): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: \"test-difficulty-reduce\", value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain-relic, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. Only a value that doesn't hang on how often you do it: Ancient Power's \"up to three times\" has no tag (owner, 2026-12-21). ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
@@ -361,7 +361,7 @@
       "Commit restricted to / gated on ATTACK tests — any attack, not just the basic Fight action (Daring; contrast commit-during-basic-action). Marks a skill as attack support; commit-during-evade is the evasion twin (Daring carries both)."
     ]
   },
-  "chaos-symbol-payoff": {
+  "chaos-reveal-payoff": {
     "rulings": [
       "BONUS on revealing a symbol token (Song of the Dead) — the positive counterpart of chaos-downside; Shrivelling/Blinding Light-style penalties are chaos-downside instead.",
       "Applied to EVERY bonus keyed to a specific symbol reveal, not only damage: ready (Jacob Morrison), return-to-hand (Fey), clue (Control Variable, Keeper of the Key), enemy debuff (Wither, Banish), remote investigate (Sixth Sense), auto-success (Beloved), doom removal (Dread Curse of Azathoth), enemy self-damage on a manual reveal (Hypnotic Gaze ×3, Voice of Ra) — added 2026-09-06.",
@@ -748,11 +748,6 @@
       "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-discover-additional-* (this-location = more clues here; connecting-location / any-location = clues elsewhere, split 2026-12-21 from other-location to match clue-discover-connecting/any-location, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — they are investigate riders, not discoveries of their own. Deciphered Reality's old clue-discover-additional-revealed-locations became clue-discover-additional-other-location, then clue-discover-additional-any-location."
     ]
   },
-  "chaos-ignore-modifier": {
-    "rulings": [
-      "\"Treat the modifier as 0\" IS ignoring the modifier (Accursed, Jim Culver 02004, Snipe moved here from chaos-modifier{treatAs:0}, 2026-09-26). chaos-modifier is only for changing a modifier to something else."
-    ]
-  },
   "chaos-seal-token": {
     "rulings": [
       "token: any is a token of your CHOICE searched out of the bag. A random token (both Premonitions) is chaos-seal-revealed."
@@ -857,7 +852,8 @@
   },
   "auto-success": {
     "rulings": [
-      "action when only one kind of test automatically succeeds (owner 2026-12-22): fight for an attack (One-Two Punch, Toe to Toe, Zeal), evade (Hope), investigate (Augur, Shed a Light), once for each when it names two (Exploit Weakness: attack or evasion). Left out for any test, including a limit that isn't an action (Lab Coat: a test on a Seeker card)."
+      "action when only one kind of test automatically succeeds (owner 2026-12-22): fight for an attack (One-Two Punch, Toe to Toe, Zeal), evade (Hope), investigate (Augur, Shed a Light), once for each when it names two (Exploit Weakness: attack or evasion). Left out for any test (Stroke of Luck, Justify the Means).",
+      "Only a card that says the test automatically succeeds or is automatically successful (owner 2026-12-22): the rules then count its total difficulty as 0 (rules 1.018). 'You succeed by 0, instead' (Lab Coat, Scrape By) is skill-value-margin-adjust{set} without it."
     ]
   },
   "auto-evade": {
@@ -872,12 +868,12 @@
   },
   "chaos-predict": {
     "rulings": [
-      "Also: committing AFTER the reveal (Timely Intervention) and a sealed token you know will resolve next (Premonition ×2)."
+      "Also a sealed token you know will resolve next (Premonition ×2). Committing after the reveal (Timely Intervention) knows the tokens but predicts nothing: commit-after-reveal (owner 2026-12-22)."
     ]
   },
   "skill-test-condition-fail": {
     "rulings": [
-      "penalty: true when the failure branch is bad for you (Medical Texts, Grift) or only undoes the card's own gain (Out the Door). Without it failing has an upside and joins Fail Forward: the card, its ammo or its committed cards come back (Stall for Time, .18 Derringer, On the Brink), or something is gained (Take Heart)."
+      "penalty: true when the failure branch is bad for you (Medical Texts, Grift) or only undoes the card's own gain (Out the Door). Without it failing has an upside and joins c-fail-benefit: the card, its ammo or its committed cards come back (Stall for Time, .18 Derringer, On the Brink), or something is gained (Take Heart)."
     ]
   },
   "timing-after-fail-skill-test": {
@@ -887,7 +883,7 @@
   },
   "skill-value-margin-adjust": {
     "rulings": [
-      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only. Precision also leaves out set: true (Scrape By, Lab Coat), which only saves a failed test (ruled 2026-12-14).",
+      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', c-fail-benefit takes 'fail' only. Precision also leaves out set: true (Scrape By, Lab Coat), which only saves a failed test (ruled 2026-12-14).",
       "set: true when it sets the margin instead of moving it, \"you succeed by 0, instead\" (ruled 2026-12-05, for André Patel's succeed by 2 or more): Lab Coat, Scrape By. It never raises a success."
     ]
   },
@@ -908,7 +904,7 @@
   },
   "chaos-ignore-effect": {
     "rulings": [
-      "Only the word ignore (ruled 2026-12-05, the replaced: true detail is gone): a token treated as something else takes the treat-as tag, chaos-modifier with treatAs: 0 for \"treat its modifier as 0\" (Jim Culver, Accursed), chaos-treat-token-as with to: \"0\" for \"treat it as a 0 token\" (Snipe). The Black Cat's own effects instead of the symbol's are its chaos-modifier and chaos-symbol-payoff; Ancient Covenant's \"Do not reveal another token\" is chaos-do-not-reveal.",
+      "Only the word ignore (ruled 2026-12-05, the replaced: true detail is gone): a token treated as something else takes the treat-as tag, chaos-change-modifier with treatAs: 0 for \"treat its modifier as 0\" (Jim Culver, Accursed), chaos-treat-token-as with to: \"0\" for \"treat it as a 0 token\" (Snipe). The Black Cat's own effects instead of the symbol's are its chaos-change-modifier and chaos-reveal-payoff; Ancient Covenant's \"Do not reveal another token\" is chaos-do-not-reveal.",
       "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
     ]
   },

@@ -490,7 +490,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-max", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "test-you-perform" },
-      { type: "chaos-predict" },
+      { type: "commit-after-reveal" },
     ],
   },
 ];

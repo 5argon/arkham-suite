@@ -1192,7 +1192,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic", action: "fight" },
       { type: "chaos-seal-revealed" },
       { type: "chaos-spend-sealed" },
-      { type: "chaos-symbol-payoff" },
+      { type: "chaos-reveal-payoff" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
     ],

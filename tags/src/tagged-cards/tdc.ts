@@ -1826,7 +1826,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: "dynamic", ownFight: true },
       { type: "target-enemy-your-location" },
-      { type: "chaos-symbol-payoff" },
+      { type: "chaos-reveal-payoff" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-action" },

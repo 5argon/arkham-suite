@@ -619,7 +619,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "chaos-modifier" },
+      { type: "chaos-change-modifier" },
       { type: "chaos-reveal-token-modifier", modifier: "negative" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "keyword-fast" },

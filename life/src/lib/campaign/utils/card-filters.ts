@@ -433,11 +433,12 @@ export const wantsEnemyAround = anyOf(
 );
 
 /** A skill that acts when committed or on the reveal (ST.2, ST.3): Unrelenting, Eldritch Whispers. Not
- *  one committed after the reveal (Timely Intervention), which has done nothing yet when it comes back. */
+ *  one committed after the reveal (Timely Intervention), which has done nothing yet when it comes back, nor
+ *  one whose prediction pays off when the test ends (Prescient). */
 export const skillActsOnCommitOrReveal = allOf(
 	ofCardType(CardType.Skill),
 	hasTag('timing-skill-st2-commit-cards', 'timing-skill-st3-reveal-chaos-token'),
-	lacksTag('chaos-predict')
+	lacksTag('chaos-predict', 'commit-after-reveal')
 );
 
 /** A skill with something more if the test succeeds or fails, or by how much (Deduction, Take Heart), or
@@ -693,7 +694,7 @@ export const findsElderSign = allOf(
 /** Rewarded when a skull is revealed, alone or among the other symbols (Song of the Dead, Ritual
  *  Candles). */
 export const isSkullPayoff = allOf(
-	hasTag('chaos-symbol-payoff'),
+	hasTag('chaos-reveal-payoff'),
 	hasTagWhere('chaos-reveal-token', { token: 'skull' })
 );
 

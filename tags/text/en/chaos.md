@@ -1,4 +1,4 @@
-# The chaos bag
+# Chaos bag
 
 Chaos tokens: adding, removing, sealing, revealing and ignoring them.
 
@@ -48,7 +48,7 @@ Something bad when a symbol is revealed ([Shrivelling](/card/01060), [Blinding L
 
 The chaos bag: revealing, ignoring, changing, sealing, predicting, and adding or removing tokens.
 
-Ignoring a token's effect or modifier, in those words ([Agatha Crane](/card/11007) and [Diana Stanley](/card/05004) need that). A token treated as another one or as 0 is `chaos-treat-token-as` / `chaos-modifier`.
+Ignoring a token's effect or modifier, in those words ([Agatha Crane](/card/11007) and [Diana Stanley](/card/05004) need that). A token treated as another one or as 0 is `chaos-treat-token-as` / `chaos-change-modifier`.
 
 ### chaos-bag-add-*
 
@@ -116,11 +116,11 @@ Ignore a revealed chaos token's effects, either its symbol effect or the whole t
 
 ### chaos-ignore-modifier
 
-Ignore a revealed chaos token's modifier (e.g. [Dawn Star](/card/10131)). Treating it as 0 is `chaos-modifier`.
+Ignore a revealed chaos token's modifier (e.g. [Dawn Star](/card/10131)). Treating it as 0 is `chaos-change-modifier`.
 
-"Ignore the modifier" of a revealed token ([Dawn Star](/card/10131), [Defiance](/card/02190)). "Treat its modifier as 0" is `chaos-modifier` with treatAs: 0 ([Jim Culver](/card/02004), Accursed).
+"Ignore the modifier" of a revealed token ([Dawn Star](/card/10131), [Defiance](/card/02190)). "Treat its modifier as 0" is `chaos-change-modifier` with treatAs: 0 ([Jim Culver](/card/02004), Accursed).
 
-### chaos-modifier
+### chaos-change-modifier
 
 Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. [Sure Gamble](/card/01056), [Jim Culver](/card/02004)).
 
@@ -134,7 +134,7 @@ Several tokens are revealed, you choose which to resolve and ignore the rest ([G
 
 ### chaos-reveal-*
 
-Changes how tokens are revealed.
+Revealing chaos tokens: when and how many are revealed, which ones a card cares about, and what it gains from them.
 
 ### chaos-reveal-before-effect
 
@@ -152,17 +152,17 @@ Treat a revealed token as a different token (`to`): [Eucatastrophe](/card/05324)
 
 Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. [Eldritch Inspiration](/card/05033)).
 
-### chaos-symbol-payoff
+### chaos-reveal-payoff
 
 Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. [Song of the Dead](/card/02112)).
 
-A bonus when a certain symbol is revealed ([Song of the Dead](/card/02112)'s "+2 damage if [skull]"). Something bad is `chaos-downside-*`.
+A bonus when a certain token is revealed ([Song of the Dead](/card/02112)'s "+2 damage if [skull]"), a "0" ([Shards of the Void](/card/04310)) or a [bless] ([Ofuda](/card/10022)) as much as a symbol. Which tokens is said by `chaos-reveal-token`, `chaos-reveal-token-symbol` or `chaos-reveal-token-modifier` beside it. Something bad is `chaos-downside-*`, naming a token before the test is `chaos-predict`, and canceling, ignoring or changing a token is not a payoff.
 
 ### chaos-predict
 
 Know a chaos token's outcome early: name a token, number, or even/odd before the test, or reveal before committing (e.g. [Recall the Future](/card/04158)).
 
-Know a chaos token's outcome before it matters: name a token, number, or parity before the test ([Recall the Future](/card/04158), [Crystal Pendulum](/card/60411), [Prescient](/card/60419)), or reveal it before committing cards ([Scrying Mirror](/card/60406)).
+Know a chaos token's outcome before it matters: name a token, number, or parity before the test ([Recall the Future](/card/04158), [Crystal Pendulum](/card/60411), [Prescient](/card/60419)), or reveal it before committing cards ([Scrying Mirror](/card/60406)). A card committed after the reveal ([Timely Intervention](/card/12081)) knows the tokens but predicts nothing: `commit-after-reveal`.
 
 ### chaos-reveal-token
 

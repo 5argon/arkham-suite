@@ -123,6 +123,7 @@ export const tests = defineCategory({
     "commit-during-parley": {},
     "commit-count-condition": {},
     "commit-any-test": {},
+    "commit-after-reveal": {},
   },
   "skill-icon": {
     "skill-icon-gain": {
@@ -135,7 +136,7 @@ export const tests = defineCategory({
     "auto-success": {
       /**
        * Only a test of this action: an attack is a fight (One-Two Punch, Zeal), "an attack or evasion attempt" is
-       * the tag once for each (Exploit Weakness). Left out for any test (Stroke of Luck, Lab Coat's Seeker cards).
+       * the tag once for each (Exploit Weakness). Left out for any test (Stroke of Luck, Justify the Means).
        */
       "action?": "test action",
     },

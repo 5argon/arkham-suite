@@ -370,7 +370,7 @@ Committing it does more, or is only allowed, in this kind of test.
 
 Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. [Sharp Vision](/card/06204)).
 
-Only while committed to a basic action's test: "While X is committed during a basic <fight/evade/investigate> action, it gains ..." ([Brute Force](/card/06166), [Sharp Vision](/card/06204), [Expeditious Retreat](/card/06246)). Reacting to basic actions in general ([Close the Circle](/card/08062)) is not this.
+Only while committed to a basic action's test: "While X is committed during a basic <fight/evade/investigate> action, it gains ..." ([Brute Force](/card/06166), [Sharp Vision](/card/06204), [Expeditious Retreat](/card/06246)). Reacting to basic actions in general ([Close the Circle](/card/08062)) is not this. A parley is never a basic action, so a card for parleys ([Well-Dressed](/card/10130)) is `commit-during-parley`, and one for any investigation ([Know the Scene](/card/60354)) is `commit-during-investigation`.
 
 ### commit-during-attack
 
@@ -408,6 +408,12 @@ Depends on the number of cards or skills committed ("if you committed 1 or more 
 
 "You may commit <this card> to any type of test" ([Take Heart](/card/04201), [Purified](/card/10029), [Gumption](/card/09112)): a skill with no icons that the icons a test asks for don't keep out.
 
+### commit-after-reveal
+
+Can be committed after the chaos tokens are revealed, when you know what they are (e.g. [Timely Intervention](/card/12081)).
+
+"You may commit <this card> from your hand after revealing chaos tokens" ([Timely Intervention](/card/12081)). It knows the tokens but predicts nothing, so it isn't `chaos-predict`. Revealing them before any card is committed ([Scrying Mirror](/card/60406)) is.
+
 ## skill-icon
 
 Skill icons for committing: cards that gain icons.
@@ -430,4 +436,6 @@ The card says an enemy is automatically evaded: as its whole effect ([Stray Cat]
 
 ### auto-success
 
-Makes a skill test automatically succeed, or turns a failed test into a success (e.g. [Stroke of Luck](/card/02271)).
+Makes a skill test automatically succeed (e.g. [Stroke of Luck](/card/02271)).
+
+Only a card that says the test automatically succeeds, because the rules then count its total difficulty as 0. A failed test that becomes a success by 0 ([Lab Coat](/card/09050), [Scrape By](/card/12082)) is `skill-value-margin-adjust` with `set`.

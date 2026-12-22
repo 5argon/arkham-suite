@@ -25,7 +25,7 @@
    "description": "Passing skill tests, failing them, and what happens either way."
   },
   "chaos": {
-   "name": "The chaos bag",
+   "name": "Chaos bag",
    "description": "Chaos tokens: adding, removing, sealing, revealing and ignoring them."
   },
   "cards": {
@@ -557,7 +557,7 @@
   },
   "auto-success": {
    "prefix": "auto",
-   "description": "Makes a skill test automatically succeed, or turns a failed test into a success (e.g. Stroke of Luck).",
+   "description": "Makes a skill test automatically succeed (e.g. Stroke of Luck).",
    "parameters": {
     "action": {
      "description": "The action whose test automatically succeeds. A card that names several has the tag once for each. Left out when it works on any test.",
@@ -844,6 +844,19 @@
     }
    }
   },
+  "chaos-change-modifier": {
+   "prefix": "chaos",
+   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver).",
+   "parameters": {
+    "treatAs": {
+     "description": "The modifier that the token is treated as.",
+     "values": [
+      0,
+      1
+     ]
+    }
+   }
+  },
   "chaos-do-not-reveal": {
    "prefix": "chaos",
    "description": "Skip revealing chaos tokens for a skill test entirely, so the chaos bag can't hurt you (e.g. Will to Survive)."
@@ -909,20 +922,7 @@
   },
   "chaos-ignore-modifier": {
    "prefix": "chaos",
-   "description": "Ignore a revealed chaos token's modifier (e.g. Dawn Star). Treating it as 0 is chaos-modifier."
-  },
-  "chaos-modifier": {
-   "prefix": "chaos",
-   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver).",
-   "parameters": {
-    "treatAs": {
-     "description": "The modifier that the token is treated as.",
-     "values": [
-      0,
-      1
-     ]
-    }
-   }
+   "description": "Ignore a revealed chaos token's modifier (e.g. Dawn Star). Treating it as 0 is chaos-change-modifier."
   },
   "chaos-predict": {
    "prefix": "chaos",
@@ -963,6 +963,10 @@
   "chaos-reveal-more": {
    "prefix": "chaos",
    "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride)."
+  },
+  "chaos-reveal-payoff": {
+   "prefix": "chaos",
+   "description": "Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. Song of the Dead)."
   },
   "chaos-reveal-sealed-instead": {
    "prefix": "chaos",
@@ -1055,10 +1059,6 @@
      ]
     }
    }
-  },
-  "chaos-symbol-payoff": {
-   "prefix": "chaos",
-   "description": "Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. Song of the Dead)."
   },
   "chaos-treat-token-as": {
    "prefix": "chaos",
@@ -1207,6 +1207,10 @@
      ]
     }
    }
+  },
+  "commit-after-reveal": {
+   "prefix": "commit",
+   "description": "Can be committed after the chaos tokens are revealed, when you know what they are (e.g. Timely Intervention)."
   },
   "commit-any-test": {
    "prefix": "commit",
@@ -8216,7 +8220,7 @@
      "tag": "chaos-do-not-reveal"
     },
     {
-     "tag": "chaos-modifier"
+     "tag": "chaos-change-modifier"
     },
     {
      "tag": "chaos-treat-token-as"
@@ -8226,6 +8230,9 @@
     },
     {
      "tag": "chaos-predict"
+    },
+    {
+     "tag": "commit-after-reveal"
     },
     {
      "tag": "cancel-chaos"

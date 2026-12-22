@@ -2264,7 +2264,7 @@
     {
      "investigator": "02004",
      "parallel": "90049",
-     "rule": "ia = \"02004\" & lvl >= 0 & ct == \"chaos-symbol-payoff\" & ct == \"chaos-reveal-token{token:skull}\"",
+     "rule": "ia = \"02004\" & lvl >= 0 & ct == \"chaos-reveal-payoff\" & ct == \"chaos-reveal-token{token:skull}\"",
      "cards": ["02029", "02112", "02153", "02269", "05113", "05157", "05158", "05321", "05322", "10091", "10100", "10101", "10102", "12070", "60416", "60423", "60471", "60474"]
     }
    ]
@@ -2856,7 +2856,7 @@
    "lists": [
     {
      "investigator": "07005",
-     "rule": "ia = \"07005\" & lvl >= 0 & t == \"skill\" & ct ?? [\"timing-skill-st2-commit-cards\", \"timing-skill-st3-reveal-chaos-token\"] & ct !== \"chaos-predict\"",
+     "rule": "ia = \"07005\" & lvl >= 0 & t == \"skill\" & ct ?? [\"timing-skill-st2-commit-cards\", \"timing-skill-st3-reveal-chaos-token\"] & ct !?? [\"chaos-predict\", \"commit-after-reveal\"]",
      "cards": ["02190", "02271", "07036", "07196", "07197", "09090", "10031", "10095", "60471"]
     }
    ]

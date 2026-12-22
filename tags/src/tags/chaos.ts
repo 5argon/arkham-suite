@@ -28,7 +28,7 @@ export const chaos = defineCategory({
     "chaos-do-not-reveal": {},
     "chaos-ignore-effect": {},
     "chaos-ignore-modifier": {},
-    "chaos-modifier": { "treatAs?": "number" },
+    "chaos-change-modifier": { "treatAs?": "number" },
     "chaos-resolve-choose": {},
     "chaos-reveal-before-effect": {},
     "chaos-treat-token-as": {
@@ -41,7 +41,7 @@ export const chaos = defineCategory({
        */
       "token?": TOKENS,
     },
-    "chaos-symbol-payoff": {},
+    "chaos-reveal-payoff": {},
     "chaos-predict": {},
     "chaos-reveal-token": { token: { several: TOKENS } },
     "chaos-reveal-token-symbol": {

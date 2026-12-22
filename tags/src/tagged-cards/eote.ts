@@ -1707,7 +1707,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "chaos-reveal-more" },
-      { type: "chaos-modifier" },
+      { type: "chaos-change-modifier" },
       { type: "chaos-reveal-token", token: ["skull"] },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

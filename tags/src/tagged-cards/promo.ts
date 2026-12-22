@@ -114,6 +114,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "skill-icon-gain" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "chaos-reveal-payoff" },
     ],
   },
   {
