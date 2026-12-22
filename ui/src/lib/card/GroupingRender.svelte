@@ -1,7 +1,7 @@
 <!--
 @component
-The heading of a group of cards: its name, how many cards are in it, and the product icon when the
-group is a product.
+The heading of a group of cards: its name, how many cards are in it, and the product or slot icon
+when the group is one product or one slot.
 -->
 <script lang="ts">
 	import { fly } from 'svelte/transition';
@@ -12,6 +12,7 @@ group is a product.
 	} from './card-item.js';
 	import clsx from 'clsx';
 	import { ProductIcon } from '@5argon/arkham-icon';
+	import ImageIconAssetSlots from './ImageIconAssetSlots.svelte';
 
 	interface Prop {
 		group: RecursivelyGroupedCardItem;
@@ -36,6 +37,11 @@ group is a product.
 	{#if group.product}
 		<span class="mr-1 inline-flex items-center">
 			<ProductIcon product={group.product} />
+		</span>
+	{/if}
+	{#if group.slot}
+		<span class="mr-1 inline-flex items-center">
+			<ImageIconAssetSlots slots={[group.slot]} />
 		</span>
 	{/if}
 	<span>{group.name}</span>

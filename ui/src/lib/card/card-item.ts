@@ -13,7 +13,8 @@ import {
 	type CardItemWrapper,
 	type DecodedMeta,
 	type CardResolver,
-	card as cardUtil
+	card as cardUtil,
+	Slot
 } from '@5argon/arkham-kohaku';
 import * as m from '../paraglide/messages.js';
 import { m as asm, u } from '@5argon/arkham-string';
@@ -273,6 +274,11 @@ export interface RecursivelyGroupedCardItem {
 	 * so that a ProductIcon can be rendered.
 	 */
 	product?: Product;
+	/**
+	 * If this group represents one slot (Slot grouping), the slot whose icon is drawn beside its name.
+	 * No Slot and Multiple Slots have none.
+	 */
+	slot?: Slot;
 }
 
 export function noMoreGroup(items: RecursivelyGroupedCardItem | CardItem): items is CardItem {
@@ -291,6 +297,11 @@ export interface GroupedCardItem {
 	 * so that a ProductIcon can be rendered.
 	 */
 	product?: Product;
+	/**
+	 * If this group represents one slot (Slot grouping), the slot whose icon is drawn beside its name.
+	 * No Slot and Multiple Slots have none.
+	 */
+	slot?: Slot;
 }
 
 /** Every card of the groups, in order. */
@@ -350,9 +361,21 @@ export function recursivelyGroupCardItems(
 				? recursivelyGroupCardItems(group.items, remainingGroupings)
 				: group.items,
 		multiClass: group.multiClass,
-		product: group.product
+		product: group.product,
+		slot: group.slot
 	}));
 }
+
+const slotOfGroup: Partial<Record<GroupingKey, Slot>> = {
+	[GroupingKey.SlotAlly]: Slot.Ally,
+	[GroupingKey.SlotAccessory]: Slot.Accessory,
+	[GroupingKey.SlotArcane]: Slot.Arcane,
+	[GroupingKey.SlotArcaneX2]: Slot.ArcaneX2,
+	[GroupingKey.SlotBody]: Slot.Body,
+	[GroupingKey.SlotHand]: Slot.Hand,
+	[GroupingKey.SlotHandX2]: Slot.HandX2,
+	[GroupingKey.SlotTarot]: Slot.Tarot
+};
 
 /**
  * Group the cards by the given grouping using Kohaku's grouping logic
@@ -372,6 +395,11 @@ export function groupCardItems(cardItems: CardItem[], grouping: Grouping): Group
 
 		if (result.groupingKey === GroupingKey.Set && result.dynamicValue) {
 			grouped.product = result.dynamicValue as Product;
+		}
+
+		const slot = slotOfGroup[result.groupingKey];
+		if (slot) {
+			grouped.slot = slot;
 		}
 
 		if (
