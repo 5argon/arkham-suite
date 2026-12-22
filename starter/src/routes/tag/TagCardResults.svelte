@@ -1,6 +1,7 @@
 <!--
 @component
-Cards of a Tag Explorer page, each linking to its card page. Grouping and sorting live in the URL.
+Cards of a Tag Explorer page, each linking to its card page, in box order unless the URL's grouping
+and sorting say otherwise.
 -->
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
@@ -23,6 +24,15 @@ Cards of a Tag Explorer page, each linking to its card page. Grouping and sortin
 
 	const items = $derived(cards.map((card) => ({ card, quantity: copies ? card.quantity : 1 })));
 
+	/** The order cards come out of a box: class, level, type, then where they are in it. */
+	const defaultSettings: GroupingSortingSettings = { grouping: [], sortingOrder: ['box-order'] };
+	const initialSettings = $derived.by(() => {
+		const fromUrl = searchParamsToSettings(page.url.searchParams);
+		return fromUrl.grouping.length > 0 || fromUrl.sortingOrder.length > 0
+			? fromUrl
+			: defaultSettings;
+	});
+
 	function applySettings(settings: GroupingSortingSettings) {
 		refineHere(buildUrlForSettings(settings, page.url));
 	}
@@ -33,7 +43,8 @@ Cards of a Tag Explorer page, each linking to its card page. Grouping and sortin
 		cards={items}
 		defaultViewMode="scans"
 		hideChecklistMode
-		initialSettings={searchParamsToSettings(page.url.searchParams)}
+		{defaultSettings}
+		{initialSettings}
 		onSettingsApply={applySettings}
 		cardHref={(item) => cardHref(item.card.code)}
 	/>

@@ -729,7 +729,7 @@ const USES_STARTING = [
 	'arrow',
 	'time',
 	'lead'
-].map((kind) => `uses-starting-${kind}`);
+].map((kind) => `uses-x-${kind}`);
 
 /** Enters play with uses on it: not one that starts with none (Decorated Skull, Old Shotgun). */
 export const startsWithUses = allOf(hasTag('c-uses'), lacksTagWhere(USES_STARTING, { value: 0 }));

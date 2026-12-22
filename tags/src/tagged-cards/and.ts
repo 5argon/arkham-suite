@@ -70,7 +70,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-renown", value: 3 },
+      { type: "uses-x-renown", value: 3 },
       { type: "condition-actions", span: "round" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -85,7 +85,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-renown", value: 4 },
+      { type: "uses-x-renown", value: 4 },
       { type: "location-enemy-exist" },
       { type: "discard-from-play-self-no-uses" },
       { type: "target-enemy-your-location" },
@@ -101,7 +101,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-rumor", value: 3 },
+      { type: "uses-x-rumor", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
       { type: "target-enemy-connecting-location" },
@@ -118,7 +118,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-renown", value: 3 },
+      { type: "uses-x-renown", value: 3 },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
@@ -192,7 +192,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-your-location" },
       { type: "target-enemy-non-elite" },
       { type: "enemy-engage-disengage" },
-      { type: "gain-aloof" },
+      { type: "enemy-gain-aloof" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "enemy-value-remaining-health" },
       { type: "duration-until-end-round" },
@@ -287,7 +287,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "agility", action: "investigate" },
@@ -314,7 +314,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-rumor", value: 3 },
+      { type: "uses-x-rumor", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "target-enemy-connecting-location" },
       { type: "location-move-investigator-self", times: 3, alongside: true },
@@ -460,7 +460,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 0 },
+      { type: "uses-x-charge", value: 0 },
       { type: "timing-phase-investigation-turn-begins", timing: "after" },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "uses-accumulate", tokenName: "charge" },

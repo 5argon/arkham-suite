@@ -7,7 +7,9 @@ Ward of Protection has `cancel-revelation` and `cost-self-horror`, so it is in `
 ## What a tag is
 
 - **Base tag**: one thing the card's text does, close to the card's own words. Some have parameters, like `heal-horror-you` with `value: 2`. The name starts with its prefix, and prefixes belong to a category, like Enemies and fighting. It has no other name.
-- **Compound tag**: a group of base tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`).
+- **Inner prefix**: inside a prefix, the tags that go on with the same words, like `cost-action-` in `cost-`. They are listed in `src/tags/inner-prefixes.ts`, one level only, and described by a `### cost-action-*` section of the category's text.
+- **Compound tag**: a group of base tags, like `c-thorns`. It is worked out from the card's tags, never written on a card. A member can ask for parameters (`where`) or leave some out (`unless`). A member can also count only beside another tag (`onlyWith`), and a whole compound can ask for one of some tags (`onlyWith`) or none of them (`notWith`). Such a condition may name a compound instead of a tag.
+- **Internal compound**: a set of tags that other compounds name in their conditions, like `c-internal-paid-by-no-action` for every way to pay no action. Its name starts with `c-internal-`, and it is in the Internal category, `src/compounds/internal.ts`. A card page leaves it out.
 - **Read off the text**: `ability-*`, `keyword-*`, `action-bold-*`, `timing-play-when` and `timing-after-draw-self` follow the text exactly. The pack files write them like any other tag, `yarn import-cards`, `yarn apply-taboo` and `yarn sync-text` fill them in, and `yarn lint-tags` checks them against the text.
 - **No tags**: weaknesses, and anything printed outside the text box (icons, health, level, cost).
 
@@ -20,7 +22,7 @@ Take the JSON in `json/release`. It needs none of this package's code. Every pri
 | `card-tags.json` | `cards`: each card's tags and compounds. `upgrades`: what each upgrade of a customizable card adds, and the level it takes. `taboo`: cards the latest taboo list changes. |
 | `card-tag-parameters.json` | Each card's tags with their parameters |
 | `card-tag-taboo-parameters.json` | The same under the latest taboo list |
-| `tags.json` | What every tag, compound, prefix and category means, and each tag's parameters with their values |
+| `tags.json` | What every tag, compound, prefix, inner prefix and category means, each tag's prefix and inner prefix, and its parameters with their values: enough to draw the directory of arkham-starter.com |
 
 ## Changing the tags
 
@@ -32,6 +34,7 @@ The tags are in `src/tagged-cards`, one file per pack. The editor completes tag 
 | Retag a card | Edit its pack file |
 | Change a compound | Edit it in `src/compounds/<category>.ts` |
 | Add a tag | Add it under its prefix in `src/tags/<category>.ts`, and describe it in `text/en/<category>.md` |
+| Group tags under an inner prefix | List it under its prefix in `src/tags/inner-prefixes.ts`, and describe it as `### <inner prefix>-*` in `text/en/<category>.md`. Lint wants two or more tags in one, and words for it |
 | Describe a tag better | Edit `text/en/<category>.md`, as below |
 | Take a corrected card text | `yarn sync-text` shows the cards the database words differently now. Check their tags, then `yarn sync-text --write` |
 | Follow a new taboo list | `yarn check-taboo --list` names the cards, and `yarn apply-taboo` writes their new text and tags |
@@ -43,7 +46,7 @@ Then, every time:
 2. Tick the moves that are right. Fix the others and run it again.
 3. Run `yarn release`. It builds, runs `yarn lint-tags`, and stops while a check fails or a move isn't ticked.
 
-A tag on a single card is fine when other tags share its prefix, like `uses-starting-key`.
+A tag on a single card is fine when other tags share its prefix, like `uses-x-key`.
 
 ## Writing about the tags
 

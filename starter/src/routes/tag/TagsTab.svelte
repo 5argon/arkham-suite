@@ -64,13 +64,15 @@ Every category with its compound tags and the prefixes of its base tags, or the 
 						{#each compounds as { type } (type)}<TagChip name={type} />{/each}
 					</div>
 				{/if}
-				<h3 class="text-secondary-700 dark:text-secondary-300 mt-3 mb-1.5 text-sm">
-					{m.tag_explorer_base_tags_by_prefix()}
-				</h3>
-				<div class="flex flex-wrap gap-1.5">
-					{#each prefixes as prefix (prefix)}<TagChip name="{prefix}-" />{/each}
-					{#each alone as type (type)}<TagChip name={type} />{/each}
-				</div>
+				{#if prefixes.length > 0 || alone.length > 0}
+					<h3 class="text-secondary-700 dark:text-secondary-300 mt-3 mb-1.5 text-sm">
+						{m.tag_explorer_base_tags_by_prefix()}
+					</h3>
+					<div class="flex flex-wrap gap-1.5">
+						{#each prefixes as prefix (prefix)}<TagChip name="{prefix}-" />{/each}
+						{#each alone as type (type)}<TagChip name={type} />{/each}
+					</div>
+				{/if}
 			</section>
 		{/each}
 	</div>

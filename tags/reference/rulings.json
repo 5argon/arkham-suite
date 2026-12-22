@@ -10,8 +10,8 @@
       "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-icon-gain is read off \"gains a [wild] icon\".",
       "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-damage or self-horror cost — never a cost-*-self-damage/horror tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
       "Keywords, abilities, bold actions, timing-play-when and timing-after-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
-      "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
-      "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-fetch carry the archetype.",
+      "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-x-* tag.",
+      "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-search carry the archetype.",
       "A timing WINDOW id stays neutral even when most members are Forced: timing-when-leaves-play also has Tetsuo Mori's [reaction].",
       "TimingQualifier conventions: 'at the end of <phase/round/turn>' forced triggers → AtIf; 'when your turn begins' → When; 'would reveal/would advance' pre-windows → Before.",
       "Level variants of the same card may LEGITIMATELY diverge, since the higher level is better on purpose (Survival Instinct 01581 'disengage' vs 02235 'evade'). Never force them to match, but DO check same-name twins for accidental differences (values, missing halves).",
@@ -58,7 +58,7 @@
       "replenish: true when the uses are replenished, or placed \"until it has ... equal to its uses (X) value\" (Swift Reload): never above the asset's uses value, nothing on Old Shotgun (Uses (0 ammo)) outside an event (ruled 2026-12-05). double: true for \"Double the number of\" tokens (Contraband): nothing on an empty asset. Contraband (Return to)'s \"Place 2\" option stays a plain tag beside its double one."
     ]
   },
-  "uses-starting-*": {
+  "uses-x-*": {
     "rulings": [
       "Printed starting pool ('Uses (X …)') only. Investigators have no printed use pool — never tag one from an ability that merely interacts with charges.",
       "Newer kinds exist: try / key / lock, and renown / rumor / aether / shell / arrow / time / lead (added 2026-12-05); optional perInvestigator flag for 'X per investigator' pools."
@@ -316,9 +316,9 @@
       "Bank an ENCOUNTER card into the victory display (The Eye of Truth 06325). Future member: Blood of K'n-yan (TDC) — per user 2026-07-16."
     ]
   },
-  "gain-alert": {
+  "enemy-gain-alert": {
     "rulings": [
-      "An enemy gains ALERT (Daring 06111, paired with gain-retaliate like Knuckleduster). Future member: String Along (TDC) — per user 2026-07-16."
+      "An enemy gains ALERT (Daring 06111, paired with enemy-gain-retaliate like Knuckleduster). Future member: String Along (TDC) — per user 2026-07-16."
     ]
   },
   "play-area-play-ignoring-cost": {
@@ -336,13 +336,14 @@
   },
   "keyword-bonded": {
     "rulings": [
-      "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-fetch. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review).",
+      "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-search. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review).",
       "Was bonded-card until 2026-12-21 (owner: Bonded is a keyword, so players look under keyword-). Read off the \"Bonded (X).\" keyword like the other keyword-* tags. The card that brings bonded cards takes every tag of theirs but this one (passesToPartner): it is not bonded itself."
     ]
   },
-  "bonded-fetch": {
+  "bonded-search": {
     "rulings": [
-      "Fetch from the SET-ASIDE bonded pool (Gate Box, Dream Diary, Empty Vessel). NOT a deck search: no range arg, and deliberately NOT a Search-compound member (ruled 2026-07-16)."
+      "Searches the set-aside bonded cards (Gate Box, Dream Diary, Empty Vessel). Not a deck search: no range, and on purpose not in a search compound (ruled 2026-07-16).",
+      "Only a card that says it searches its bonded cards (renamed from bonded-fetch 2026-12-22, owner). Vincent Lee adds a set-aside On the Mend and Hank Samson swaps with his bonded version: neither searches, so neither has it."
     ]
   },
   "tank-move-damage-horror": {
@@ -373,7 +374,8 @@
       "Needs a CONCRETE loss on a bad symbol (lose actions, take horror, break the card, lose resources). A 'nothing happens' gamble (Henry Wan) stays out — chaos-reveal-manual already covers the reveal mechanic.",
       "chaos-downside-action value is OPTIONAL ('lose all remaining actions' = no value). chaos-downside-discard covers self-break, hand-discard, and controlled-asset-discard shapes.",
       "Manual-reveal gambles WITH a real loss (Astral Travel, Recharge) DO carry their downside tag.",
-      "Heuristics beat agents here: an agent sweep once found ZERO of these; a word-heuristic found 8. Trust the lint flag."
+      "Heuristics beat agents here: an agent sweep once found ZERO of these; a word-heuristic found 8. Trust the lint flag.",
+      "A token that makes the test automatically fail is chaos-downside-fail (Old Hunting Rifle, \"Hit me!\"). A card that stops working until you spend an action to fix it (Old Hunting Rifle's jam) is not chaos-downside-action: no action is lost (2026-12-22)."
     ],
     "notMembers": [
       {
@@ -412,9 +414,9 @@
       "Marks the customizable cards of The Scarlet Keys (upgrade-sheet system), 2026-07-17. Meta-designation like Myriad, kept for a browsable upgradeable class. Upgrades are tagged since 2026-12-04, see _general."
     ]
   },
-  "uses-board-marker": {
+  "uses-marker": {
     "rulings": [
-      "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: use-tokens moved onto BOARD entities as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
+      "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: use-tokens moved onto locations, enemies or investigators as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
     ]
   },
   "cost-pay-for": {
@@ -504,7 +506,7 @@
   },
   "slot-ignore": {
     "rulings": [
-      "A card occupies NO slot it normally would (Abigail Foreman's attached Tome). Future member: Trigger Man (TSK). Rolls into c-slot-change with slot-convert/slot-share; it is NOT slot-additional (Abigail grants no slot — mistagged in wave 1, caught by user review)."
+      "A card occupies no slot it normally would (Abigail Foreman's attached Tome, Trigger Man). In c-slot-handling with the other slot tags. Not slot-additional: Abigail grants no slot."
     ]
   },
   "play-area-into-play-from-*": {
@@ -516,7 +518,7 @@
     "rulings": [
       "value is how many resources one use spends (ruled 2026-12-04, for Jenny Barnes' Big Spending widget, which counts 3 or more): the printed number; \"up to 3\" and \"1-5\" are the top number with comparison:\"max\" (Skids O'Toole 90008, Green Man Medallion, Dalkura); an X you choose is value dynamic with comparison max (Lola Santiago, Delilah O'Rourke), an X the game sets has none (Alton O'Connell: the shroud). \"Increase its cost by 2\" (Intel Report, Small Favor) is 2. Placing resources on a card from your pool (Luke Robinson's 2 dreams) counts as spending them. A card whose abilities spend different amounts takes its printed ability's (Empirical Hypothesis: 1).",
       "Default = pool resources. When the resources are USES printed on the card (Gregory Gry's Uses (9 resources)), set source:'card'; pool-or-card costs (Physical Training family, on the cost-free twin) may use source:'either'.",
-      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-accumulate / uses-starting-evidence."
+      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-accumulate / uses-x-evidence."
     ]
   },
   "timing-after-draw-card": {
@@ -582,7 +584,7 @@
   },
   "c-pvp": {
     "rulings": [
-      "Created 2026-12-21 (owner, named for hurting the others on purpose): damage-to-investigator and horror-to-investigator that can reach other investigators. Not damage-instead-fail-range, the Shotgun family's failed attack. self marks the ones that only hurt you (Blur, Blood Curse (0), Calvin Wright's elder sign)."
+      "Created 2026-12-21 (owner, named for hurting the others on purpose): deal-damage-investigator and deal-horror-investigator that can reach other investigators. Not damage-instead-fail-range, the Shotgun family's failed attack. self marks the ones that only hurt you (Blur, Blood Curse (0), Calvin Wright's elder sign)."
     ]
   },
   "investigator-*": {
@@ -595,10 +597,11 @@
       "The card defeats YOUR OWN investigator as an effect/cost ('I'll see you in hell!', Ghastly Revelation)."
     ]
   },
-  "limit-in-play": {
+  "limit": {
     "rulings": [
-      "'Limit 1 [[Mask]] per investigator' gets limit-in-play{trait:'Mask',count:1} on every Mask (2026-09-05 — Fox Mask had it, the other five FHV Masks did not).",
-      "'Limit 1 [[Footwear]] per investigator' is limit-in-play{trait:'Footwear',count:1} exactly like the Masks (Track Shoes, Hiking Boots added 2026-09-05). 'Limit 1 [[Covenant]] per deck' is a deckbuilding limit and stays untagged."
+      "'Limit 1 [[Mask]] per investigator' gets limit{trait:'Mask',count:1,per:'investigator'} on every Mask (2026-09-05 — Fox Mask had it, the other five FHV Masks did not).",
+      "'Limit 1 [[Footwear]] per investigator' is limit{trait:'Footwear',count:1,per:'investigator'} exactly like the Masks (Track Shoes, Hiking Boots added 2026-09-05). 'Limit 1 [[Covenant]] per deck' is a deckbuilding limit and stays untagged.",
+      "Named after the card's word, Limit, since it counts cards in play, per investigator or per location (per). It was limit-in-play until 2026-12-22, when per gained investigator."
     ]
   },
   "control-your-card": {
@@ -776,11 +779,6 @@
       "Defeating an enemy outright on a successful ATTACK is still this tag (Monster Slayer; enemy-defeat-on-attack-success merged in 2026-09-26)."
     ]
   },
-  "hand-size-dependent": {
-    "rulings": [
-      "comparison \"min\" = more cards in hand is better; \"max\" = more cards is worse (Last Chance, Feed the Mind's excess horror). Only \"min\" is Big Hand."
-    ]
-  },
   "discard-pile-to-deck": {
     "rulings": [
       "Also a card USED from the discard pile that then goes back into the deck (Isabelle Barnes, Persistence, Winging It, Improvised Weapon, Wendy's Amulet); bottom:true when it goes under the deck instead of shuffled in (Copycat, Gift of Nodens, Joe Diamond — discard-pile-to-bottom-deck merged in 2026-09-26)."
@@ -808,7 +806,7 @@
   },
   "cost-self-damage": {
     "rulings": [
-      "Damage taken as the price of a card's effect counts, not only a cost before the colon, the same as cost-self-horror (owner 2026-12-06): Blood Curse's \"take 1 direct damage\", Fickle Fortune's direct damage. Blood Curse (3)'s \"a card with health at your location\" can be you: damage-to-investigator."
+      "Damage taken as the price of a card's effect counts, not only a cost before the colon, the same as cost-self-horror (owner 2026-12-06): Blood Curse's \"take 1 direct damage\", Fickle Fortune's direct damage. Blood Curse (3)'s \"a card with health at your location\" can be you: deal-damage-investigator."
     ]
   },
   "cost-self-horror": {
@@ -845,7 +843,7 @@
       "Also a trigger on doom being PLACED on your cards (Blood of Thoth, Cat Mask) — the doom-matters payoff side."
     ]
   },
-  "gain-fast-other": {
+  "action-gain-fast": {
     "rulings": [
       "Only where another card gains the Fast keyword (owner, 2026-12-21: never mix up fast and free). It was widened 2026-09-26 to any play of another card without spending an action, which put 12 cards here that give no Fast: playing a card through a [free] or [reaction] triggered ability (Joey \"The Rat\" Vigil, Farsight, Custom Grip, both Dexter Drakes, Marion Tavares) or through a Fast event (Leading Lady) is play-area-play-from-hand."
     ]
@@ -908,9 +906,9 @@
       "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
     ]
   },
-  "deck-look-take": {
+  "deck-look-to-hand": {
     "rulings": [
-      "2026-12-04: Scroll of Secrets and Friends in Low Places LOOK AT cards and take some. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-take, and c-player-deck-look has them. No compound joins looking to searching, or all searches whatever the pile (owner 2026-12-20)."
+      "2026-12-04: Scroll of Secrets and Friends in Low Places look at cards and add some to a hand. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-to-hand, and c-player-deck-look has them. No compound joins looking to searching, or all searches whatever the pile (owner 2026-12-20)."
     ]
   },
   "deck-reveal-encounter": {
@@ -1149,9 +1147,9 @@
       "How a card gets committed: to another investigator's test, from elsewhere than your hand, fetched, counted, or given icons by another card (Minh Thi Phan, Grisly Totem: skill-icon-gain with other: true). A skill that only gains icons of its own is left out (owner 2026-12-20)."
     ]
   },
-  "horror-to-investigator": {
+  "deal-horror-investigator": {
     "rulings": [
-      "The horror twin of damage-to-investigator: \"Deal 1 horror to an investigator … at your location\" (Scroll of the Pharaohs) (owner 2026-12-06). Taking horror as a price you choose is cost-self-horror instead."
+      "The horror twin of deal-damage-investigator: \"Deal 1 horror to an investigator … at your location\" (Scroll of the Pharaohs) (owner 2026-12-06). Taking horror as a price you choose is cost-self-horror instead."
     ]
   },
   "cost-play-exhaust-self": {
@@ -1175,6 +1173,28 @@
   "delayed-effect": {
     "rulings": [
       "Added 2026-12-22 (owner), the rulebook's delayed effects (1.039): an effect that sets up another for a later moment, resolving then like a Forced ability. Left out: what happens when the current test ends (\"after this test ends\", Daring, Silas Marsh), like \"for this test\" is left out of c-lasting-effect; \"the next time X\" (Hatchet Man, Gray's Anatomy), which is duration-next; and a printed Forced or reaction (Family Inheritance discarding its resources, Living Ink)."
+    ]
+  },
+  "condition-hand-size": {
+    "rulings": [
+      "comparison \"min\" = more cards in hand is better; \"max\" = more cards is worse (Last Chance, Feed the Mind's excess horror). Without a value it grows with each card in hand (Extensive Research). hand-size-dependent merged in 2026-12-22."
+    ]
+  },
+  "c-thorns": {
+    "rulings": [
+      "Thorns answers an attack: damage to the attacking enemy, an attack aimed at it, or damage to an enemy at your location on a card that answers an attack (Retribution, 2026-12-22). A payoff for damage or horror from any source is not, even when an attack is what deals it: the card's own defeat (Brother Xavier, Bodyguard), or horror placed on it (Cloak of Resonance, Agnes Baker)."
+    ],
+    "notMembers": [
+      {
+        "card": "Brother Xavier (02106)",
+        "reason": "deals 2 damage to an enemy at your location when he is defeated, by an attack or by damage soaked for another investigator",
+        "instead": "timing-when-defeated and damage-to-enemy-your-location, so c-leaves-play and c-tank"
+      },
+      {
+        "card": "Cloak of Resonance (12058)",
+        "reason": "deals 1 damage to an enemy at your location when horror is placed on it, from any source",
+        "instead": "timing-when-take-horror and damage-to-enemy-your-location"
+      }
     ]
   }
 }

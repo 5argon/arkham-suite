@@ -33,7 +33,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-ammo", value: "dynamic" },
+      { type: "uses-x-ammo", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-action-spend-ammo" },
@@ -191,7 +191,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-action-spend-supply" },
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "heal-horror-investigator", value: 2 },
       { type: "target-investigator-your-location" },
       { type: "test-initiate-willpower", difficulty: 2 },
@@ -248,7 +248,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-downside-action" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "clue-discover-additional-this-location", value: 1 },
@@ -296,7 +296,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "heal-horror-investigator", value: 1 },
       { type: "target-investigator-your-location" },
       { type: "cost-action-spend-charge" },
@@ -493,7 +493,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-reveal-payoff" },
-      { type: "uses-starting-charge", value: 5 },
+      { type: "uses-x-charge", value: 5 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "fight" },
       { type: "chaos-reveal-token", token: ["skull"] },
@@ -564,7 +564,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-self-damage" },
       { type: "heal-horror-you", value: 1 },
@@ -579,7 +579,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "heal-damage-you", value: 1 },
       { type: "cost-free-self-horror" },
@@ -706,7 +706,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -813,7 +813,6 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "hand-size-dependent", comparison: "min" },
       { type: "condition-hand-size", comparison: "min", value: 5 },
       { type: "stats-mod-pump-resource", valuePerPump: 2 },
       { type: "cost-free-spend-resource", value: 1 },
@@ -938,7 +937,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "target-enemy-not-engaged-with-you" },
@@ -950,7 +949,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability gains: \"This attack may target a non-[[Elite]] enemy up to one location away from its standard range, ignoring the aloof and retaliate keywords.\"",
       text: "Uses (3 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +3 [combat] and deal +2 damage for this attack. Cannot be used to attack enemies engaged with you. This attack may target a non-[[Elite]] enemy up to one location away from its standard range, ignoring the aloof and retaliate keywords.",
       tags: [
-        { type: "uses-starting-ammo", value: 3 },
+        { type: "uses-x-ammo", value: 3 },
         { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
         { type: "damage-plus", value: 2 },
         { type: "target-enemy-not-engaged-with-you" },
@@ -1059,7 +1058,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "chaos-downside-action" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "clue-discover-additional-this-location", value: 2 },
@@ -1133,7 +1132,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "heal-damage-investigator", value: 2 },
       { type: "target-investigator-your-location" },
       { type: "cost-action-spend-supply" },
@@ -1148,7 +1147,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "stats-mod-set-base", value: 6 },
       { type: "damage-plus", value: 2 },
       { type: "cost-action-spend-supply" },
@@ -1160,7 +1159,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's fight ability now reads \"+1 damage\" instead of \"+2 damage.\"",
       text: "Researched. Uses (3 supplies).\n[action] Spend 1 supply: <b>Fight.</b> Attack with a base [combat] skill of 6. This attack deals +1 damage.",
       tags: [
-        { type: "uses-starting-supply", value: 3 },
+        { type: "uses-x-supply", value: 3 },
         { type: "stats-mod-set-base", value: 6 },
         { type: "damage-plus", value: 1 },
         { type: "cost-action-spend-supply" },
@@ -1177,7 +1176,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "stats-mod-set-base", value: 6 },
       { type: "cost-action-spend-supply" },
       { type: "ability-action" },
@@ -1354,7 +1353,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 5, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "cost-action-spend-ammo" },
@@ -1400,7 +1399,7 @@ const taggedCards: TaggedCard[] = [
       { type: "condition-actions", span: "ability" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "cost-action-multiple" },
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "damage-plus", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "ability-action" },
@@ -1428,7 +1427,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },

@@ -9,6 +9,9 @@ const damageToEnemy = defineParameters({
 export const enemies = defineCategory({
   enemy: {
     "enemy-does-not-ready": {},
+    "enemy-gain-alert": {},
+    "enemy-gain-aloof": {},
+    "enemy-gain-retaliate": {},
     "enemy-cannot-move-into-location": {},
     "enemy-cannot-attack": {},
     "enemy-cannot-move": {},
@@ -46,11 +49,6 @@ export const enemies = defineCategory({
     "damage-plus": { value: "amount", "attack?": ["any"] },
     "damage-instead-range": { from: "number", to: "number" },
     "damage-instead-fail-range": { from: "number", to: "number" },
-    "damage-to-investigator": {
-      value: "amount",
-      /** Only your own investigator ("take 1 damage", Blur), which c-pvp leaves out. */
-      "self?": "yes",
-    },
     "damage-redirect-attack": {},
     "damage-spread": { value: "amount" },
     "damage-move-to-enemy": {},
@@ -64,8 +62,5 @@ export const enemies = defineCategory({
     "damage-to-attacking-enemy": damageToEnemy,
     "damage-to-evaded-enemy": damageToEnemy,
     "damage-to-engaged-enemy": damageToEnemy,
-  },
-  horror: {
-    "horror-to-investigator": { value: "amount", "self?": "yes" },
   },
 });

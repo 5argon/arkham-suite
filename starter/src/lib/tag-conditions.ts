@@ -135,12 +135,18 @@ function narrowed(
 export function searchHref(
 	id: string,
 	where: Record<string, unknown> = {},
-	unless: Record<string, unknown> = {}
+	unless: Record<string, unknown> = {},
+	/** The card also has one of these, as a compound member's `onlyWith` asks. */
+	onlyWith: readonly string[] = []
 ): string {
 	const tags = isBaseTagType(id)
 		? picksOf(where).map((pick) => ({ id, parameters: narrowed(id, pick, unless) }))
 		: [{ id, parameters: [] }];
-	const written = writeConditions({ fits: 'every', groups: [{ wanted: 'all', tags }] });
+	const also: TagGroup[] =
+		onlyWith.length > 0
+			? [{ wanted: 'any', tags: onlyWith.map((other) => ({ id: other, parameters: [] })) }]
+			: [];
+	const written = writeConditions({ fits: 'every', groups: [{ wanted: 'all', tags }, ...also] });
 	return `${tabHref('search')}&${new URLSearchParams({ [PARAM]: written })}`;
 }
 

@@ -1,17 +1,11 @@
 import { defineCompounds, type CompoundMember } from "../define.ts";
-import { baseTagsStarting, type BaseTagType } from "../tags/index.ts";
-import { onAResult } from "./on-a-test.ts";
+import type { BaseTagType } from "../tags/index.ts";
 
 type Member = BaseTagType | CompoundMember;
-/** Paid for by no action: a Fast card, a free, reaction or forced ability, or the window one answers (Roland Banks). */
-const paidByNoAction: BaseTagType[] = [
-  "keyword-fast",
-  "ability-free",
-  "ability-reaction",
-  "ability-forced",
-  ...baseTagsStarting("timing-after-"),
-  ...baseTagsStarting("timing-when-"),
-];
+/** Beside a test's result: what the card does comes with its own skill test. */
+const onAResult = ["c-internal-on-a-test-result"] as const;
+/** Paid for by no action. */
+const paidByNoAction = ["c-internal-paid-by-no-action"] as const;
 /** On top of a test's result, or paid for by no action. */
 const extraOrFree = [...onAResult, ...paidByNoAction];
 const twoOrMore = { from: 2 };

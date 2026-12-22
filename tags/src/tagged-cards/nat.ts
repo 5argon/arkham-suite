@@ -71,7 +71,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "timing-when-take-damage", source: "enemy-attack" },
       { type: "timing-when-take-horror", source: "enemy-attack" },
       { type: "cost-reaction-exhaust-self" },
@@ -393,7 +393,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "damage-to-each-enemy", value: 3 },
       { type: "damage-to-enemy-connecting-location", value: 3 },
-      { type: "damage-to-investigator", value: 3 },
+      { type: "deal-damage-investigator", value: 3 },
       { type: "keyword-fast" },
     ],
   },
@@ -420,7 +420,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-resource", value: 2 },
+      { type: "uses-x-resource", value: 2 },
       { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", source: "either", value: 1 },

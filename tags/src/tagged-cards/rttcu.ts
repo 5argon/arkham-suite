@@ -23,7 +23,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "play-area-to-deck" },
       { type: "ability-reaction" },
@@ -54,7 +54,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "play-area-to-deck" },
       { type: "ability-reaction" },

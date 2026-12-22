@@ -24,11 +24,40 @@ export function memberType(m: BaseTagType | CompoundMember): BaseTagType {
   return typeof m === "string" ? m : m.type;
 }
 
-/** Whether a tag of a card with these tags is the member. */
-export function memberMatches(m: BaseTagType | CompoundMember, tag: BaseTag, cardTags: readonly BaseTag[]): boolean {
+/** Whether a card has a tag, or is in a compound. */
+export type CardHas = (id: string) => boolean;
+
+/**
+ * What a card with these tags has: its tags, and the compounds it is in, each worked out once. A compound that
+ * leads back to itself through its conditions counts as not had there, so a loop ends (lint forbids one).
+ */
+export function cardHas(tags: readonly BaseTag[]): CardHas {
+  const known = new Map<string, boolean>();
+  const working = new Set<string>();
+  const has: CardHas = (id) => {
+    if (!id.startsWith("c-")) return tags.some((t) => t.type === id);
+    const done = known.get(id);
+    if (done !== undefined) return done;
+    if (working.has(id)) return false;
+    working.add(id);
+    const c = compoundOf(id as CompoundTagType);
+    const isIn =
+      !!c &&
+      c.tags.some((m) => tags.some((t) => memberMatches(m, t, has))) &&
+      !c.notWith?.some(has) &&
+      (!c.onlyWith || c.onlyWith.some(has));
+    working.delete(id);
+    known.set(id, isIn);
+    return isIn;
+  };
+  return has;
+}
+
+/** Whether a tag of a card with these tags is the member. Pass `cardHas` of the card when asking many times. */
+export function memberMatches(m: BaseTagType | CompoundMember, tag: BaseTag, cardTags: readonly BaseTag[] | CardHas): boolean {
   if (typeof m === "string") return tag.type === m;
   if (tag.type !== m.type) return false;
-  if (m.onlyWith && !cardTags.some((t) => m.onlyWith!.includes(t.type))) return false;
+  if (m.onlyWith && !m.onlyWith.some(typeof cardTags === "function" ? cardTags : cardHas(cardTags))) return false;
   const fields = tag as unknown as Record<string, unknown>;
   const all = (parameters: Record<string, unknown>) => Object.entries(parameters).every(([k, v]) => holdsValue(fields[k], v));
   return all(m.where ?? {}) && !(m.unless && all(m.unless));
@@ -48,9 +77,6 @@ export function compoundTagsContaining(type: BaseTagType): CompoundTag[] {
  * (`script/export-json.ts`), so a consumer reads `HydratedCard.compoundTags` instead.
  */
 export function resolveCompounds(tags: readonly BaseTag[]): CompoundTagType[] {
-  return compoundTags
-    .filter((ct) => ct.tags.some((m) => tags.some((t) => memberMatches(m, t, tags))))
-    .filter((ct) => !ct.notWith?.some((type) => tags.some((t) => t.type === type)))
-    .filter((ct) => !ct.onlyWith || ct.onlyWith.some((type) => tags.some((t) => t.type === type)))
-    .map((c) => c.type);
+  const has = cardHas(tags);
+  return compoundTags.filter((ct) => has(ct.type)).map((c) => c.type);
 }

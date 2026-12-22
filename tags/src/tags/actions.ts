@@ -16,6 +16,7 @@ export const actions = defineCategory({
     "ability-forced": {},
   },
   action: {
+    "action-gain-fast": {},
     "action-trigger-ignoring-cost": {
       /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
       "zone?": ["discard"],

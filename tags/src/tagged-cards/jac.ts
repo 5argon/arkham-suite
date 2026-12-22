@@ -80,7 +80,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-secret" },
       { type: "chaos-reveal-before-effect" },
@@ -96,7 +96,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -115,7 +115,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "skill-test-condition-successful" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "clue-discover-additional-this-location", value: 1 },
@@ -133,7 +133,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
@@ -359,7 +359,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
@@ -442,7 +442,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
@@ -462,7 +462,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "skill-test-condition-successful" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
@@ -482,7 +482,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "damage-to-evaded-enemy", value: 1 },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "evade" },
@@ -500,7 +500,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-resource", value: 2 },
+      { type: "uses-x-resource", value: 2 },
       { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", source: "either", value: 1 },
@@ -532,7 +532,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 3, action: "fight" },
@@ -552,7 +552,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "skill-test-condition-successful" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 3, action: "investigate" },
@@ -572,7 +572,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["elder-sign"] },
       { type: "damage-to-evaded-enemy", value: 2 },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 3, action: "evade" },

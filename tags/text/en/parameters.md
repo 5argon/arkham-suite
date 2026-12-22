@@ -92,13 +92,13 @@ How the `value` is meant: `min` is at least that many, and `max` is at most that
 
 `min` asks for at least the `value`, and `max` for at most the `value`. Left out when the effect grows with each clue.
 
+### condition-hand-size
+
+`min` is better with more cards in your hand, and `max` with fewer. With a `value`, they ask for at least or at most that many.
+
 ### enemy-value-remaining-health
 
 `min` asks for at least the `value`, `max` for at most the `value`, and `exact` for that number only.
-
-### hand-size-dependent
-
-`min` is better with more cards in your hand, and `max` with fewer.
 
 ## conditional
 
@@ -270,7 +270,7 @@ What happens is bad for you.
 
 ## per
 
-Whether the limit counts all of them `in-play`, or those at one `location`.
+Which limit the card prints: all of them `in-play`, those of each `investigator`, or those at one `location`.
 
 ## perInvestigator
 
@@ -320,13 +320,13 @@ Sealing a token is one of the things that it answers.
 
 It is only about this card itself.
 
+### deal-*
+
+Only your own investigator, never another one.
+
 ### timing-when-take-*
 
 Only damage or horror on this card itself counts, so direct damage or horror never does.
-
-### *-to-investigator
-
-Only your own investigator, never another one.
 
 ## set
 
@@ -436,7 +436,7 @@ The trait that the other card has.
 
 The trait that the enemy has to have.
 
-### limit-in-play
+### limit
 
 The trait that is limited.
 
@@ -520,6 +520,10 @@ How many resources less the card costs. `dynamic` is an amount that isn't a fixe
 
 How much damage. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
 
+### deal-*
+
+How much damage or horror. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
+
 ### deck-*
 
 How many cards. `dynamic` is a number that isn't fixed, like X.
@@ -540,17 +544,13 @@ The remaining health that it asks for.
 
 How many resources. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
 
-### hand-size-*
+### hand-*
 
 How many cards. `dynamic` is a number that isn't fixed, like X.
 
 ### heal-*
 
 How much it heals. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
-
-### horror-*
-
-How much horror. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
 
 ### keyword-dreaming
 
@@ -576,7 +576,7 @@ What the base skill value becomes.
 
 How much the difficulty changes. `dynamic` is an amount that isn't a fixed number, like X or one for each clue you have.
 
-### uses-starting-*
+### uses-x-*
 
 How many uses it starts with. `dynamic` is a number that isn't fixed, like X.
 

@@ -419,7 +419,7 @@ export function cardSearchUrl(query: string): string {
 /**
  * arkham-starter.com's page that runs a query with `card_tag` in it, on its search tab.
  */
-export const tagSearchPath = '/tag-explorer';
+export const tagSearchPath = '/tag';
 
 interface ChainNode {
 	joiner?: '&' | '|';

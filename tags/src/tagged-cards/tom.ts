@@ -21,7 +21,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -56,7 +56,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -98,7 +98,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "timing-after-enemy-attacks" },
       { type: "cost-reaction-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
@@ -289,7 +289,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -441,7 +441,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 6 },
+      { type: "uses-x-ammo", value: 6 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 1 },

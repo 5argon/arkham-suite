@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 6 },
+      { type: "uses-x-ammo", value: 6 },
       { type: "cost-action-spend-ammo" },
       { type: "damage-plus", value: 1 },
       { type: "cost-free-spend-resource", value: 1 },
@@ -53,7 +53,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "skill-test-condition-successful" },
       { type: "play-area-into-play-from-hand", cardType: "asset" },
@@ -88,7 +88,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "willpower", action: "evade" },
@@ -104,7 +104,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-charge" },
       { type: "test-initiate-willpower", difficulty: 0 },
@@ -130,7 +130,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-your-location" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-damage", value: 2 },
-      { type: "damage-to-investigator", value: 2 },
+      { type: "deal-damage-investigator", value: 2 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "action-bold-fight" },
     ],

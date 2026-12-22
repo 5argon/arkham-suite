@@ -90,7 +90,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-game-draw-opening-hands" },
       { type: "aoo-no-provoke" },
-      { type: "hand-size-opening-increase", value: 3 },
+      { type: "hand-opening-increase", value: 3 },
     ],
   },
   {
@@ -224,7 +224,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 6 },
+      { type: "uses-x-ammo", value: 6 },
       { type: "cost-action-spend-ammo" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
@@ -339,7 +339,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
@@ -393,7 +393,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -424,7 +424,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-spend-supply" },
       { type: "heal-damage-investigator", value: 1 },
@@ -590,7 +590,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "cost-action-spend-secret" },
       { type: "remote-investigate" },
       { type: "ability-action" },
@@ -605,7 +605,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
@@ -651,7 +651,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "clue-discover-additional-this-location", value: "dynamic" },
@@ -667,7 +667,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "skill-test-condition-successful" },
       { type: "auto-evade" },
@@ -699,7 +699,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-free-spend-charge" },
       { type: "location-shroud-reduction", value: 2 },
       { type: "duration-until-end-turn" },
@@ -744,7 +744,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "gain-retaliate" },
+      { type: "enemy-gain-retaliate" },
       { type: "damage-plus", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
@@ -845,7 +845,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "agility", action: "investigate" },
@@ -860,7 +860,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
@@ -904,7 +904,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "skill-value-succeed-by-or-more", value: 1 },
@@ -935,7 +935,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "aoo-no-provoke" },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -952,7 +952,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "skill-value-succeed-by-or-more", value: 2 },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "willpower", action: "evade" },
       { type: "timing-when-enemy-attacks" },
@@ -991,7 +991,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-charge" },
       { type: "test-initiate-willpower", difficulty: 1 },
@@ -1076,7 +1076,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-your-location" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "chaos-downside-damage", value: 1 },
-      { type: "damage-to-investigator", value: 1 },
+      { type: "deal-damage-investigator", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "action-bold-fight" },
     ],
@@ -1128,7 +1128,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -1201,7 +1201,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
       { type: "deck-look-you", value: 3, reorder: true },
@@ -1303,7 +1303,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "gain-aloof" },
+      { type: "enemy-gain-aloof" },
       { type: "target-enemy-non-elite" },
       { type: "timing-phase-enemy-ends", timing: "at/if" },
       { type: "discard-from-play-self" },
@@ -1371,7 +1371,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },

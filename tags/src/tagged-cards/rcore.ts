@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "location-clue-exist" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
@@ -80,7 +80,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-action-spend-ammo" },
@@ -123,7 +123,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-spend-supply" },
       { type: "heal-damage-investigator", value: 1 },
@@ -194,7 +194,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "damage-to-each-enemy", value: 3 },
       { type: "damage-to-enemy-connecting-location", value: 3 },
-      { type: "damage-to-investigator", value: 3 },
+      { type: "deal-damage-investigator", value: 3 },
     ],
   },
   {
@@ -256,7 +256,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-instead-range", from: 1, to: 5 },
       { type: "skill-value-succeed-by-dynamic" },
@@ -345,7 +345,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "heal-damage-investigator", value: 1 },
       { type: "skill-test-condition-fail", penalty: true },
-      { type: "damage-to-investigator", value: 1 },
+      { type: "deal-damage-investigator", value: 1 },
       { type: "ability-action" },
     ],
   },
@@ -503,7 +503,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "damage-plus", value: 1 },
@@ -643,7 +643,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-free-exhaust-self" },
       { type: "cost-effect-spend-secret" },
@@ -669,7 +669,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -687,7 +687,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "deck-look-you", value: 3, reorder: true },
       { type: "deck-look-encounter", value: 3, reorder: true },
@@ -837,7 +837,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
@@ -1067,7 +1067,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "location-shroud-reduction", value: 2 },
       { type: "cost-action-spend-supply" },
       { type: "ability-action" },
@@ -1165,7 +1165,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "discard-from-play-self-no-uses" },
       { type: "heal-damage-investigator", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
@@ -1213,7 +1213,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 2 },
+      { type: "uses-x-secret", value: 2 },
       { type: "cost-action-exhaust-self" },
       { type: "target-investigator-your-location" },
       { type: "deck-search-investigator", range: { type: "top", cards: 3 } },
@@ -1231,7 +1231,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-action-exhaust-self" },
       { type: "stats-mod-add-stat", from: "agility", action: "investigate" },
@@ -1247,7 +1247,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "skill-value-succeed-by-or-more", value: 1 },
       { type: "damage-plus", value: 1 },
@@ -1267,7 +1267,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-downside-action" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
@@ -1288,7 +1288,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
       { type: "deck-look-you", value: 3, reorder: true },

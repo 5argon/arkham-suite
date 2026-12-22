@@ -50,9 +50,9 @@ The chaos bag: revealing, ignoring, changing, sealing, predicting, and adding or
 
 Ignoring a token's effect or modifier, in those words ([Agatha Crane](/card/11007) and [Diana Stanley](/card/05004) need that). A token treated as another one or as 0 is `chaos-treat-token-as` / `chaos-change-modifier`.
 
-### chaos-bag-add-*
+### chaos-bag-*
 
-Puts the token into the chaos bag.
+The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, or counting them.
 
 ### chaos-bag-add-bless
 
@@ -61,10 +61,6 @@ Add bless tokens to the chaos bag (e.g. [Keep Faith](/card/07034)).
 ### chaos-bag-add-curse
 
 Add curse tokens to the chaos bag, as an effect or as a cost to play or trigger the card (e.g. [Promise of Power](/card/07032)).
-
-### chaos-bag-remove-*
-
-Takes the token out of the chaos bag.
 
 ### chaos-bag-remove-bless
 
@@ -105,6 +101,12 @@ Lose actions when a bad symbol is revealed during this card's own test ([Blindin
 Discard something when certain chaos tokens are revealed for this card: the card itself, a card in hand, or an asset (e.g. [Baseball Bat](/card/01074)).
 
 Something is discarded when a bad symbol is revealed for this card: itself ([Baseball Bat](/card/01074)), a card from hand ([Mists of R'lyeh](/card/04029)), or an asset you control ([Astral Travel](/card/03034), [Recharge](/card/03197)). Which one is on the card's other tags.
+
+### chaos-downside-fail
+
+The test automatically fails when certain chaos tokens are revealed for this card (e.g. [Old Hunting Rifle](/card/04273)).
+
+A [skull] fails the rifle's attack however high its skill value is, and so does a [skull] from the extra token of ["Hit me!"](/card/08112). The rifle also jams until you spend an action to clear it, but that loses no action, so it is not `chaos-downside-action`.
 
 ### chaos-do-not-reveal
 

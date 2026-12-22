@@ -1,17 +1,26 @@
 import { parameterValues } from '@5argon/arkham-life-ui/buildql';
-import { placeOfBaseTag, type TagPrefix, type BaseTagType } from '@5argon/arkham-tags';
+import {
+	compoundTags,
+	innerPrefixes,
+	innerPrefixOf,
+	placeOfBaseTag,
+	type TagPrefix,
+	type BaseTagType,
+	type CategoryId,
+	type CompoundTagType
+} from '@5argon/arkham-tags';
 import { cardsWith, tagsOn } from '$lib/tag-cards';
-import { tagsOfPrefix } from '$lib/tag-explorer';
+import { categories, tagsOfPrefix } from '$lib/tag-explorer';
 
 /** How the tags of a prefix are laid out to be learned: the ones that start the same together. */
 
-/** A prefix within the prefix, like `deck-draw-` in `deck-`. */
+/** An inner prefix of the tags package, like `deck-draw-` in `deck-`, with its tags. */
 export interface LongerPrefix {
 	prefix: string;
 	tags: BaseTagType[];
 }
 export interface TagLayout {
-	/** The tags in no longer prefix. */
+	/** The tags in no inner prefix. */
 	single: BaseTagType[];
 	longerPrefixes: LongerPrefix[];
 }
@@ -20,44 +29,56 @@ export interface TagLayout {
  *  keeps the ones that go on with the same word together (`stats-mod-pump-`). */
 const IN_ORDER: ReadonlySet<TagPrefix> = new Set(['timing', 'phase', 'duration']);
 
-/** This few tags aren't split up by longer prefixes. */
-const FEW = 8;
-
-/** The tags by the next part of their names after `start`. */
-function byNextPart(start: string, tags: BaseTagType[]): LongerPrefix[] {
-	const starts = new Set(tags.map((t) => `${start}${t.slice(start.length).split('-')[0]}-`));
-	return [...starts].map((prefix) => ({
-		prefix,
-		tags: tags.filter((t) => t.startsWith(prefix))
-	}));
-}
-
-const isGroup = ({ tags }: LongerPrefix): boolean => tags.length > 2;
-
-/** `stats-mod-boost-in-` as `stats-mod-boost-in-test-`, when all of its tags go on like that. */
-function wholeStart(longer: LongerPrefix): LongerPrefix {
-	const next = byNextPart(longer.prefix, longer.tags);
-	return next.length === 1 ? wholeStart(next[0]) : longer;
-}
-
-/** Many tags as still longer prefixes, if that leaves none of them alone. */
-function split(longer: LongerPrefix): LongerPrefix[] {
-	const next = byNextPart(longer.prefix, longer.tags);
-	const isSplit = longer.tags.length > FEW && next.length > 1 && next.every(isGroup);
-	return isSplit ? next.map(wholeStart).flatMap(split) : [longer];
-}
-
-function longerPrefixesOf(prefix: TagPrefix, tags: BaseTagType[]): LongerPrefix[] {
-	return tags.length > FEW ? byNextPart(`${prefix}-`, tags).filter(isGroup).flatMap(split) : [];
-}
-
-/** The tags of a prefix that some card has, laid out. */
+/** The tags of a prefix that some card has, laid out by the inner prefixes the tags package declares. */
 export function studyPrefix(prefix: TagPrefix): TagLayout {
 	const used = tagsOfPrefix(prefix);
 	const tags = IN_ORDER.has(prefix) ? used : [...used].sort((a, b) => a.localeCompare(b, 'en'));
-	const longerPrefixes = longerPrefixesOf(prefix, tags);
-	const inLonger = new Set(longerPrefixes.flatMap((f) => f.tags));
-	return { longerPrefixes, single: tags.filter((t) => !inLonger.has(t)) };
+	const inner: readonly string[] = innerPrefixes[prefix as keyof typeof innerPrefixes] ?? [];
+	const longerPrefixes = inner
+		.map((start) => ({ prefix: `${start}-`, tags: tags.filter((t) => innerPrefixOf(t) === start) }))
+		.filter(({ tags }) => tags.length > 0);
+	return { longerPrefixes, single: tags.filter((t) => innerPrefixOf(t) === undefined) };
+}
+
+/** A category as the cheat sheet shows it: its compound tags, then its prefixes, then the tags in none. */
+export interface SheetCategory {
+	id: CategoryId;
+	compounds: CompoundTagType[];
+	/** Each prefix with `start` its name (`cost-`), its own tags, then its inner prefixes. */
+	prefixes: { start: string; single: BaseTagType[]; longer: LongerPrefix[] }[];
+	alone: BaseTagType[];
+}
+
+let sheet: SheetCategory[] | undefined;
+let order: string[] | undefined;
+
+/** Every category as the cheat sheet shows it. */
+export function cheatSheet(): SheetCategory[] {
+	sheet ??= categories.map(({ id, prefixes, alone }) => ({
+		id,
+		compounds: compoundTags.filter((c) => c.category === id).map((c) => c.type),
+		prefixes: prefixes.map((prefix) => {
+			const { single, longerPrefixes } = studyPrefix(prefix);
+			return { start: `${prefix}-`, single, longer: longerPrefixes };
+		}),
+		alone
+	}));
+	return sheet;
+}
+
+/**
+ * The tags and compound tags before and after this one, in the order of the cheat sheet. Null at either
+ * end, and for a tag the cheat sheet doesn't show.
+ */
+export function sheetNeighbors(type: string): { prev: string | null; next: string | null } {
+	order ??= cheatSheet().flatMap(({ compounds, prefixes, alone }) => [
+		...compounds,
+		...prefixes.flatMap(({ single, longer }) => [...single, ...longer.flatMap(({ tags }) => tags)]),
+		...alone
+	]);
+	const at = order.indexOf(type);
+	if (at < 0) return { prev: null, next: null };
+	return { prev: order[at - 1] ?? null, next: order[at + 1] ?? null };
 }
 
 /** A value that a parameter has on some card, as a search asks it: empty when a card leaves it out. */

@@ -28,6 +28,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Tags]: 'fa-tags',
 		[FaIconType.TagPrefix]: 'fa-list-tree',
 		[FaIconType.TagCategory]: 'fa-folder',
+		[FaIconType.TagCheatSheet]: 'fa-table-list',
 		[FaIconType.Plus]: 'fa-plus',
 		[FaIconType.Minus]: 'fa-minus',
 		[FaIconType.Grip]: 'fa-grip-dots-vertical',

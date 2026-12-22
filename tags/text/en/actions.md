@@ -86,6 +86,12 @@ Taking, gaining, or losing actions: extra actions, immediate actions, and cards 
 
 An ability that performs the action, bold on the card ("<b>Fight.</b>"), or without the bold word (Doppelgänger, [Hold Up](/card/10026), Beguile). That is the same action, but its test is not "on" that card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you take the action is `action-take-immediate`.
 
+### action-gain-fast
+
+Another card gains fast, so playing it doesn't cost an action (e.g. [Fence](/card/04108)).
+
+Another card gains Fast ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)). Playing a card through a [free] or [reaction] ability, like [Joey "The Rat" Vigil](/card/02265), doesn't make it fast: that is `play-area-play-from-hand`. A card that is fast is `keyword-fast`.
+
 ### action-trigger-ignoring-cost
 
 Resolve an asset's action or free triggered ability (or resolve one again) without paying its cost, often saving the action (e.g. [Hand-Eye Coordination](/card/10030)).

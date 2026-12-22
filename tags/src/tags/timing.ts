@@ -125,7 +125,7 @@ export const timing = defineCategory({
     "duration-until-end-round": {},
     "duration-until-end-turn": {},
   },
-  delayed: {
+  "delayed-effect": {
     /**
      * The effect sets up something to happen later, on its own, as the rulebook's delayed effects (1.039): "return it
      * to your hand at the end of your turn" (Sleight of Hand). Not one when the current test ends, which nearly
@@ -143,7 +143,15 @@ export const timing = defineCategory({
     "condition-health": condition,
     "condition-damage-on-you": { "comparison?": ["min", "max"], "value?": "number" },
     "condition-horror-on-you": { "comparison?": ["min", "max"], "value?": "number" },
-    "condition-hand-size": condition,
+    "condition-hand-size": {
+      /**
+       * "min" = more cards in hand is better (Higher Education's 5 or more, Extensive Research's discount),
+       * "max" = fewer is better (Discipline, Last Chance, Feed the Mind's excess horror).
+       */
+      comparison: ["min", "max"],
+      /** Left out when the effect grows with each card in hand. */
+      "value?": "number",
+    },
     "condition-engaged-alone": {},
     "condition-clue-held": {
       /** Leave out when it scales. */

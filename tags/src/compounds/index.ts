@@ -13,6 +13,7 @@ import { protection } from "./protection.ts";
 import { tests } from "./tests.ts";
 import { timing } from "./timing.ts";
 import { traits } from "./traits.ts";
+import { internal } from "./internal.ts";
 
 /** Every compound by category, the ones to learn first in front. */
 export const compoundCategories = {
@@ -29,6 +30,7 @@ export const compoundCategories = {
   encounter,
   timing,
   campaign,
+  internal,
 } as const satisfies Partial<Record<CategoryId, unknown>>;
 
 type ValueOf<T> = T extends unknown ? T[keyof T] : never;

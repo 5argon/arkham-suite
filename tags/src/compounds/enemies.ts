@@ -1,5 +1,4 @@
 import { defineCompounds } from "../define.ts";
-import { onAResult } from "./on-a-test.ts";
 
 export const enemies = defineCompounds({
   /**
@@ -143,9 +142,7 @@ export const enemies = defineCompounds({
    */
   "c-evade-consequence": {
     tags: ["auto-evade"],
-    onlyWith: [
-      ...onAResult,
-    ],
+    onlyWith: ["c-internal-on-a-test-result"],
   },
   "c-engagement": {
     tags: [
@@ -165,7 +162,7 @@ export const enemies = defineCompounds({
       "buff-cannot-attack-you",
       "buff-cannot-engage-you",
       // giving an enemy aloof so it won't engage you (Hiding Spot, Blackmail File)
-      "gain-aloof",
+      "enemy-gain-aloof",
       "enemy-cannot-move",
       "enemy-cannot-move-into-location",
       "enemy-does-not-ready",
@@ -188,14 +185,16 @@ export const enemies = defineCompounds({
   /** On arkham.life: Daniela Reyes and Hank Samson, who want to be attacked. */
   "c-pvp": {
     tags: [
-      { type: "damage-to-investigator", unless: { self: true } },
-      { type: "horror-to-investigator", unless: { self: true } },
+      { type: "deal-damage-investigator", unless: { self: true } },
+      { type: "deal-horror-investigator", unless: { self: true } },
     ],
   },
   "c-thorns": {
     tags: [
       "damage-to-attacking-enemy",
       "target-enemy-attacking",
+      // an enemy at your location, on a card that answers an attack: Retribution
+      { type: "damage-to-enemy-your-location", onlyWith: ["timing-when-enemy-attacks", "timing-after-enemy-attacks"] },
     ],
   },
 });

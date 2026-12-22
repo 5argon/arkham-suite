@@ -132,7 +132,7 @@ async function renameTag(): Promise<void> {
   if (isTag === to.startsWith("c-")) fail(isTag ? "A tag's name never starts with c-." : "A compound's name starts with c-.");
   if (isTag) {
     const { prefix, category } = placeOfBaseTag(from);
-    if (!to.startsWith(`${prefix}-`)) notes.push(`${to} doesn't start with its prefix ${prefix}: rename the prefix too (--prefix), or move the tag in src/tags/${category}.ts.`);
+    if (to !== prefix && !to.startsWith(`${prefix}-`)) notes.push(`${to} doesn't start with its prefix ${prefix}: rename the prefix too (--prefix), or move the tag in src/tags/${category}.ts.`);
   }
   const swap = (text: string) => text.replace(named(from), to);
   for (const path of await walk(srcDir, (p) => p.endsWith(".ts") && !p.includes("/tagged-cards/"))) await change(path, swap);
@@ -160,7 +160,13 @@ async function renamePrefix(): Promise<void> {
     return text.replace(definition, `$1${key}: {`);
   });
   await change(join(root, "text", "en", `${category}.md`), (text) => text.replace(new RegExp(`^## ${escape(from)}$`, "m"), `## ${to}`));
-  const keep = tags.filter((id) => !id.startsWith(`${to}-`));
+  const innerList = new RegExp(`^( {2})(?:"${escape(from)}"|${escape(from)}): \\[`, "m");
+  const innerPath = join(srcDir, "tags", "inner-prefixes.ts");
+  if (innerList.test(await textOf(innerPath))) {
+    await change(innerPath, (text) => text.replace(innerList, `$1${key}: [`));
+    notes.push(`${rel(innerPath)}: the inner prefixes of ${to} start with ${from}-. Rename them with their tags, so each starts with ${to}-.`);
+  }
+  const keep = tags.filter((id) => id !== to && !id.startsWith(`${to}-`));
   if (keep.length) notes.push(`Tags still named after the old prefix: ${keep.join(", ")}. Rename each one with yarn rename.`);
   for (const k of Object.keys(JSON.parse(await textOf(rulingsPath)))) if (k.startsWith(from)) notes.push(`${rel(rulingsPath)} has rulings on ${k}.`);
 }

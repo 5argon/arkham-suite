@@ -41,21 +41,23 @@
 	</section>
 {/if}
 
-<section class="mb-8">
-	<SectionSeparator
-		title={expanded ? m.tag_explorer_base_tags() : m.tag_explorer_base_tags_by_prefix()}
-	/>
-	<div class="my-2">
-		<Button
-			icon={expanded ? FaIconType.Collapse : FaIconType.Expand}
-			label={expanded ? m.tag_explorer_group_by_prefix() : m.tag_explorer_expand_prefixes()}
-			onClick={() => (expanded = !expanded)}
+{#if prefixes.length > 0 || alone.length > 0}
+	<section class="mb-8">
+		<SectionSeparator
+			title={expanded ? m.tag_explorer_base_tags() : m.tag_explorer_base_tags_by_prefix()}
 		/>
-	</div>
-	<TagList
-		names={expanded
-			? [...prefixes.flatMap(tagsOfPrefix), ...alone]
-			: [...prefixes.map((prefix) => `${prefix}-`), ...alone]}
-		{texts}
-	/>
-</section>
+		<div class="my-2">
+			<Button
+				icon={expanded ? FaIconType.Collapse : FaIconType.Expand}
+				label={expanded ? m.tag_explorer_group_by_prefix() : m.tag_explorer_expand_prefixes()}
+				onClick={() => (expanded = !expanded)}
+			/>
+		</div>
+		<TagList
+			names={expanded
+				? [...prefixes.flatMap(tagsOfPrefix), ...alone]
+				: [...prefixes.map((prefix) => `${prefix}-`), ...alone]}
+			{texts}
+		/>
+	</section>
+{/if}

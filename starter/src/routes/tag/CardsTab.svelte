@@ -88,7 +88,7 @@ one card.
 		cards={allCards}
 		filter={cardUtil.playerCardsNonCampaignFilter}
 		label={m.tag_explorer_jump_label()}
-		onSelect={(card: Card) => goto(resolve('/tag-explorer/card/[code]', { code: card.code }))}
+		onSelect={(card: Card) => goto(resolve('/tag/card/[code]', { code: card.code }))}
 		placeholder={m.tag_explorer_jump_placeholder()}
 	/>
 </div>

@@ -125,7 +125,7 @@ export function tagLabel(tag: BaseTag): string {
 	return args ? `${tag.type} · ${args}` : tag.type;
 }
 
-const tagExplorerHref = '/tag-explorer';
+const tagExplorerHref = '/tag';
 
 /** The tabs of the front page, which the other pages belong to. */
 export const explorerTabs = ['tags', 'cards', 'search'] as const;
@@ -146,7 +146,7 @@ export function tagHref(
 	where?: Record<string, unknown>,
 	unless?: Record<string, unknown>
 ): string {
-	const path = `${tagExplorerHref}/tag/${encodeURIComponent(type)}`;
+	const path = `${tagExplorerHref}/${encodeURIComponent(type)}`;
 	const params = new URLSearchParams();
 	if (where && Object.keys(where).length > 0) params.set('where', serializeWhere(where));
 	if (unless && Object.keys(unless).length > 0) params.set('unless', serializeWhere(unless));
@@ -199,6 +199,12 @@ export const categories = (Object.keys(tagCategories) as CategoryId[]).map((id) 
 		alone: used.filter(isAlone).flatMap(tagsOfPrefix)
 	};
 });
+
+/** The tags that some card has in a category, prefix by prefix. */
+export function tagsOfCategory(id: CategoryId): BaseTagType[] {
+	const { prefixes, alone } = categories.find((category) => category.id === id)!;
+	return [...prefixes.flatMap(tagsOfPrefix), ...alone];
+}
 
 export const categoryOfPrefix = (prefix: TagPrefix): CategoryId =>
 	categories.find(({ prefixes }) => prefixes.includes(prefix))!.id;
@@ -298,6 +304,8 @@ export function placeOfBaseTag(type: BaseTagType, categories: CategoryNames) {
 
 export const placeOfPack = (pack: Pack) => placed('cards', [], pack.name);
 
+export const placeOfCheatSheet = () => placed('tags', [], m.tag_explorer_cheat_sheet());
+
 export function placeOfCard(card: Card) {
 	const pack = packOf(card);
 	return placed('cards', pack ? [{ name: pack.name, href: packHref(pack.code) }] : [], card.name);
@@ -339,17 +347,30 @@ export function tagArgPairs(tag: BaseTag): CardTagChipArg[] {
 
 /** A compound member's conditions as {key, value} pairs for a rich tag chip: the arguments it needs, and
  *  those that leave it out. */
-export function memberArgPairs({
-	where = {},
-	unless = {}
-}: {
+interface MemberConditions {
 	where?: Record<string, unknown>;
 	unless?: Record<string, unknown>;
-}): CardTagChipArg[] {
+	/** Counts only on a card that also has one of these. */
+	onlyWith?: readonly string[];
+}
+
+/** A member's parameters as chip badges. Its `onlyWith` is a bundle of tags, never a badge. */
+export function memberArgPairs({ where = {}, unless = {} }: MemberConditions): CardTagChipArg[] {
 	return [
 		...Object.entries(where).map(([key, v]) => ({ key, value: formatArgValue(v) })),
 		...Object.entries(unless).map(([key, v]) => ({ key, value: `≠ ${formatArgValue(v)}` }))
 	];
+}
+
+/** The cards a compound member counts: its tag with these parameters, and one of `onlyWith` beside it. */
+export function memberCards(
+	type: BaseTagType,
+	{ where, unless, onlyWith }: MemberConditions
+): Card[] {
+	const cards = cardsWhere(type, where, unless);
+	return onlyWith
+		? cards.filter((card) => tagsOn(card).some((tag) => onlyWith.includes(tag.type)))
+		: cards;
 }
 
 export interface Pack {

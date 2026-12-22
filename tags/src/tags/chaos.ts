@@ -25,6 +25,7 @@ export const chaos = defineCategory({
     "chaos-downside-resource": { value: "number" },
     "chaos-downside-action": { "value?": "number" },
     "chaos-downside-discard": {},
+    "chaos-downside-fail": {},
     "chaos-do-not-reveal": {},
     "chaos-ignore-effect": {},
     "chaos-ignore-modifier": {},

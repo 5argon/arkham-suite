@@ -4,16 +4,24 @@
 	import { page } from '$app/state';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
-	import { refineHere } from '$lib/navigation/go-sideways';
-	import { argsLabel, cardsWhere, formatArgValue, parseWhere, withParams } from '$lib/tag-explorer';
+	import { arrowSideways, refineHere } from '$lib/navigation/go-sideways';
+	import {
+		argsLabel,
+		cardsWhere,
+		formatArgValue,
+		hrefOf,
+		parseWhere,
+		withParams
+	} from '$lib/tag-explorer';
+	import { sheetNeighbors } from '$lib/tag-study';
 	import { cardsWith } from '$lib/tag-cards';
 	import { searchHref } from '$lib/tag-conditions';
-	import PlaceHeading from '../../PlaceHeading.svelte';
-	import TagAbout from '../../TagAbout.svelte';
-	import TagCardResults from '../../TagCardResults.svelte';
-	import TagChip from '../../TagChip.svelte';
-	import TagErrorReport from '../../TagErrorReport.svelte';
-	import TagParameters from '../../TagParameters.svelte';
+	import PlaceHeading from '../PlaceHeading.svelte';
+	import TagAbout from '../TagAbout.svelte';
+	import TagCardResults from '../TagCardResults.svelte';
+	import TagChip from '../TagChip.svelte';
+	import TagErrorReport from '../TagErrorReport.svelte';
+	import TagParameters from '../TagParameters.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -21,6 +29,7 @@
 
 	const allCards = getAllCards();
 	const type = $derived(data.type);
+	const neighbors = $derived(sheetNeighbors(type));
 	/** Narrows the cards to those whose tag arguments match, from a card's tag or a compound member. */
 	const where = $derived(parseWhere(page.url.searchParams.get('where')));
 	/** Leaves out the cards whose tag arguments match, from a compound member. */
@@ -35,6 +44,16 @@
 	);
 	const relatedCompounds = $derived(compoundTagsContaining(type));
 </script>
+
+<!-- ←/→ go to the tag before or after this one on the cheat sheet. -->
+<svelte:window
+	onkeydown={(e) =>
+		arrowSideways(
+			e,
+			neighbors.prev && hrefOf(neighbors.prev),
+			neighbors.next && hrefOf(neighbors.next)
+		)}
+/>
 
 <PlaceHeading icon={cardTagIcons.base} kind={m.tag_explorer_base_tag()} name={type} />
 <TagAbout id={type} texts={data.texts} />

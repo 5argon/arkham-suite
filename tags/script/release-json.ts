@@ -21,9 +21,12 @@
  *                      card heals, not only that it heals. One card per line.
  *   - card-tag-taboo-parameters.json
  *                      the same for the cards of `taboo`, under the latest taboo list.
- *   - tags.json        what the ids mean: { categories, prefixes, tags, compounds }, and a tag's parameters with their values. Each has its short
- *                      description from `text/en`, a category its name too, a prefix its category, a tag its
- *                      prefix, and a compound its category and members. Categories are in the order to learn them.
+ *   - tags.json        what the ids mean: { categories, prefixes, innerPrefixes, tags, compounds }, and a tag's parameters with their values. Each
+ *                      has its short description from `text/en`, a category its name too, a prefix its category, an inner
+ *                      prefix its prefix and category, a tag its prefix and its inner prefix if it has one, and a compound
+ *                      its category, members and conditions (`onlyWith`, `notWith`, which may name a compound: one in
+ *                      the Internal category stands for a set of tags). Categories are in the order to learn them, and an inner prefix's tags are
+ *                      the ones whose `innerPrefix` it is, so the directory of arkham-starter.com needs no other logic.
  *
  * Then copies card-tags.json and card-tag-parameters.json into arkham.life's data. What a consumer asks
  * about often is a compound; a parameter (how much, which skill) is in card-tag-parameters.json.
@@ -35,7 +38,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { compoundTags, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTagType } from "../src/index.ts";
+import { compoundTags, innerPrefixes, innerPrefixOf, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTagType } from "../src/index.ts";
 import { loadParameterTexts, loadTexts, root, categoryIds } from "./lib.ts";
 import { entries, type Entry } from "./release-data.ts";
 
@@ -61,6 +64,7 @@ const words = await loadTexts();
 const parameterTexts = await loadParameterTexts();
 const used = new Set([...entries.values()].flatMap(({ tags, taboo }) => [...tags, ...(taboo?.tags ?? [])]));
 const sorted = <T>(list: Iterable<[string, T]>) => Object.fromEntries([...list].sort(([a], [b]) => (a < b ? -1 : 1)));
+const placeOfPrefix = (prefix: string) => categoryIds.find((category) => prefix in tagCategories[category])!;
 /** What each parameter of a tag means there, and the values it has on cards. */
 function parametersOf(id: BaseTagType): Record<string, { description: string; values: unknown[] }> | undefined {
   const names = Object.keys(placeOfBaseTag(id).parameters).map((key) => key.replace(/\?$/, ""));
@@ -79,10 +83,15 @@ const vocabulary =
     {
       categories: Object.fromEntries(categoryIds.map((id) => [id, { name: words.categories[id].name, description: plainText(words.categories[id].short) }])),
       prefixes: sorted(categoryIds.flatMap((category) => Object.keys(tagCategories[category]).map((id): [string, object] => [id, { category, description: plainText(words.prefix(id).short) }]))),
+      innerPrefixes: Object.fromEntries(
+        Object.entries(innerPrefixes).flatMap(([prefix, inner]) =>
+          inner.map((id): [string, object] => [id, { prefix, category: placeOfPrefix(prefix), description: plainText(words.tag(`${id}-*`).short) }]),
+        ),
+      ),
       tags: sorted(
         baseTagTypes
           .filter((id) => used.has(id))
-          .map((id) => [id, { prefix: placeOfBaseTag(id).prefix, description: plainText(words.tag(id).short), parameters: parametersOf(id) }]),
+          .map((id) => [id, { prefix: placeOfBaseTag(id).prefix, innerPrefix: innerPrefixOf(id), description: plainText(words.tag(id).short), parameters: parametersOf(id) }]),
       ),
       compounds: sorted(
         compoundTags.map((c) => [
@@ -91,6 +100,8 @@ const vocabulary =
             category: c.category,
             description: plainText(words.tag(c.type).short),
             members: c.tags.map((m) => (typeof m === "string" ? { tag: m } : { tag: m.type, where: m.where, unless: m.unless, onlyWith: m.onlyWith })),
+            onlyWith: c.onlyWith,
+            notWith: c.notWith,
           },
         ]),
       ),

@@ -83,6 +83,7 @@ export const chaos = defineCompounds({
       "chaos-downside-resource",
       "chaos-downside-action",
       "chaos-downside-discard",
+      "chaos-downside-fail",
     ],
   },
 });

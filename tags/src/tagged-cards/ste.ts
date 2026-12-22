@@ -48,7 +48,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -65,7 +65,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "timing-after-fail-skill-test" },
       { type: "target-investigator-your-location" },
       { type: "skill-value-fail-by-or-more", value: 2 },
@@ -82,7 +82,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-key", value: 2 },
+      { type: "uses-x-key", value: 2 },
       { type: "discard-from-play-self-no-uses" },
       { type: "location-shroud-reduction", value: 2 },
       { type: "skill-test-condition-successful" },
@@ -301,7 +301,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-self-place", usesType: "ammo", conditional: true },
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -414,7 +414,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "damage-to-enemy-your-location", value: 1, ownFight: true },
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "cost-action-spend-supply" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 2 },

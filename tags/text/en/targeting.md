@@ -10,6 +10,10 @@ What an effect can target: an enemy, an investigator or an Ally, where they are,
 
 Reaches someone at your location.
 
+### target-enemy-*
+
+Which enemy an effect can target: where it is, what it is engaged with, or what it is.
+
 ### target-enemy-your-location
 
 The effect targets an enemy at your location, whether or not it is engaged with you (e.g. [Beat Cop](/card/01018)).
@@ -77,6 +81,10 @@ Often a multiplayer support card.
 The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. [Guardian Angel](/card/07006)).
 
 Works on an investigator at a connecting location. Moving one there is move-investigator-*.
+
+### target-investigator-*
+
+Where an investigator can be for an effect to target them.
 
 ### target-investigator-any-location
 

@@ -55,6 +55,10 @@
   "campaign": {
    "name": "Between scenarios",
    "description": "Experience, exile, and what happens to your deck after a scenario."
+  },
+  "internal": {
+   "name": "Internal",
+   "description": "Sets of tags that other compound tags use in their conditions, named so a condition reads as one idea. They are not for finding cards, but each says what its condition means."
   }
  },
  "prefixes": {
@@ -102,6 +106,10 @@
    "category": "chaos",
    "description": "The chaos bag: revealing, ignoring, changing, sealing, predicting, and adding or removing tokens."
   },
+  "classes-in-control": {
+   "category": "traits",
+   "description": "Payoffs that scale with how many different classes you control."
+  },
   "clue": {
    "category": "clues",
    "description": "Clues: discovering them (extra, or at other locations), placing them and moving them."
@@ -130,6 +138,10 @@
    "category": "enemies",
    "description": "Dealing damage: extra damage, spreading it, redirecting it, moving yours onto an enemy, or dealing it to investigators."
   },
+  "deal": {
+   "category": "protection",
+   "description": "Dealing damage or horror to investigators, yourself or others: the other side of healing."
+  },
   "deck": {
    "category": "cards",
    "description": "Decks: drawing, searching, looking at the top, discarding from them, and shuffling."
@@ -138,7 +150,7 @@
    "category": "protection",
    "description": "Cards that defeat your own investigator on purpose."
   },
-  "delayed": {
+  "delayed-effect": {
    "category": "timing",
    "description": "Something set up to happen later, on its own, as the rulebook's delayed effects (1.039)."
   },
@@ -176,19 +188,15 @@
   },
   "gain": {
    "category": "costs",
-   "description": "Gaining or moving resources, and giving enemies or cards a keyword such as aloof, retaliate, or fast."
+   "description": "Gaining resources, for you or another investigator, or moving them to one."
   },
-  "hand-size": {
+  "hand": {
    "category": "cards",
-   "description": "Maximum hand size, and effects that care how many cards are in your hand."
+   "description": "Your hand: its maximum size, your opening hand, and effects that care how many cards are in it."
   },
   "heal": {
    "category": "protection",
    "description": "Healing damage or horror: from you, another investigator, an ally, or the card itself."
-  },
-  "horror": {
-   "category": "enemies",
-   "description": "Dealing horror to investigators."
   },
   "ignore": {
    "category": "protection",
@@ -204,15 +212,11 @@
   },
   "limit": {
    "category": "traits",
-   "description": "Printed limits on how many of a kind of card can be in play."
+   "description": "Printed limits on how many cards with a trait can be in play."
   },
   "location": {
    "category": "clues",
    "description": "Locations: moving investigators and enemies; shroud; connections; and effects scoped to your or a connecting location."
-  },
-  "multiclass": {
-   "category": "traits",
-   "description": "Payoffs that scale with how many different classes you control."
   },
   "phase": {
    "category": "timing",
@@ -295,6 +299,208 @@
    "description": "The victory display: adding this card or an encounter card to it."
   }
  },
+ "innerPrefixes": {
+  "action-bold": {
+   "prefix": "action",
+   "category": "actions",
+   "description": "An ability of the card performs the action, written in bold like \"**Fight.**\""
+  },
+  "cost-action": {
+   "prefix": "cost",
+   "category": "costs",
+   "description": "The cost of an [action] ability, before the colon."
+  },
+  "cost-effect": {
+   "prefix": "cost",
+   "category": "costs",
+   "description": "A cost paid while the effect resolves, after the colon, to get more from it."
+  },
+  "cost-free": {
+   "prefix": "cost",
+   "category": "costs",
+   "description": "The cost of a [free] ability, before the colon."
+  },
+  "cost-play": {
+   "prefix": "cost",
+   "category": "costs",
+   "description": "A cost on top of the printed one to play the card."
+  },
+  "cost-reaction": {
+   "prefix": "cost",
+   "category": "costs",
+   "description": "The cost of a [reaction] ability, before the colon."
+  },
+  "location-move": {
+   "prefix": "location",
+   "category": "clues",
+   "description": "Moves something from one location to another."
+  },
+  "enemy-cannot": {
+   "prefix": "enemy",
+   "category": "enemies",
+   "description": "Keeps an enemy from doing something."
+  },
+  "enemy-engage": {
+   "prefix": "enemy",
+   "category": "enemies",
+   "description": "Engages or disengages an enemy, or asks who it is engaged with."
+  },
+  "enemy-gain": {
+   "prefix": "enemy",
+   "category": "enemies",
+   "description": "Gives an enemy a keyword it doesn't have printed."
+  },
+  "enemy-mitigation": {
+   "prefix": "enemy",
+   "category": "enemies",
+   "description": "Gets rid of the enemy, whatever its health."
+  },
+  "enemy-value": {
+   "prefix": "enemy",
+   "category": "enemies",
+   "description": "Uses or lowers a number printed on the enemy."
+  },
+  "damage-to": {
+   "prefix": "damage",
+   "category": "enemies",
+   "description": "Deals damage outside an attack. The end of the name says to whom."
+  },
+  "target-enemy": {
+   "prefix": "target",
+   "category": "targeting",
+   "description": "Which enemy an effect can target: where it is, what it is engaged with, or what it is."
+  },
+  "target-investigator": {
+   "prefix": "target",
+   "category": "targeting",
+   "description": "Where an investigator can be for an effect to target them."
+  },
+  "skill-value-fail": {
+   "prefix": "skill-value",
+   "category": "tests",
+   "description": "Asks how much you fail by."
+  },
+  "skill-value-succeed": {
+   "prefix": "skill-value",
+   "category": "tests",
+   "description": "Asks how much you succeed by."
+  },
+  "stats-mod-boost-constant": {
+   "prefix": "stats-mod",
+   "category": "tests",
+   "description": "A bonus for as long as the card is in play."
+  },
+  "stats-mod-boost-in-test": {
+   "prefix": "stats-mod",
+   "category": "tests",
+   "description": "A bonus for one skill test."
+  },
+  "stats-mod-boost-lasting": {
+   "prefix": "stats-mod",
+   "category": "tests",
+   "description": "A bonus that stays until the end of a turn, phase or round."
+  },
+  "commit-during": {
+   "prefix": "commit",
+   "category": "tests",
+   "description": "Committing it does more, or is only allowed, in this kind of test."
+  },
+  "chaos-bag": {
+   "prefix": "chaos",
+   "category": "chaos",
+   "description": "The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, or counting them."
+  },
+  "chaos-downside": {
+   "prefix": "chaos",
+   "category": "chaos",
+   "description": "What you lose when a bad token is revealed."
+  },
+  "chaos-reveal": {
+   "prefix": "chaos",
+   "category": "chaos",
+   "description": "Revealing chaos tokens: when and how many are revealed, which ones a card cares about, and what it gains from them."
+  },
+  "deck-discard": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Discards cards from a deck or from your hand."
+  },
+  "deck-draw": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Draws cards."
+  },
+  "deck-look": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Looks at the top cards of a deck, and what is done with them."
+  },
+  "deck-search": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Searches a deck or a discard pile for a card."
+  },
+  "play-area-into": {
+   "prefix": "play-area",
+   "category": "assets",
+   "description": "Puts a card into play without playing it."
+  },
+  "play-area-play": {
+   "prefix": "play-area",
+   "category": "assets",
+   "description": "Plays a card as part of the effect."
+  },
+  "uses-support": {
+   "prefix": "uses",
+   "category": "assets",
+   "description": "Puts these tokens on your other cards."
+  },
+  "uses-x": {
+   "prefix": "uses",
+   "category": "assets",
+   "description": "The card enters play with these tokens, \"Uses (3 charges)\"."
+  },
+  "trait-support": {
+   "prefix": "trait",
+   "category": "traits",
+   "description": "Helps cards of the trait: finds them, makes them cheaper, or makes them better."
+  },
+  "heal-damage": {
+   "prefix": "heal",
+   "category": "protection",
+   "description": "Heals damage. The end of the name says from whom."
+  },
+  "heal-horror": {
+   "prefix": "heal",
+   "category": "protection",
+   "description": "Heals horror. The end of the name says from whom."
+  },
+  "timing-phase": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "A step of the round."
+  },
+  "timing-skill": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "A step of a skill test, numbered ST.1 to ST.8 in the rules."
+  },
+  "timing-when": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "\"When\" something happens, before it takes effect."
+  },
+  "timing-after": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "\"After\" something has happened."
+  },
+  "timing-game": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "The start or the end of the game."
+  }
+ },
  "tags": {
   "ability-action": {
    "prefix": "ability",
@@ -348,6 +554,7 @@
   },
   "action-bold-engage": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word.",
    "parameters": {
     "trigger": {
@@ -358,6 +565,7 @@
   },
   "action-bold-evade": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion.",
    "parameters": {
     "trigger": {
@@ -372,6 +580,7 @@
   },
   "action-bold-fight": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "trigger": {
@@ -386,6 +595,7 @@
   },
   "action-bold-investigate": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "trigger": {
@@ -400,6 +610,7 @@
   },
   "action-bold-move": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word.",
    "parameters": {
     "trigger": {
@@ -413,6 +624,7 @@
   },
   "action-bold-parley": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card.",
    "parameters": {
     "trigger": {
@@ -425,6 +637,7 @@
   },
   "action-bold-resign": {
    "prefix": "action",
+   "innerPrefix": "action-bold",
    "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word.",
    "parameters": {
     "trigger": {
@@ -436,6 +649,10 @@
   "action-end-turn": {
    "prefix": "action",
    "description": "End your turn immediately as the price of a powerful effect (e.g. Pay Day)."
+  },
+  "action-gain-fast": {
+   "prefix": "action",
+   "description": "Another card gains fast, so playing it doesn't cost an action (e.g. Fence)."
   },
   "action-lose": {
    "prefix": "action",
@@ -569,9 +786,9 @@
     }
    }
   },
-  "bonded-fetch": {
+  "bonded-search": {
    "prefix": "bonded",
-   "description": "Brings a card from your set-aside bonded cards into your hand, deck, or play (e.g. Hallowed Mirror); this is not a deck search."
+   "description": "Searches your bonded cards for one, into your hand, your deck or play (e.g. Hallowed Mirror)."
   },
   "buff-asset-health": {
    "prefix": "buff",
@@ -714,6 +931,7 @@
   },
   "chaos-bag-add-bless": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Add bless tokens to the chaos bag (e.g. Keep Faith).",
    "parameters": {
     "value": {
@@ -736,6 +954,7 @@
   },
   "chaos-bag-add-curse": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Add curse tokens to the chaos bag, as an effect or as a cost to play or trigger the card (e.g. Promise of Power).",
    "parameters": {
     "value": {
@@ -758,6 +977,7 @@
   },
   "chaos-bag-count-condition": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Only works or scales based on how many bless or curse tokens are in the chaos bag (e.g. The Stygian Eye).",
    "parameters": {
     "token": {
@@ -772,6 +992,7 @@
   },
   "chaos-bag-remove-bless": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Remove bless tokens from the chaos bag, often as a cost to pay for a powerful effect (e.g. Hallow).",
    "parameters": {
     "value": {
@@ -795,6 +1016,7 @@
   },
   "chaos-bag-remove-curse": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Remove curse tokens from the chaos bag, returning them to the token pool (e.g. Harmony Restored).",
    "parameters": {
     "value": {
@@ -815,6 +1037,7 @@
   },
   "chaos-bag-replace": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
    "description": "Swap tokens in the chaos bag, replacing curse tokens with bless tokens or the other way around (e.g. Tides of Fate).",
    "parameters": {
     "value": {
@@ -863,6 +1086,7 @@
   },
   "chaos-downside-action": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
    "description": "Lose actions (one, or all you have left) as a penalty when certain chaos tokens are revealed for this card (e.g. Blinding Light).",
    "parameters": {
     "value": {
@@ -875,6 +1099,7 @@
   },
   "chaos-downside-damage": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
    "description": "Causes damage as a penalty when certain chaos tokens are revealed for this card (e.g. Alchemical Transmutation).",
    "parameters": {
     "value": {
@@ -888,10 +1113,17 @@
   },
   "chaos-downside-discard": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
    "description": "Discard something when certain chaos tokens are revealed for this card: the card itself, a card in hand, or an asset (e.g. Baseball Bat)."
+  },
+  "chaos-downside-fail": {
+   "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
+   "description": "The test automatically fails when certain chaos tokens are revealed for this card (e.g. Old Hunting Rifle)."
   },
   "chaos-downside-horror": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
    "description": "Causes horror as a penalty when certain chaos tokens are revealed for this card (e.g. Shrivelling).",
    "parameters": {
     "value": {
@@ -905,6 +1137,7 @@
   },
   "chaos-downside-resource": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-downside",
    "description": "Lose resources as a penalty when certain chaos tokens are revealed for this card (e.g. Ineffable Truth).",
    "parameters": {
     "value": {
@@ -950,30 +1183,37 @@
   },
   "chaos-reveal-another-instead": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Cancel or ignore a revealed chaos token and reveal a new one in its place, or resolve a specific token instead (e.g. Wendy Adams)."
   },
   "chaos-reveal-before-effect": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Acts just before chaos tokens are revealed for a test: add tokens, name a symbol to ignore, or reveal extra or early (e.g. Blessed Blade)."
   },
   "chaos-reveal-manual": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "The card itself asks you to reveal chaos tokens, outside a skill test's own reveal (e.g. Voice of Ra)."
   },
   "chaos-reveal-more": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride)."
   },
   "chaos-reveal-payoff": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. Song of the Dead)."
   },
   "chaos-reveal-sealed-instead": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "When a chaos token would be revealed, resolve a token sealed on a card instead of drawing from the bag (e.g. Favor of the Sun)."
   },
   "chaos-reveal-token": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Has an effect keyed to certain tokens being revealed, as a bonus or a penalty (e.g. Song of the Dead).",
    "parameters": {
     "token": {
@@ -993,6 +1233,7 @@
   },
   "chaos-reveal-token-modifier": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Cares about a revealed token by whether its modifier is negative, which a curse token is and a bless token is not (e.g. Nautical Prowess).",
    "parameters": {
     "modifier": {
@@ -1005,6 +1246,7 @@
   },
   "chaos-reveal-token-symbol": {
    "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
    "description": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers).",
    "parameters": {
     "except": {
@@ -1072,6 +1314,24 @@
       "curse",
       "elder-sign",
       "skull"
+     ]
+    }
+   }
+  },
+  "classes-in-control": {
+   "prefix": "classes-in-control",
+   "description": "Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. Gang Up).",
+   "parameters": {
+    "reward": {
+     "description": "What you get for having more classes.",
+     "values": [
+      "charge",
+      "combat",
+      "cost-reduction",
+      "damage",
+      "effect",
+      "resource",
+      "wild-icon"
      ]
     }
    }
@@ -1226,10 +1486,12 @@
   },
   "commit-during-attack": {
    "prefix": "commit",
+   "innerPrefix": "commit-during",
    "description": "Can only be committed to, or only gets its bonus during, a test made during an attack (e.g. Fighting Lessons)."
   },
   "commit-during-basic-action": {
    "prefix": "commit",
+   "innerPrefix": "commit-during",
    "description": "Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. Sharp Vision).",
    "parameters": {
     "action": {
@@ -1244,14 +1506,17 @@
   },
   "commit-during-evade": {
    "prefix": "commit",
+   "innerPrefix": "commit-during",
    "description": "Can only be committed to, or only gets its bonus during, a test made during an evasion attempt (e.g. Daring)."
   },
   "commit-during-investigation": {
    "prefix": "commit",
+   "innerPrefix": "commit-during",
    "description": "Can only be committed to, or only gets its bonus during, a test made during an investigation (e.g. Know the Scene)."
   },
   "commit-during-parley": {
    "prefix": "commit",
+   "innerPrefix": "commit-during",
    "description": "Can only be committed to, or only gets its bonus during, a test made during a parley (e.g. Well-Dressed)."
   },
   "commit-found-card": {
@@ -1419,7 +1684,7 @@
    "description": "Only works or scales based on how many cards are in your hand (e.g. Higher Education).",
    "parameters": {
     "comparison": {
-     "description": "min asks for at least the value, and max for at most the value.",
+     "description": "min is better with more cards in your hand, and max with fewer. With a value, they ask for at least or at most that many.",
      "values": [
       "max",
       "min"
@@ -1522,26 +1787,32 @@
   },
   "cost-action-discard-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs discarding this card (e.g. Knife)."
   },
   "cost-action-exhaust-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs exhausting this card (e.g. Burglary)."
   },
   "cost-action-multiple": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An ability costing two or more actions, or letting you spend extra actions for more effect (e.g. Sledgehammer)."
   },
   "cost-action-spend-ammo": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs ammo, usually a firearm's attack (e.g. .45 Automatic)."
   },
   "cost-action-spend-charge": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs charges, usually a spell (e.g. Shrivelling); a firearm spending ammo is cost-action-spend-ammo."
   },
   "cost-action-spend-resource": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs resources, from your pool or from resources such as evidence on the card (e.g. Book of Shadows).",
    "parameters": {
     "source": {
@@ -1566,10 +1837,12 @@
   },
   "cost-action-spend-secret": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs secrets (e.g. In the Know)."
   },
   "cost-action-spend-supply": {
    "prefix": "cost",
+   "innerPrefix": "cost-action",
    "description": "An action ability that costs supplies (e.g. First Aid)."
   },
   "cost-add-doom-self": {
@@ -1659,18 +1932,22 @@
   },
   "cost-effect-discard-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-effect",
    "description": "Discards itself while its effect resolves, to get something for it (e.g. Broken Bottle)."
   },
   "cost-effect-exhaust-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-effect",
    "description": "Exhausts itself while its effect resolves, to get something for it (e.g. Machete)."
   },
   "cost-effect-spend-charge": {
    "prefix": "cost",
+   "innerPrefix": "cost-effect",
    "description": "Spends charges while its effect resolves, to get something for them (e.g. Cosmic Flame)."
   },
   "cost-effect-spend-resource": {
    "prefix": "cost",
+   "innerPrefix": "cost-effect",
    "description": "Spends resources as part of its effect, not to use an ability (e.g. \"You've had worse...\").",
    "parameters": {
     "source": {
@@ -1698,42 +1975,52 @@
   },
   "cost-effect-spend-secret": {
    "prefix": "cost",
+   "innerPrefix": "cost-effect",
    "description": "Spends secrets while its effect resolves, or turns them into something else (e.g. Old Book of Lore)."
   },
   "cost-free-discard-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs discarding this card (e.g. Stray Cat)."
   },
   "cost-free-exhaust-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs exhausting this card (e.g. Arcane Initiate)."
   },
   "cost-free-self-damage": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs taking damage on your investigator (e.g. Sophie)."
   },
   "cost-free-self-horror": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs taking horror on your investigator (e.g. Painkillers)."
   },
   "cost-free-spend-charge": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs charges (e.g. Bangle of Jinxes)."
   },
   "cost-free-spend-clue": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs one of your clues, placed on your location (e.g. Quick Study)."
   },
   "cost-free-spend-durability": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs durability (e.g. Jury-Rig)."
   },
   "cost-free-spend-offering": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs offerings (e.g. Wolf Mask)."
   },
   "cost-free-spend-resource": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs resources, from your pool or from the card itself (e.g. Physical Training).",
    "parameters": {
     "source": {
@@ -1762,10 +2049,12 @@
   },
   "cost-free-spend-secret": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs secrets (e.g. Eon Chart)."
   },
   "cost-free-spend-supply": {
    "prefix": "cost",
+   "innerPrefix": "cost-free",
    "description": "A free triggered ability that costs supplies (e.g. Canteen)."
   },
   "cost-pay-for": {
@@ -1797,46 +2086,57 @@
   },
   "cost-play-exhaust-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-play",
    "description": "As an additional cost to play a card, exhaust this card (e.g. Dayana Esperence for her attached event)."
   },
   "cost-play-spend-action": {
    "prefix": "cost",
+   "innerPrefix": "cost-play",
    "description": "As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. Bank Job)."
   },
   "cost-play-spend-secret": {
    "prefix": "cost",
+   "innerPrefix": "cost-play",
    "description": "As an additional cost to play a card, spend a secret from this card (e.g. Dayana Esperence)."
   },
   "cost-reaction-discard-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs discarding this card (e.g. Disc of Itzamna)."
   },
   "cost-reaction-exhaust-self": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs exhausting this card (e.g. Rabbit's Foot)."
   },
   "cost-reaction-self-damage": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs taking damage on your investigator (e.g. Ritual Dagger)."
   },
   "cost-reaction-self-horror": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs taking horror on your investigator, not horror placed on the card itself (e.g. Meat Cleaver)."
   },
   "cost-reaction-spend-ammo": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs ammo, such as a counter-shot or follow-up attack (e.g. Service Revolver)."
   },
   "cost-reaction-spend-charge": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs charges (e.g. Grotesque Statue)."
   },
   "cost-reaction-spend-clue": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs one of your clues, placed on your location (e.g. Dr. William T. Maleson)."
   },
   "cost-reaction-spend-resource": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs resources, from your pool or from resources such as evidence on the card (e.g. Lucky Dice).",
    "parameters": {
     "source": {
@@ -1863,10 +2163,12 @@
   },
   "cost-reaction-spend-secret": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs secrets (e.g. Scrying Mirror)."
   },
   "cost-reaction-spend-supply": {
    "prefix": "cost",
+   "innerPrefix": "cost-reaction",
    "description": "A reaction that costs supplies (e.g. Bandages)."
   },
   "cost-self-damage": {
@@ -1978,6 +2280,7 @@
   },
   "damage-to-attacking-enemy": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to an enemy that attacks (e.g. Guard Dog).",
    "parameters": {
     "value": {
@@ -1995,6 +2298,7 @@
   },
   "damage-to-each-enemy": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to each enemy at a location, or to several at once (e.g. Dynamite Blast).",
    "parameters": {
     "value": {
@@ -2016,6 +2320,7 @@
   },
   "damage-to-enemy-connecting-location": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to an enemy at a connecting location or farther away (e.g. Dynamite Blast).",
    "parameters": {
     "value": {
@@ -2036,6 +2341,7 @@
   },
   "damage-to-enemy-your-location": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to an enemy at your location (e.g. Beat Cop).",
    "parameters": {
     "value": {
@@ -2059,6 +2365,7 @@
   },
   "damage-to-engaged-enemy": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross).",
    "parameters": {
     "value": {
@@ -2078,6 +2385,7 @@
   },
   "damage-to-evaded-enemy": {
    "prefix": "damage",
+   "innerPrefix": "damage-to",
    "description": "Deal damage to the enemy you just evaded (e.g. Blinding Light).",
    "parameters": {
     "value": {
@@ -2094,12 +2402,12 @@
     }
    }
   },
-  "damage-to-investigator": {
-   "prefix": "damage",
+  "deal-damage-investigator": {
+   "prefix": "deal",
    "description": "Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. Dynamite Blast).",
    "parameters": {
     "value": {
-     "description": "How much damage. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "description": "How much damage or horror. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
      "values": [
       1,
       2,
@@ -2114,24 +2422,45 @@
     }
    }
   },
+  "deal-horror-investigator": {
+   "prefix": "deal",
+   "description": "Deals horror to an investigator, yourself or others, as an effect (e.g. Scroll of the Pharaohs).",
+   "parameters": {
+    "value": {
+     "description": "How much damage or horror. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1
+     ]
+    },
+    "self": {
+     "description": "Only your own investigator, never another one.",
+     "values": []
+    }
+   }
+  },
   "deck-discard-card-choose": {
    "prefix": "deck",
+   "innerPrefix": "deck-discard",
    "description": "Discard a card of your choice from your hand, often after drawing extra cards (e.g. Scroll of Prophecies)."
   },
   "deck-discard-card-random": {
    "prefix": "deck",
+   "innerPrefix": "deck-discard",
    "description": "Discard a random card from your hand (e.g. Liquid Courage)."
   },
   "deck-discard-deck": {
    "prefix": "deck",
+   "innerPrefix": "deck-discard",
    "description": "Discard cards from a player deck, usually from the top (e.g. Short Supply)."
   },
   "deck-discard-encounter": {
    "prefix": "deck",
+   "innerPrefix": "deck-discard",
    "description": "Discard cards from the encounter deck to thin out what's coming (e.g. Scroll of Secrets)."
   },
   "deck-draw-attached": {
    "prefix": "deck",
+   "innerPrefix": "deck-draw",
    "description": "Draws cards set aside under or attached to a card, not from a deck (e.g. Ancestral Knowledge).",
    "parameters": {
     "value": {
@@ -2145,6 +2474,7 @@
   },
   "deck-draw-encounter": {
    "prefix": "deck",
+   "innerPrefix": "deck-draw",
    "description": "Voluntarily draw cards from the encounter deck, usually for a payoff (e.g. Drawn to the Flame).",
    "parameters": {
     "value": {
@@ -2158,6 +2488,7 @@
   },
   "deck-draw-fill-hand": {
    "prefix": "deck",
+   "innerPrefix": "deck-draw",
    "description": "Draw until your hand reaches a set size, so the number of cards varies (e.g. Nothing Left to Lose).",
    "parameters": {
     "value": {
@@ -2170,6 +2501,7 @@
   },
   "deck-draw-investigator": {
    "prefix": "deck",
+   "innerPrefix": "deck-draw",
    "description": "Lets you choose an investigator, possibly another player, to draw cards (e.g. Cryptic Research).",
    "parameters": {
     "value": {
@@ -2185,6 +2517,7 @@
   },
   "deck-draw-you": {
    "prefix": "deck",
+   "innerPrefix": "deck-draw",
    "description": "Draw cards from your deck (e.g. Rabbit's Foot).",
    "parameters": {
     "value": {
@@ -2200,6 +2533,7 @@
   },
   "deck-look-encounter": {
    "prefix": "deck",
+   "innerPrefix": "deck-look",
    "description": "Looks at cards of the encounter deck (e.g. Scrying).",
    "parameters": {
     "value": {
@@ -2223,6 +2557,7 @@
   },
   "deck-look-investigator": {
    "prefix": "deck",
+   "innerPrefix": "deck-look",
    "description": "Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates).",
    "parameters": {
     "value": {
@@ -2245,15 +2580,18 @@
   },
   "deck-look-place-bottom": {
    "prefix": "deck",
+   "innerPrefix": "deck-look",
    "description": "Put a looked-at card on the bottom of its deck instead of back on top (e.g. Alyssa Graham)."
   },
-  "deck-look-take": {
+  "deck-look-to-hand": {
    "prefix": "deck",
-   "description": "Takes cards you looked at into a hand, without searching (e.g. Scroll of Secrets)."
+   "innerPrefix": "deck-look",
+   "description": "Adds cards you looked at to a hand, without searching (e.g. Scroll of Secrets)."
   },
   "deck-look-you": {
    "prefix": "deck",
-   "description": "Look at or reveal the top cards of your deck (or any player's), maybe reordering them, without searching (e.g. Unbridled Knowledge).",
+   "innerPrefix": "deck-look",
+   "description": "Look at or reveal the top cards of your deck, maybe reordering them, without searching (e.g. Unbridled Knowledge).",
    "parameters": {
     "value": {
      "description": "How many cards. dynamic is a number that isn't fixed, like X.",
@@ -2292,6 +2630,7 @@
   },
   "deck-search-discard": {
    "prefix": "deck",
+   "innerPrefix": "deck-search",
    "description": "Search a discard pile, yours or another investigator's, for a card (e.g. Smuggled Goods).",
    "parameters": {
     "range": {
@@ -2304,6 +2643,7 @@
   },
   "deck-search-encounter": {
    "prefix": "deck",
+   "innerPrefix": "deck-search",
    "description": "Search the encounter deck for a card, usually to pull out an enemy (e.g. On the Hunt).",
    "parameters": {
     "range": {
@@ -2320,6 +2660,7 @@
   },
   "deck-search-investigator": {
    "prefix": "deck",
+   "innerPrefix": "deck-search",
    "description": "Lets you choose an investigator, possibly another player, to search their deck for a card (e.g. No Stone Unturned).",
    "parameters": {
     "range": {
@@ -2350,10 +2691,12 @@
   },
   "deck-search-reaction": {
    "prefix": "deck",
+   "innerPrefix": "deck-search",
    "description": "Triggers when this card is among the cards searched from your deck (e.g. Surprising Find)."
   },
   "deck-search-you": {
    "prefix": "deck",
+   "innerPrefix": "deck-search",
    "description": "Search your deck for a card (e.g. Research Librarian).",
    "parameters": {
     "range": {
@@ -2397,7 +2740,7 @@
    "description": "Defeats your own investigator on purpose as part of its effect (e.g. Ghastly Revelation)."
   },
   "delayed-effect": {
-   "prefix": "delayed",
+   "prefix": "delayed-effect",
    "description": "Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn (e.g. Sleight of Hand). When is at.",
    "parameters": {
     "at": {
@@ -2616,14 +2959,17 @@
   },
   "enemy-cannot-attack": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-cannot",
    "description": "The attached enemy cannot attack anyone while the card stays on it (e.g. Abyssal Rot)."
   },
   "enemy-cannot-move": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-cannot",
    "description": "The attached enemy cannot move, pinning it where it is (e.g. Virescent Rot); keeping enemies out of a location is enemy-cannot-move-into-location."
   },
   "enemy-cannot-move-into-location": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-cannot",
    "description": "Non-Elite enemies cannot move into the attached location, walling it off from enemy movement (e.g. Barricade)."
   },
   "enemy-does-not-ready": {
@@ -2632,6 +2978,7 @@
   },
   "enemy-engage-disengage": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-engage",
    "description": "Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. Elusive).",
    "parameters": {
     "withoutExhaust": {
@@ -2650,18 +2997,22 @@
   },
   "enemy-engage-none": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-engage",
    "description": "Only works while you are not engaged with any enemies (e.g. Pathfinder)."
   },
   "enemy-engage-stay": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-engage",
    "description": "An enemy stays engaged with you where it would disengage (e.g. String Along)."
   },
   "enemy-engage-with-you": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-engage",
    "description": "Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. Heroic Rescue). Effects on enemies already engaged with you are target-enemy-engaged-with-you."
   },
   "enemy-engage-with-you-multiple": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-engage",
    "description": "Engages several or all enemies at your location with you at once, pulling the whole fight onto you (e.g. Taunt)."
   },
   "enemy-evade-multiple": {
@@ -2671,6 +3022,21 @@
   "enemy-exhaust": {
    "prefix": "enemy",
    "description": "Exhausts an enemy, so it won't attack or engage until it readies (e.g. Snare Trap)."
+  },
+  "enemy-gain-alert": {
+   "prefix": "enemy",
+   "innerPrefix": "enemy-gain",
+   "description": "Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. String Along)."
+  },
+  "enemy-gain-aloof": {
+   "prefix": "enemy",
+   "innerPrefix": "enemy-gain",
+   "description": "Gives an enemy the aloof keyword, so it won't engage you on its own (e.g. Hiding Spot)."
+  },
+  "enemy-gain-retaliate": {
+   "prefix": "enemy",
+   "innerPrefix": "enemy-gain",
+   "description": "Gives an enemy the retaliate keyword, so a failed attack against it provokes an attack back (e.g. Knuckleduster)."
   },
   "enemy-ignore-keyword": {
    "prefix": "enemy",
@@ -2696,50 +3062,62 @@
   },
   "enemy-mitigation-back-to-encounter-deck": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-mitigation",
    "description": "Shuffles an enemy back into the encounter deck, or places it on the top or bottom, getting rid of it for now (e.g. Close Call)."
   },
   "enemy-mitigation-defeat": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-mitigation",
    "description": "Defeats an enemy outright regardless of its remaining health, with no test, a special test, or a successful attack (e.g. Monster Slayer)."
   },
   "enemy-mitigation-discard": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-mitigation",
    "description": "Discards an enemy outright, removing it from play without defeating it (e.g. Disc of Itzamna)."
   },
   "enemy-value-damage": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Uses an enemy's damage value as a number, redirecting its attack's damage or setting a difficulty or reward (e.g. Aquinnah)."
   },
   "enemy-value-evade": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Uses an enemy's evade value as a number, such as a test's difficulty or a cost (e.g. Waylay)."
   },
   "enemy-value-evade-reduction": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Lowers an enemy's evade value, making it easier to evade (e.g. Stealth)."
   },
   "enemy-value-fight": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Uses an enemy's fight value as a number, usually as the difficulty of a test (e.g. Expose Weakness)."
   },
   "enemy-value-fight-reduction": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Lowers an enemy's fight value, making it easier to hit (e.g. Improvised Weapon)."
   },
   "enemy-value-health": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty (e.g. Ancestral Token)."
   },
   "enemy-value-health-reduction": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Lowers an enemy's health, so less damage is needed to defeat it (e.g. Wither, level 4)."
   },
   "enemy-value-horror": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Uses an enemy's horror value as a number, such as healing, a test's difficulty or a reward (e.g. Hand of Fate)."
   },
   "enemy-value-remaining-health": {
    "prefix": "enemy",
+   "innerPrefix": "enemy-value",
    "description": "Cares about damage on an enemy or its remaining health, as a finisher that needs it low or a bonus that scales with it (e.g. Garrote Wire).",
    "parameters": {
     "comparison": {
@@ -2760,18 +3138,6 @@
   "exile-self": {
    "prefix": "exile",
    "description": "This card is exiled when used: removed from your deck until you spend experience to buy it again (e.g. A Test of Will)."
-  },
-  "gain-alert": {
-   "prefix": "gain",
-   "description": "Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. String Along)."
-  },
-  "gain-aloof": {
-   "prefix": "gain",
-   "description": "Gives an enemy the aloof keyword, so it won't engage you on its own (e.g. Hiding Spot)."
-  },
-  "gain-fast-other": {
-   "prefix": "gain",
-   "description": "Another card gains fast, so playing it doesn't cost an action (e.g. Fence)."
   },
   "gain-resource-investigator": {
    "prefix": "gain",
@@ -2820,25 +3186,21 @@
     }
    }
   },
-  "gain-retaliate": {
-   "prefix": "gain",
-   "description": "Gives an enemy the retaliate keyword, so a failed attack against it provokes an attack back (e.g. Knuckleduster)."
-  },
-  "hand-size-dependent": {
-   "prefix": "hand-size",
-   "description": "Scales with, or only works at, a number of cards in your hand; some reward a big hand, others punish it (e.g. Higher Education).",
+  "hand-opening-increase": {
+   "prefix": "hand",
+   "description": "Begins each game with more cards in your opening hand (e.g. Studious).",
    "parameters": {
-    "comparison": {
-     "description": "min is better with more cards in your hand, and max with fewer.",
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
      "values": [
-      "max",
-      "min"
+      1,
+      3
      ]
     }
    }
   },
   "hand-size-max-decrease": {
-   "prefix": "hand-size",
+   "prefix": "hand",
    "description": "Reduces your maximum hand size, forcing more discards in the upkeep phase: a drawback (e.g. Patrice Hathaway).",
    "parameters": {
     "value": {
@@ -2851,7 +3213,7 @@
    }
   },
   "hand-size-max-increase": {
-   "prefix": "hand-size",
+   "prefix": "hand",
    "description": "Increases your maximum hand size, so you discard less at the end of the upkeep phase (e.g. Laboratory Assistant).",
    "parameters": {
     "value": {
@@ -2864,21 +3226,9 @@
     }
    }
   },
-  "hand-size-opening-increase": {
-   "prefix": "hand-size",
-   "description": "Begins each game with more cards in your opening hand (e.g. Studious).",
-   "parameters": {
-    "value": {
-     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      1,
-      3
-     ]
-    }
-   }
-  },
   "heal-damage-ally": {
    "prefix": "heal",
+   "innerPrefix": "heal-damage",
    "description": "Heals damage from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence).",
    "parameters": {
     "value": {
@@ -2899,6 +3249,7 @@
   },
   "heal-damage-investigator": {
    "prefix": "heal",
+   "innerPrefix": "heal-damage",
    "description": "Heals damage from an investigator you choose, including other players (e.g. Emergency Aid).",
    "parameters": {
     "value": {
@@ -2915,6 +3266,7 @@
   },
   "heal-damage-self": {
    "prefix": "heal",
+   "innerPrefix": "heal-damage",
    "description": "This card heals damage from itself, restoring its own soak over time (e.g. Jessica Hyde).",
    "parameters": {
     "value": {
@@ -2928,6 +3280,7 @@
   },
   "heal-damage-you": {
    "prefix": "heal",
+   "innerPrefix": "heal-damage",
    "description": "Heals damage from your own investigator (e.g. Second Wind).",
    "parameters": {
     "value": {
@@ -2943,6 +3296,7 @@
   },
   "heal-horror-ally": {
    "prefix": "heal",
+   "innerPrefix": "heal-horror",
    "description": "Heals horror from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence).",
    "parameters": {
     "value": {
@@ -2963,6 +3317,7 @@
   },
   "heal-horror-investigator": {
    "prefix": "heal",
+   "innerPrefix": "heal-horror",
    "description": "Heals horror from an investigator you choose, including other players (e.g. Liquid Courage).",
    "parameters": {
     "value": {
@@ -2978,6 +3333,7 @@
   },
   "heal-horror-self": {
    "prefix": "heal",
+   "innerPrefix": "heal-horror",
    "description": "This card heals horror from itself, restoring its own soak over time (e.g. Peter Sylvestre).",
    "parameters": {
     "value": {
@@ -2991,6 +3347,7 @@
   },
   "heal-horror-you": {
    "prefix": "heal",
+   "innerPrefix": "heal-horror",
    "description": "Heals horror from your own investigator (e.g. Moment of Respite).",
    "parameters": {
     "value": {
@@ -3001,22 +3358,6 @@
       3,
       "dynamic"
      ]
-    }
-   }
-  },
-  "horror-to-investigator": {
-   "prefix": "horror",
-   "description": "Deals horror to an investigator, yourself or others, as an effect (e.g. Scroll of the Pharaohs).",
-   "parameters": {
-    "value": {
-     "description": "How much horror. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
-     "values": [
-      1
-     ]
-    },
-    "self": {
-     "description": "Only your own investigator, never another one.",
-     "values": []
     }
    }
   },
@@ -3147,9 +3488,9 @@
    "prefix": "keyword",
    "description": "One starting card may begin the game in your opening hand (e.g. Endurance, level 3)."
   },
-  "limit-in-play": {
+  "limit": {
    "prefix": "limit",
-   "description": "A printed cap on how many cards with a trait can be in play, per investigator or per location (e.g. Moxie: Limit 1 Composure in play).",
+   "description": "A printed limit on how many cards with a trait can be in play (e.g. Moxie: Limit 1 Composure in play).",
    "parameters": {
     "trait": {
      "description": "The trait that is limited.",
@@ -3168,9 +3509,10 @@
      ]
     },
     "per": {
-     "description": "Whether the limit counts all of them in-play, or those at one location.",
+     "description": "Which limit the card prints: all of them in-play, those of each investigator, or those at one location.",
      "values": [
       "in-play",
+      "investigator",
       "location"
      ]
     }
@@ -3210,18 +3552,22 @@
   },
   "location-move-enemy-control": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "Moves an enemy to a location of your choice, or controls where enemies move (e.g. Lure)."
   },
   "location-move-enemy-displace": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "Pushes an enemy away, moving it to a connecting location or swapping places with it (e.g. Bait and Switch)."
   },
   "location-move-enemy-to-you": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "Pulls an enemy from another location to your location (e.g. \"Get over here!\")."
   },
   "location-move-investigator-any": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "Moves an investigator you choose, not only yourself, to another location (e.g. Shortcut).",
    "parameters": {
     "times": {
@@ -3240,6 +3586,7 @@
   },
   "location-move-investigator-performer": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "The investigator performing the skill test moves, so this skill can help a teammate reposition (e.g. Survival Instinct).",
    "parameters": {
     "times": {
@@ -3256,6 +3603,7 @@
   },
   "location-move-investigator-self": {
    "prefix": "location",
+   "innerPrefix": "location-move",
    "description": "You move to another location through a card effect, often without spending a move action (e.g. Think on Your Feet).",
    "parameters": {
     "times": {
@@ -3292,24 +3640,6 @@
     }
    }
   },
-  "multiclass-class-count": {
-   "prefix": "multiclass",
-   "description": "Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. Gang Up).",
-   "parameters": {
-    "reward": {
-     "description": "What you get for having more classes.",
-     "values": [
-      "charge",
-      "combat",
-      "cost-reduction",
-      "damage",
-      "effect",
-      "resource",
-      "wild-icon"
-     ]
-    }
-   }
-  },
   "phase-repeat": {
    "prefix": "phase",
    "description": "Repeats an entire phase, such as taking a whole extra investigation phase (e.g. Ultimate Sacrifice)."
@@ -3324,6 +3654,7 @@
   },
   "play-area-into-play-from-deck": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-into",
    "description": "Puts a card directly into play from a deck, skipping your hand (e.g. Dr. Elli Horowitz).",
    "parameters": {
     "trait": {
@@ -3368,6 +3699,7 @@
   },
   "play-area-into-play-from-discard": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-into",
    "description": "Puts a card directly into play from a discard pile (e.g. A Chance Encounter).",
    "parameters": {
     "trait": {
@@ -3412,6 +3744,7 @@
   },
   "play-area-into-play-from-hand": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-into",
    "description": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand).",
    "parameters": {
     "trait": {
@@ -3464,6 +3797,7 @@
   },
   "play-area-play-from-hand": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-play",
    "description": "Plays a card from your hand as part of its effect, often cheaper (e.g. Ever Vigilant, Primed for Action), or plays itself (Winds of Power).",
    "parameters": {
     "trait": {
@@ -3522,6 +3856,7 @@
   },
   "play-area-play-from-other-zone": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-play",
    "description": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet).",
    "parameters": {
     "trait": {
@@ -3602,6 +3937,7 @@
   },
   "play-area-play-ignoring-cost": {
    "prefix": "play-area",
+   "innerPrefix": "play-area-play",
    "description": "Plays a card without paying its resource cost (e.g. Easy Mark).",
    "parameters": {
     "trait": {
@@ -3767,10 +4103,12 @@
   },
   "skill-value-fail-by-dynamic": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-fail",
    "description": "A benefit that grows with how much you fail a skill test by (e.g. Rabbit's Foot, level 3)."
   },
   "skill-value-fail-by-exactly": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-fail",
    "description": "Pays off only when you fail by an exact amount (e.g. Crystal Pendulum).",
    "parameters": {
     "value": {
@@ -3783,6 +4121,7 @@
   },
   "skill-value-fail-by-or-less": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-fail",
    "description": "Rewards a near miss: triggers when you fail a skill test by a set amount or less (e.g. \"Look what I found!\").",
    "parameters": {
     "value": {
@@ -3797,6 +4136,7 @@
   },
   "skill-value-fail-by-or-more": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-fail",
    "description": "Triggers when you fail a skill test by a set amount or more (e.g. Precious Memento).",
    "parameters": {
     "value": {
@@ -3829,10 +4169,12 @@
   },
   "skill-value-succeed-by-dynamic": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-succeed",
    "description": "The effect grows with how much you succeed by, \"for each point you succeed by\" (e.g. Shotgun)."
   },
   "skill-value-succeed-by-exactly": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-succeed",
    "description": "Pays off only when you succeed by an exact amount (e.g. Katana).",
    "parameters": {
     "value": {
@@ -3851,6 +4193,7 @@
   },
   "skill-value-succeed-by-or-more": {
    "prefix": "skill-value",
+   "innerPrefix": "skill-value-succeed",
    "description": "Gives a bonus only if you succeed by a set amount or more, such as 2 or more (e.g. Switchblade).",
    "parameters": {
     "value": {
@@ -4021,6 +4364,7 @@
   },
   "stats-mod-boost-constant-agility": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-constant",
    "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar).",
    "parameters": {
     "value": {
@@ -4040,6 +4384,7 @@
   },
   "stats-mod-boost-constant-any": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-constant",
    "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys).",
    "parameters": {
     "value": {
@@ -4062,6 +4407,7 @@
   },
   "stats-mod-boost-constant-combat": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-constant",
    "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop).",
    "parameters": {
     "value": {
@@ -4082,6 +4428,7 @@
   },
   "stats-mod-boost-constant-intellect": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-constant",
    "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass).",
    "parameters": {
     "value": {
@@ -4102,6 +4449,7 @@
   },
   "stats-mod-boost-constant-willpower": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-constant",
    "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary).",
    "parameters": {
     "value": {
@@ -4120,6 +4468,7 @@
   },
   "stats-mod-boost-in-test-agility": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-in-test",
    "description": "Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. Hard Knocks).",
    "parameters": {
     "value": {
@@ -4144,6 +4493,7 @@
   },
   "stats-mod-boost-in-test-any": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-in-test",
    "description": "Adds to your skill value for a single skill test, whatever skill is being tested (e.g. Lucky!).",
    "parameters": {
     "value": {
@@ -4167,6 +4517,7 @@
   },
   "stats-mod-boost-in-test-combat": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-in-test",
    "description": "Gives you a combat bonus for a single skill test, such as one attack (e.g. Machete).",
    "parameters": {
     "value": {
@@ -4190,6 +4541,7 @@
   },
   "stats-mod-boost-in-test-intellect": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-in-test",
    "description": "Gives you an intellect bonus for a single skill test, such as one investigation (e.g. Hyperawareness).",
    "parameters": {
     "value": {
@@ -4214,6 +4566,7 @@
   },
   "stats-mod-boost-in-test-willpower": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-in-test",
    "description": "Gives you a willpower bonus for a single skill test (e.g. Arcane Studies).",
    "parameters": {
     "value": {
@@ -4237,6 +4590,7 @@
   },
   "stats-mod-boost-lasting-agility": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-lasting",
    "description": "Gives an agility bonus that lasts beyond one test, such as until the end of the round (e.g. Fight or Flight).",
    "parameters": {
     "value": {
@@ -4253,6 +4607,7 @@
   },
   "stats-mod-boost-lasting-any": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-lasting",
    "description": "Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. Encyclopedia).",
    "parameters": {
     "value": {
@@ -4275,6 +4630,7 @@
   },
   "stats-mod-boost-lasting-combat": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-lasting",
    "description": "Gives a combat bonus that lasts beyond one test, such as until the end of the phase or round (e.g. Keen Eye).",
    "parameters": {
     "value": {
@@ -4291,6 +4647,7 @@
   },
   "stats-mod-boost-lasting-intellect": {
    "prefix": "stats-mod",
+   "innerPrefix": "stats-mod-boost-lasting",
    "description": "Gives an intellect bonus that lasts beyond one test, such as until the end of the phase (e.g. Keen Eye).",
    "parameters": {
     "value": {
@@ -4444,42 +4801,52 @@
   },
   "target-enemy-attacking": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "A counterattack: your attack targets the enemy that attacked you (e.g. Counterpunch)."
   },
   "target-enemy-connecting-location": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. Marksmanship)."
   },
   "target-enemy-elite-weaker": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "Still works on an Elite enemy, but gives a weaker result against it than against a non-Elite (e.g. Spectral Razor)."
   },
   "target-enemy-engaged-with-another": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "The effect targets, or changes when used against, an enemy engaged with another investigator (e.g. Blackjack)."
   },
   "target-enemy-engaged-with-you": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "The effect targets, or scales with, enemies already engaged with you (e.g. Mano a Mano)."
   },
   "target-enemy-exhausted": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. Sneak Attack)."
   },
   "target-enemy-non-elite": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. Disc of Itzamna). A weaker version against Elites is target-enemy-elite-weaker."
   },
   "target-enemy-non-weakness": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. Close Call)."
   },
   "target-enemy-not-engaged-with-you": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. Springfield M1903)."
   },
   "target-enemy-trait": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs).",
    "parameters": {
     "trait": {
@@ -4495,18 +4862,22 @@
   },
   "target-enemy-your-location": {
    "prefix": "target",
+   "innerPrefix": "target-enemy",
    "description": "The effect targets an enemy at your location, whether or not it is engaged with you (e.g. Beat Cop)."
   },
   "target-investigator-any-location": {
    "prefix": "target",
+   "innerPrefix": "target-investigator",
    "description": "The effect reaches an investigator at any location, wherever they are (e.g. Ward of Protection)."
   },
   "target-investigator-connecting-location": {
    "prefix": "target",
+   "innerPrefix": "target-investigator",
    "description": "The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. Guardian Angel)."
   },
   "target-investigator-your-location": {
    "prefix": "target",
+   "innerPrefix": "target-investigator",
    "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is target-investigator-any-location."
   },
   "test-difficulty-condition": {
@@ -4663,10 +5034,12 @@
   },
   "timing-after-defeat-enemy": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is timing-when-defeated."
   },
   "timing-after-discard-from-hand": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
    "parameters": {
     "self": {
@@ -4679,34 +5052,42 @@
   },
   "timing-after-discover-clue": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered (e.g. Alice Luxley)."
   },
   "timing-after-draw-card": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself."
   },
   "timing-after-draw-self": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Reacts to being drawn itself, usually to be played on the spot (e.g. Cryptic Writings, Winds of Power)."
   },
   "timing-after-enemy-attacks": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after an enemy attacks you or an investigator at your location, even if the attack was canceled (e.g. Daniela Reyes)."
   },
   "timing-after-engage-enemy": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers when or after you become engaged with an enemy (e.g. Zoey's Cross)."
   },
   "timing-after-enters-play": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw (e.g. Research Librarian)."
   },
   "timing-after-evade-enemy": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is timing-after-successfully-evade-enemy."
   },
   "timing-after-fail-skill-test": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count.",
    "parameters": {
     "penalty": {
@@ -4719,18 +5100,22 @@
   },
   "timing-after-heal-damage": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers when or after you heal damage, rewarding the healing rather than doing it (e.g. Vincent Lee, Surgical Kit)."
   },
   "timing-after-heal-horror": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern)."
   },
   "timing-after-place-clue": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass)."
   },
   "timing-after-play-card": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea).",
    "parameters": {
     "trait": {
@@ -4758,6 +5143,7 @@
   },
   "timing-after-seal-cancel-ignore-token": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
    "parameters": {
     "seal": {
@@ -4770,10 +5156,12 @@
   },
   "timing-after-successfully-evade-enemy": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers)."
   },
   "timing-after-successfully-investigate": {
    "prefix": "timing",
+   "innerPrefix": "timing-after",
    "description": "Triggers each time you successfully investigate (e.g. Dr. Milan Christopher); a card's own \"Investigate. If you succeed...\" bonus doesn't count."
   },
   "timing-during-your-turn": {
@@ -4782,18 +5170,22 @@
   },
   "timing-game-begins": {
    "prefix": "timing",
+   "innerPrefix": "timing-game",
    "description": "Takes effect as the game begins: start with a card in play or extra resources, or put a card from your opening hand into play (e.g. Ace of Swords)."
   },
   "timing-game-draw-opening-hands": {
    "prefix": "timing",
+   "innerPrefix": "timing-game",
    "description": "Triggers before, when or after you draw your opening hand, such as setting cards aside or changing its size (e.g. Stick to the Plan)."
   },
   "timing-game-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-game",
    "description": "Triggers when the game ends (or when you resign or are eliminated), often costing or rewarding you based on the card's state (e.g. Green Man Medallion)."
   },
   "timing-phase-enemy-begins": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers when the enemy phase begins (e.g. Infighting).",
    "parameters": {
     "timing": {
@@ -4806,6 +5198,7 @@
   },
   "timing-phase-enemy-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the end of the enemy phase (e.g. Hiding Spot).",
    "parameters": {
     "timing": {
@@ -4818,6 +5211,7 @@
   },
   "timing-phase-investigation-begins": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the start of the investigation phase (e.g. Joe Diamond).",
    "parameters": {
     "timing": {
@@ -4832,6 +5226,7 @@
   },
   "timing-phase-investigation-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers when the investigation phase ends (e.g. Ultimate Sacrifice).",
    "parameters": {
     "timing": {
@@ -4844,6 +5239,7 @@
   },
   "timing-phase-investigation-take-action": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers after an action is performed, such as repeating or undoing it (e.g. Haste).",
    "parameters": {
     "timing": {
@@ -4856,6 +5252,7 @@
   },
   "timing-phase-investigation-turn-begins": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers when or after your turn begins (e.g. Leo Anderson).",
    "parameters": {
     "timing": {
@@ -4869,6 +5266,7 @@
   },
   "timing-phase-investigation-turn-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers when or after your turn ends (e.g. Peter Sylvestre).",
    "parameters": {
     "timing": {
@@ -4884,6 +5282,7 @@
   },
   "timing-phase-mythos-check-doom": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers when the doom threshold is checked, such as when the agenda would advance (e.g. Mystifying Song).",
    "parameters": {
     "timing": {
@@ -4896,6 +5295,7 @@
   },
   "timing-phase-mythos-draw-encounter": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the mythos phase's \"draw encounter cards\" step, usually replacing your encounter draw (e.g. On the Hunt).",
    "parameters": {
     "timing": {
@@ -4908,6 +5308,7 @@
   },
   "timing-phase-mythos-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual).",
    "parameters": {
     "timing": {
@@ -4921,6 +5322,7 @@
   },
   "timing-phase-upkeep-draw-resource": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the upkeep phase step when each investigator draws 1 card and gains 1 resource.",
    "parameters": {
     "timing": {
@@ -4933,6 +5335,7 @@
   },
   "timing-phase-upkeep-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-phase",
    "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle).",
    "parameters": {
     "timing": {
@@ -4950,6 +5353,7 @@
   },
   "timing-skill-st1-determine-skill-type": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers as a skill test begins, before cards are committed, such as changing which skill is tested (e.g. Money Talks).",
    "parameters": {
     "timing": {
@@ -4965,6 +5369,7 @@
   },
   "timing-skill-st2-commit-cards": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers when or after cards are committed to a skill test (e.g. Grisly Totem).",
    "parameters": {
     "timing": {
@@ -4978,6 +5383,7 @@
   },
   "timing-skill-st3-reveal-chaos-token": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers around revealing chaos tokens in a skill test, including \"if a skull, cultist, tablet or elder thing is revealed\" riders (e.g. Shrivelling).",
    "parameters": {
     "timing": {
@@ -4993,6 +5399,7 @@
   },
   "timing-skill-st4-apply-chaos-effect": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. Defiance).",
    "parameters": {
     "timing": {
@@ -5006,6 +5413,7 @@
   },
   "timing-skill-st6-determine-result": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers when a skill test would succeed or fail, while the result can still change (e.g. Lucky!).",
    "parameters": {
     "timing": {
@@ -5018,6 +5426,7 @@
   },
   "timing-skill-st7-apply-results": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers after you succeed at or fail a skill test, as its results are applied (e.g. Lucky Cigarette Case).",
    "parameters": {
     "timing": {
@@ -5030,6 +5439,7 @@
   },
   "timing-skill-st8-test-ends": {
    "prefix": "timing",
+   "innerPrefix": "timing-skill",
    "description": "Triggers when or after a skill test ends, once all its results have resolved (e.g. Live and Learn).",
    "parameters": {
     "timing": {
@@ -5043,30 +5453,37 @@
   },
   "timing-when-defeated": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when a card is defeated, usually the card itself (e.g. Rookie Cop), or one it watches (e.g. Tommy Muldoon's assets)."
   },
   "timing-when-enemy-attacks": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when an enemy attacks you or an investigator at your location, before the attack resolves, such as to cancel it (e.g. Dodge)."
   },
   "timing-when-enemy-enters-location": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap)."
   },
   "timing-when-enemy-spawns-your-location": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when an enemy spawns at your location (e.g. Disc of Itzamna)."
   },
   "timing-when-leaves-play": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when a card leaves play or is discarded, usually the card itself (e.g. Key of Ys). Being defeated is timing-when-defeated."
   },
   "timing-when-search-deck": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. Mandy Thompson)."
   },
   "timing-when-take-damage": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. Guard Dog).",
    "parameters": {
     "source": {
@@ -5091,6 +5508,7 @@
   },
   "timing-when-take-horror": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when horror is dealt to or placed on you or one of your cards (e.g. Agnes Baker); some count only horror from an enemy attack.",
    "parameters": {
     "source": {
@@ -5115,6 +5533,7 @@
   },
   "timing-when-would-be-defeated": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when you would be defeated, to keep you in the game (e.g. Perseverance).",
    "parameters": {
     "asset": {
@@ -5127,6 +5546,7 @@
   },
   "timing-when-would-fail-test": {
    "prefix": "timing",
+   "innerPrefix": "timing-when",
    "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is timing-after-fail-skill-test."
   },
   "trait-gain-relic": {
@@ -5135,6 +5555,7 @@
   },
   "trait-support-ally": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Retrieves, plays, trades or protects Ally assets (e.g. A Chance Encounter).",
    "parameters": {
     "cardType": {
@@ -5147,6 +5568,7 @@
   },
   "trait-support-armor": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Pays for Armor cards (e.g. Bruiser).",
    "parameters": {
     "cardType": {
@@ -5157,6 +5579,7 @@
   },
   "trait-support-charm": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, plays or pays for Charm assets (e.g. Mirror Form).",
    "parameters": {
     "cardType": {
@@ -5169,6 +5592,7 @@
   },
   "trait-support-firearm": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Supports Firearm assets with extra ammo, attack bonuses, searches or discounts (e.g. Extra Ammunition).",
    "parameters": {
     "cardType": {
@@ -5181,6 +5605,7 @@
   },
   "trait-support-fortune": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Pays for or boosts Fortune cards (e.g. Prophetic).",
    "parameters": {
     "cardType": {
@@ -5191,6 +5616,7 @@
   },
   "trait-support-illicit": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, speeds up or stores Illicit cards (e.g. Fence).",
    "parameters": {
     "cardType": {
@@ -5203,6 +5629,7 @@
   },
   "trait-support-innate": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Recovers or otherwise supports Innate skills (e.g. True Survivor).",
    "parameters": {
     "cardType": {
@@ -5215,6 +5642,7 @@
   },
   "trait-support-insight": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, replays or rewards Insight events (e.g. Eidetic Memory).",
    "parameters": {
     "cardType": {
@@ -5227,6 +5655,7 @@
   },
   "trait-support-item": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Retrieves, discounts, plays or trades Item assets (e.g. Scavenging).",
    "parameters": {
     "cardType": {
@@ -5239,6 +5668,7 @@
   },
   "trait-support-melee": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Rewards attacking with Melee assets, or helps pay for them (e.g. Flurry of Blows).",
    "parameters": {
     "cardType": {
@@ -5251,6 +5681,7 @@
   },
   "trait-support-practiced": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds and commits Practiced skills (e.g. Practice Makes Perfect).",
    "parameters": {
     "cardType": {
@@ -5263,6 +5694,7 @@
   },
   "trait-support-ranged": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Boosts attacks made with Ranged assets (e.g. Marksmanship).",
    "parameters": {
     "cardType": {
@@ -5275,6 +5707,7 @@
   },
   "trait-support-relic": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, recharges or rewards controlling Relic assets (e.g. Dr. Elli Horowitz).",
    "parameters": {
     "cardType": {
@@ -5287,6 +5720,7 @@
   },
   "trait-support-science": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Powers up or rewards controlling Science assets (e.g. Fine Tuning).",
    "parameters": {
     "cardType": {
@@ -5299,6 +5733,7 @@
   },
   "trait-support-spell": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, discounts, recharges or rewards playing Spell cards (e.g. Book of Shadows).",
    "parameters": {
     "cardType": {
@@ -5312,6 +5747,7 @@
   },
   "trait-support-spirit": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds or pays for Spirit cards (e.g. Boxing Gloves).",
    "parameters": {
     "cardType": {
@@ -5324,6 +5760,7 @@
   },
   "trait-support-supply": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds or stores Supply cards (e.g. Backpack).",
    "parameters": {
     "cardType": {
@@ -5336,6 +5773,7 @@
   },
   "trait-support-tactic": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, discounts or speeds up Tactic events (e.g. Chuck Fergus).",
    "parameters": {
     "cardType": {
@@ -5348,6 +5786,7 @@
   },
   "trait-support-talent": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Plays Talent assets at a discount or cashes them in for resources (e.g. the parallel Jenny Barnes).",
    "parameters": {
     "cardType": {
@@ -5360,6 +5799,7 @@
   },
   "trait-support-tarot": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, boosts or has room for Tarot cards (e.g. Moon Pendant).",
    "parameters": {
     "cardType": {
@@ -5372,6 +5812,7 @@
   },
   "trait-support-tome": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one (e.g. Research Librarian).",
    "parameters": {
     "cardType": {
@@ -5384,6 +5825,7 @@
   },
   "trait-support-tool": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Discounts, boosts or rewards controlling Tool assets (e.g. Wilson Richards).",
    "parameters": {
     "cardType": {
@@ -5396,6 +5838,7 @@
   },
   "trait-support-trick": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, discounts or speeds up Trick cards (e.g. Chuck Fergus).",
    "parameters": {
     "cardType": {
@@ -5408,6 +5851,7 @@
   },
   "trait-support-upgrade": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, plays or brings back Upgrade cards, the events that attach to an asset (e.g. Protective Vest).",
    "parameters": {
     "cardType": {
@@ -5420,6 +5864,7 @@
   },
   "trait-support-weapon": {
    "prefix": "trait",
+   "innerPrefix": "trait-support",
    "description": "Finds, plays or upgrades Weapon assets (e.g. Prepared for the Worst).",
    "parameters": {
     "cardType": {
@@ -5482,7 +5927,7 @@
     }
    }
   },
-  "uses-board-marker": {
+  "uses-marker": {
    "prefix": "uses",
    "description": "Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. Archive of Conduits)."
   },
@@ -5532,368 +5977,9 @@
     }
    }
   },
-  "uses-starting-aether": {
-   "prefix": "uses",
-   "description": "Has a printed aether pool, \"Uses (X aether)\" (e.g. Hyperphysical Shotcaster).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      4
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-ammo": {
-   "prefix": "uses",
-   "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      8,
-      12,
-      "dynamic"
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-arrow": {
-   "prefix": "uses",
-   "description": "Has a printed arrow pool, \"Uses (X arrow)\" (e.g. Longbow).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      1
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-charge": {
-   "prefix": "uses",
-   "description": "Has a printed charge pool, \"Uses (X charges)\", spent to fuel its abilities (e.g. Shrivelling).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      9,
-      "dynamic"
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-durability": {
-   "prefix": "uses",
-   "description": "Has a printed durability pool, \"Uses (X durability)\", spent to boost the asset it is attached to (e.g. Jury-Rig).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      3
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-evidence": {
-   "prefix": "uses",
-   "description": "Has a printed evidence pool, \"Uses (X evidence)\", spent to fuel its abilities (e.g. Damning Testimony).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      3,
-      5
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-inspiration": {
-   "prefix": "uses",
-   "description": "Has a printed inspiration pool, \"Uses (X inspiration)\", spent to fuel its abilities (e.g. Book of Verse).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      1
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-key": {
-   "prefix": "uses",
-   "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      2,
-      3
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-lead": {
-   "prefix": "uses",
-   "description": "Has a printed lead pool, \"Uses (X leads)\" (e.g. On Their Heels).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      5
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-leyline": {
-   "prefix": "uses",
-   "description": "Has a printed leyline pool, \"Uses (X leylines)\", moved onto the board to power its effects (e.g. Archive of Conduits).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      4
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-lock": {
-   "prefix": "uses",
-   "description": "Has a printed lock pool, \"Uses (X locks)\" per investigator, removed to unlock its payoff (e.g. The Council's Coffer).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      1
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": [
-      true
-     ]
-    }
-   }
-  },
-  "uses-starting-offering": {
-   "prefix": "uses",
-   "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      2,
-      3,
-      6
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-renown": {
-   "prefix": "uses",
-   "description": "Has a printed renown pool, \"Uses (X renown)\" (e.g. Center Stage, Fame).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      3,
-      4
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-resource": {
-   "prefix": "uses",
-   "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      2,
-      9,
-      10
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-rumor": {
-   "prefix": "uses",
-   "description": "Has a printed rumor pool, \"Uses (X rumors)\" (e.g. The Grapevine).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      3
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-secret": {
-   "prefix": "uses",
-   "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6,
-      "dynamic"
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-shell": {
-   "prefix": "uses",
-   "description": "Has a printed shell pool, \"Uses (X shell)\" (e.g. Mauser Tankgewehr M1918).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      1
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-supply": {
-   "prefix": "uses",
-   "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-time": {
-   "prefix": "uses",
-   "description": "Has a printed time pool, \"Uses (X time)\" (e.g. Makeshift Trap).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      2
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
-  "uses-starting-try": {
-   "prefix": "uses",
-   "description": "Has a printed pool of tries, \"Uses (X tries)\", spent to fuel its ability (e.g. Try and Try Again).",
-   "parameters": {
-    "value": {
-     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
-     "values": [
-      3
-     ]
-    },
-    "perInvestigator": {
-     "description": "The number is for each investigator in the game.",
-     "values": []
-    }
-   }
-  },
   "uses-support-ammo": {
    "prefix": "uses",
+   "innerPrefix": "uses-support",
    "description": "Gives your Firearms more ammo, by adding it to them or holding ammo they can spend as if it were their own (e.g. Extra Ammunition, Cleaning Kit).",
    "parameters": {
     "supportType": {
@@ -5929,6 +6015,7 @@
   },
   "uses-support-charge": {
    "prefix": "uses",
+   "innerPrefix": "uses-support",
    "description": "Gives your assets more charges, by adding or moving charges onto them or holding charges they can spend as if they were their own (e.g. Book of Shadows, Lost Arcana).",
    "parameters": {
     "supportType": {
@@ -5965,6 +6052,7 @@
   },
   "uses-support-evidence": {
    "prefix": "uses",
+   "innerPrefix": "uses-support",
    "description": "Adds evidence to an asset you control (e.g. Darrell Simmons).",
    "parameters": {
     "supportType": {
@@ -5995,6 +6083,7 @@
   },
   "uses-support-secret": {
    "prefix": "uses",
+   "innerPrefix": "uses-support",
    "description": "Gives your assets more secrets, by adding or moving secrets onto them or holding secrets they can spend as if they were their own (e.g. Truth from Fiction, Typewriter).",
    "parameters": {
     "supportType": {
@@ -6031,6 +6120,7 @@
   },
   "uses-support-supply": {
    "prefix": "uses",
+   "innerPrefix": "uses-support",
    "description": "Gives your assets more supplies, by adding them or holding supplies they can spend as if they were their own (e.g. Emergency Cache, Cleaning Kit).",
    "parameters": {
     "supportType": {
@@ -6063,6 +6153,386 @@
      "values": [
       true
      ]
+    }
+   }
+  },
+  "uses-x-aether": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed aether pool, \"Uses (X aether)\" (e.g. Hyperphysical Shotcaster).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-ammo": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-arrow": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed arrow pool, \"Uses (X arrow)\" (e.g. Longbow).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-charge": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed charge pool, \"Uses (X charges)\", spent to fuel its abilities (e.g. Shrivelling).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-durability": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed durability pool, \"Uses (X durability)\", spent to boost the asset it is attached to (e.g. Jury-Rig).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-evidence": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed evidence pool, \"Uses (X evidence)\", spent to fuel its abilities (e.g. Damning Testimony).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      3,
+      5
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-inspiration": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed inspiration pool, \"Uses (X inspiration)\", spent to fuel its abilities (e.g. Book of Verse).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-key": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-lead": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed lead pool, \"Uses (X leads)\" (e.g. On Their Heels).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      5
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-leyline": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed leyline pool, \"Uses (X leylines)\", moved onto the board to power its effects (e.g. Archive of Conduits).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-lock": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed lock pool, \"Uses (X locks)\" per investigator, removed to unlock its payoff (e.g. The Council's Coffer).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
+  "uses-x-offering": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2,
+      3,
+      6
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-renown": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed renown pool, \"Uses (X renown)\" (e.g. Center Stage, Fame).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3,
+      4
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-resource": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      9,
+      10
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-rumor": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed rumor pool, \"Uses (X rumors)\" (e.g. The Grapevine).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-secret": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      "dynamic"
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-shell": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed shell pool, \"Uses (X shell)\" (e.g. Mauser Tankgewehr M1918).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-supply": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-time": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed time pool, \"Uses (X time)\" (e.g. Makeshift Trap).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      2
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
+    }
+   }
+  },
+  "uses-x-try": {
+   "prefix": "uses",
+   "innerPrefix": "uses-x",
+   "description": "Has a printed pool of tries, \"Uses (X tries)\", spent to fuel its ability (e.g. Try and Try Again).",
+   "parameters": {
+    "value": {
+     "description": "How many uses it starts with. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3
+     ]
+    },
+    "perInvestigator": {
+     "description": "The number is for each investigator in the game.",
+     "values": []
     }
    }
   },
@@ -6110,57 +6580,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6169,57 +6590,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6228,57 +6600,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6287,57 +6610,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6346,57 +6620,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6464,26 +6689,7 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
@@ -6492,26 +6698,7 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
@@ -6520,134 +6707,25 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
      "tag": "clue-discover-your-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "clue-discover-connecting-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "clue-discover-any-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6692,57 +6770,8 @@
     {
      "tag": "auto-evade",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6751,169 +6780,22 @@
     {
      "tag": "location-move-investigator-self",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "location-move-investigator-any",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "location-move-investigator-performer",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -6974,57 +6856,8 @@
     {
      "tag": "auto-evade",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     }
    ]
@@ -7054,57 +6887,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7113,57 +6897,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7172,57 +6907,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7231,57 +6917,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7290,57 +6927,8 @@
       "ownFight": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7414,26 +7002,7 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
@@ -7442,26 +7011,7 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
@@ -7470,134 +7020,25 @@
       "noTest": true
      },
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust"
+      "c-internal-on-a-test-result"
      ]
     },
     {
      "tag": "clue-discover-your-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "clue-discover-connecting-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "clue-discover-any-location",
      "onlyWith": [
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -7642,169 +7083,22 @@
     {
      "tag": "location-move-investigator-self",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "location-move-investigator-any",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
      "tag": "location-move-investigator-performer",
      "onlyWith": [
-      "timing-skill-st1-determine-skill-type",
-      "timing-skill-st2-commit-cards",
-      "timing-skill-st3-reveal-chaos-token",
-      "timing-skill-st4-apply-chaos-effect",
-      "timing-skill-st5-determine-skill-value",
-      "timing-skill-st6-determine-result",
-      "timing-skill-st7-apply-results",
-      "timing-skill-st8-test-ends",
-      "skill-test-condition-successful",
-      "skill-test-condition-fail",
-      "skill-test-condition-successful-during-an-attack",
-      "skill-test-condition-successful-during-an-evade",
-      "skill-value-succeed-by-dynamic",
-      "skill-value-succeed-by-or-more",
-      "skill-value-succeed-by-exactly",
-      "skill-value-fail-by-or-less",
-      "skill-value-fail-by-or-more",
-      "skill-value-fail-by-dynamic",
-      "skill-value-fail-by-exactly",
-      "skill-value-margin-adjust",
-      "keyword-fast",
-      "ability-free",
-      "ability-reaction",
-      "ability-forced",
-      "timing-after-enemy-attacks",
-      "timing-after-enters-play",
-      "timing-after-successfully-investigate",
-      "timing-after-fail-skill-test",
-      "timing-after-engage-enemy",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-defeat-enemy",
-      "timing-after-play-card",
-      "timing-after-heal-horror",
-      "timing-after-heal-damage",
-      "timing-after-discover-clue",
-      "timing-after-discard-from-hand",
-      "timing-after-place-clue",
-      "timing-after-draw-card",
-      "timing-after-draw-self",
-      "timing-after-seal-cancel-ignore-token",
-      "timing-when-enemy-attacks",
-      "timing-when-enemy-spawns-your-location",
-      "timing-when-enemy-enters-location",
-      "timing-when-leaves-play",
-      "timing-when-defeated",
-      "timing-when-would-be-defeated",
-      "timing-when-take-damage",
-      "timing-when-take-horror",
-      "timing-when-would-fail-test",
-      "timing-when-search-deck"
+      "c-internal-on-a-test-result",
+      "c-internal-paid-by-no-action"
      ]
     },
     {
@@ -8006,6 +7300,9 @@
       "scope": "offload"
      }
     }
+   ],
+   "notWith": [
+    "attach-investigator"
    ]
   },
   "c-attack-mitigation": {
@@ -8091,16 +7388,10 @@
      }
     },
     {
-     "tag": "hand-size-dependent",
-     "where": {
-      "comparison": "min"
-     }
-    },
-    {
      "tag": "hand-size-max-increase"
     },
     {
-     "tag": "hand-size-opening-increase"
+     "tag": "hand-opening-increase"
     }
    ]
   },
@@ -8296,6 +7587,9 @@
     },
     {
      "tag": "chaos-downside-discard"
+    },
+    {
+     "tag": "chaos-downside-fail"
     }
    ]
   },
@@ -8744,6 +8038,9 @@
     {
      "tag": "clue-discover-additional-any-location"
     }
+   ],
+   "onlyWith": [
+    "c-internal-on-a-test-result"
    ]
   },
   "c-doom-control": {
@@ -8934,7 +8231,7 @@
      "tag": "buff-cannot-engage-you"
     },
     {
-     "tag": "gain-aloof"
+     "tag": "enemy-gain-aloof"
     },
     {
      "tag": "enemy-cannot-move"
@@ -9164,6 +8461,9 @@
     {
      "tag": "auto-evade"
     }
+   ],
+   "onlyWith": [
+    "c-internal-on-a-test-result"
    ]
   },
   "c-evade-payoff": {
@@ -9183,7 +8483,7 @@
    "description": "Holds evidence (Darrell Simmons).",
    "members": [
     {
-     "tag": "uses-starting-evidence"
+     "tag": "uses-x-evidence"
     },
     {
      "tag": "uses-accumulate",
@@ -9505,6 +8805,255 @@
     }
    ]
   },
+  "c-internal-on-a-test": {
+   "category": "internal",
+   "description": "What the card does comes with a skill test, or answers one (e.g. Lucky!).",
+   "members": [
+    {
+     "tag": "timing-skill-st1-determine-skill-type"
+    },
+    {
+     "tag": "timing-skill-st2-commit-cards"
+    },
+    {
+     "tag": "timing-skill-st3-reveal-chaos-token"
+    },
+    {
+     "tag": "timing-skill-st4-apply-chaos-effect"
+    },
+    {
+     "tag": "timing-skill-st5-determine-skill-value"
+    },
+    {
+     "tag": "timing-skill-st6-determine-result"
+    },
+    {
+     "tag": "timing-skill-st7-apply-results"
+    },
+    {
+     "tag": "timing-skill-st8-test-ends"
+    },
+    {
+     "tag": "skill-test-condition-successful"
+    },
+    {
+     "tag": "skill-test-condition-fail"
+    },
+    {
+     "tag": "skill-test-condition-successful-during-an-attack"
+    },
+    {
+     "tag": "skill-test-condition-successful-during-an-evade"
+    },
+    {
+     "tag": "skill-value-succeed-by-dynamic"
+    },
+    {
+     "tag": "skill-value-succeed-by-or-more"
+    },
+    {
+     "tag": "skill-value-succeed-by-exactly"
+    },
+    {
+     "tag": "skill-value-fail-by-or-less"
+    },
+    {
+     "tag": "skill-value-fail-by-or-more"
+    },
+    {
+     "tag": "skill-value-fail-by-dynamic"
+    },
+    {
+     "tag": "skill-value-fail-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust"
+    },
+    {
+     "tag": "stats-mod-add-stat"
+    },
+    {
+     "tag": "timing-after-evade-enemy"
+    },
+    {
+     "tag": "timing-after-successfully-evade-enemy"
+    },
+    {
+     "tag": "timing-after-fail-skill-test"
+    },
+    {
+     "tag": "timing-after-successfully-investigate"
+    },
+    {
+     "tag": "timing-when-would-fail-test"
+    }
+   ]
+  },
+  "c-internal-on-a-test-result": {
+   "category": "internal",
+   "description": "What the card does comes with a skill test: it acts on a step of the test or on its result (e.g. Interrogate).",
+   "members": [
+    {
+     "tag": "timing-skill-st1-determine-skill-type"
+    },
+    {
+     "tag": "timing-skill-st2-commit-cards"
+    },
+    {
+     "tag": "timing-skill-st3-reveal-chaos-token"
+    },
+    {
+     "tag": "timing-skill-st4-apply-chaos-effect"
+    },
+    {
+     "tag": "timing-skill-st5-determine-skill-value"
+    },
+    {
+     "tag": "timing-skill-st6-determine-result"
+    },
+    {
+     "tag": "timing-skill-st7-apply-results"
+    },
+    {
+     "tag": "timing-skill-st8-test-ends"
+    },
+    {
+     "tag": "skill-test-condition-successful"
+    },
+    {
+     "tag": "skill-test-condition-fail"
+    },
+    {
+     "tag": "skill-test-condition-successful-during-an-attack"
+    },
+    {
+     "tag": "skill-test-condition-successful-during-an-evade"
+    },
+    {
+     "tag": "skill-value-succeed-by-dynamic"
+    },
+    {
+     "tag": "skill-value-succeed-by-or-more"
+    },
+    {
+     "tag": "skill-value-succeed-by-exactly"
+    },
+    {
+     "tag": "skill-value-fail-by-or-less"
+    },
+    {
+     "tag": "skill-value-fail-by-or-more"
+    },
+    {
+     "tag": "skill-value-fail-by-dynamic"
+    },
+    {
+     "tag": "skill-value-fail-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust"
+    }
+   ]
+  },
+  "c-internal-paid-by-no-action": {
+   "category": "internal",
+   "description": "The card's effect costs no action: a Fast card, a free, reaction or forced ability, or one that answers a moment of the game (e.g. Working a Hunch).",
+   "members": [
+    {
+     "tag": "keyword-fast"
+    },
+    {
+     "tag": "ability-free"
+    },
+    {
+     "tag": "ability-reaction"
+    },
+    {
+     "tag": "ability-forced"
+    },
+    {
+     "tag": "timing-after-enemy-attacks"
+    },
+    {
+     "tag": "timing-after-enters-play"
+    },
+    {
+     "tag": "timing-after-successfully-investigate"
+    },
+    {
+     "tag": "timing-after-fail-skill-test"
+    },
+    {
+     "tag": "timing-after-engage-enemy"
+    },
+    {
+     "tag": "timing-after-evade-enemy"
+    },
+    {
+     "tag": "timing-after-successfully-evade-enemy"
+    },
+    {
+     "tag": "timing-after-defeat-enemy"
+    },
+    {
+     "tag": "timing-after-play-card"
+    },
+    {
+     "tag": "timing-after-heal-horror"
+    },
+    {
+     "tag": "timing-after-heal-damage"
+    },
+    {
+     "tag": "timing-after-discover-clue"
+    },
+    {
+     "tag": "timing-after-discard-from-hand"
+    },
+    {
+     "tag": "timing-after-place-clue"
+    },
+    {
+     "tag": "timing-after-draw-card"
+    },
+    {
+     "tag": "timing-after-draw-self"
+    },
+    {
+     "tag": "timing-after-seal-cancel-ignore-token"
+    },
+    {
+     "tag": "timing-when-enemy-attacks"
+    },
+    {
+     "tag": "timing-when-enemy-spawns-your-location"
+    },
+    {
+     "tag": "timing-when-enemy-enters-location"
+    },
+    {
+     "tag": "timing-when-leaves-play"
+    },
+    {
+     "tag": "timing-when-defeated"
+    },
+    {
+     "tag": "timing-when-would-be-defeated"
+    },
+    {
+     "tag": "timing-when-take-damage"
+    },
+    {
+     "tag": "timing-when-take-horror"
+    },
+    {
+     "tag": "timing-when-would-fail-test"
+    },
+    {
+     "tag": "timing-when-search-deck"
+    }
+   ]
+  },
   "c-into-play": {
    "category": "assets",
    "description": "Puts a card into play bypassing the play action.",
@@ -9798,13 +9347,13 @@
    "description": "Hurts other investigators with its own effect: a blast that hits everyone at a location, or a heal that can hurt instead (e.g. Dynamite Blast, Medical Texts).",
    "members": [
     {
-     "tag": "damage-to-investigator",
+     "tag": "deal-damage-investigator",
      "unless": {
       "self": true
      }
     },
     {
-     "tag": "horror-to-investigator",
+     "tag": "deal-horror-investigator",
      "unless": {
       "self": true
      }
@@ -9910,18 +9459,33 @@
     }
    ]
   },
-  "c-slot-change": {
+  "c-slot-handling": {
    "category": "assets",
-   "description": "Slot juggling: converting a slot's type, copies sharing one slot, or a card ignoring its slot entirely (Abigail Foreman, Trigger Man).",
+   "description": "Lets you play more assets than your slots hold: an extra slot, a card that takes up no slot, copies sharing one, or a slot that holds another kind (Detective's Colt 1911s).",
    "members": [
     {
-     "tag": "slot-convert"
+     "tag": "slot-additional-accessory"
+    },
+    {
+     "tag": "slot-additional-ally"
+    },
+    {
+     "tag": "slot-additional-arcane"
+    },
+    {
+     "tag": "slot-additional-hand"
+    },
+    {
+     "tag": "slot-additional-tarot"
+    },
+    {
+     "tag": "slot-ignore"
     },
     {
      "tag": "slot-share"
     },
     {
-     "tag": "slot-ignore"
+     "tag": "slot-convert"
     }
    ]
   },
@@ -9931,12 +9495,6 @@
    "members": [
     {
      "tag": "condition-hand-size",
-     "where": {
-      "comparison": "max"
-     }
-    },
-    {
-     "tag": "hand-size-dependent",
      "where": {
       "comparison": "max"
      }
@@ -10160,6 +9718,9 @@
     {
      "tag": "enemy-mitigation-discard"
     }
+   ],
+   "notWith": [
+    "c-internal-on-a-test"
    ]
   },
   "c-thorns": {
@@ -10171,6 +9732,13 @@
     },
     {
      "tag": "target-enemy-attacking"
+    },
+    {
+     "tag": "damage-to-enemy-your-location",
+     "onlyWith": [
+      "timing-when-enemy-attacks",
+      "timing-after-enemy-attacks"
+     ]
     }
    ]
   },
@@ -10254,64 +9822,64 @@
    "description": "Starts with uses of its own (Canteen's 3 supplies), which playing it again renews.",
    "members": [
     {
-     "tag": "uses-starting-ammo"
+     "tag": "uses-x-ammo"
     },
     {
-     "tag": "uses-starting-charge"
+     "tag": "uses-x-charge"
     },
     {
-     "tag": "uses-starting-supply"
+     "tag": "uses-x-supply"
     },
     {
-     "tag": "uses-starting-secret"
+     "tag": "uses-x-secret"
     },
     {
-     "tag": "uses-starting-evidence"
+     "tag": "uses-x-evidence"
     },
     {
-     "tag": "uses-starting-offering"
+     "tag": "uses-x-offering"
     },
     {
-     "tag": "uses-starting-resource"
+     "tag": "uses-x-resource"
     },
     {
-     "tag": "uses-starting-inspiration"
+     "tag": "uses-x-inspiration"
     },
     {
-     "tag": "uses-starting-try"
+     "tag": "uses-x-try"
     },
     {
-     "tag": "uses-starting-key"
+     "tag": "uses-x-key"
     },
     {
-     "tag": "uses-starting-lock"
+     "tag": "uses-x-lock"
     },
     {
-     "tag": "uses-starting-leyline"
+     "tag": "uses-x-leyline"
     },
     {
-     "tag": "uses-starting-durability"
+     "tag": "uses-x-durability"
     },
     {
-     "tag": "uses-starting-renown"
+     "tag": "uses-x-renown"
     },
     {
-     "tag": "uses-starting-rumor"
+     "tag": "uses-x-rumor"
     },
     {
-     "tag": "uses-starting-aether"
+     "tag": "uses-x-aether"
     },
     {
-     "tag": "uses-starting-shell"
+     "tag": "uses-x-shell"
     },
     {
-     "tag": "uses-starting-arrow"
+     "tag": "uses-x-arrow"
     },
     {
-     "tag": "uses-starting-time"
+     "tag": "uses-x-time"
     },
     {
-     "tag": "uses-starting-lead"
+     "tag": "uses-x-lead"
     }
    ]
   },

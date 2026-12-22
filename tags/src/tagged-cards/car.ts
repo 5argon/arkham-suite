@@ -57,7 +57,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-action-spend-secret" },
       { type: "skill-icon-gain", other: true },
       { type: "skill-test-condition-successful" },
@@ -74,7 +74,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "timing-during-your-turn" },
       { type: "cost-free-spend-secret" },
       { type: "cost-free-exhaust-self" },
@@ -121,14 +121,14 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-action-spend-secret" },
       { type: "cost-action-exhaust-self" },
       { type: "target-investigator-your-location" },
       { type: "target-ally-your-location" },
       { type: "discard-from-play-self-no-uses" },
       { type: "deck-draw-you", value: 3 },
-      { type: "horror-to-investigator", value: 1 },
+      { type: "deal-horror-investigator", value: 1 },
       { type: "ability-action" },
     ],
   },
@@ -302,7 +302,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "discard-from-play-self-no-uses" },
       { type: "uses-support-secret", supportType: "pool" },
@@ -410,7 +410,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "deck-reveal-encounter", value: "dynamic" },
@@ -427,7 +427,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
@@ -446,7 +446,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-self-horror" },
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-boost-in-test-intellect", value: 3, action: "investigate" },

@@ -109,7 +109,7 @@ hinges on one):
 - `buff`: a status on YOU ("Enemies cannot attack you"). On an enemy it is `enemy`.
 - `cost`: the icon picks the family, then the kind of use: ammo, charge, supply, secret, resource and clue
   are different tags.
-- `uses`: `uses-starting-*` printed, `uses-replenish` refilled up to a limit, `uses-support-*` on OTHER
+- `uses`: `uses-x-*` printed, `uses-replenish` refilled up to a limit, `uses-support-*` on OTHER
   cards, `uses-self-place` on itself, `uses-accumulate` from none.
 - `target-*-connecting-location`: something AT a connecting location, never a move there.
 - `trait-support-*`: the card helps that trait. Having the trait is not enough.
@@ -198,7 +198,9 @@ and write no em dash. Lint checks the links, the names and that an example has t
 package has the format. Never reword a text the owner wrote unless asked.
 
 Compounds are in `src/compounds/<category>.ts`. A member can ask for parameters (`where`) or leave some out
-(`unless`). When a compound takes in a card that doesn't belong, look for the one member that is
+(`unless`), or count only beside another tag (`onlyWith`). A condition that would list many tags names an internal
+compound instead (`c-internal-on-a-test-result`, in `src/compounds/internal.ts`), so it reads as one idea and has
+words of its own; lint forbids conditions that lead back to their compound. When a compound takes in a card that doesn't belong, look for the one member that is
 too broad, and narrow or split it. A compound that only renames a tag, or repeats part of another, isn't
 worth having.
 
@@ -231,16 +233,19 @@ call. Look before proposing, change with the tools, then judge what moved as abo
   effect, type of uses. One plain name, never two synonyms stacked.
 - A prefix says what its tags share. `skill-icon-gain` is in `skill-icon`, not in a prefix named after when it
   happens.
+- An inner prefix gathers the tags of a prefix that go on with the same words (`cost-action-` in `cost-`). It is
+  listed in `src/tags/inner-prefixes.ts`, never found from the names, so a new tag joins one only by its name
+  starting so. A tag alone under a prefix is named the prefix itself (`limit`, `delayed-effect`).
 - `-self` at the end is this card itself (`ready-self`, `cost-effect-discard-self`). Damage and horror you take
   are the verbs `self-damage` and `self-horror`.
 - A compound is named after what its members share. One that gathers a cost across its timings leaves the
   timing out and may start with `cost`: `c-cost-discard-self`.
 - A parameter's name says what it holds, read alone beside its tag: `usesType`, `toOthers`, `resourcesPerPoint`
   beside `valuePerPump`. A bare `per` or `other` reads broken. A short word stays where it reads like the card:
-  `limit-in-play` with `per: location` ("Limit 1 Trap per location").
+  `limit` with `per: location` ("Limit 1 Trap per location").
 - A value is a parameter only when each value has few cards and nobody wants one on its own: the chaos token
   symbols are `token` on `chaos-reveal-token`. Skills, popular traits and uses types are tags of their own
-  (`trait-support-*`, `uses-starting-*`), even where one has a single card: a guessable cell of a family is
+  (`trait-support-*`, `uses-x-*`), even where one has a single card: a guessable cell of a family is
   worth having. Never merge a family because it has many names or few cards.
 - A parameter narrows a tag to the one kind its card names, and is left out for any: `auto-success` with
   `action`, `test-difficulty-condition` with `is`. A card that names two kinds has the tag once for each.

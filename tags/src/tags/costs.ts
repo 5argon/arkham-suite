@@ -116,10 +116,6 @@ export const costs = defineCategory({
     "cost-reaction-spend-ammo": {},
   },
   gain: {
-    "gain-aloof": {},
-    "gain-retaliate": {},
-    "gain-alert": {},
-    "gain-fast-other": {},
     "gain-resource-you": {
       value: "amount",
       /**

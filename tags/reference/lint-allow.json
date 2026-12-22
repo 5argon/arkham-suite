@@ -523,5 +523,15 @@
     "rule": "text-tags-extra",
     "key": "10010",
     "note": "Beguile: performs an investigation or an evasion attempt without the bold words"
+  },
+  {
+    "rule": "compound-dead-member",
+    "key": "c-internal-on-a-test-result:timing-skill-st5-determine-skill-value",
+    "note": "the set takes every timing-skill-* step, so a card that acts when the skill value is determined joins when one is tagged; none is yet"
+  },
+  {
+    "rule": "compound-dead-member",
+    "key": "c-internal-on-a-test:timing-skill-st5-determine-skill-value",
+    "note": "the set takes every timing-skill-* step, so a card that acts when the skill value is determined joins when one is tagged; none is yet"
   }
 ]

@@ -354,7 +354,7 @@ The effect lasts until the end of the round (e.g. [Mind over Matter](/card/01036
 
 The effect lasts until the end of the turn (e.g. [Will to Survive](/card/01085)).
 
-## delayed
+## delayed-effect
 
 Something set up to happen later, on its own, as the rulebook's delayed effects (1.039).
 
@@ -418,7 +418,7 @@ The same for the horror on the investigator ([Fight or Flight](/card/03155)'s +X
 
 Only works or scales based on how many cards are in your hand (e.g. [Higher Education](/card/60211)).
 
-Gates or scales on the number of cards in the investigator's hand.
+Needs a number of cards in your hand, with the `value` ([Higher Education](/card/60211) at 5 or more), or grows with each of them, without one ([Extensive Research](/card/60216)). `min` is better with more cards and `max` with fewer ([Last Chance](/card/04036)).
 
 ### condition-engaged-alone
 

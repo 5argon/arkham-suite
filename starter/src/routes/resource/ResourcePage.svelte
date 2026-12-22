@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { InnerHeading, TextParagraph, ThumbnailCardButton } from '@5argon/arkham-life-ui';
 
-	import { dev } from '$app/env';
+	import { PUBLIC_TAG_EXPLORER } from '$app/env/public';
 	import * as m from '$lib/paraglide/messages.js';
 </script>
 
@@ -63,12 +63,11 @@
 		onClick="/ultimatums-and-boons"
 		title={m.resource_ultimatums_and_boons_title()}
 	/>
-	<!-- Dev only until the tag texts are reviewed. -->
-	{#if dev}
+	{#if PUBLIC_TAG_EXPLORER}
 		<ThumbnailCardButton
 			description={m.resource_tag_explorer_description()}
 			imageUrl="image/resource/tag-explorer.webp"
-			onClick="/tag-explorer"
+			onClick="/tag"
 			title={m.resource_tag_explorer_title()}
 		/>
 	{/if}

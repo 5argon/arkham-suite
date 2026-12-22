@@ -68,7 +68,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-offering", value: 3 },
+      { type: "uses-x-offering", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-free-spend-offering" },
       { type: "cost-free-exhaust-self" },
@@ -116,7 +116,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-spend-charge" },
@@ -137,7 +137,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "skill-test-condition-successful" },
       { type: "cost-effect-spend-charge" },
@@ -158,7 +158,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "cost-effect-spend-charge" },
@@ -260,7 +260,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "commit-max", value: 1 },
       { type: "skill-test-condition-successful" },
-      { type: "damage-to-investigator", value: 1, self: true },
+      { type: "deal-damage-investigator", value: 1, self: true },
       { type: "cost-self-damage" },
     ],
   },
@@ -411,7 +411,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-max", value: 1 },
       { type: "skill-test-condition-successful" },
       { type: "damage-to-enemy-your-location", value: 1 },
-      { type: "damage-to-investigator", value: 1 },
+      { type: "deal-damage-investigator", value: 1 },
     ],
   },
   {
@@ -463,7 +463,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
@@ -486,7 +486,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 5 },
+      { type: "uses-x-charge", value: 5 },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "evade" },
       { type: "skill-test-condition-successful-during-an-evade" },

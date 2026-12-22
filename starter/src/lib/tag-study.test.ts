@@ -1,8 +1,11 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 import { compoundTags, baseTagTypes } from '@5argon/arkham-tags';
 import { categories, cardsWhere, countOf, tagParameters } from './tag-explorer';
 import { tagRepo } from './tag-cards';
-import { studyPrefix } from './tag-study';
+import { sheetNeighbors, studyPrefix } from './tag-study';
 import { loadTagTexts, tagTextHtml } from './tag-text';
 
 const tagsOnCard = (code: string) => tagRepo.tagsOfCard(code) ?? [];
@@ -48,6 +51,27 @@ describe('the pages to learn the tags', () => {
 		expect(tagTextHtml('[fast]')).toBe(tagTextHtml('[free]'));
 	});
 
+	it('walk every tag and compound tag of the cheat sheet once with the arrow keys', () => {
+		let first: string = compoundTags[0].type;
+		for (let prev = sheetNeighbors(first).prev; prev; prev = sheetNeighbors(prev).prev)
+			first = prev;
+		const walked = [first];
+		for (let next = sheetNeighbors(first).next; next; next = sheetNeighbors(next).next)
+			walked.push(next);
+		expect(new Set(walked).size).toBe(walked.length);
+		expect(compoundTags.filter((c) => !walked.includes(c.type))).toEqual([]);
+		expect(walked).toContain('chaos-downside-fail');
+		expect(sheetNeighbors('no-such-tag')).toEqual({ prev: null, next: null });
+	});
+
+	it('give a tag a page at /tag/<name>, which no other page at /tag/<word> takes', () => {
+		const pages = readdirSync(join(process.cwd(), 'src/routes/tag'), { withFileTypes: true })
+			.filter((entry) => entry.isDirectory() && !entry.name.startsWith('['))
+			.map((entry) => entry.name);
+		expect(pages).toContain('cheat-sheet');
+		expect(pages.filter((page) => (baseTagTypes as readonly string[]).includes(page))).toEqual([]);
+	});
+
 	it('have words for each tag and compound, and link the cards and tags in them', async () => {
 		const texts = await loadTagTexts();
 		const without = [...baseTagTypes, ...compoundTags.map((c) => c.type)].filter(
@@ -56,7 +80,7 @@ describe('the pages to learn the tags', () => {
 		expect(without).toEqual([]);
 		expect(texts.lookAlikes('cost-discount-self')).toContain('cost-discount');
 		expect(tagTextHtml('See `cost-discount`, [Knife](/card/01086) and `cost-*`.')).toMatch(
-			/<a href="[^"]+\/tag\/cost-discount" data-tag="cost-discount"><code>cost-discount<\/code><\/a>.*data-card-code="01086".*<code>cost-\*<\/code>/
+			/<a href="\/tag\/cost-discount" data-tag="cost-discount"><code>cost-discount<\/code><\/a>.*data-card-code="01086".*<code>cost-\*<\/code>/
 		);
 	});
 });

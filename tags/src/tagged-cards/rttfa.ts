@@ -52,7 +52,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: "dynamic" },
+      { type: "uses-x-secret", value: "dynamic" },
       { type: "cost-reaction-spend-secret" },
       { type: "location-move-investigator-self", times: "dynamic" },
       { type: "timing-after-draw-card" },
@@ -68,7 +68,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-when-defeated" },
-      { type: "uses-starting-charge", value: 0 },
+      { type: "uses-x-charge", value: 0 },
       { type: "uses-accumulate", tokenName: "charge" },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-action-spend-charge" },
@@ -89,7 +89,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
-      { type: "uses-starting-ammo", value: 5 },
+      { type: "uses-x-ammo", value: 5 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -108,7 +108,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "chaos-downside-discard" },
-      { type: "uses-starting-charge", value: 5 },
+      { type: "uses-x-charge", value: 5 },
       { type: "cost-action-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-willpower", value: 1, action: "evade" },
@@ -128,7 +128,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "chaos-seal-token", token: ["skull", "cultist", "tablet", "elder-thing"] },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "play-area-to-hand", self: true },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },

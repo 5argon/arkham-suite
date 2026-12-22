@@ -13,6 +13,10 @@ import { targeting } from "./targeting.ts";
 import { tests } from "./tests.ts";
 import { timing } from "./timing.ts";
 import { traits } from "./traits.ts";
+import { internal } from "./internal.ts";
+import { innerPrefixes, type InnerPrefix } from "./inner-prefixes.ts";
+
+export { innerPrefixes, type InnerPrefix };
 
 /** Every base tag by category and prefix, in the order to learn them. */
 export const tagCategories = {
@@ -30,6 +34,7 @@ export const tagCategories = {
   encounter,
   timing,
   campaign,
+  internal,
 } as const;
 
 type ValueOf<T> = T extends unknown ? T[keyof T] : never;
@@ -66,5 +71,11 @@ export const baseTagTypes = [...places.keys()] as BaseTagType[];
 export const isBaseTagType = (id: string): id is BaseTagType => places.has(id);
 /** Where a base tag is defined, and the parameters it takes. */
 export const placeOfBaseTag = (id: BaseTagType): BaseTagPlace => places.get(id)!;
+/** The inner prefix a base tag is in, if its prefix has one that its name starts with. */
+export function innerPrefixOf(id: BaseTagType): InnerPrefix | undefined {
+  const inner: readonly InnerPrefix[] | undefined = innerPrefixes[placeOfBaseTag(id).prefix as keyof typeof innerPrefixes];
+  return inner?.find((start) => id.startsWith(`${start}-`));
+}
+
 /** The base tags whose names start so, for a compound that takes all of them. */
 export const baseTagsStarting = (prefix: string): BaseTagType[] => baseTagTypes.filter((id) => id.startsWith(prefix));

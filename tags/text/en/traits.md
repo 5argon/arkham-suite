@@ -130,11 +130,11 @@ Finds, boosts or has room for Tarot cards (e.g. [Moon Pendant](/card/54012)).
 
 Finds, plays or brings back Upgrade cards, the events that attach to an asset (e.g. [Protective Vest](/card/60159)).
 
-## multiclass
+## classes-in-control
 
 Payoffs that scale with how many different classes you control.
 
-### multiclass-class-count
+### classes-in-control
 
 Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. [Gang Up](/card/08022)).
 
@@ -142,10 +142,10 @@ Scales with the number of classes among cards you control. `reward` is what scal
 
 ## limit
 
-Printed limits on how many of a kind of card can be in play.
+Printed limits on how many cards with a trait can be in play.
 
-### limit-in-play
+### limit
 
-A printed cap on how many cards with a trait can be in play, per investigator or per location (e.g. [Moxie](/card/03111): Limit 1 Composure in play).
+A printed limit on how many cards with a trait can be in play (e.g. [Moxie](/card/03111): Limit 1 Composure in play).
 
-"Limit N [[Trait]] in play" (Composure) or "per location" (Trap).
+`per` is the limit the card prints: in play ([Moxie](/card/03111)), per investigator ([Fox Mask](/card/10067), [Track Shoes](/card/05036)) or per location ([Decoy Trap](/card/60562), and a Trap limited where it is attached, [Rope Trap](/card/60578)). A limit per deck is a deckbuilding rule and isn't tagged.

@@ -17,7 +17,7 @@ export const cards = defineCategory({
     "deck-look-encounter": deckLook,
     "deck-look-investigator": deckLook,
     "deck-look-place-bottom": {},
-    "deck-look-take": {},
+    "deck-look-to-hand": {},
     "deck-reveal-encounter": { value: "amount" },
     "deck-search-discard": { range: "range" },
     "deck-search-encounter": { range: "range" },
@@ -34,18 +34,10 @@ export const cards = defineCategory({
     "deck-shuffle-encounter": {},
     "deck-shuffle-player": {},
   },
-  "hand-size": {
+  hand: {
     "hand-size-max-increase": { value: "amount" },
-    "hand-size-opening-increase": { value: "amount" },
+    "hand-opening-increase": { value: "amount" },
     "hand-size-max-decrease": { value: "amount" },
-    "hand-size-dependent": {
-      /**
-       * "min" = MORE cards is better (Higher Education's 5+, Extensive Research's discount); "max" = more
-       * cards is WORSE (Last Chance loses icons, Feed the Mind's excess horror). Only "min" feeds the Big
-       * Hand compound.
-       */
-      comparison: ["min", "max"],
-    },
   },
   "discard-pile": {
     "discard-pile-to-hand": {},
@@ -73,7 +65,7 @@ export const cards = defineCategory({
     },
   },
   bonded: {
-    "bonded-fetch": {},
+    "bonded-search": {},
   },
   dream: {
     "dream-remove": { value: "amount" },

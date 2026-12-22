@@ -100,6 +100,20 @@ This card heals horror from itself, restoring its own soak over time (e.g. [Pete
 
 Heals horror from itself ([Peter Sylvestre](/card/02033)), so it is not in `c-support`. From you is `heal-horror-you`, from any ally asset `heal-horror-ally`.
 
+## deal
+
+Dealing damage or horror to investigators, yourself or others: the other side of healing.
+
+### deal-damage-investigator
+
+Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. [Dynamite Blast](/card/01024)).
+
+### deal-horror-investigator
+
+Deals horror to an investigator, yourself or others, as an effect (e.g. [Scroll of the Pharaohs](/card/60259)).
+
+The horror twin of `deal-damage-investigator`: "Deal 1 horror to an investigator ... at your location" ([Scroll of the Pharaohs](/card/60259)), you included.
+
 ## buff
 
 Lasting benefits on you or your assets: enemies cannot attack or engage you, or extra health and sanity.

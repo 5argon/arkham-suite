@@ -72,7 +72,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "uses-self-place", usesType: "ammo", conditional: true },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -132,7 +132,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-ammo", value: 3 },
+      { type: "uses-x-ammo", value: 3 },
       { type: "play-area-play-from-hand", self: true },
       { type: "play-area-play-ignoring-cost", self: true },
       { type: "cost-action-spend-ammo" },
@@ -159,11 +159,11 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
       { type: "enemy-engage-disengage", fromAll: true },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "location-move-investigator-self", alongside: true },
       { type: "remote-move" },
       { type: "ability-free" },
@@ -207,7 +207,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -248,7 +248,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-copies", zone: "in-play" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "ability-free" },
       { type: "keyword-fast" },
       { type: "keyword-myriad" },
@@ -260,7 +260,7 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, set it aside, out of play, and shuffle 3 set-aside copies of Segment of Onyx into your deck.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.",
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "deck-shuffle-player" },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
@@ -275,7 +275,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's constant ability now reads: \"If this card has no charges, remove it from the game.\"",
       text: "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, remove it from the game.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.",
       tags: [
-        { type: "uses-starting-charge", value: 3 },
+        { type: "uses-x-charge", value: 3 },
         { type: "remove-from-game-self" },
         { type: "cost-free-exhaust-self" },
         { type: "cost-free-spend-charge" },
@@ -309,7 +309,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "timing-after-play-card", cardType: "event" },
       { type: "commit-from-non-hand", source: "attached" },
@@ -348,7 +348,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-encounter" },
       { type: "timing-play-when" },
     ],
@@ -390,7 +390,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "ability-forced" },
     ],
@@ -526,8 +526,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "commit-during-attack" },
       { type: "commit-during-evade" },
-      { type: "gain-alert" },
-      { type: "gain-retaliate" },
+      { type: "enemy-gain-alert" },
+      { type: "enemy-gain-retaliate" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
       { type: "deck-draw-you", value: 1 },
     ],
@@ -539,7 +539,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "skill-value-succeed-by-or-more", value: 3 },
       { type: "ability-action" },
       { type: "ability-reaction" },
@@ -589,7 +589,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 4 },
+      { type: "uses-x-secret", value: 4 },
       { type: "cost-action-spend-secret" },
       { type: "target-investigator-your-location" },
       { type: "deck-draw-investigator", value: 3 },
@@ -678,7 +678,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-secret" },
       { type: "deck-search-encounter", range: { type: "top", cards: 9 } },
@@ -739,7 +739,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-resource", value: 9 },
+      { type: "uses-x-resource", value: 9 },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-you-perform" },
       { type: "cost-reaction-spend-resource", source: "card", value: 3, comparison: "max" },
@@ -755,7 +755,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-spend-charge" },
       { type: "heal-damage-investigator", value: 1 },
       { type: "target-investigator-your-location" },
@@ -818,7 +818,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 5 },
+      { type: "uses-x-ammo", value: 5 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "chaos-reveal-token", token: ["elder-sign"] },
@@ -832,7 +832,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability now reads: \"[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.\"",
       text: "Uses (5 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.",
       tags: [
-        { type: "uses-starting-ammo", value: 5 },
+        { type: "uses-x-ammo", value: 5 },
         { type: "cost-action-spend-ammo" },
         { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
         { type: "chaos-reveal-payoff" },
@@ -886,7 +886,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cost-discount-self", value: "dynamic" },
-      { type: "hand-size-dependent", comparison: "min" },
+      { type: "condition-hand-size", comparison: "min" },
       { type: "clue-discover-your-location", value: 2 },
     ],
   },
@@ -1047,7 +1047,7 @@ const taggedCards: TaggedCard[] = [
       { type: "location-shroud-dependent" },
       { type: "skill-icon-gain", other: true },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "ability-reaction" },
       { type: "keyword-researched" },
     ],
@@ -1062,7 +1062,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-engaged-with-you" },
       { type: "skill-icon-gain", other: true },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "ability-reaction" },
       { type: "keyword-researched" },
     ],
@@ -1075,10 +1075,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-hand-size", comparison: "min", value: 8 },
-      { type: "hand-size-dependent", comparison: "min" },
       { type: "skill-icon-gain", other: true },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "ability-reaction" },
       { type: "keyword-researched" },
     ],
@@ -1205,10 +1204,10 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 0 },
+      { type: "uses-x-charge", value: 0 },
       { type: "timing-after-defeat-enemy" },
       { type: "uses-self-place", usesType: "charge", conditional: true },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "uses-accumulate", tokenName: "charge" },
       { type: "ability-free" },
       { type: "ability-reaction" },
@@ -1226,7 +1225,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-chaos" },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-reaction" },
       { type: "ability-forced" },
@@ -1255,7 +1254,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 2 },
+      { type: "uses-x-secret", value: 2 },
       { type: "cost-action-exhaust-self" },
       { type: "target-investigator-your-location" },
       { type: "deck-search-investigator", range: { type: "top", cards: 3 } },
@@ -1307,7 +1306,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "deck-shuffle-player" },
       { type: "timing-during-your-turn" },
       { type: "cost-free-exhaust-self" },
@@ -1421,7 +1420,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "damage-instead-range", from: 1, to: 6 },
       { type: "skill-value-succeed-by-dynamic" },
@@ -1438,7 +1437,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "condition-copies", zone: "hand" },
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "timing-skill-st1-determine-skill-type", timing: "before" },
       { type: "cost-reaction-spend-secret" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect" },
@@ -1477,7 +1476,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "bonded-fetch" },
+      { type: "bonded-search" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "deck-shuffle-player" },

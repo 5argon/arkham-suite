@@ -11,7 +11,7 @@
 	} from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { tagMatchesCompound, type CompoundTagType, type BaseTag } from '@5argon/arkham-tags';
-	import { goSideways } from '$lib/navigation/go-sideways';
+	import { arrowSideways, goSideways } from '$lib/navigation/go-sideways';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
 		cardHref,
@@ -40,7 +40,10 @@
 	/** What the printed card has. Each upgrade's tags are on the upgrade sheet. */
 	const printedTags = $derived(upgrades.length > 0 ? tags.filter((tag) => !tag.upgrade) : tags);
 	// Read from the memberships baked into the JSON, which honored each member's `where` at export.
-	const compounds = $derived<CompoundTagType[]>(tagRepo.compoundTagsOfCard(card.code));
+	/** The internal compounds are sets of tags for other compounds' conditions, not for finding cards. */
+	const compounds = $derived<CompoundTagType[]>(
+		tagRepo.compoundTagsOfCard(card.code).filter((type) => !type.startsWith('c-internal-'))
+	);
 	// Hovering a compound chip rings the card's tags that make it belong.
 	let hoveredCompound = $state<CompoundTagType | null>(null);
 
@@ -76,24 +79,13 @@
 		const frame = box.getBoundingClientRect();
 		box.scrollTop += current.top - frame.top - (frame.height - current.height) / 2;
 	};
-
-	// ←/→ step through the pack. Ignored while typing in a field (e.g. the error-report box) or
-	// with a modifier held, so ⌘← still reaches the browser.
-	function onKeydown(e: KeyboardEvent) {
-		if (e.metaKey || e.ctrlKey || e.altKey) return;
-		const t = e.target as HTMLElement | null;
-		if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-		if (e.key === 'ArrowLeft' && prevCard) {
-			e.preventDefault();
-			step(prevCard);
-		} else if (e.key === 'ArrowRight' && nextCard) {
-			e.preventDefault();
-			step(nextCard);
-		}
-	}
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<!-- ←/→ step through the pack. -->
+<svelte:window
+	onkeydown={(e) =>
+		arrowSideways(e, prevCard && cardHref(prevCard.code), nextCard && cardHref(nextCard.code))}
+/>
 
 <div class="max-h-44 overflow-y-auto sm:max-h-none" {@attach showCurrent}>
 	<CardSquareGrid

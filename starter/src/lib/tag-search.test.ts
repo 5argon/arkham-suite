@@ -104,7 +104,7 @@ describe('tag search', () => {
 
 	it('lets an investigator take what their deckbuilding allows', () => {
 		// Akachi Onyele takes any card with charges: Archaic Glyphs and Runic Axe.
-		const akachi = codes('ia = "03004" & ct == "uses-starting-charge"');
+		const akachi = codes('ia = "03004" & ct == "uses-x-charge"');
 		expect(akachi).toContain('03192');
 		expect(akachi).toContain('09022');
 		// Power Word with Mercy heals damage, which Vincent Lee takes.

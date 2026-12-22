@@ -238,6 +238,10 @@ As an additional cost to commit it to a skill test, spend resources from your po
 
 As an additional cost to commit this card to a skill test, spend resources from your pool (["Watch this!"](/card/03233): "spend up to 3 resources"). A commit cost, not an ability cost: `cost-*-spend-resource` are costs before a colon.
 
+### cost-effect-*
+
+A cost paid while the effect resolves, after the colon, to get more from it.
+
 ### cost-effect-discard-self
 
 Discards itself while its effect resolves, to get something for it (e.g. [Broken Bottle](/card/12086)).
@@ -318,27 +322,7 @@ Spends an ammo ([Service Revolver](/card/60158), the follow-up shot of [Thompson
 
 ## gain
 
-Gaining or moving resources, and giving enemies or cards a keyword such as aloof, retaliate, or fast.
-
-### gain-aloof
-
-Gives an enemy the aloof keyword, so it won't engage you on its own (e.g. [Hiding Spot](/card/03038)).
-
-### gain-retaliate
-
-Gives an enemy the retaliate keyword, so a failed attack against it provokes an attack back (e.g. [Knuckleduster](/card/03110)).
-
-### gain-alert
-
-Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. [String Along](/card/11052)).
-
-An enemy gains Alert, so it attacks on failed evasions ([Daring](/card/06111)).
-
-### gain-fast-other
-
-Another card gains fast, so playing it doesn't cost an action (e.g. [Fence](/card/04108)).
-
-Another card gains Fast ([Daisy's Tote Bag](/card/90002), [Directive](/card/90026), [Chuck Fergus](/card/09072), [Fence](/card/04108)). Playing a card through a [free] or [reaction] ability, like [Joey "The Rat" Vigil](/card/02265), doesn't make it fast: that is `play-area-play-from-hand`. A card that is fast is `keyword-fast`.
+Gaining resources, for you or another investigator, or moving them to one.
 
 ### gain-resource-you
 

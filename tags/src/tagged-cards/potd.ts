@@ -70,7 +70,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "timing-after-enters-play" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "damage-to-enemy-connecting-location", value: 1 },
@@ -91,7 +91,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "timing-after-enters-play" },
       { type: "dream-move", value: 1 },
       { type: "timing-during-your-turn" },
@@ -111,7 +111,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-secret", value: 3 },
+      { type: "uses-x-secret", value: 3 },
       { type: "cost-action-spend-secret" },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
       { type: "skill-test-condition-successful" },
@@ -252,7 +252,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 3 },
+      { type: "uses-x-charge", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-charge" },
       { type: "dream-place", value: 1 },
@@ -310,7 +310,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "limit-in-play", trait: "Sigil", count: 1 },
+      { type: "limit", trait: "Sigil", count: 1, per: "investigator" },
       { type: "timing-phase-investigation-turn-ends", timing: "when" },
       { type: "dream-condition" },
       { type: "dream-play" },
@@ -326,7 +326,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-effect-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "intellect", action: "investigate" },
       { type: "location-shroud-reduction", value: 2 },
@@ -350,7 +350,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-charge", value: 4 },
+      { type: "uses-x-charge", value: 4 },
       { type: "cost-effect-spend-charge" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "enemy-value-fight-reduction" },

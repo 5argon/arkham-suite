@@ -24,7 +24,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "damage-to-each-enemy", value: 3 },
       { type: "damage-to-enemy-connecting-location", value: 3 },
-      { type: "damage-to-investigator", value: 3 },
+      { type: "deal-damage-investigator", value: 3 },
       { type: "aoo-no-provoke" },
     ],
   },

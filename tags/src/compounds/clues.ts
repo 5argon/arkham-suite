@@ -1,5 +1,4 @@
 import { defineCompounds } from "../define.ts";
-import { onAResult } from "./on-a-test.ts";
 
 export const clues = defineCompounds({
   /** On arkham.life: Trish Scarborough, who discovers clues at a location with an enemy. */
@@ -58,9 +57,7 @@ export const clues = defineCompounds({
       "clue-discover-additional-connecting-location",
       "clue-discover-additional-any-location",
     ],
-    onlyWith: [
-      ...onAResult,
-    ],
+    onlyWith: ["c-internal-on-a-test-result"],
   },
   "c-remote-clue": {
     tags: [

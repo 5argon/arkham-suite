@@ -24,16 +24,14 @@ export const cards = defineCompounds({
   "c-big-hand": {
     tags: [
       { type: "condition-hand-size", where: { comparison: "min" } },
-      { type: "hand-size-dependent", where: { comparison: "min" } },
       "hand-size-max-increase",
-      "hand-size-opening-increase",
+      "hand-opening-increase",
     ],
   },
   /** On arkham.life: Patrice Hathaway, whose hand is emptied every upkeep. */
   "c-small-hand": {
     tags: [
       { type: "condition-hand-size", where: { comparison: "max" } },
-      { type: "hand-size-dependent", where: { comparison: "max" } },
     ],
   },
   "c-from-discard-pile": {

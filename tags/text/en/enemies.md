@@ -90,11 +90,29 @@ Stops an enemy attack from landing on you: cancels, "cannot attack you", redirec
 
 Hurts an enemy back for attacking: damage to the attacker, or an attack aimed at it ([Guard Dog](/card/01021), [Counterpunch](/card/60112)).
 
-Damage to the attacker ([Guard Dog](/card/01021), [Daniela Reyes](/card/08001), [Hypnotic Gaze](/card/02153)) or an attack aimed at it ([Counterpunch](/card/60112), [Survival Knife](/card/04017), [Service Revolver](/card/60158)). Any other payoff for being attacked is not ([Blood Will Have Blood](/card/08079)'s draw, [Lesson Learned](/card/12022)'s clue).
+Damage to the attacker ([Guard Dog](/card/01021), [Daniela Reyes](/card/08001), [Hypnotic Gaze](/card/02153)), an attack aimed at it ([Counterpunch](/card/60112), [Survival Knife](/card/04017), [Service Revolver](/card/60158)), or damage to an enemy at your location in answer to an attack ([Retribution](/card/60473)). Any other payoff for being attacked is not ([Blood Will Have Blood](/card/08079)'s draw, [Lesson Learned](/card/12022)'s clue), and neither is hitting back for damage or horror from any source ([Brother Xavier](/card/02106), [Cloak of Resonance](/card/12058)).
 
 ## enemy
 
 Enemies: engaging them, restricting or hindering them, getting rid of them, and using their printed values.
+
+### enemy-gain-*
+
+Gives an enemy a keyword it doesn't have printed.
+
+### enemy-gain-alert
+
+Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. [String Along](/card/11052)).
+
+An enemy gains Alert, so it attacks on failed evasions ([Daring](/card/06111)).
+
+### enemy-gain-aloof
+
+Gives an enemy the aloof keyword, so it won't engage you on its own (e.g. [Hiding Spot](/card/03038)).
+
+### enemy-gain-retaliate
+
+Gives an enemy the retaliate keyword, so a failed attack against it provokes an attack back (e.g. [Knuckleduster](/card/03110)).
 
 ### enemy-does-not-ready
 
@@ -258,10 +276,6 @@ If the attack fails and would hit another investigator, it deals damage equal to
 
 Deals damage outside an attack. The end of the name says to whom.
 
-### damage-to-investigator
-
-Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. [Dynamite Blast](/card/01024)).
-
 ### damage-redirect-attack
 
 Turns an enemy's attack damage onto another enemy instead of you (e.g. [Aquinnah](/card/01082)); redirecting your own attack is `damage-redirect-own-attack`.
@@ -319,13 +333,3 @@ Deal damage to the enemy you just evaded, only that one ([Blinding Light](/card/
 Deal damage to one enemy engaged with you, often one that just engaged you (e.g. [Zoey's Cross](/card/02006)).
 
 Deal damage to an enemy engaged with you outside an attack: the one that just engaged you ([Zoey's Cross](/card/02006)) or one you engage ([Taunt (3)](/card/60130), [Mano a Mano](/card/03229)). Each enemy at your location is `damage-to-each-enemy`.
-
-## horror
-
-Dealing horror to investigators.
-
-### horror-to-investigator
-
-Deals horror to an investigator, yourself or others, as an effect (e.g. [Scroll of the Pharaohs](/card/60259)).
-
-The horror twin of `damage-to-investigator`: "Deal 1 horror to an investigator ... at your location" ([Scroll of the Pharaohs](/card/60259)), you included.

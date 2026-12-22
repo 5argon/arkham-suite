@@ -17,7 +17,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { compoundTags, memberMatches, namePatternFits, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTag as TypedTag } from "../src/index.ts";
+import { compoundTags, innerPrefixes, isBaseTagType, isCompoundTagType, memberMatches, namePatternFits, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTag as TypedTag } from "../src/index.ts";
 import { deriveTags, isReadOffText } from "../src/derived.ts";
 import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
 import { entries } from "./release-data.ts";
@@ -182,9 +182,9 @@ for (const c of corpus) {
   if (
     has(c, typeEq("timing-skill-st3-reveal-chaos-token")) &&
     /\[(skull|cultist|tablet|elder_thing|auto_?fail)\]/i.test(text) &&
-    /(lose|discard|take \d+ (damage|horror)|deal \d+ (damage|horror) to your)/i.test(text) &&
+    /(lose|discard|take \d+ (damage|horror)|deal \d+ (damage|horror) to your|automatically fail)/i.test(text) &&
     !has(c, typeIs("chaos-downside-")) &&
-    !has(c, typeIs("chaos-symbol-payoff"))
+    !has(c, typeIs("chaos-reveal-payoff"))
   )
     report("WARN", "chaos-downside", c, "reveal window + symbol penalty text but no chaos-downside-* tag");
 
@@ -300,6 +300,42 @@ if (!onlyPack) {
   const carriers = new Map<string, Set<string>>();
   for (const [code, entry] of entries) for (const id of entry.tags) (carriers.get(id) ?? carriers.set(id, new Set()).get(id)!).add(code);
   const nameOf = new Map(corpus.map((c) => [c.code, c.name]));
+  // a condition names a tag or a compound, and no compound leads back to itself through conditions
+  const conditionsOf = (c: (typeof compoundTags)[number]): string[] => [
+    ...c.tags.flatMap((m) => (typeof m === "string" ? [] : [...(m.onlyWith ?? [])])),
+    ...(c.onlyWith ?? []),
+    ...(c.notWith ?? []),
+  ];
+  for (const c of compoundTags) {
+    for (const id of conditionsOf(c)) {
+      if (!isBaseTagType(id) && !isCompoundTagType(id)) findings.push({ level: "ERROR", rule: "compound-condition", msg: `src/compounds/${c.category}.ts ${c.type} has a condition on ${id}, which is no tag or compound` });
+    }
+  }
+  const leadsBack = (from: string, seen: string[]): string[] | undefined => {
+    const c = compoundTags.find((x) => x.type === from);
+    for (const next of c ? conditionsOf(c).filter(isCompoundTagType) : []) {
+      if (next === seen[0]) return [...seen, next];
+      if (!seen.includes(next)) {
+        const loop = leadsBack(next, [...seen, next]);
+        if (loop) return loop;
+      }
+    }
+    return undefined;
+  };
+  for (const c of compoundTags) {
+    const loop = leadsBack(c.type, [c.type]);
+    if (loop && loop[0] === c.type && [...loop].sort()[0] === c.type) findings.push({ level: "ERROR", rule: "compound-loop", msg: `src/compounds/${c.category}.ts ${loop.join(" -> ")}: a compound's conditions lead back to it` });
+  }
+
+  for (const [prefix, list] of Object.entries(innerPrefixes) as [string, readonly string[]][]) {
+    const at = "src/tags/inner-prefixes.ts";
+    for (const id of list) {
+      const members = baseTagTypes.filter((tag) => placeOfBaseTag(tag).prefix === prefix && tag.startsWith(`${id}-`));
+      if (members.length < 2) findings.push({ level: "WARN", rule: "inner-prefix", msg: `${at} ${id} has ${members.length} tag(s): an inner prefix gathers two or more` });
+      const outer = list.find((other) => other !== id && id.startsWith(`${other}-`));
+      if (outer) findings.push({ level: "ERROR", rule: "inner-prefix", msg: `${at} ${id} is inside ${outer}: an inner prefix holds no other` });
+    }
+  }
   for (const [category, text] of Object.entries(categories)) {
     const at = `text/en/${category}.md`;
     const flag = (level: Level, rule: string, msg: string) => findings.push({ level, rule, msg: `${at} ${msg}` });
@@ -310,6 +346,10 @@ if (!onlyPack) {
     for (const id of wanted) if (!text.tags[id]?.short) flag("WARN", "text-missing", `has no words for ${id}`);
     for (const id of Object.keys(text.tags)) if (!wanted.includes(id) && !(id.includes("*") && exists(id))) flag("ERROR", "text-unknown", `describes ${id}, which is not in src/tags/${category}.ts or src/compounds/${category}.ts`);
     for (const p of Object.keys(text.prefixes)) if (!prefixes[p]) flag("ERROR", "text-unknown", `describes the prefix ${p}, which is not in src/tags/${category}.ts`);
+    // an inner prefix's words are its `### <inner prefix>-*` section, and such a section is only for one
+    const inner = Object.entries(innerPrefixes).flatMap(([prefix, list]) => (prefix in prefixes ? (list as readonly string[]) : []));
+    for (const id of inner) if (!text.tags[`${id}-*`]?.short) flag("WARN", "text-missing", `has no words for the inner prefix ${id}-*`);
+    for (const id of Object.keys(text.tags)) if (id.endsWith("-*") && !inner.includes(id.slice(0, -2))) flag("ERROR", "text-unknown", `describes ${id}, which is no inner prefix in src/tags/inner-prefixes.ts`);
 
     const parts: [string, { short: string; long: string }][] = [[category, text], ...Object.entries(text.prefixes), ...Object.entries(text.tags)];
     for (const [id, { short, long }] of parts) {

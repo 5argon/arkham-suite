@@ -135,7 +135,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 5 },
+      { type: "uses-x-supply", value: 5 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-pay-for" },
       { type: "target-investigator-your-location" },
@@ -149,7 +149,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
+      { type: "limit", trait: "Trap", count: 1, per: "location" },
       { type: "timing-when-enemy-enters-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "agility", action: "evade" },
@@ -181,7 +181,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-effect-discard-self" },
       { type: "clue-discover-additional-this-location", value: 1 },
       { type: "remote-investigate" },
-      { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
+      { type: "limit", trait: "Trap", count: 1, per: "location" },
       { type: "ability-reaction" },
       { type: "action-bold-investigate", trigger: "reaction" },
       { type: "keyword-fast" },
@@ -230,7 +230,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
+      { type: "limit", trait: "Trap", count: 1, per: "location" },
       { type: "timing-when-enemy-enters-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
@@ -291,7 +291,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-free-spend-supply" },
       { type: "cost-free-exhaust-self" },
@@ -337,7 +337,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "cost-free-spend-supply" },
       { type: "cost-free-exhaust-self" },
       { type: "heal-horror-you", value: 2 },
@@ -351,7 +351,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 3 },
+      { type: "uses-x-supply", value: 3 },
       { type: "timing-after-engage-enemy" },
       { type: "cost-reaction-spend-supply" },
       { type: "cost-reaction-exhaust-self" },
@@ -368,7 +368,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 2 },
+      { type: "uses-x-ammo", value: 2 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -421,7 +421,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
+      { type: "limit", trait: "Trap", count: 1, per: "location" },
       { type: "timing-when-enemy-enters-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
@@ -454,7 +454,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-arrow", value: 1 },
+      { type: "uses-x-arrow", value: 1 },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-agility", value: 2, action: "fight" },
       { type: "damage-plus", value: 2 },
@@ -475,8 +475,8 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-when-enemy-enters-location" },
       { type: "cost-reaction-discard-self" },
       { type: "damage-to-each-enemy", value: 3 },
-      { type: "damage-to-investigator", value: 3 },
-      { type: "limit-in-play", trait: "Trap", count: 1, per: "location" },
+      { type: "deal-damage-investigator", value: 3 },
+      { type: "limit", trait: "Trap", count: 1, per: "location" },
       { type: "ability-reaction" },
     ],
   },

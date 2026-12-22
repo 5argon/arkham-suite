@@ -116,9 +116,9 @@ Looks at the top cards of a deck, and what is done with them.
 
 ### deck-look-you
 
-Look at or reveal the top cards of your deck (or any player's), maybe reordering them, without searching (e.g. [Unbridled Knowledge](/card/12043)).
+Look at or reveal the top cards of your deck, maybe reordering them, without searching (e.g. [Unbridled Knowledge](/card/12043)).
 
-Look at the top cards of your deck, and reorder them or not, without taking a certain one out, which is `deck-search-*` ([Gloria Goldberg](/card/11014) works on these).
+Look at the top cards of your deck, and reorder them or not, without taking a certain one out, which is `deck-search-*` ([Gloria Goldberg](/card/11014) works on these). Another investigator's deck is `deck-look-investigator`. A card that looks at any investigator's deck has both, since yours is one of them ([Scrying](/card/01061)).
 
 ### deck-look-encounter
 
@@ -138,11 +138,11 @@ Put a looked-at card on the bottom of its deck instead of back on top (e.g. [Aly
 
 A looked-at card goes to the bottom of the deck. Goes with a `deck-look-*` tag.
 
-### deck-look-take
+### deck-look-to-hand
 
-Takes cards you looked at into a hand, without searching (e.g. [Scroll of Secrets](/card/05116)).
+Adds cards you looked at to a hand, without searching (e.g. [Scroll of Secrets](/card/05116)).
 
-Take looked-at cards into a hand ([Scroll of Secrets](/card/05116), [Friends in Low Places](/card/09060)). It finds a card the way a search does, though the text does not search. Accompanies a `deck-look-*` tag.
+Adds looked-at cards to your hand ([Friends in Low Places](/card/09060)) or to their owner's ([Scroll of Secrets](/card/05116)). It finds a card the way a search does, though the text does not search. Accompanies a `deck-look-*` tag.
 
 ### deck-reveal-encounter
 
@@ -186,9 +186,9 @@ Shuffle cards, often an enemy, into the encounter deck, or shuffle the encounter
 
 Shuffle cards into a player deck, or shuffle it after a search (e.g. [Quantum Flux](/card/03196)).
 
-## hand-size
+## hand
 
-Maximum hand size, and effects that care how many cards are in your hand.
+Your hand: its maximum size, your opening hand, and effects that care how many cards are in it.
 
 ### hand-size-max-increase
 
@@ -196,7 +196,7 @@ Increases your maximum hand size, so you discard less at the end of the upkeep p
 
 Increases the maximum hand size (e.g. "your maximum hand size is increased by 2").
 
-### hand-size-opening-increase
+### hand-opening-increase
 
 Begins each game with more cards in your opening hand (e.g. [Studious](/card/05276)).
 
@@ -207,12 +207,6 @@ More cards in the opening hand: "You begin each game with 1 additional card in y
 Reduces your maximum hand size, forcing more discards in the upkeep phase: a drawback (e.g. [Patrice Hathaway](/card/06005)).
 
 Reduces the maximum hand size ([Patrice Hathaway](/card/06005) -3, [Pelt Shipment](/card/10109) -3). It is a drawback, so it is kept out of `c-big-hand`. `value` is the reduction, as a positive number.
-
-### hand-size-dependent
-
-Scales with, or only works at, a number of cards in your hand; some reward a big hand, others punish it (e.g. [Higher Education](/card/60211)).
-
-Effect scales with / is gated by the number of cards in your hand (e.g. "while you have 5 or more cards in your hand").
 
 ## discard-pile
 
@@ -278,11 +272,11 @@ Can only go in the deck of an investigator with a trait it names, which makes it
 
 Bonded cards: set aside outside your deck and brought in by their partner card.
 
-### bonded-fetch
+### bonded-search
 
-Brings a card from your set-aside bonded cards into your hand, deck, or play (e.g. [Hallowed Mirror](/card/05313)); this is not a deck search.
+Searches your bonded cards for one, into your hand, your deck or play (e.g. [Hallowed Mirror](/card/05313)).
 
-Fetches one of your set-aside bonded cards ([Gate Box](/card/06013), [Hallowed Mirror](/card/05313), [Occult Lexicon](/card/05316), [Dream Diary](/card/06112), [Empty Vessel](/card/06276)'s swap). Not a deck search, so it has no range and is not in `c-deck-search`.
+Searches your set-aside bonded cards, in those words ([Gate Box](/card/06013), [Hallowed Mirror](/card/05313), [Occult Lexicon](/card/05316), [Dream Diary](/card/06112), [Empty Vessel](/card/06276)). It is not a search of your deck, so it has no range and is not in `c-deck-search`. Taking a set-aside bonded card without searching is not this tag ([Vincent Lee](/card/09004), [Hank Samson](/card/10015)).
 
 ## dream
 

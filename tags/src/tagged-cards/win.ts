@@ -62,7 +62,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 5 },
+      { type: "uses-x-ammo", value: 5 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
@@ -264,7 +264,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-supply", value: 4 },
+      { type: "uses-x-supply", value: 4 },
       { type: "cost-action-spend-supply" },
       { type: "target-investigator-your-location" },
       { type: "heal-horror-investigator", value: 2 },
@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 5 },
+      { type: "uses-x-ammo", value: 5 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -443,7 +443,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "uses-starting-ammo", value: 4 },
+      { type: "uses-x-ammo", value: 4 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 4, action: "fight" },
@@ -465,7 +465,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "timing-after-play-card", trait: "Tactic" },
       { type: "timing-after-play-card", trait: "Trick" },
-      { type: "gain-fast-other" },
+      { type: "action-gain-fast" },
       { type: "cost-discount", value: 2 },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "trait-support-tactic", cardType: "event" },
@@ -479,7 +479,7 @@ const taggedCards: TaggedCard[] = [
         { type: "cost-reaction-exhaust-self" },
         { type: "timing-after-play-card", trait: "Tactic" },
         { type: "timing-after-play-card", trait: "Trick" },
-        { type: "gain-fast-other" },
+        { type: "action-gain-fast" },
         { type: "timing-during-your-turn" },
         { type: "cost-discount", value: 2 },
         { type: "stats-mod-boost-in-test-any", value: 2 },

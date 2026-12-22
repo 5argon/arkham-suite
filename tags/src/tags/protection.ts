@@ -30,6 +30,14 @@ export const protection = defineCategory({
     },
     "heal-horror-self": { value: "amount" },
   },
+  deal: {
+    "deal-damage-investigator": {
+      value: "amount",
+      /** Only your own investigator ("take 1 damage", Blur), which c-pvp leaves out. */
+      "self?": "yes",
+    },
+    "deal-horror-investigator": { value: "amount", "self?": "yes" },
+  },
   buff: {
     "buff-asset-health": { value: "number" },
     "buff-asset-sanity": { value: "number" },

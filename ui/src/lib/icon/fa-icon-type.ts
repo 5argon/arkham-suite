@@ -162,5 +162,7 @@ export enum FaIconType {
 	/** Tags whose names start the same. */
 	TagPrefix,
 	/** Tags and prefixes about the same part of the game. */
-	TagCategory
+	TagCategory,
+	/** Every tag's name on one page. */
+	TagCheatSheet
 }

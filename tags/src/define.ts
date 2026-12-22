@@ -55,6 +55,13 @@ export type BaseTagOf<Id, Spec> = { type: Id; upgrade?: string } & {
  * field of `unless`. `c-ally-support` takes `ready-asset` only `where: { restrictedToTrait: "Ally" }`. A
  * parameter with several words matches when it has the one asked.
  */
+/**
+ * A base tag, or a compound the card is in, for a condition: `c-internal-paid-by-no-action` stands for every way
+ * to pay no action. A compound named here is worked out for the card first, and one that leads back to itself
+ * counts as not had (lint calls that an error).
+ */
+export type ConditionTag = BaseTagType | `c-${string}`;
+
 /** A number from `from` to `to`, either end left open: `{ from: 2 }` is 2 or more. Never "dynamic". */
 export interface Between {
   from?: number;
@@ -66,26 +73,26 @@ export interface CompoundMember {
   where?: Record<string, string | number | boolean | Between>;
   unless?: Record<string, string | number | boolean | Between>;
   /**
-   * The member counts only on a card that also has one of these tags, as `onlyWith` of a whole compound
-   * does for all its members: `c-action-compression` takes a move from a Fast card or a free or reaction
-   * ability (Loner), not one an action pays for.
+   * The member counts only on a card that also has one of these tags or compounds, as `onlyWith` of a whole
+   * compound does for all its members: `c-action-compression` takes a move only with
+   * `c-internal-paid-by-no-action` (Loner), not one an action pays for.
    */
-  onlyWith?: readonly BaseTagType[];
+  onlyWith?: readonly ConditionTag[];
 }
 
 /** Never written on a card. A card is in it when one of its tags is a member. */
 export interface CompoundSpec {
   tags: readonly (BaseTagType | CompoundMember)[];
   /**
-   * A card with any of these tags is not in it, whatever its members say: `c-testless` leaves out a card
-   * whose effect comes from a skill test (Cheap Shot's evade is in ST.7 of its Fight).
+   * A card with any of these tags or compounds is not in it, whatever its members say: `c-testless` leaves out
+   * a card in `c-internal-on-a-test` (Cheap Shot's evade is in ST.7 of its Fight).
    */
-  notWith?: readonly BaseTagType[];
+  notWith?: readonly ConditionTag[];
   /**
-   * A card is in it only if it also has one of these tags: `c-evade-consequence` keeps an automatic evade
-   * that comes as a test's result (Cheap Shot), not one with no test (Stray Cat).
+   * A card is in it only if it also has one of these tags or compounds: `c-evade-consequence` keeps an
+   * automatic evade that comes as a test's result (Cheap Shot), not one with no test (Stray Cat).
    */
-  onlyWith?: readonly BaseTagType[];
+  onlyWith?: readonly ConditionTag[];
 }
 
 /** A category's compounds. The words about them are in `text/en/<category>.md`. */

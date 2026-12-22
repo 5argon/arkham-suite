@@ -39,11 +39,19 @@ export const assets = defineCompounds({
       "slot-additional-tarot",
     ],
   },
-  "c-slot-change": {
+  /**
+   * Every way to fit more assets than the slots hold. c-additional-slot is the extra slots alone.
+   */
+  "c-slot-handling": {
     tags: [
-      "slot-convert",
-      "slot-share",
+      "slot-additional-accessory",
+      "slot-additional-ally",
+      "slot-additional-arcane",
+      "slot-additional-hand",
+      "slot-additional-tarot",
       "slot-ignore",
+      "slot-share",
+      "slot-convert",
     ],
   },
   /**
@@ -51,12 +59,12 @@ export const assets = defineCompounds({
    * back full. Left out of Wilson Richards's Ad Hoc assets, which never run dry.
    */
   "c-uses": {
-    tags: baseTagsStarting("uses-starting-"),
+    tags: baseTagsStarting("uses-x-"),
   },
   /** On arkham.life: Darrell Simmons's evidence. */
   "c-evidence": {
     tags: [
-      "uses-starting-evidence",
+      "uses-x-evidence",
       { type: "uses-accumulate", where: { tokenName: "evidence" } },
     ],
   },

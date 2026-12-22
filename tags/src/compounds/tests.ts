@@ -1,5 +1,4 @@
 import { defineCompounds } from "../define.ts";
-import { onATest } from "./on-a-test.ts";
 
 export const tests = defineCompounds({
   /**
@@ -35,7 +34,7 @@ export const tests = defineCompounds({
       "enemy-mitigation-defeat",
       "enemy-mitigation-discard",
     ],
-    notWith: onATest,
+    notWith: ["c-internal-on-a-test"],
   },
   /**
    * On arkham.life: Winifred Habbamock, Rex Murphy, who wants to succeed an investigation by 2 or more,

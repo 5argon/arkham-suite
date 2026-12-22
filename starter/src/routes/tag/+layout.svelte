@@ -3,8 +3,17 @@
 What every page of the Tag Explorer has: its title, the tabs, and under them where the page is.
 -->
 <script lang="ts">
-	import { Breadcrumb, CardLinkArea, MarginFull, PageLead, Tabs } from '@5argon/arkham-life-ui';
+	import {
+		Breadcrumb,
+		Button,
+		CardLinkArea,
+		FaIconType,
+		MarginFull,
+		PageLead,
+		Tabs
+	} from '@5argon/arkham-life-ui';
 	import { afterNavigate, goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -24,7 +33,7 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 		search: m.tag_explorer_tab_search()
 	};
 
-	const isFront = $derived(page.route.id === '/tag-explorer');
+	const isFront = $derived(page.route.id === '/tag');
 	const place = $derived(page.data.place);
 	const active = $derived(place?.tab ?? tabOf(page.url));
 
@@ -53,7 +62,7 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 	description={m.tag_explorer_description()}
 	image="image/resource/tag-explorer.webp"
 	title={m.tag_explorer_title()}
-	url="/tag-explorer"
+	url="/tag"
 />
 
 <svelte:head>
@@ -78,7 +87,16 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 					trail={place.trail}
 				/>{/if}
 		</div>
-		<TagSystemButton />
+		<div class="flex flex-wrap gap-2">
+			{#if page.route.id !== '/tag/cheat-sheet'}
+				<Button
+					icon={FaIconType.TagCheatSheet}
+					label={m.tag_explorer_cheat_sheet()}
+					onClick={resolve('/tag/cheat-sheet')}
+				/>
+			{/if}
+			<TagSystemButton />
+		</div>
 	</div>
 </MarginFull>
 

@@ -22,11 +22,11 @@ Grants an extra play slot (arcane, hand, ally, accessory, tarot) so you can fiel
 
 Any kind of slot ([Book of Shadows](/card/01070), [Charisma](/card/02158)).
 
-### c-slot-change
+### c-slot-handling
 
-Slot juggling: converting a slot's type, copies sharing one slot, or a card ignoring its slot entirely ([Abigail Foreman](/card/06324), [Trigger Man](/card/09076)).
+Lets you play more assets than your slots hold: an extra slot, a card that takes up no slot, copies sharing one, or a slot that holds another kind ([Detective's Colt 1911s](/card/05009)).
 
-Converts, shares or ignores slots ([Abigail Foreman](/card/06324), [Trigger Man](/card/09076)). Extra slots are `c-additional-slot`.
+An extra slot of any kind (`c-additional-slot`, [Book of Shadows](/card/01070)), a card that ignores its slot (`slot-ignore`, [Trigger Man](/card/09076)), copies that share one slot (`slot-share`, [Empower Self](/card/06241)), or a slot of one kind that holds cards of another (`slot-convert`, [The Hierophant • V](/card/54007)).
 
 ### c-uses
 
@@ -220,13 +220,13 @@ Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilli
 
 Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. [Decorated Skull](/card/04026)).
 
-Collects resources from the token pool on this card under another name, `tokenName` (evidence, leads, offering), to be spent later. It starts with none. A printed amount is `uses-starting-*`, tokens on another card `uses-support-*`.
+Collects resources from the token pool on this card under another name, `tokenName` (evidence, leads, offering), to be spent later. It starts with none. A printed amount is `uses-x-*`, tokens on another card `uses-support-*`.
 
-### uses-board-marker
+### uses-marker
 
 Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. [Archive of Conduits](/card/08033)).
 
-Puts its tokens on the board, on locations, enemies or investigators, to be used later ([Archive of Conduits](/card/08033), [Darrell's Kodak](/card/09016)). On other player cards is uses-support.
+Puts its tokens on locations, enemies or investigators as markers, to be used later ([Archive of Conduits](/card/08033), [Darrell's Kodak](/card/09016)). On other player cards is uses-support.
 
 ### uses-replenish
 
@@ -240,111 +240,111 @@ Places a use token back on itself, often refunding one after a failed attack (e.
 
 Puts uses on itself ([.18 Derringer](/card/60505), [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"). On other cards is uses-support, a refill up to a limit `uses-replenish`.
 
-### uses-starting-*
+### uses-x-*
 
 The card enters play with these tokens, "Uses (3 charges)".
 
-### uses-starting-ammo
+### uses-x-ammo
 
 Has a printed ammo pool, "Uses (X ammo)", spent to fuel its abilities (e.g. [.45 Automatic](/card/01016)).
 
-### uses-starting-charge
+### uses-x-charge
 
 Has a printed charge pool, "Uses (X charges)", spent to fuel its abilities (e.g. [Shrivelling](/card/01060)).
 
-### uses-starting-supply
+### uses-x-supply
 
 Has a printed supply pool, "Uses (X supplies)", spent to fuel its abilities (e.g. [Flashlight](/card/01087)).
 
-### uses-starting-secret
+### uses-x-secret
 
 Has a printed secret pool, "Uses (X secrets)", spent to fuel its abilities (e.g. [Old Book of Lore](/card/06279)).
 
-### uses-starting-evidence
+### uses-x-evidence
 
 Has a printed evidence pool, "Uses (X evidence)", spent to fuel its abilities (e.g. [Damning Testimony](/card/09059)).
 
-### uses-starting-offering
+### uses-x-offering
 
 Has a printed offering pool, "Uses (X offerings)", spent to fuel its abilities (e.g. [Wolf Mask](/card/10023)).
 
-### uses-starting-resource
+### uses-x-resource
 
 Has a printed pool of resources on the card, "Uses (X resources)", kept separate from your resource pool (e.g. [Physical Training](/card/60131)).
 
 Resources kept on the card. Resources for your pool are `gain-resource-*`.
 
-### uses-starting-inspiration
+### uses-x-inspiration
 
 Has a printed inspiration pool, "Uses (X inspiration)", spent to fuel its abilities (e.g. [Book of Verse](/card/11005)).
 
-### uses-starting-try
+### uses-x-try
 
 Has a printed pool of tries, "Uses (X tries)", spent to fuel its ability (e.g. [Try and Try Again](/card/04159)).
 
 [Try and Try Again](/card/04159).
 
-### uses-starting-key
+### uses-x-key
 
 Has a printed key pool, "Uses (X keys)", used up as you investigate with it (e.g. [Old Keyring](/card/60507)).
 
 [Old Keyring](/card/60507).
 
-### uses-starting-lock
+### uses-x-lock
 
 Has a printed lock pool, "Uses (X locks)" per investigator, removed to unlock its payoff (e.g. [The Council's Coffer](/card/05196)).
 
 [The Council's Coffer](/card/05196).
 
-### uses-starting-leyline
+### uses-x-leyline
 
 Has a printed leyline pool, "Uses (X leylines)", moved onto the board to power its effects (e.g. [Archive of Conduits](/card/08041)).
 
 [Archive of Conduits](/card/08041).
 
-### uses-starting-durability
+### uses-x-durability
 
 Has a printed durability pool, "Uses (X durability)", spent to boost the asset it is attached to (e.g. [Jury-Rig](/card/08074)).
 
 Edge of the Earth's tools.
 
-### uses-starting-renown
+### uses-x-renown
 
 Has a printed renown pool, "Uses (X renown)" (e.g. [Center Stage](/card/60357), [Fame](/card/60358)).
 
 [Center Stage](/card/60357), [Fame](/card/60358), [Extravagant Ring](/card/60360).
 
-### uses-starting-rumor
+### uses-x-rumor
 
 Has a printed rumor pool, "Uses (X rumors)" (e.g. [The Grapevine](/card/60359)).
 
 [The Grapevine](/card/60359).
 
-### uses-starting-aether
+### uses-x-aether
 
 Has a printed aether pool, "Uses (X aether)" (e.g. [Hyperphysical Shotcaster](/card/09119)).
 
 [Hyperphysical Shotcaster](/card/09119).
 
-### uses-starting-shell
+### uses-x-shell
 
 Has a printed shell pool, "Uses (X shell)" (e.g. [Mauser Tankgewehr M1918](/card/11119)).
 
 [Mauser Tankgewehr M1918](/card/11119).
 
-### uses-starting-arrow
+### uses-x-arrow
 
 Has a printed arrow pool, "Uses (X arrow)" (e.g. [Longbow](/card/60580)).
 
 [Longbow](/card/60580).
 
-### uses-starting-time
+### uses-x-time
 
 Has a printed time pool, "Uses (X time)" (e.g. [Makeshift Trap](/card/09100)).
 
 [Makeshift Trap](/card/09100).
 
-### uses-starting-lead
+### uses-x-lead
 
 Has a printed lead pool, "Uses (X leads)" (e.g. [On Their Heels](/card/11120)).
 

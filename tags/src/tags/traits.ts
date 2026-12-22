@@ -38,17 +38,18 @@ export const traits = defineCategory({
     "trait-support-tarot": traitSupport,
     "trait-support-upgrade": traitSupport,
   },
-  multiclass: {
-    "multiclass-class-count": {
+  "classes-in-control": {
+    "classes-in-control": {
       "reward?": ["combat", "damage", "resource", "wild-icon", "cost-reduction", "charge", "effect"],
     },
   },
   limit: {
-    "limit-in-play": {
+    "limit": {
       /** Such as "Composure" or "Trap". */
       trait: "text",
       count: "number",
-      "per?": ["in-play", "location"],
+      /** "Limit 1 Composure in play", "per investigator", or "per location" (or attached to one, a Trap). */
+      per: ["in-play", "investigator", "location"],
     },
   },
 });

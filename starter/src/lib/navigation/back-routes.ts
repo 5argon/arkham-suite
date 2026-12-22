@@ -128,39 +128,44 @@ export const backRoutes = {
 		parent: '/starter'
 	},
 	'/supply': { label: () => m.common_back_to_supply(), parent: '/' },
-	'/tag-explorer': {
+	'/tag': {
 		label: ({ backName }) =>
 			backName ? m.common_back_to({ name: backName }) : m.common_back_to_tag_explorer(),
 		parent: '/'
 	},
-	'/tag-explorer/card/[code]': {
+	'/tag/card/[code]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
-	'/tag-explorer/category/[category]': {
+	'/tag/category/[category]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
-	'/tag-explorer/compound/[compound]': {
+	'/tag/cheat-sheet': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
-	'/tag-explorer/pack/[pack]': {
+	'/tag/compound/[compound]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
-	'/tag-explorer/prefix/[prefix]': {
+	'/tag/pack/[pack]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
-	'/tag-explorer/tag/[tag]': {
+	'/tag/prefix/[prefix]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
-		parent: '/tag-explorer',
+		parent: '/tag',
+		ownParent: ownBackParent
+	},
+	'/tag/[tag]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/tag',
 		ownParent: ownBackParent
 	},
 	'/team': { label: () => m.common_back_to_team(), parent: '/' },

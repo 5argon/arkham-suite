@@ -40,7 +40,7 @@ const WHY: Record<string, string> = {
 	revisedCoreUpgrades:
 		'The upgrades of Revised Core Set cards that come in other products, at a level the box does not print: Dodge (2), Guard Dog (2), Lucky! (3). Not Lucky! (2), which comes in the box. Read off the card data (name, level, product), not the tags.',
 	thornsCards:
-		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
+		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor), an attack aimed at it (Counterpunch, Survival Knife), or damage to an enemy at your location in answer to the attack (Retribution). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
 		"Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)) or for each point taken (Blood Will Have Blood), something a soaking asset does when it is defeated (Brother Xavier's damage, Rookie Cop's clue), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit (\"I've had worse…\", Bandages).",
 	forbiddenCards:
