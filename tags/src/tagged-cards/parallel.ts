@@ -295,7 +295,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-non-elite" },
       { type: "target-enemy-your-location" },
       { type: "target-enemy-connecting-location" },
-      { type: "location-move-enemy-displace" },
+      { type: "location-move-enemy-connecting-location" },
       { type: "location-enemy-zero" },
       { type: "heal-horror-you", value: 1 },
       { type: "gain-resource-you", value: 1 },

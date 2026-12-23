@@ -826,7 +826,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "damage-to-evaded-enemy", value: 1 },
       { type: "target-enemy-non-elite" },
-      { type: "location-move-enemy-displace" },
+      { type: "location-move-enemy-connecting-location" },
       { type: "action-bold-evade" },
     ],
   },

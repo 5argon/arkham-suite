@@ -3550,20 +3550,38 @@
    "prefix": "location",
    "description": "Ignores effects or keywords on your location that would trigger while you act there (e.g. Read the Signs)."
   },
-  "location-move-enemy-control": {
+  "location-move-enemy-any-location": {
    "prefix": "location",
    "innerPrefix": "location-move",
-   "description": "Moves an enemy to a location of your choice, or controls where enemies move (e.g. Lure)."
+   "description": "Moves an enemy to any location you choose (e.g. Banish)."
   },
-  "location-move-enemy-displace": {
+  "location-move-enemy-connecting-location": {
    "prefix": "location",
    "innerPrefix": "location-move",
-   "description": "Pushes an enemy away, moving it to a connecting location or swapping places with it (e.g. Bait and Switch)."
+   "description": "Moves an enemy to a connecting location (e.g. Bait and Switch).",
+   "parameters": {
+    "times": {
+     "description": "How many times it moves, when more than once: \"Move up to 3 times\" (Scout Ahead) is 3, \"Move X times\" (Sled Dog) is dynamic.",
+     "values": [
+      2
+     ]
+    }
+   }
+  },
+  "location-move-enemy-swap": {
+   "prefix": "location",
+   "innerPrefix": "location-move",
+   "description": "You and an enemy swap places (e.g. Ethereal Slip)."
   },
   "location-move-enemy-to-you": {
    "prefix": "location",
    "innerPrefix": "location-move",
    "description": "Pulls an enemy from another location to your location (e.g. \"Get over here!\")."
+  },
+  "location-move-enemy-toward": {
+   "prefix": "location",
+   "innerPrefix": "location-move",
+   "description": "Enemies that move go toward a location you choose, instead of where they would normally go (e.g. Lure)."
   },
   "location-move-investigator-any": {
    "prefix": "location",
@@ -8219,7 +8237,13 @@
      "tag": "enemy-mitigation-back-to-encounter-deck"
     },
     {
-     "tag": "location-move-enemy-displace"
+     "tag": "location-move-enemy-connecting-location"
+    },
+    {
+     "tag": "location-move-enemy-any-location"
+    },
+    {
+     "tag": "location-move-enemy-swap"
     },
     {
      "tag": "enemy-cannot-attack"
@@ -8333,13 +8357,19 @@
      "tag": "enemy-exhaust"
     },
     {
-     "tag": "location-move-enemy-displace"
+     "tag": "location-move-enemy-connecting-location"
     },
     {
-     "tag": "location-move-enemy-control"
+     "tag": "location-move-enemy-any-location"
     },
     {
      "tag": "location-move-enemy-to-you"
+    },
+    {
+     "tag": "location-move-enemy-swap"
+    },
+    {
+     "tag": "location-move-enemy-toward"
     },
     {
      "tag": "enemy-value-health"
@@ -8370,6 +8400,33 @@
      "where": {
       "action": "fight"
      }
+    }
+   ]
+  },
+  "c-enemy-location-control": {
+   "category": "enemies",
+   "description": "Decides where an enemy is: moves it, or keeps it from moving (e.g. Banish, Barricade).",
+   "members": [
+    {
+     "tag": "location-move-enemy-connecting-location"
+    },
+    {
+     "tag": "location-move-enemy-any-location"
+    },
+    {
+     "tag": "location-move-enemy-to-you"
+    },
+    {
+     "tag": "location-move-enemy-swap"
+    },
+    {
+     "tag": "location-move-enemy-toward"
+    },
+    {
+     "tag": "enemy-cannot-move"
+    },
+    {
+     "tag": "enemy-cannot-move-into-location"
     }
    ]
   },
@@ -9710,7 +9767,13 @@
      "tag": "auto-evade"
     },
     {
-     "tag": "location-move-enemy-displace"
+     "tag": "location-move-enemy-connecting-location"
+    },
+    {
+     "tag": "location-move-enemy-any-location"
+    },
+    {
+     "tag": "location-move-enemy-swap"
     },
     {
      "tag": "enemy-mitigation-defeat"

@@ -53,9 +53,14 @@ export const clues = defineCategory({
   },
   location: {
     "location-create-connection": {},
-    "location-move-enemy-control": {},
-    "location-move-enemy-displace": {},
+    "location-move-enemy-any-location": {},
+    "location-move-enemy-connecting-location": {
+      /** More than one location: "up to two locations away" (Cyclopean Hammer) is 2. Left out for one. */
+      "times?": "amount",
+    },
+    "location-move-enemy-swap": {},
     "location-move-enemy-to-you": {},
+    "location-move-enemy-toward": {},
     "location-move-investigator-any": moveInvestigator,
     "location-move-investigator-self": moveInvestigator,
     "location-move-investigator-performer": moveInvestigator,

@@ -122,19 +122,35 @@ Connects locations that aren't ([Open Gate](/card/06029): "as if connected").
 
 Moves something from one location to another.
 
-### location-move-enemy-control
+### location-move-enemy-any-location
 
-Moves an enemy to a location of your choice, or controls where enemies move (e.g. [Lure](/card/02156)).
+Moves an enemy to any location you choose (e.g. [Banish](/card/05113)).
 
-Move an enemy to a destination of your choice, or redirect its pathing ([Lure](/card/02156), [Banish](/card/05113), [Aetheric Current](/card/10006)), not a one-step push (`location-move-enemy-displace`).
+Also [Aetheric Current](/card/10006). One step to a connecting location is `location-move-enemy-connecting-location`, and changing where enemies go on their own ([Lure](/card/02156)) is `location-move-enemy-toward`.
 
-### location-move-enemy-displace
+### location-move-enemy-connecting-location
 
-Pushes an enemy away, moving it to a connecting location or swapping places with it (e.g. [Bait and Switch](/card/02034)).
+Moves an enemy to a connecting location (e.g. [Bait and Switch](/card/02034)).
+
+"Once in a direction of your choice" is one step too ([Pete's Guitar](/card/90047)). `times` is how many locations when it is more than one, as in [Cyclopean Hammer](/card/08093)'s "up to two locations away". Bringing an enemy to your location is `location-move-enemy-to-you`, swapping places with it is `location-move-enemy-swap`, and any location at all is `location-move-enemy-any-location`.
+
+### location-move-enemy-swap
+
+You and an enemy swap places (e.g. [Ethereal Slip](/card/08108)).
+
+Also the second choice of [Bait and Switch](/card/05282), "switch locations with it". You move too, so the card has `location-move-investigator-self` beside this.
 
 ### location-move-enemy-to-you
 
 Pulls an enemy from another location to your location (e.g. ["Get over here!"](/card/60114)).
+
+A card that can also send it the other way, "or vice versa" ([Gené Beauregard](/card/08099)), has `location-move-enemy-connecting-location` beside this.
+
+### location-move-enemy-toward
+
+Enemies that move go toward a location you choose, instead of where they would normally go (e.g. [Lure](/card/02156)).
+
+It moves no enemy by itself. Making an enemy move now is another `location-move-enemy-*` tag.
 
 ### location-move-investigator-any
 

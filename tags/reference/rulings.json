@@ -1124,11 +1124,15 @@
       "Exactly 1 of your own clues, as an effect or a cost, since Rex Murphy's parallel front swaps one at a time (owner 2026-12-20). Captivating Discovery places several, Mysteries Remain one from the token bank. Placing clues as a payoff is timing-after-place-clue."
     ]
   },
-  "location-move-enemy-displace": {
+  "location-move-enemy-connecting-location": {
+    "rulings": [
+      "One step in the card's words: \"to a connecting location\", \"one location away\", \"once in a direction of your choice\". Swapping places is location-move-enemy-swap, \"to your location\" is location-move-enemy-to-you, and \"to any location\" is location-move-enemy-any-location (renamed from location-move-enemy-displace 2026-12-23, owner).",
+      "\"N or M instead\" is two tags: Cyclopean Hammer has one plain and one with times 2."
+    ],
     "notMembers": [
       {
         "card": "Predator or Prey (09107)",
-        "reason": "its enemies move toward the nearest investigator, the opposite of being pushed away (owner 2026-12-20)"
+        "reason": "its enemies move toward the nearest investigator, which works against you, so it has no location-move-enemy-* tag (owner 2026-12-20, again 2026-12-23)"
       }
     ]
   },
@@ -1194,6 +1198,22 @@
         "card": "Cloak of Resonance (12058)",
         "reason": "deals 1 damage to an enemy at your location when horror is placed on it, from any source",
         "instead": "timing-when-take-horror and damage-to-enemy-your-location"
+      }
+    ]
+  },
+  "location-move-enemy-any-location": {
+    "rulings": [
+      "Renamed from location-move-enemy-control 2026-12-23 (owner): only an enemy moved to any location (Banish, Aetheric Current). Lure, which changes where enemies go, is location-move-enemy-toward."
+    ]
+  },
+  "location-move-enemy-toward": {
+    "rulings": [
+      "Changes where moving enemies go (Lure). It moves no enemy by itself (2026-12-23, owner)."
+    ],
+    "notMembers": [
+      {
+        "card": "Predator or Prey (09107)",
+        "reason": "moves enemies toward the nearest investigator, which works against you (owner 2026-12-20, again 2026-12-23)"
       }
     ]
   }

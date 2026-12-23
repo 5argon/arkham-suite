@@ -82,6 +82,13 @@ Deals with an enemy without damaging or evading it: discards or defeats it outri
 
 Gets rid of it or pushes it away ([Bait and Switch](/card/02034), [Warning Shot](/card/05229)), or puts a lasting negative effect on it: it can't attack, move or ready, gains aloof ([Hiding Spot](/card/03038)), has to exhaust, or is blanked ([Mind Wipe](/card/01068)). Ignoring one of its keywords is `enemy-ignore-keyword`.
 
+
+### c-enemy-location-control
+
+Decides where an enemy is: moves it, or keeps it from moving (e.g. [Banish](/card/05113), [Barricade](/card/01538)).
+
+Moving it one step, anywhere, to you or by swapping places, sending every moving enemy toward a location ([Lure](/card/02156)), pinning it where it is ([Virescent Rot](/card/10090)), or walling off a location.
+
 ### c-attack-mitigation
 
 Stops an enemy attack from landing on you: cancels, "cannot attack you", redirecting the damage to another enemy.

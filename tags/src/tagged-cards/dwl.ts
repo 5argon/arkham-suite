@@ -361,7 +361,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "target-enemy-non-elite" },
-      { type: "location-move-enemy-displace" },
+      { type: "location-move-enemy-connecting-location" },
       { type: "action-bold-evade" },
     ],
   },
@@ -739,7 +739,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-phase-upkeep-ends", timing: "at/if" },
       { type: "attach-location" },
       { type: "duration-enemy-phase" },
-      { type: "location-move-enemy-control" },
+      { type: "location-move-enemy-toward" },
       { type: "discard-from-play-self" },
       { type: "ability-forced" },
     ],

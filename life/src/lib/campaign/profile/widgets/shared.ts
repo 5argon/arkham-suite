@@ -112,7 +112,9 @@ const WHY: Record<string, string> = {
 	delayedEffectCards:
 		'Cards that set up something to happen later on its own: at the end of your turn, the round or the phase, at the start of the next phase, or at the end of the game (Sleight of Hand, Backstab returning to your hand). Not what happens when the current test ends, which nearly every test card does.',
 	asIfCards:
-		'Cards that say "as if": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).'
+		'Cards that say "as if": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).',
+	enemyLocationControlCards:
+		'Cards that decide where an enemy is: move it to a connecting location, anywhere, to you or by swapping places with it (Bait and Switch, Banish), send every moving enemy toward a location (Lure), or keep it from moving (Barricade).'
 };
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
@@ -936,6 +938,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'asIfCards',
 		'as-if-card-usage',
 		m.widget_as_if_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'enemyLocationControlCards',
+		'enemy-location-control-card-usage',
+		m.widget_enemy_location_control_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

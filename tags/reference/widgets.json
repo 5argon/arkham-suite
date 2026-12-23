@@ -432,6 +432,17 @@
    ]
   },
   {
+   "id": "enemyLocationControlCards",
+   "title": "Enemy Location Control Card Usage",
+   "why": "Cards that decide where an enemy is: move it to a connecting location, anywhere, to you or by swapping places with it (Bait and Switch, Banish), send every moving enemy toward a location (Lure), or keep it from moving (Barricade).",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"c-enemy-location-control\"",
+     "cards": ["01538", "02034", "02156", "05113", "05229", "05282", "05323", "07119", "07228", "07268", "08093", "08099", "08108", "08110", "09081", "09100", "09119", "10050", "10074", "10081", "10085", "10098", "11055", "50004", "60114", "60123", "60466"]
+    }
+   ]
+  },
+  {
    "id": "itemEvents",
    "title": "Item Event Usage",
    "lists": [

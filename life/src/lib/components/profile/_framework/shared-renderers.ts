@@ -864,6 +864,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed')),
 	asIfCards: cardUtilization(hasTag('as-if')),
+	enemyLocationControlCards: cardUtilization(hasTag('c-enemy-location-control')),
 	lastingEffectCards: cardUtilization(hasTag('c-lasting-effect')),
 	delayedEffectCards: cardUtilization(hasTag('delayed-effect')),
 	spellTraitCards: cardScanUtilization(hasTrait('spell')),
