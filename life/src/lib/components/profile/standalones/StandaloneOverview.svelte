@@ -1,4 +1,4 @@
-<!-- @component A standalone scenario's plays and best score, then per tracked difficulty, as a campaign's overview has them: won or not, its win / loss tally, and every resolution lit when reached there, named by what it wrote in the Campaign Log. When the profile hides campaign outcomes, each difficulty shows its plays and the resolutions their chips. -->
+<!-- @component A standalone scenario's plays and best score, then per tracked difficulty it can be played at, as a campaign's overview has them: won or not, its win / loss tally, and every resolution lit when reached there, named by what it wrote in the Campaign Log. When the profile hides campaign outcomes, each difficulty shows its plays and the resolutions their chips. -->
 <script lang="ts">
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
@@ -20,11 +20,19 @@
 
 	let {
 		stat,
-		trackedDifficulties
-	}: { stat: StandaloneArchiveStat | null; trackedDifficulties: Difficulty[] } = $props();
+		trackedDifficulties,
+		difficulties
+	}: {
+		stat: StandaloneArchiveStat | null;
+		trackedDifficulties: Difficulty[];
+		/** What it can be played at, in the plays `stat` counts (`standaloneDifficulties`). */
+		difficulties: Difficulty[];
+	} = $props();
 
 	const outcomes = profileOutcomes();
-	const tiers = $derived(trackedTierList(trackedDifficulties));
+	const tiers = $derived(
+		trackedTierList(trackedDifficulties).filter((t) => difficulties.includes(t))
+	);
 	const faces = $derived(stat ? resolutionFaces(stat, outcomes.campaign) : []);
 
 	const STATE = {

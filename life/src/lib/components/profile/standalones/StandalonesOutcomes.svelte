@@ -1,4 +1,4 @@
-<!-- @component Every standalone scenario of the Standalones overview × the tracked difficulties, each cell its resolutions as faces lit when reached there; a played scenario links to its page. -->
+<!-- @component Every standalone scenario of the Standalones overview × the tracked difficulties, each cell its resolutions as faces lit when reached there, and empty at a difficulty the scenario can't be played at; a played scenario links to its page. -->
 <script lang="ts">
 	import type { StandaloneTile } from '$lib/campaign/outcomes/standalone-overview';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
@@ -63,16 +63,18 @@
 			{#each tiers as t (t)}
 				{@const played = (tile.stat?.plays.byDifficulty[t] ?? 0) > 0}
 				<td class={widgetTableCell}>
-					<div class="flex flex-wrap justify-center gap-1.5">
-						{#if !tile.stat || !played}
-							<span class="text-primary-300 dark:text-primary-600">—</span>
-						{:else}
-							{#each resolutionFaces(tile.stat, true) as f (f.resolution)}
-								{@const n = f.tally.byDifficulty[t] ?? 0}
-								<OutcomeFace kind={f.kind} reached={n > 0} label="{f.label}: {reachDetail(n)}" />
-							{/each}
-						{/if}
-					</div>
+					{#if tile.difficulties.includes(t)}
+						<div class="flex flex-wrap justify-center gap-1.5">
+							{#if !tile.stat || !played}
+								<span class="text-primary-300 dark:text-primary-600">—</span>
+							{:else}
+								{#each resolutionFaces(tile.stat, true) as f (f.resolution)}
+									{@const n = f.tally.byDifficulty[t] ?? 0}
+									<OutcomeFace kind={f.kind} reached={n > 0} label="{f.label}: {reachDetail(n)}" />
+								{/each}
+							{/if}
+						</div>
+					{/if}
 				</td>
 			{/each}
 		{/snippet}

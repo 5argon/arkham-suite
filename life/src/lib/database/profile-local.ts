@@ -10,7 +10,6 @@ import {
 	achievementInferScope,
 	achievementsFor,
 	getCampaignLog,
-	standaloneScenarios,
 	type CampaignLog
 } from '@5argon/arkham-campaign-data';
 import type { CardCode, Product } from '@5argon/arkham-kohaku';
@@ -97,6 +96,7 @@ import { effectiveTrauma, investigatorsLeft } from '$lib/campaign/decks/deck-tra
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
+import { playableAsSideStory } from '$lib/campaign/standalones/standalone-difficulties';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
 import { achievementFamilyOf, baseFamilyOf, familyOf } from '$lib/campaign/records/campaign-family';
@@ -460,12 +460,12 @@ function sideStoryRecord(s: StandaloneEntry, host: CampaignRecord): CampaignReco
 	};
 }
 
-/** The side stories played inside the subject's campaigns, each with its play record. */
+/** The side stories played inside the subject's campaigns, each with its play record. A scenario
+ *  that can't be a side-story (The Labyrinths of Lunacy) is left out, saved there or not. */
 function insertedSideStories(
 	doc: DatabaseDocument,
 	records: CampaignRecord[]
 ): { play: InsertedStandalonePlay; rec: CampaignRecord }[] {
-	const sideStories = new Set(standaloneScenarios().map((s) => s.scenario));
 	const decksById = new Map(doc.campaigns.map((c) => [c.id, c.decks]));
 	return records.flatMap((host) => {
 		const log = getCampaignLog(host.campaignCode);
@@ -474,7 +474,7 @@ function insertedSideStories(
 			deckFrontCode(d.investigator)
 		);
 		return (host.standalones ?? [])
-			.filter((s) => sideStories.has(s.standalone))
+			.filter((s) => playableAsSideStory('side', s.standalone))
 			.map((s) => ({
 				play: {
 					scenario: s.standalone,

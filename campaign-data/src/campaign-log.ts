@@ -97,6 +97,8 @@ export interface StandaloneScenario {
   resolutions: string[];
   /** See {@link ScenarioMeta.victoryDisplay}. `true` when unknown. */
   victoryDisplay: boolean;
+  /** Can be played as a side-story inside a campaign. See {@link ScenarioMeta.noSideStory}. */
+  sideStory: boolean;
 }
 
 function deslugScenario(id: string): string {
@@ -115,6 +117,7 @@ export function standaloneScenarios(): StandaloneScenario[] {
       name: log.en.scenarioNames?.[m.id] ?? deslugScenario(m.id),
       resolutions: m.resolutions ?? [],
       victoryDisplay: m.victoryDisplay ?? true,
+      sideStory: !m.noSideStory,
     }));
 }
 

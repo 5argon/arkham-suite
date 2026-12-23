@@ -1742,6 +1742,7 @@
       "id": "the_labyrinths_of_lunacy",
       "type": "story",
       "victoryDisplay": false,
+      "noSideStory": true,
       "resolutions": [
         "no_resolution",
         "R1",

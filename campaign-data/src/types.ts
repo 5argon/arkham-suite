@@ -121,6 +121,11 @@ export interface ScenarioMeta {
   choices?: ScenarioChoice[];
   /** Not an FFG product, so not in the standalone catalogue. */
   fanMade?: boolean;
+  /**
+   * A standalone that can't be played as a side-story inside a campaign, only in Standalone Mode
+   * (The Labyrinths of Lunacy).
+   */
+  noSideStory?: boolean;
   /** Who a resolution kills or drives insane, by resolution id. */
   resolutionEffects?: Record<string, ResolutionEffect>;
   /**

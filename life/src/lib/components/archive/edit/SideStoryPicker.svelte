@@ -23,9 +23,14 @@ resolution, victory display and choices are in the Extra tab (`SideStoryList`).
 	}
 	let { logs, onLogsChange }: Props = $props();
 
-	const standaloneOptions = [
+	const scenarios = standaloneScenarios();
+	/** The scenarios that can be a side-story. A row holding one that can't be (The Labyrinths of
+	 *  Lunacy) keeps it named, so that it can be removed. */
+	const optionsFor = (current: string) => [
 		{ value: '', label: m.archive_side_story_pick() },
-		...standaloneScenarios().map((s) => ({ value: s.scenario, label: s.name }))
+		...scenarios
+			.filter((s) => s.sideStory || s.scenario === current)
+			.map((s) => ({ value: s.scenario, label: s.name }))
 	];
 
 	const rows = $derived(standaloneDraftsFromLogs(logs));
@@ -65,7 +70,7 @@ resolution, victory display and choices are in the Extra tab (`SideStoryList`).
 							<Dropdown
 								label={m.archive_side_story_scenario()}
 								value={st.standalone}
-								options={standaloneOptions}
+								options={optionsFor(st.standalone)}
 								onchange={(v) => pick(i, v)}
 							/>
 						</div>

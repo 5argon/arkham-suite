@@ -16,7 +16,8 @@ const tile = (scenario: string): StandaloneTile => ({
 	scenario,
 	name: scenario,
 	group: standaloneGroup(scenario),
-	stat: null
+	stat: null,
+	difficulties: []
 });
 
 describe('the cards of every standalone', () => {

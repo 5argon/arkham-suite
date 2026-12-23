@@ -9,6 +9,7 @@
 	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 	import type { ProfilePayload } from '$lib/profile/profile-types';
 	import { standaloneKey } from '$lib/campaign/standalones/define';
+	import { playableAsSideStory } from '$lib/campaign/standalones/standalone-difficulties';
 	import { unplayedStandaloneStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { parseStandaloneKey } from '$lib/campaign/profile/widgets/standalone/layout';
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
@@ -72,11 +73,13 @@
 	const standaloneParsed = $derived(standalone ? parseStandaloneKey(standalone) : null);
 	/** A Scenario Pack is played in Standalone Mode or as a side-story, which the profile can count
 	 *  apart: every widget of its page but how it was played, and the Standalones home widgets that say
-	 *  so, then carry the switch. */
+	 *  so, then carry the switch. One that can't be a side-story has nothing to count apart. */
 	const scopable = (def: WidgetDef): boolean =>
 		settings.separateStandaloneMode &&
 		(def.standaloneScoped === true ||
-			(standaloneParsed?.catalogue === 'side' && !UNSCOPED.includes(def.id)));
+			(!!standaloneParsed &&
+				playableAsSideStory(standaloneParsed.catalogue, standaloneParsed.scenario) &&
+				!UNSCOPED.includes(def.id)));
 	/** The page's widgets carry the True Solo Only switch: a top page in a solo play view that counts
 	 *  true solo apart. */
 	const soloScopable = $derived(soloSwitch && !!profile?.trueSolo);

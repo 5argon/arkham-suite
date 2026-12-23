@@ -6,6 +6,7 @@ import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import { challengeFor } from '$lib/campaign/profile/widgets/standalone/layout';
 import { standaloneKey, type StandalonePageBlob } from '$lib/campaign/standalones/define';
 import type { StandaloneRules } from '$lib/campaign/standalones/rules';
+import { standaloneDifficulties } from '$lib/campaign/standalones/standalone-difficulties';
 import { STANDALONE_RULES } from '$lib/campaign/standalones/rules-registry';
 import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 import { cardByCode } from '$lib/card-data';
@@ -249,7 +250,8 @@ const tilesOf = (c: RenderContext): StandaloneTile[] =>
 	standaloneTiles(
 		c.modeOnly ? c.payload.standaloneModeOnly : c.payload.standalones,
 		trackedProductList(c.payload.settings.untrackedProducts),
-		c.payload.settings.trackChallenges
+		c.payload.settings.trackChallenges,
+		!c.modeOnly
 	);
 
 /** The standalone tiles under their summary; titled with the scenarios won out of those listed,
@@ -780,10 +782,16 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			return prefix ? standaloneText(`standalone_${prefix}_score_title`) : c.def.label();
 		}
 	),
-	standaloneOverview: widget(StandaloneOverview, (c) => ({
-		stat: c.ctx.standalone,
-		trackedDifficulties: c.payload.settings.trackedDifficulties
-	})),
+	standaloneOverview: widget(StandaloneOverview, (c) => {
+		const stat = c.ctx.standalone;
+		return {
+			stat,
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
+			difficulties: stat
+				? standaloneDifficulties(stat.catalogueCode, stat.scenario, !c.modeOnly, stat.plays)
+				: []
+		};
+	}),
 	standaloneReward: widget(StandaloneReward, (c) => ({ reward: pageReward(c) })),
 	campaignReward: {
 		...widget(RewardCards, (c) => ({ rewards: campaignRewards(c) })),

@@ -3,6 +3,7 @@ import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { rewardFor } from '../../../rewards/reward-defs';
 import { STANDALONE_RULES } from '../../../standalones/rules-registry';
 import { CHALLENGES } from '../../../standalones/side/challenges';
+import { playableAsSideStory } from '../../../standalones/standalone-difficulties';
 import type { ProfileRow } from '../../profile-settings';
 import { full, split } from '../../widget-def';
 
@@ -37,6 +38,11 @@ export function standaloneWidgetFits(id: string, key: string): boolean {
 			return !!STANDALONE_RULES[key]?.cards?.length;
 		case 'challengeScore':
 			return !!challengeFor(key)?.score;
+		// Standalone Mode against side-story plays, so only where it can be a side-story.
+		case 'standaloneSources': {
+			const parsed = parseStandaloneKey(key);
+			return !!parsed && playableAsSideStory(parsed.catalogue, parsed.scenario);
+		}
 		default:
 			return true;
 	}
@@ -66,7 +72,7 @@ export function standaloneLayout(
 	const halves = [
 		...['challengeScore'].filter(fits),
 		...(own.halves ?? []),
-		'standaloneSources',
+		...['standaloneSources'].filter(fits),
 		'standaloneDeckXp'
 	];
 	return [

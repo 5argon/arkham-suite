@@ -4,7 +4,9 @@
  *  challenge scenarios only while they are tracked. */
 import { standaloneScenarios } from '@5argon/arkham-campaign-data';
 import type { Product } from '@5argon/arkham-kohaku';
+import type { Difficulty } from '../profile/profile-settings';
 import { standaloneKey } from '../standalones/define';
+import { standaloneDifficulties } from '../standalones/standalone-difficulties';
 import {
 	JOKE_SCENARIOS,
 	STANDALONE_GROUPS,
@@ -26,12 +28,16 @@ export interface StandaloneTile {
 	group: StandaloneGroup;
 	/** Null when not played. */
 	stat: StandaloneArchiveStat | null;
+	/** What it can be played at, in these plays (`standaloneDifficulties`). */
+	difficulties: Difficulty[];
 }
 
+/** `withSideStories`: the stats count side-story plays too. */
 export function standaloneTiles(
 	stats: readonly StandaloneArchiveStat[],
 	trackedProducts: Product[] | null,
-	trackChallenges = true
+	trackChallenges = true,
+	withSideStories = true
 ): StandaloneTile[] {
 	const tiles = new Map<string, StandaloneTile>();
 	for (const s of stats) {
@@ -43,7 +49,8 @@ export function standaloneTiles(
 			scenario: s.scenario,
 			name: s.name,
 			group: standaloneGroup(s.scenario),
-			stat: s
+			stat: s,
+			difficulties: standaloneDifficulties(s.catalogueCode, s.scenario, withSideStories, s.plays)
 		});
 	}
 	for (const s of standaloneScenarios()) {
@@ -61,7 +68,8 @@ export function standaloneTiles(
 			scenario: s.scenario,
 			name: s.name,
 			group: standaloneGroup(s.scenario),
-			stat: null
+			stat: null,
+			difficulties: standaloneDifficulties(s.code, s.scenario, withSideStories)
 		});
 	}
 	return [...tiles.values()].sort(

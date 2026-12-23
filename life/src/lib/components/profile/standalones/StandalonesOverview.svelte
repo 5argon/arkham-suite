@@ -1,4 +1,4 @@
-<!-- @component Every standalone scenario played, and every official one of a tracked product not played yet, as a square of its art, grouped by kind, under a summary of the plays: lit once won (once played, for one that cannot be won or when the profile hides scenario outcomes) and marked with the hardest difficulty won. A difficulty picker narrows it all to one tracked difficulty. -->
+<!-- @component Every standalone scenario played, and every official one of a tracked product not played yet, as a square of its art, grouped by kind, under a summary of the plays: lit once won (once played, for one that cannot be won or when the profile hides scenario outcomes) and marked with the hardest difficulty won. A difficulty picker narrows it all to one tracked difficulty, leaving out the scenarios that can't be played at it. -->
 <script lang="ts">
 	import { playersInPlay } from '$lib/database/document';
 	import { Dropdown, HoverTooltip } from '@5argon/arkham-life-ui';
@@ -51,10 +51,12 @@
 	const tiers = $derived(
 		ALL_DIFFICULTIES.filter((t) => trackedTierList(trackedDifficulties).includes(t))
 	);
-	const played = $derived(tiles.flatMap((t) => (t.stat ? [t.stat] : [])));
-
 	let focus = $state<Difficulty | 'all'>('all');
 	const focusTier = $derived(focus === 'all' ? null : focus);
+	const shown = $derived(
+		focusTier ? tiles.filter((t) => t.difficulties.includes(focusTier)) : tiles
+	);
+	const played = $derived(shown.flatMap((t) => (t.stat ? [t.stat] : [])));
 	const focusOptions = $derived([
 		{ value: 'all' as const, label: m.home_overview_focus_all() },
 		...tiers.map((t) => ({ value: t, label: difficultyLabel(t) }))
@@ -64,7 +66,7 @@
 		focusTier ? (t.byDifficulty[focusTier] ?? 0) : t.total;
 	const groups = $derived(
 		(Object.keys(STANDALONE_GROUP_LABEL) as StandaloneGroup[])
-			.map((group) => ({ group, tiles: tiles.filter((t) => t.group === group) }))
+			.map((group) => ({ group, tiles: shown.filter((t) => t.group === group) }))
 			.filter((g) => g.tiles.length)
 	);
 

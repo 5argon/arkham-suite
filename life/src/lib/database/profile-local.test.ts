@@ -711,6 +711,14 @@ describe('untracked standalones', () => {
 			2
 		);
 	});
+	it("leave out a side story whose scenario can't be one", () => {
+		const { doc, c1 } = build();
+		c1.logs.push(
+			...standalonesToEntries([{ standalone: 'the_labyrinths_of_lunacy', resolution: 'R2' }])
+		);
+		const payload = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(payload.standalones.some((s) => s.scenario === 'the_labyrinths_of_lunacy')).toBe(false);
+	});
 	it("count the Standalone Archives' decks alone, only while Standalone Mode is counted apart", () => {
 		const { doc, aCode } = build();
 		const sa = createStandalone(doc, {
