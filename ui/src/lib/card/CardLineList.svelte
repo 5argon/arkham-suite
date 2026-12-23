@@ -20,6 +20,11 @@ Display cards as a table list with extra info.
 		 */
 		cardHref?: (item: CardItem) => string;
 		/**
+		 * Marks each card link for a `CardLinkArea` around this, which shows the card and its text when it is
+		 * pointed at.
+		 */
+		cardLinks?: boolean;
+		/**
 		 * Shown at the end of each row.
 		 */
 		cardFooter?: Snippet<[CardItem]>;
@@ -30,7 +35,15 @@ Display cards as a table list with extra info.
 		hideQuantity?: boolean;
 	}
 
-	const { groups, onClick, cardHref, cardFooter, magnifiedAside, hideQuantity }: Prop = $props();
+	const {
+		groups,
+		onClick,
+		cardHref,
+		cardLinks = false,
+		cardFooter,
+		magnifiedAside,
+		hideQuantity
+	}: Prop = $props();
 
 	let magnified = $state<Card | null>(null);
 
@@ -66,6 +79,7 @@ Display cards as a table list with extra info.
 			: [cardDetail, ownerAndLabels]}
 		onClick={cardHref ? undefined : handleCardClick}
 		{cardHref}
+		{cardLinks}
 		{hideQuantity}
 		cardLineOverflow
 	/>

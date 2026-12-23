@@ -37,6 +37,11 @@ Grouped cards as table rows, each a `CardLine` with the caller's own columns bef
 		 */
 		cardHref?: (item: CardItem) => string;
 		/**
+		 * Marks each card's name link for a `CardLinkArea` around this, which shows the card and its text
+		 * when it is pointed at.
+		 */
+		cardLinks?: boolean;
+		/**
 		 * If true, do not render quantity counters
 		 */
 		hideQuantity?: boolean;
@@ -61,6 +66,7 @@ Grouped cards as table rows, each a `CardLine` with the caller's own columns bef
 		groups,
 		onClick,
 		cardHref,
+		cardLinks = false,
 		hideQuantity,
 		hideCardTypeIcon,
 		meta,
@@ -72,7 +78,12 @@ Grouped cards as table rows, each a `CardLine` with the caller's own columns bef
 <div class:overflow-x-auto={cardLineOverflow}>
 	{#snippet linked(item: CardItem, focusable: boolean, content: Snippet)}
 		{#if cardHref}
-			<a class="block" href={cardHref(item)} tabindex={focusable ? undefined : -1}>
+			<a
+				class={['block', cardLinks && focusable && 'card-link']}
+				href={cardHref(item)}
+				tabindex={focusable ? undefined : -1}
+				data-card-code={cardLinks && focusable ? item.card.code : undefined}
+			>
 				{@render content()}
 			</a>
 		{:else}

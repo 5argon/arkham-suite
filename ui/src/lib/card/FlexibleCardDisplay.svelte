@@ -73,6 +73,11 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		 */
 		cardHref?: (item: CardItem) => string;
 		/**
+		 * Marks each card link for a `CardLinkArea` around this, which shows the card and its text when it is
+		 * pointed at, in place of the icons' own hover.
+		 */
+		cardLinks?: boolean;
+		/**
 		 * Shown with each card, in every view.
 		 */
 		cardFooter?: Snippet<[CardItem]>;
@@ -97,6 +102,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		onSettingsApply,
 		cardAction,
 		cardHref,
+		cardLinks = false,
 		cardFooter,
 		magnifiedAside
 	}: Prop = $props();
@@ -251,6 +257,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				onClick={checklistMode ? handleIconsOrListClick : undefined}
 				{cardAction}
 				cardHref={checklistMode ? undefined : cardHref}
+				{cardLinks}
 				{cardFooter}
 				{magnifiedAside}
 			/>
@@ -261,6 +268,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				groups={displayGroups}
 				onClick={checklistMode ? handleScansClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
+				{cardLinks}
 				{cardFooter}
 				{magnifiedAside}
 				showCardName
@@ -274,6 +282,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				groups={displayGroups}
 				onClick={checklistMode ? handleIconsOrListClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
+				{cardLinks}
 				{cardFooter}
 				{magnifiedAside}
 				{hideQuantity}

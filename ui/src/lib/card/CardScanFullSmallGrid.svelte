@@ -25,6 +25,11 @@ CSS flex of vertical cards, with optional grouping.
 		 */
 		cardHref?: (item: CardItem) => string;
 		/**
+		 * Marks each card link for a `CardLinkArea` around this, which shows the card and its text when it is
+		 * pointed at.
+		 */
+		cardLinks?: boolean;
+		/**
 		 * Shown under each card's name.
 		 */
 		cardFooter?: Snippet<[CardItem]>;
@@ -42,6 +47,7 @@ CSS flex of vertical cards, with optional grouping.
 		showCardName,
 		onClick,
 		cardHref,
+		cardLinks = false,
 		cardFooter,
 		magnifiedAside,
 		hideQuantity,
@@ -85,7 +91,14 @@ CSS flex of vertical cards, with optional grouping.
 {#snippet cardRender(item: CardItem, animIndex: number)}
 	<div class="relative" in:fade={{ duration: 80, delay: animIndex * 20 }}>
 		{#if cardHref}
-			<a href={cardHref(item)} class="block cursor-pointer transition-all hover:brightness-110">
+			<a
+				href={cardHref(item)}
+				class={[
+					'block cursor-pointer transition-all hover:brightness-110',
+					cardLinks && 'card-link'
+				]}
+				data-card-code={cardLinks ? item.card.code : undefined}
+			>
 				{@render cardScan(item)}
 			</a>
 		{:else}

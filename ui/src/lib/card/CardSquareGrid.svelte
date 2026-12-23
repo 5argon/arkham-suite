@@ -34,6 +34,11 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		 */
 		onLinkClick?: (event: MouseEvent, item: CardItem) => void;
 		/**
+		 * Marks each card link for a `CardLinkArea` around this, which shows the card and its text when it is
+		 * pointed at, in place of this grid's own hover.
+		 */
+		cardLinks?: boolean;
+		/**
 		 * Marks the card of the page they're on.
 		 */
 		isCurrent?: (item: CardItem) => boolean;
@@ -64,6 +69,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		cardAction,
 		cardHref,
 		onLinkClick,
+		cardLinks = false,
 		isCurrent,
 		cardFooter,
 		magnifiedAside,
@@ -122,12 +128,16 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 				href={cardHref(item)}
 				aria-current={current ? 'page' : undefined}
 				onclick={(e) => onLinkClick?.(e, item)}
-				onmouseenter={(e) => tooltip.show({ card: item.card, quantity: item.quantity }, e)}
-				onmouseleave={tooltip.hide}
+				onmouseenter={cardLinks
+					? undefined
+					: (e) => tooltip.show({ card: item.card, quantity: item.quantity }, e)}
+				onmouseleave={cardLinks ? undefined : tooltip.hide}
 				class={clsx(
 					'block cursor-pointer hover:brightness-120',
+					cardLinks && 'card-link',
 					current && 'outline-primary-600 dark:outline-primary-300 outline-2 outline-offset-1'
 				)}
+				data-card-code={cardLinks ? item.card.code : undefined}
 			>
 				{@render cardSquare(item)}
 			</a>

@@ -1,7 +1,7 @@
 <!--
 @component
-Cards of a Tag Explorer page, each linking to its card page, in box order unless the URL's grouping
-and sorting say otherwise.
+Cards of a Tag Explorer page, each linking to its card page and showing its text when pointed at, in box
+order unless the URL's grouping and sorting say otherwise.
 -->
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
@@ -47,5 +47,6 @@ and sorting say otherwise.
 		{initialSettings}
 		onSettingsApply={applySettings}
 		cardHref={(item) => cardHref(item.card.code)}
+		cardLinks
 	/>
 {/if}
