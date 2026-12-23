@@ -108,7 +108,7 @@ const WHY: Record<string, string> = {
 	parleyEvents: 'Events with a bold Parley.',
 	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.',
 	lastingEffectCards:
-		'Cards that leave something in effect for a while: until the end of the turn, phase, round or game, or until your next test (Mind over Matter, Ace in the Hole). Not an effect for this test only, which nearly every test effect is.',
+		'Cards that leave something in effect for a while: until the end of the turn, phase, round or game, or until your next test (Mind over Matter, Will to Survive). An extra action counts only when it waits for a later turn (Stella Clark, Guidance). Not an effect for this test only, which nearly every test effect is.',
 	delayedEffectCards:
 		'Cards that set up something to happen later on its own: at the end of your turn, the round or the phase, at the start of the next phase, or at the end of the game (Sleight of Hand, Backstab returning to your hand). Not what happens when the current test ends, which nearly every test card does.',
 	asIfCards:

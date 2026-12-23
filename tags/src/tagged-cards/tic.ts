@@ -1236,7 +1236,6 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-reaction" },
       { type: "keyword-exceptional" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

@@ -913,7 +913,6 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

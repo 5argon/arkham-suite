@@ -232,7 +232,6 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 2, target: "investigator" },
       { type: "target-investigator-your-location" },
       { type: "ability-free" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1256,7 +1255,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-ammo" },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {
@@ -1395,7 +1393,6 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "skill-test-condition-successful" },
       { type: "gain-resource-you", value: 2 },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

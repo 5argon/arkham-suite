@@ -1208,7 +1208,6 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 3 },
       { type: "keyword-fast" },
       { type: "keyword-exceptional" },
-      { type: "duration-until-end-turn" },
     ],
     taboo: { change: "This card gains: \"Max once per round.\"", same: true },
   },

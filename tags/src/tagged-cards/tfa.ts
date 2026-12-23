@@ -134,7 +134,6 @@ const taggedCards: TaggedCard[] = [
       { type: "action-additional", value: 1 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

@@ -712,7 +712,8 @@
   },
   "duration-until-end-round": {
     "rulings": [
-      "A Forced 'at the end of the round: Discard X' is timing-phase-upkeep-ends{at/if} + discard-from-play-self, not a duration (Colt Vest Pocket, Intrepid, Lure L1 convention; Lure L2's duration tag trimmed 2026-09-05)."
+      "A Forced 'at the end of the round: Discard X' is timing-phase-upkeep-ends{at/if} + discard-from-play-self, not a duration (Colt Vest Pocket, Intrepid, Lure L1 convention; Lure L2's duration tag trimmed 2026-09-05).",
+      "An extra action \"during your turn this round\", gained before that turn, keeps this tag (Stella Clark, Guidance); see duration-until-end-turn (owner 2026-12-23)."
     ]
   },
   "target-investigator-your-location": {
@@ -1215,6 +1216,11 @@
         "card": "Predator or Prey (09107)",
         "reason": "moves enemies toward the nearest investigator, which works against you (owner 2026-12-20, again 2026-12-23)"
       }
+    ]
+  },
+  "duration-until-end-turn": {
+    "rulings": [
+      "An extra action you take in the turn you gain it gets no duration tag: \"this turn\" only says when you take it (Ace in the Hole, \"Skids\" O'Toole, Blur, Police Badge). One gained before the turn you take it in keeps its duration, since it lasts until then (Stella Clark, Guidance, Press Pass), and so does Borrowed Time, whose clicks carry actions to your next turn (owner 2026-12-23)."
     ]
   }
 }

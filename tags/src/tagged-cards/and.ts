@@ -10,7 +10,6 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "action-additional", value: 1 },
       { type: "gain-resource-you", value: 1 },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

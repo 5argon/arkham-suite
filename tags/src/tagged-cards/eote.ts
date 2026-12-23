@@ -1664,7 +1664,6 @@ const taggedCards: TaggedCard[] = [
       { type: "deal-damage-investigator", value: 1, self: true },
       { type: "ability-action" },
       { type: "action-bold-evade", trigger: "action" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {

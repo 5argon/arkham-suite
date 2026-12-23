@@ -166,7 +166,6 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-bag-remove-curse", value: 2 },
       { type: "action-additional", value: 1 },
       { type: "chaos-bag-count-condition", token: "both" },
-      { type: "duration-until-end-turn" },
     ],
   },
   {
