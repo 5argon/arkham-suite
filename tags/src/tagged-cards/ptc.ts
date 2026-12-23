@@ -410,7 +410,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-reveal-more" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "keyword-fast" },

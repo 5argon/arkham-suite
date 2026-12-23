@@ -14,7 +14,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-after-seal-cancel-ignore-token" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
     ],
   },
   {
@@ -288,7 +288,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "chaos-reveal-more" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -300,7 +300,7 @@ const taggedCards: TaggedCard[] = [
         { type: "chaos-reveal-token-symbol", except: "elder-sign" },
         { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
         { type: "chaos-reveal-more" },
-        { type: "chaos-resolve-choose" },
+        { type: "chaos-reveal-more-choose" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
         { type: "keyword-fast" },
         { type: "timing-play-when" },
@@ -346,7 +346,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cancel-own-effect" },
-      { type: "chaos-resolve-additional" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -363,7 +362,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
       { type: "ability-reaction" },
     ],
   },

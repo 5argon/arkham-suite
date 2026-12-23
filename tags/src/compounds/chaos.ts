@@ -6,7 +6,7 @@ export const chaos = defineCompounds({
       "chaos-reveal-more",
       "chaos-reveal-another-instead",
       "chaos-reveal-sealed-instead",
-      "chaos-resolve-choose",
+      "chaos-reveal-more-choose",
       "chaos-ignore-effect",
       "chaos-ignore-modifier",
       "chaos-do-not-reveal",
@@ -33,7 +33,7 @@ export const chaos = defineCompounds({
   /** On arkham.life: Diana Stanley, and Agatha Crane, who wants chaos tokens ignored. */
   "c-ignore-token": {
     tags: [
-      "chaos-resolve-choose",
+      "chaos-reveal-more-choose",
       "chaos-ignore-effect",
       "chaos-ignore-modifier",
     ],
@@ -57,6 +57,7 @@ export const chaos = defineCompounds({
       "chaos-bag-add-bless",
       "chaos-bag-remove-bless",
       "chaos-bag-replace",
+      "chaos-bag-return-bless",
       { type: "chaos-seal-token", where: { token: "bless" } },
       { type: "chaos-reveal-token", where: { token: "bless" } },
       { type: "chaos-bag-count-condition", unless: { token: "curse" } },
@@ -71,6 +72,7 @@ export const chaos = defineCompounds({
       "chaos-bag-add-curse",
       "chaos-bag-remove-curse",
       "chaos-bag-replace",
+      "chaos-bag-return-curse",
       { type: "chaos-seal-token", where: { token: "curse" } },
       { type: "chaos-reveal-token", where: { token: "curse" } },
       { type: "chaos-bag-count-condition", unless: { token: "bless" } },

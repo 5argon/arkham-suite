@@ -955,7 +955,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
       { type: "chaos-downside-horror", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
       { type: "ability-reaction" },

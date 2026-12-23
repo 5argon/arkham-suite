@@ -408,7 +408,7 @@
   "chaos-bag": {
    "prefix": "chaos",
    "category": "chaos",
-   "description": "The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, or counting them."
+   "description": "The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, putting revealed ones back, or counting them."
   },
   "chaos-downside": {
    "prefix": "chaos",
@@ -1067,6 +1067,16 @@
     }
    }
   },
+  "chaos-bag-return-bless": {
+   "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
+   "description": "Return a revealed bless token to the chaos bag instead of the token pool (e.g. Blessed Blade)."
+  },
+  "chaos-bag-return-curse": {
+   "prefix": "chaos",
+   "innerPrefix": "chaos-bag",
+   "description": "Return a revealed curse token to the chaos bag instead of the token pool (e.g. Blasphemous Covenant)."
+  },
   "chaos-change-modifier": {
    "prefix": "chaos",
    "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver).",
@@ -1161,13 +1171,9 @@
    "prefix": "chaos",
    "description": "Know a chaos token's outcome early: name a token, number, or even/odd before the test, or reveal before committing (e.g. Recall the Future)."
   },
-  "chaos-recycle-token": {
-   "prefix": "chaos",
-   "description": "Return a revealed bless or curse token to the chaos bag after the test instead of to the token pool (e.g. Sacred Covenant)."
-  },
   "chaos-resolve-additional": {
    "prefix": "chaos",
-   "description": "Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. Eldritch Inspiration).",
+   "description": "Resolve a chaos token's effect on top of the tokens revealed, as if it had been revealed too (e.g. Evanescent Ascension).",
    "parameters": {
     "token": {
      "description": "The token that it names.",
@@ -1176,10 +1182,6 @@
      ]
     }
    }
-  },
-  "chaos-resolve-choose": {
-   "prefix": "chaos",
-   "description": "Reveal extra chaos tokens, then choose which ones to resolve and ignore the rest (e.g. Olive McBride)."
   },
   "chaos-reveal-another-instead": {
    "prefix": "chaos",
@@ -1200,6 +1202,11 @@
    "prefix": "chaos",
    "innerPrefix": "chaos-reveal",
    "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride)."
+  },
+  "chaos-reveal-more-choose": {
+   "prefix": "chaos",
+   "innerPrefix": "chaos-reveal",
+   "description": "Reveal more chaos tokens than the test asks for, then choose which of them to resolve (e.g. Olive McBride)."
   },
   "chaos-reveal-payoff": {
    "prefix": "chaos",
@@ -7448,6 +7455,9 @@
      "tag": "chaos-bag-replace"
     },
     {
+     "tag": "chaos-bag-return-bless"
+    },
+    {
      "tag": "chaos-seal-token",
      "where": {
       "token": "bless"
@@ -7517,7 +7527,7 @@
      "tag": "chaos-reveal-sealed-instead"
     },
     {
-     "tag": "chaos-resolve-choose"
+     "tag": "chaos-reveal-more-choose"
     },
     {
      "tag": "chaos-ignore-effect"
@@ -7902,6 +7912,9 @@
     },
     {
      "tag": "chaos-bag-replace"
+    },
+    {
+     "tag": "chaos-bag-return-curse"
     },
     {
      "tag": "chaos-seal-token",
@@ -8837,7 +8850,7 @@
    "description": "Ignores a chaos token, its effects or its modifier (Agatha Crane).",
    "members": [
     {
-     "tag": "chaos-resolve-choose"
+     "tag": "chaos-reveal-more-choose"
     },
     {
      "tag": "chaos-ignore-effect"

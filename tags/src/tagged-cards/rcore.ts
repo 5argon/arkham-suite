@@ -840,7 +840,7 @@ const taggedCards: TaggedCard[] = [
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-reaction-spend-charge" },
       { type: "chaos-reveal-more" },
-      { type: "chaos-resolve-choose" },
+      { type: "chaos-reveal-more-choose" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "ability-reaction" },
     ],

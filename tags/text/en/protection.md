@@ -194,7 +194,7 @@ Cancel an enemy attack, including attacks of opportunity (e.g. [Dodge](/card/010
 
 Cancel a revealed chaos token, or the card effect it triggers, often returning it to the bag and revealing a new one (e.g. [Counterspell](/card/04110)).
 
-Cancel a chaos token, in those words. Ignoring one is `chaos-ignore-*`; `chaos-resolve-choose`.
+Cancel a chaos token, in those words. Ignoring one is `chaos-ignore-*`, and revealing several to choose which to resolve is `chaos-reveal-more-choose`.
 
 ### cancel-damage
 

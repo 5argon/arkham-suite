@@ -20,6 +20,8 @@ export const chaos = defineCategory({
     "chaos-bag-remove-bless": chaosBag,
     "chaos-bag-remove-curse": chaosBag,
     "chaos-bag-replace": { ...chaosBag, from: ["bless", "curse"], to: ["bless", "curse"] },
+    "chaos-bag-return-bless": {},
+    "chaos-bag-return-curse": {},
     "chaos-downside-damage": { value: "number" },
     "chaos-downside-horror": { value: "number" },
     "chaos-downside-resource": { value: "number" },
@@ -30,17 +32,13 @@ export const chaos = defineCategory({
     "chaos-ignore-effect": {},
     "chaos-ignore-modifier": {},
     "chaos-change-modifier": { "treatAs?": "number" },
-    "chaos-resolve-choose": {},
     "chaos-reveal-before-effect": {},
     "chaos-treat-token-as": {
       to: [...TOKENS, "0"],
     },
     "chaos-resolve-additional": {
-      /**
-       * The token whose effect it resolves on top of the others, when it names one (Evanescent Ascension:
-       * your [elder_sign] effect).
-       */
-      "token?": TOKENS,
+      /** The token whose effect it resolves on top of the others (Evanescent Ascension: your [elder_sign] effect). */
+      token: TOKENS,
     },
     "chaos-reveal-payoff": {},
     "chaos-predict": {},
@@ -53,6 +51,7 @@ export const chaos = defineCategory({
     },
     "chaos-reveal-token-modifier": { modifier: ["negative", "non-negative"] },
     "chaos-reveal-more": {},
+    "chaos-reveal-more-choose": {},
     "chaos-reveal-manual": {},
     "chaos-reveal-another-instead": {},
     "chaos-reveal-sealed-instead": {},
@@ -61,7 +60,6 @@ export const chaos = defineCategory({
       token: { several: [...TOKENS, "0", "plus-1", "any"] },
     },
     "chaos-seal-revealed": {},
-    "chaos-recycle-token": {},
     "chaos-spend-sealed": {
       /** It takes tokens from cards in play, so sealed ones, without saying "seal" (A Watchful Peace). */
       "implied?": "yes",

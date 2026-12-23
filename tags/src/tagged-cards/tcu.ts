@@ -452,7 +452,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "cancel-own-effect" },
-      { type: "chaos-resolve-additional" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],

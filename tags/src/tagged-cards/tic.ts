@@ -504,7 +504,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "chaos-recycle-token" },
+      { type: "chaos-bag-return-bless" },
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "remove-from-game-self" },
@@ -581,7 +581,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "chaos-recycle-token" },
+      { type: "chaos-bag-return-bless" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "chaos-reveal-token", token: ["bless"] },
@@ -625,7 +625,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "chaos-recycle-token" },
+      { type: "chaos-bag-return-curse" },
       { type: "target-investigator-your-location" },
       { type: "chaos-reveal-token", token: ["curse"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -1012,7 +1012,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "chaos-recycle-token" },
+      { type: "chaos-bag-return-bless" },
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },

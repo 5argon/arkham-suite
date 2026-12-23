@@ -52,11 +52,13 @@ Ignoring a token's effect or modifier, in those words ([Agatha Crane](/card/1100
 
 ### chaos-bag-*
 
-The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, or counting them.
+The bless and curse tokens in the chaos bag: adding them, taking them out, swapping one kind for the other, putting revealed ones back, or counting them.
 
 ### chaos-bag-add-bless
 
 Add bless tokens to the chaos bag (e.g. [Keep Faith](/card/07034)).
+
+Replacing [curse] tokens with [bless] tokens puts bless tokens in the bag too, but the cards say "replace", so it is `chaos-bag-replace` ([Cryptic Grimoire](/card/07022), [Tides of Fate](/card/07030)). Putting a revealed [bless] token back is `chaos-bag-return-bless`.
 
 ### chaos-bag-add-curse
 
@@ -73,6 +75,18 @@ Remove curse tokens from the chaos bag, returning them to the token pool (e.g. [
 ### chaos-bag-replace
 
 Swap tokens in the chaos bag, replacing curse tokens with bless tokens or the other way around (e.g. [Tides of Fate](/card/07030)).
+
+### chaos-bag-return-bless
+
+Return a revealed bless token to the chaos bag instead of the token pool (e.g. [Blessed Blade](/card/10034)).
+
+A [bless] token revealed during a test goes to the token pool, so it is revealed only once. These cards put it back in the bag to be revealed again ([Sacred Covenant](/card/07110), [Beloved](/card/07036), [Blessing of Isis](/card/07190)). Adding new ones is `chaos-bag-add-bless`. Canceling a token so that it goes back and a new one is revealed is `chaos-reveal-another-instead`.
+
+### chaos-bag-return-curse
+
+Return a revealed curse token to the chaos bag instead of the token pool (e.g. [Blasphemous Covenant](/card/07113)).
+
+A [curse] token revealed during a test goes to the token pool, so it is revealed only once. These cards put it back in the bag to be revealed again, a cost for what they give you. [Twilight Diadem](/card/10134) puts back a [bless] or a [curse] token, so it has both return tags.
 
 ### chaos-downside-*
 
@@ -128,12 +142,6 @@ Change a revealed chaos token's modifier, flipping a minus to a plus or treating
 
 Change a revealed token's modifier to something else: flip its sign ([Sure Gamble](/card/01056), ["Hit me!"](/card/08112)) or treat it as a value (`treatAs`: Skeptic's +1, [Jim Culver](/card/02004)'s 0). "Ignore the modifier" is `chaos-ignore-modifier`.
 
-### chaos-resolve-choose
-
-Reveal extra chaos tokens, then choose which ones to resolve and ignore the rest (e.g. [Olive McBride](/card/04197)).
-
-Several tokens are revealed, you choose which to resolve and ignore the rest ([Grotesque Statue](/card/60421), [Olive McBride](/card/04197)).
-
 ### chaos-reveal-*
 
 Revealing chaos tokens: when and how many are revealed, which ones a card cares about, and what it gains from them.
@@ -152,7 +160,9 @@ Treat a revealed token as a different token (`to`): [Eucatastrophe](/card/05324)
 
 ### chaos-resolve-additional
 
-Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. [Eldritch Inspiration](/card/05033)).
+Resolve a chaos token's effect on top of the tokens revealed, as if it had been revealed too (e.g. [Evanescent Ascension](/card/10039)).
+
+`token` says which token's effect. Treating a revealed token as another one, so that the other effect replaces its own, is `chaos-treat-token-as` ([Blessing of Isis](/card/07190)). [Eldritch Inspiration](/card/05033) resolves an effect again, but the effect of a Mystic card that a token set off, not a token's, so it is not this tag.
 
 ### chaos-reveal-payoff
 
@@ -188,6 +198,12 @@ Reveal additional chaos tokens for a skill test, often so you can pick which one
 
 Reveal more tokens than the skill test asks for ([Grotesque Statue](/card/60421), ["Eat lead!"](/card/52002), [Katarina Sojka](/card/11069)). Replacing the revealed token with another is `chaos-reveal-another-instead`.
 
+### chaos-reveal-more-choose
+
+Reveal more chaos tokens than the test asks for, then choose which of them to resolve (e.g. [Olive McBride](/card/04197)).
+
+The cards reveal several tokens ([Grotesque Statue](/card/60421), [Dark Prophecy](/card/04032), [Against All Odds](/card/04202)), you choose which to resolve and ignore the rest. [Jacqueline Fine](/card/60401) chooses the other way, the tokens she cancels. Every one of them also has `chaos-reveal-more`. Revealing until a symbol comes up, with no choice of which to resolve ([Katarina Sojka](/card/11069)), is `chaos-reveal-more` and `chaos-ignore-effect`.
+
 ### chaos-reveal-manual
 
 The card itself asks you to reveal chaos tokens, outside a skill test's own reveal (e.g. [Voice of Ra](/card/60416)).
@@ -213,12 +229,6 @@ Which ones it can seal, like "Seal (+1 or 0)" on [Misdirection](/card/11043), or
 Seal a token that was revealed, during a skill test or at random from the bag, rather than one you chose (e.g. [Premonition](/card/04199)).
 
 Seal a token that was revealed, during a test ([Dial of Ancients](/card/11046)) or drawn at random from the bag (both Premonitions), rather than one searched out by choice (`chaos-seal-token`).
-
-### chaos-recycle-token
-
-Return a revealed bless or curse token to the chaos bag after the test instead of to the token pool (e.g. [Sacred Covenant](/card/07110)).
-
-A revealed [bless] or [curse] token goes back into the chaos bag instead of the token pool ([Book of Psalms](/card/07017), [Blessed Blade](/card/10034), [Tempt Fate](/card/07037)).
 
 ### chaos-spend-sealed
 

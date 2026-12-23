@@ -2262,7 +2262,7 @@
     {
      "investigator": "02004",
      "parallel": "90049",
-     "rule": "ia = \"02004\" & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"] | ct == \"chaos-treat-token-as{to:skull}\")",
+     "rule": "ia = \"02004\" & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-more-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"] | ct == \"chaos-treat-token-as{to:skull}\")",
      "cards": ["01571", "04030", "04031", "04032", "04197", "04199", "04310", "04311", "07195", "08091", "08112", "08126", "09023", "09049", "10097", "11039", "11040", "11066", "11067", "11069", "11070", "12068", "52002", "53008", "60421", "60458"]
     }
    ]
@@ -2450,7 +2450,7 @@
     {
      "investigator": "04004",
      "parallel": "90081",
-     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
+     "rule": "(ia = \"04004\" | ia = \"90081\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-reveal-more-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
      "cards": ["01571", "04030", "04031", "04032", "04197", "04199", "04310", "04311", "07196", "07262", "07271", "07272", "08126", "10097", "11046", "11066", "11067", "11069", "11070", "12068", "53008", "60421", "60458"],
      "taboo": ["01571", "04030", "04031", "04197", "04199", "04310", "04311", "07196", "07262", "07271", "07272", "08126", "10097", "11046", "11066", "11067", "11069", "11070", "12068", "53008", "60421", "60458"]
     }
@@ -3866,7 +3866,7 @@
     {
      "investigator": "02001",
      "parallel": "90059",
-     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-resolve-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
+     "rule": "(ia = \"02001\" | ia = \"90059\") & lvl >= 0 & (ct ?? [\"chaos-reveal-more\", \"chaos-reveal-another-instead\", \"chaos-reveal-sealed-instead\", \"chaos-reveal-more-choose\", \"chaos-seal-revealed\"] | ct ?? [\"chaos-seal-token{token:any}\", \"chaos-seal-token{token:auto-fail}\", \"chaos-seal-token{token:skull}\", \"chaos-seal-token{token:cultist}\", \"chaos-seal-token{token:tablet}\", \"chaos-seal-token{token:elder-thing}\"]) & ct !== \"chaos-reveal-token-symbol{except:elder-sign}\"",
      "cards": ["03304", "04030", "04031", "04032", "04197", "04199", "07262", "07271", "07272", "08112", "08126", "09023", "09049", "10031", "11039", "11040", "11066", "11067", "11069", "11070", "52002", "60458"],
      "taboo": ["03304", "04030", "04031", "04197", "04199", "07262", "07271", "07272", "08112", "08126", "09023", "09049", "10031", "11039", "11040", "11066", "11067", "11069", "11070", "52002", "60458"]
     }

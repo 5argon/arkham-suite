@@ -668,7 +668,7 @@ const manipulatesTokens = (sought: 'skull' | 'elder-sign'): CardFilter =>
 			'chaos-reveal-more',
 			'chaos-reveal-another-instead',
 			...(sought === 'elder-sign' ? ['chaos-reveal-sealed-instead'] : []),
-			'chaos-resolve-choose',
+			'chaos-reveal-more-choose',
 			'chaos-seal-revealed'
 		),
 		hasTagWhere(

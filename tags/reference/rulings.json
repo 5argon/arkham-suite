@@ -424,9 +424,14 @@
       "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: card-local resources pay for trait-X cards (the EOTE wallet family: Prophetic/Sleuth/Bruiser/Crafty/Antiquary/Schoffner's; traits arg lists what it pays for). trait-support-* enum extended with Fortune/Charm/Armor/Tool/Creature for these; Favor/Ritual/Tactic-wallet halves use existing members where available."
     ]
   },
-  "chaos-recycle-token": {
+  "chaos-bag-return-bless": {
     "rulings": [
-      "Created during tagging (2026-07-17, TIC ingestion), reviewed and kept 2026-12-04: revealed bless/curse returns to the BAG instead of the token pool (the Innsmouth conservation mechanic; 5 TIC members)."
+      "A revealed [bless] token put back in the chaos bag instead of the token pool, in the card's word \"return\" (owner 2026-12-24). A card that puts back either kind has both return tags (Twilight Diadem). Canceling any token to return it and reveal a new one is chaos-reveal-another-instead (Uncanny Specimen, Third Time's a Charm), not this."
+    ]
+  },
+  "chaos-bag-return-curse": {
+    "rulings": [
+      "The [curse] twin of chaos-bag-return-bless (owner 2026-12-24): Blasphemous Covenant, and Twilight Diadem with both."
     ]
   },
   "chaos-spend-sealed": {
@@ -904,7 +909,7 @@
   "chaos-ignore-effect": {
     "rulings": [
       "Only the word ignore (ruled 2026-12-05, the replaced: true detail is gone): a token treated as something else takes the treat-as tag, chaos-change-modifier with treatAs: 0 for \"treat its modifier as 0\" (Jim Culver, Accursed), chaos-treat-token-as with to: \"0\" for \"treat it as a 0 token\" (Snipe). The Black Cat's own effects instead of the symbol's are its chaos-change-modifier and chaos-reveal-payoff; Ancient Covenant's \"Do not reveal another token\" is chaos-do-not-reveal.",
-      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
+      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-reveal-more-choose."
     ]
   },
   "deck-look-to-hand": {
@@ -1006,7 +1011,18 @@
   },
   "chaos-resolve-additional": {
     "rulings": [
-      "token names the token whose effect it resolves on top of the others (ruled 2026-12-04, for Father Mateo's elder sign widget): Evanescent Ascension resolves your elder sign effect, token elder-sign. Eldritch Inspiration resolves a Mystic card's effect again, not a token's: no token."
+      "Only a chaos token's effect resolved on top of the tokens revealed, and token names which (ruled 2026-12-04, for Father Mateo's elder sign widget; token required since 2026-12-24): Evanescent Ascension resolves your [elder_sign] effect."
+    ],
+    "notMembers": [
+      {
+        "card": "Eldritch Inspiration (05033/60420)",
+        "reason": "resolves a Mystic card's effect again, the one a token set off, not the token's own effect"
+      }
+    ]
+  },
+  "chaos-reveal-more-choose": {
+    "rulings": [
+      "Reveals more tokens than the test asks for and lets you choose among them (owner 2026-12-24), so every member also has chaos-reveal-more. Choosing the tokens to cancel instead of the ones to resolve (Jacqueline Fine) is the same choice."
     ]
   },
   "condition-health": {
@@ -1047,6 +1063,23 @@
   "timing-when-defeated": {
     "rulings": [
       "Its own tag, not a detail of timing-when-leaves-play (ruled 2026-12-05, for Tommy Muldoon's defeat payoff widget): a plain tag reads like the card's words, so \"When ... is defeated\" is timing-when-defeated, and c-leaves-play joins the two for \"leaves play in any way\". Rookie Cop, Bodyguard, Brother Xavier, Leather Coat's exile, Decorated Skull after an investigator or Ally asset (beside timing-after-defeat-enemy), Protecting the Anirniq (\"discarded by a card effect or is defeated\" takes both). Not \"would be defeated\", which is prevention (Oathsworn)."
+    ]
+  },
+  "chaos-bag-add-bless": {
+    "rulings": [
+      "Replacing [curse] tokens with [bless] tokens puts bless tokens in the bag, but it is chaos-bag-replace alone, in the card's word (owner 2026-12-24). A list of every way to get bless tokens into the bag is a compound's job, not a second tag on the card."
+    ],
+    "notMembers": [
+      {
+        "card": "Cryptic Grimoire (07022)",
+        "reason": "replaces 5 [curse] tokens with 5 [bless] tokens",
+        "instead": "chaos-bag-replace"
+      },
+      {
+        "card": "Tides of Fate (07030)",
+        "reason": "replaces every [curse] token with a [bless] token",
+        "instead": "chaos-bag-replace"
+      }
     ]
   },
   "chaos-bag-*": {
