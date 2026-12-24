@@ -87,7 +87,7 @@ What every page of the Tag Explorer has: its title, the tabs, and under them whe
 					trail={place.trail}
 				/>{/if}
 		</div>
-		<div class="flex flex-wrap gap-2">
+		<div class="ml-auto flex flex-wrap justify-end gap-2">
 			{#if page.route.id !== '/tag/cheat-sheet'}
 				<Button
 					icon={FaIconType.TagCheatSheet}
