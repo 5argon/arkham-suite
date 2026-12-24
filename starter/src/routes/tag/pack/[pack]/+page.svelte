@@ -8,4 +8,4 @@
 </script>
 
 <PlaceHeading name={data.pack.name} />
-<TagCardResults cards={data.pack.cards} copies />
+<TagCardResults cards={data.pack.cards} copies boxOrder />

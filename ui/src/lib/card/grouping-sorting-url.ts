@@ -1,7 +1,7 @@
 import type { SortingType } from '@5argon/arkham-kohaku';
 import type { Grouping, GroupingSortingSettings } from './card-item.js';
 
-const MAX_ITEMS = 3;
+const MAX_ITEMS = 4;
 const GROUP_PARAM = 'group';
 const SORT_PARAM = 'sort';
 
