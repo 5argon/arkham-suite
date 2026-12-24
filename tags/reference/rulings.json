@@ -623,9 +623,9 @@
       "Was one tag, deck-restriction, which put signature and Specialist cards together (split by the owner, 2026-12-21). A name before 'deck only' is investigator-restriction, traits are investigator-trait-restriction with all of them in traits. Every card with such a line has one, lint deck-only checks it."
     ]
   },
-  "defeat-self": {
+  "eliminate-self": {
     "rulings": [
-      "The card defeats YOUR OWN investigator as an effect/cost ('I'll see you in hell!', Ghastly Revelation)."
+      "The card eliminates your own investigator on purpose (widened from defeat by the owner, 2026-12-24): by defeat, \"You are defeated\" as an effect or a cost ('I'll see you in hell!', Ghastly Revelation, Ultimate Sacrifice), or by resign, a card that resigns you (\"I'm outta here!\")."
     ]
   },
   "limit-trait": {
@@ -927,7 +927,7 @@
   },
   "cancel-damage": {
     "rulings": [
-      "Cancel-* is the word cancel. Ignoring an aspect of an effect is ignore-* (ruled 2026-12-05: Deny Existence was cancel-* with ignore: true): ignore-damage, ignore-horror, ignore-lose-action, ignore-lose-resource, ignore-discard-from-hand, ignore-use-instead-of (Empower Self), and ignore-weakness-draw for All In's weaknesses shuffled back without resolving. Cancel Effect is every cancel-* but chaos tokens, Ignore Effect takes the ignore-* in those words (not All In); the wider Cancel compound (Diana Stanley) has both."
+      "Cancel-* is the word cancel. Ignoring an aspect of an effect is ignore-* (ruled 2026-12-05: Deny Existence was cancel-* with ignore: true): ignore-damage, ignore-horror, ignore-lose-action, ignore-lose-resource, ignore-discard-from-hand, ignore-use-instead-of (Empower Self). All In's weaknesses shuffled back \"without resolving\" are neither (owner 2026-12-24): deck-shuffle-into-player only. Cancel Effect is every cancel-* but chaos tokens, Ignore Effect takes the ignore-* in those words (not All In); the wider Cancel compound (Diana Stanley) has both."
     ]
   },
   "cancel-own-effect": {

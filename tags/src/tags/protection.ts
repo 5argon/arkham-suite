@@ -86,10 +86,15 @@ export const protection = defineCategory({
     "ignore-lose-action": {},
     "ignore-lose-resource": {},
     "ignore-discard-from-hand": {},
-    "ignore-weakness-draw": {},
     "ignore-use-instead-of": { "stat?": "skill" },
   },
-  defeat: {
-    "defeat-self": {},
+  eliminate: {
+    "eliminate-self": {
+      /**
+       * How you are eliminated, in the card's words: "You are defeated" ("I'll see you in hell!") or "Resign"
+       * ("I'm outta here!").
+       */
+      by: ["defeat", "resign"],
+    },
   },
 });

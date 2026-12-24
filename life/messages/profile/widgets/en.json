@@ -480,6 +480,7 @@
 	"widget_enemy_location_control_cards": "Enemy Location Control Card Usage",
 	"widget_enemy_attachment_cards": "Enemy Attachment Card Usage",
 	"widget_location_attachment_cards": "Location Attachment Card Usage",
+	"widget_eliminate_self_cards": "Self Elimination Card Usage",
 	"widget_asset_attachment_cards": "Asset Attachment Card Usage",
 	"widget_lasting_effect_cards": "Lasting Effect Card Usage",
 	"widget_delayed_effect_cards": "Delayed Effect Card Usage",

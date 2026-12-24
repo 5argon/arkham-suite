@@ -625,6 +625,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('enemyLocationControlCards'),
 			full('enemyAttachmentCards'),
 			full('locationAttachmentCards'),
+			full('eliminateSelfCards'),
 			full('lastingEffectCards'),
 			full('delayedEffectCards'),
 			full('itemEvents'),

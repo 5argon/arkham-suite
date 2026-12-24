@@ -146,10 +146,6 @@
    "category": "cards",
    "description": "Decks: drawing, searching, looking at the top, discarding from them, and shuffling."
   },
-  "defeat": {
-   "category": "protection",
-   "description": "Cards that defeat your own investigator on purpose."
-  },
   "delayed-effect": {
    "category": "timing",
    "description": "Something set up to happen later, on its own, as the rulebook's delayed effects (1.039)."
@@ -173,6 +169,10 @@
   "duration": {
    "category": "timing",
    "description": "How long an effect lasts: until the end of the turn, phase, or round, or until the next time something happens."
+  },
+  "eliminate": {
+   "category": "protection",
+   "description": "Cards that eliminate your own investigator on purpose, by defeat or by resigning."
   },
   "encounter": {
    "category": "encounter",
@@ -965,7 +965,7 @@
   },
   "cancel-weakness-draw": {
    "prefix": "cancel",
-   "description": "Cancel a weakness as it is drawn (e.g. Ikiaq). Sending it back without resolving it is ignore-weakness-draw."
+   "description": "Cancel a weakness as it is drawn (e.g. Ikiaq)."
   },
   "chaos-bag-add-bless": {
    "prefix": "chaos",
@@ -2845,10 +2845,6 @@
    "innerPrefix": "deck-shuffle",
    "description": "Shuffle an investigator's deck, usually after searching it (e.g. Research Librarian)."
   },
-  "defeat-self": {
-   "prefix": "defeat",
-   "description": "Defeats your own investigator on purpose as part of its effect (e.g. Ghastly Revelation)."
-  },
   "delayed-effect": {
    "prefix": "delayed-effect",
    "description": "Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn (e.g. Sleight of Hand). When is at.",
@@ -3049,6 +3045,19 @@
   "duration-until-end-turn": {
    "prefix": "duration",
    "description": "The effect lasts until the end of the turn (e.g. Will to Survive)."
+  },
+  "eliminate-self": {
+   "prefix": "eliminate",
+   "description": "Eliminates your own investigator on purpose, defeated or resigned (e.g. Ghastly Revelation).",
+   "parameters": {
+    "by": {
+     "description": "How you are eliminated: defeat or resign.",
+     "values": [
+      "defeat",
+      "resign"
+     ]
+    }
+   }
   },
   "encounter-blank-text": {
    "prefix": "encounter",
@@ -3504,10 +3513,6 @@
      ]
     }
    }
-  },
-  "ignore-weakness-draw": {
-   "prefix": "ignore",
-   "description": "Send a drawn weakness back without resolving it (e.g. All In)."
   },
   "investigator-restriction": {
    "prefix": "investigator",

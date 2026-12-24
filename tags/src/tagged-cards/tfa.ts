@@ -946,7 +946,6 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "deck-draw-you", value: "dynamic" },
-      { type: "ignore-weakness-draw" },
       { type: "deck-shuffle-into-player" },
     ],
     taboo: {
@@ -957,7 +956,6 @@ const taggedCards: TaggedCard[] = [
         { type: "skill-test-condition-successful" },
         { type: "skill-value-succeed-by-dynamic" },
         { type: "deck-draw-you", value: "dynamic" },
-        { type: "ignore-weakness-draw" },
         { type: "deck-shuffle-into-player" },
         { type: "remove-from-game-self" },
       ],

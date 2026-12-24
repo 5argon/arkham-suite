@@ -240,9 +240,9 @@ Cancel all effects/consequences of a (failed) skill test (e.g. [Neither Rain nor
 
 ### cancel-weakness-draw
 
-Cancel a weakness as it is drawn (e.g. [Ikiaq](/card/07267)). Sending it back without resolving it is `ignore-weakness-draw`.
+Cancel a weakness as it is drawn (e.g. [Ikiaq](/card/07267)).
 
-Cancel a drawn weakness's effects (e.g. [Ikiaq](/card/07267)). Not resolving it ([All In](/card/04309)) is `ignore-weakness-draw`.
+Cancel a drawn weakness's effects, in the word cancel (e.g. [Ikiaq](/card/07267)). [All In](/card/04309) shuffles drawn weaknesses back "without resolving" them, neither cancel nor ignore, so it is only `deck-shuffle-into-player`.
 
 ### cancel-doom
 
@@ -298,18 +298,12 @@ Ignore a card effect that forces you to use willpower in place of another skill 
 
 Ignore a forced stat substitution: "anytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect" ([Empower Self](/card/06241)). The inverse of `stats-mod-use-instead-of`. `stat` = the stat being kept (the one the substitution would have replaced).
 
-### ignore-weakness-draw
+## eliminate
 
-Send a drawn weakness back without resolving it (e.g. [All In](/card/04309)).
+Cards that eliminate your own investigator on purpose, by defeat or by resigning.
 
-A drawn weakness goes back without resolving ([All In](/card/04309) shuffles it into your deck).
+### eliminate-self
 
-## defeat
+Eliminates your own investigator on purpose, defeated or resigned (e.g. [Ghastly Revelation](/card/05275)).
 
-Cards that defeat your own investigator on purpose.
-
-### defeat-self
-
-Defeats your own investigator on purpose as part of its effect (e.g. [Ghastly Revelation](/card/05275)).
-
-The card defeats your own investigator ("You are defeated") as a deliberate effect/sacrifice: ["I'll see you in hell!"](/card/03189), [Ghastly Revelation](/card/05275), [Ultimate Sacrifice](/card/60480). Not "if you would be defeated" prevention ([Cheat Death](/card/03310)).
+`by` is how, in the card's words: "You are defeated", as a sacrifice for an effect (["I'll see you in hell!"](/card/03189), [Ghastly Revelation](/card/05275), [Ultimate Sacrifice](/card/60480)), or "Resign", to get out safely (["I'm outta here!"](/card/02151)). Not "if you would be defeated" prevention ([Cheat Death](/card/03310)).

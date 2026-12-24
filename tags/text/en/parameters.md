@@ -56,6 +56,10 @@ The bonus is for any attack, not only for this card's own.
 
 It goes to the bottom of the deck instead of being shuffled in.
 
+## by
+
+How you are eliminated: `defeat` or `resign`.
+
 ## canOnlyBeUsedTo
 
 The only action that the additional action can be used for. Left out when it can be any action.

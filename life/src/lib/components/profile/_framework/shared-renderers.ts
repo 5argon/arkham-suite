@@ -875,6 +875,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	enemyLocationControlCards: cardUtilization(hasTag('c-enemy-location-control')),
 	enemyAttachmentCards: cardUtilization(hasTag('attach-enemy')),
 	locationAttachmentCards: cardUtilization(hasTag('attach-location')),
+	eliminateSelfCards: cardUtilization(hasTag('eliminate-self')),
 	assetAttachmentCards: cardUtilization(hasTag('attach-asset')),
 	lastingEffectCards: cardUtilization(hasTag('c-lasting-effect')),
 	delayedEffectCards: cardUtilization(hasTag('delayed-effect')),

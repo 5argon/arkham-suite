@@ -296,7 +296,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "defeat-self" },
+      { type: "eliminate-self", by: "defeat" },
       { type: "enemy-mitigation-defeat" },
       { type: "target-enemy-non-elite" },
       { type: "target-enemy-engaged-with-you" },

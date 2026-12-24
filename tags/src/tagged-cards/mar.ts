@@ -454,7 +454,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-phase-investigation-ends", timing: "when" },
       { type: "phase-repeat" },
-      { type: "defeat-self" },
+      { type: "eliminate-self", by: "defeat" },
       { type: "trauma-suffer", value: 1, kind: "physical" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

@@ -1414,7 +1414,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "defeat-self" },
+      { type: "eliminate-self", by: "defeat" },
       { type: "clue-discover-your-location", value: 3 },
       { type: "clue-move" },
       { type: "aoo-no-provoke" },

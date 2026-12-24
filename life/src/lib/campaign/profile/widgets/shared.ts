@@ -119,6 +119,8 @@ const WHY: Record<string, string> = {
 		'Cards that attach to an enemy, hindering it or paying off while they stay (Bind Monster, Handcuffs, On the Hunt (3)). Not one that only acts on an enemy and is gone.',
 	locationAttachmentCards:
 		'Cards that attach to a location and change what happens there (Barricade, Ambush, Lure), traps and a weapon left there included (Rope Trap, Pitchfork).',
+	eliminateSelfCards:
+		'Cards that take you out of the scenario on purpose: defeated as the price of their effect ("I\'ll see you in hell!", Ghastly Revelation, Ultimate Sacrifice), or resigning to get out ("I\'m outta here!"). Not one that keeps you from being defeated (Cheat Death).',
 	assetAttachmentCards:
 		'Cards that attach to an asset to make it better (Trusted, Jury-Rig, Enchant Weapon), or hold assets attached to themselves (Quickdraw Holster). Not a card that only lets others attach to it (Dayana Esperence).'
 };
@@ -980,6 +982,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'locationAttachmentCards',
 		'location-attachment-card-usage',
 		m.widget_location_attachment_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'eliminateSelfCards',
+		'self-elimination-card-usage',
+		m.widget_eliminate_self_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

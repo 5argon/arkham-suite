@@ -644,6 +644,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "eliminate-self", by: "resign" },
       { type: "action-bold-resign" },
       { type: "timing-play-when" },
     ],

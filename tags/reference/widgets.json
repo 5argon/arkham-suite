@@ -476,6 +476,17 @@
    ]
   },
   {
+   "id": "eliminateSelfCards",
+   "title": "Self Elimination Card Usage",
+   "why": "Cards that take you out of the scenario on purpose: defeated as the price of their effect (\"I'll see you in hell!\", Ghastly Revelation, Ultimate Sacrifice), or resigning to get out (\"I'm outta here!\"). Not one that keeps you from being defeated (Cheat Death).",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"eliminate-self\"",
+     "cards": ["02151", "03189", "05275", "60480"]
+    }
+   ]
+  },
+  {
    "id": "itemEvents",
    "title": "Item Event Usage",
    "lists": [
