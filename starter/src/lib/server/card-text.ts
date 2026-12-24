@@ -39,7 +39,7 @@ export function cardTextHtml(code: string): CardTextHtml {
 }
 
 /**
- * The text shown when hovering a card link: only cards with text data, without flavor. An
+ * The text shown when hovering a card link: only cards with traits or text, without flavor. An
  * investigator keeps just its front.
  */
 export function hoverTextOf(cards: Record<string, Card>): Record<string, CardTextHtml> {
@@ -47,7 +47,7 @@ export function hoverTextOf(cards: Record<string, Card>): Record<string, CardTex
 	for (const [code, card] of Object.entries(cards)) {
 		if (cardText[code] === undefined) continue;
 		const text = cardTextHtml(code);
-		if (text.front.text === undefined && text.back?.text === undefined) continue;
+		if (!text.front.traits && !text.front.text && !text.back?.text) continue;
 		const front = {
 			traits: text.front.traits,
 			text: text.front.text,

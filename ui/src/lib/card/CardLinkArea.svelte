@@ -1,9 +1,9 @@
 <!--
 @component
 Anything with card links in it, which are elements with the `card-link` class and a
-`data-card-code`. Hovering one shows a CardScanFullSmall tooltip, with the card's text beside it
-when there is any (and a CardLine instead of the scan on narrow screens); clicking it opens a
-CardMagnifiedModal, unless the link is an `<a>` with somewhere to go.
+`data-card-code`. Hovering one shows a CardScanFullSmall tooltip, with the card's name, cost,
+commit icons, traits and text beside it when it has traits or text (and no scan on narrow
+screens); clicking it opens a CardMagnifiedModal, unless the link is an `<a>` with somewhere to go.
 
 A touch can't hover, so tapping a link shows the same tooltip and keeps it open, with a button that
 does what clicking the link does. Tapping anywhere else closes it.
@@ -18,6 +18,7 @@ does what clicking the link does. Tapping anywhere else closes it.
 	import CardScanFullSmall from './CardScanFullSmall.svelte';
 	import CardMagnifiedModal from './CardMagnifiedModal.svelte';
 	import CardLine from './CardLine.svelte';
+	import CardExtraInfo from './CardExtraInfo.svelte';
 	import CardTextBlock from './CardTextBlock.svelte';
 	import type { CardTextHtml } from './card-text.js';
 
@@ -185,8 +186,16 @@ does what clicking the link does. Tapping anywhere else closes it.
 						<CardScanFullSmall card={hoveredCard} />
 					</div>
 					<div class="w-72 max-w-full min-w-0">
-						<div class="mb-2 sm:hidden">
-							<CardLine card={hoveredCard} hideQuantity />
+						<div class="mb-2 flex items-center justify-between gap-2">
+							<div class="min-w-0 sm:hidden">
+								<CardLine card={hoveredCard} hideQuantity />
+							</div>
+							<div class="hidden min-w-0 sm:block">
+								<CardLine card={hoveredCard} hideQuantity hideStrip />
+							</div>
+							<span class="shrink-0">
+								<CardExtraInfo card={hoveredCard} extraInfo={['cost', 'commit']} />
+							</span>
 						</div>
 						<CardTextBlock side={hoveredText.front} />
 						{#if hoveredText.back}

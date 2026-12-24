@@ -106,16 +106,12 @@ export const upgradeTextHtml = (text: string): string => parseArkhamDbCardText(t
 /** A card's traits and text, shown when hovering its link. */
 export function tagCardText(code: string): CardTextHtml | undefined {
 	const text = printedText(code);
-	const traits = cardByCode(code)?.traits;
-	return text
-		? {
-				front: {
-					traits: traits
-						?.filter(Boolean)
-						.map((t) => `${t}.`)
-						.join(' '),
-					text: parseArkhamDbCardText(text)
-				}
-			}
-		: undefined;
+	const traits = cardByCode(code)
+		?.traits?.filter(Boolean)
+		.map((t) => `${t}.`)
+		.join(' ');
+	if (!text && !traits) return undefined;
+	return {
+		front: { traits: traits || undefined, text: text ? parseArkhamDbCardText(text) : undefined }
+	};
 }

@@ -6,6 +6,7 @@ import { markdownToTrustedHtml } from '@5argon/arkham-life-ui/markdown';
 
 import { recentListLimit } from '$lib/review/recent';
 
+import { hoverTextLinkedIn } from '../card-text';
 import cardTextData from '../data/card-text.json';
 import { compareEntries, type ReviewEntry } from './entry';
 import { parseWrittenReview, type SourceJson } from './files';
@@ -900,6 +901,12 @@ describe('hover text', () => {
 				expect(text.back?.flavor).toBeUndefined();
 			}
 		}
+	});
+
+	it('keeps the traits of a card with no text', () => {
+		expect(hoverTextLinkedIn('[Fedora](/card/12087)')['12087']?.front.traits).toBe(
+			'Item. Apparel. Headwear.'
+		);
 	});
 
 	it('leaves out cards with no text data', () => {

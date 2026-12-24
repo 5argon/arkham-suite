@@ -6,7 +6,7 @@ import { compoundTags, baseTagTypes } from '@5argon/arkham-tags';
 import { categories, cardsWhere, countOf, tagParameters } from './tag-explorer';
 import { tagRepo } from './tag-cards';
 import { sheetNeighbors, studyPrefix } from './tag-study';
-import { loadTagTexts, tagTextHtml } from './tag-text';
+import { loadTagTexts, tagCardText, tagTextHtml } from './tag-text';
 
 const tagsOnCard = (code: string) => tagRepo.tagsOfCard(code) ?? [];
 
@@ -83,5 +83,12 @@ describe('the pages to learn the tags', () => {
 		expect(tagTextHtml('See `cost-discount`, [Knife](/card/01086) and `cost-*`.')).toMatch(
 			/<a href="\/tag\/cost-discount" data-tag="cost-discount"><code>cost-discount<\/code><\/a>.*data-card-code="01086".*<code>cost-\*<\/code>/
 		);
+	});
+
+	it('shows the traits of a card with no text when hovering it', () => {
+		expect(tagCardText('12087')).toEqual({
+			front: { traits: 'Item. Apparel. Headwear.', text: undefined }
+		});
+		expect(tagCardText('01086')?.front.text).toBeTruthy();
 	});
 });
