@@ -924,7 +924,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
-      { type: "token-accumulate", tokenName: "generic" },
+      { type: "token-accumulate", tokenName: "other" },
       { type: "aoo-no-provoke" },
       { type: "action-additional" },
       { type: "ability-action" },

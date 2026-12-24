@@ -1096,7 +1096,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-free-exhaust-self" },
       { type: "timing-game-ends" },
-      { type: "token-accumulate", tokenName: "generic" },
+      { type: "token-accumulate", tokenName: "other" },
       { type: "ability-free" },
       { type: "ability-forced" },
     ],

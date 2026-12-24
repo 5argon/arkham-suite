@@ -184,7 +184,13 @@ export const assets = defineCategory({
      * evidence" (Michael Leigh), "as an offering" (The Hungering Blade). A printed "Uses (0 charges)" built
      * up is uses-self-place.
      */
-    "token-accumulate": { "tokenName?": ["evidence", "offering", "charge", "generic"] },
+    "token-accumulate": {
+      /**
+       * What the tokens are placed as. other is any name not listed, its own kind of token: Relentless's
+       * damage, Borrowed Time's clicks, Embezzled Treasure's resources, Archaic Glyphs' secrets.
+       */
+      tokenName: ["evidence", "offering", "charge", "other"],
+    },
   },
   discard: {
     "discard-from-play-self": {},

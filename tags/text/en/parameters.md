@@ -430,7 +430,7 @@ The tokens that it can seal. `plus-1` is the +1 token, and `any` is a token of y
 
 ## tokenName
 
-The kind of token that piles up on it.
+The kind of token that piles up on it. `other` is a kind not listed, such as damage, clicks or resources.
 
 ## toOthers
 

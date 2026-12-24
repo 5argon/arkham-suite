@@ -118,7 +118,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "token-accumulate", tokenName: "generic" },
+      { type: "token-accumulate", tokenName: "other" },
       { type: "cost-free-discard-self" },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "ability-free" },

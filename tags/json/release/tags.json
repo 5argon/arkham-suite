@@ -5784,12 +5784,12 @@
    "description": "Builds up tokens on itself as you play, then spends them for a payoff (e.g. Michael Leigh).",
    "parameters": {
     "tokenName": {
-     "description": "The kind of token that piles up on it.",
+     "description": "The kind of token that piles up on it. other is a kind not listed, such as damage, clicks or resources.",
      "values": [
       "charge",
       "evidence",
-      "generic",
-      "offering"
+      "offering",
+      "other"
      ]
     }
    }

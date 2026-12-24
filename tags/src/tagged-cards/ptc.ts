@@ -490,7 +490,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "token-accumulate" },
+      { type: "token-accumulate", tokenName: "other" },
       { type: "cost-discard-card", from: "hand" },
       { type: "discard-from-play-self" },
       { type: "gain-resource-you", value: 5 },
