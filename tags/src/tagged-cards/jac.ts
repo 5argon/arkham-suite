@@ -13,7 +13,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-chaos" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "deck-draw-you", value: 1 },
-      { type: "timing-after-seal-cancel-ignore-token" },
+      { type: "timing-seal-cancel-ignore-token", timing: "after" },
     ],
   },
   {
@@ -182,7 +182,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-after-play-card", trait: "Spell" },
+      { type: "timing-play-card", timing: "after", trait: "Spell" },
       { type: "cost-discount", value: 1 },
       { type: "trait-support-spell" },
       { type: "ability-reaction" },
@@ -212,7 +212,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cancel-attack", others: true },
       { type: "chaos-reveal-manual" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -228,7 +228,7 @@ const taggedCards: TaggedCard[] = [
       tags: [
         { type: "chaos-reveal-token-symbol" },
         { type: "target-investigator-your-location" },
-        { type: "timing-when-enemy-attacks" },
+        { type: "timing-enemy-attacks", timing: "when" },
         { type: "cancel-attack", others: true },
         { type: "chaos-reveal-manual" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
@@ -370,7 +370,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "timing-after-play-card", trait: "Spell" },
+      { type: "timing-play-card", timing: "after", trait: "Spell" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 1 },
       { type: "aoo-no-provoke" },
@@ -386,7 +386,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cancel-attack", others: true },
       { type: "chaos-reveal-manual" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
@@ -403,7 +403,7 @@ const taggedCards: TaggedCard[] = [
       tags: [
         { type: "chaos-reveal-token-symbol" },
         { type: "target-investigator-your-location" },
-        { type: "timing-when-enemy-attacks" },
+        { type: "timing-enemy-attacks", timing: "when" },
         { type: "cancel-attack", others: true },
         { type: "chaos-reveal-manual" },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
@@ -497,6 +497,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "timing-round-begins", timing: "at/if" },
       { type: "uses-x-resource", value: 2 },
       { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },

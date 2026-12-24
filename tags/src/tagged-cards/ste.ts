@@ -7,7 +7,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After you fail a skill test: You may take an additional action during your turn this round. (Limit once per round.)\n[elder_sign] effect: +1. You may instead choose to automatically fail this skill test to heal 1 damage and 1 horror.",
     cardType: "investigator",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "action-additional", value: 1 },
       { type: "heal-damage-you", value: 1 },
       { type: "heal-horror-you", value: 1 },
@@ -66,7 +66,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-secret", value: 4 },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "target-investigator-your-location" },
       { type: "skill-value-fail-by-or-more", value: 2 },
       { type: "cost-reaction-exhaust-self" },
@@ -99,7 +99,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
-      { type: "timing-when-would-fail-test" },
+      { type: "timing-fail-test", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "skill-value-margin-adjust", on: "fail" },
@@ -127,7 +127,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
       { type: "ability-reaction" },
@@ -184,7 +184,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 2 },
       { type: "target-enemy-non-elite" },
       { type: "enemy-mitigation-back-to-encounter-deck" },
@@ -200,7 +200,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "stats-mod-boost-lasting-any", value: 1 },
       { type: "duration-until-end-round" },
       { type: "keyword-fast" },
@@ -215,7 +215,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st8-test-ends", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "test-repeat-failed" },
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "keyword-fast" },
@@ -230,7 +230,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 2 },
       { type: "clue-discover-your-location", value: 2 },
       { type: "keyword-fast" },
@@ -246,7 +246,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "target-enemy-your-location" },
       { type: "target-enemy-engaged-with-you" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 2 },
       { type: "damage-redirect-own-attack" },
       { type: "timing-skill-st7-apply-results", timing: "after" },
@@ -276,8 +276,8 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "timing-when-defeated" },
-      { type: "exile-self" },
+      { type: "timing-defeated", timing: "when" },
+      { type: "exile", self: true },
       { type: "ability-forced" },
     ],
   },
@@ -288,8 +288,8 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "timing-when-defeated" },
-      { type: "exile-self" },
+      { type: "timing-defeated", timing: "when" },
+      { type: "exile", self: true },
       { type: "ability-forced" },
     ],
   },
@@ -323,7 +323,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-revelation", others: true },
       { type: "test-initiate-willpower", difficulty: 3 },
       { type: "skill-test-condition-fail", penalty: true },
-      { type: "exile-self" },
+      { type: "exile", self: true },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -336,7 +336,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 3 },
       { type: "clue-discover-connecting-location", value: 2 },
       { type: "clue-discover-your-location", value: 2 },
@@ -352,7 +352,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 3 },
       { type: "target-enemy-non-elite" },
       { type: "enemy-mitigation-back-to-encounter-deck" },
@@ -382,7 +382,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
-      { type: "timing-when-would-fail-test" },
+      { type: "timing-fail-test", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
@@ -398,7 +398,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st6-determine-result", timing: "when" },
-      { type: "timing-when-would-fail-test" },
+      { type: "timing-fail-test", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "stats-mod-boost-in-test-any", value: 3 },
       { type: "deck-draw-investigator", value: 1 },
@@ -445,6 +445,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
+      { type: "exile" },
       { type: "campaign-purchase-discount" },
       { type: "keyword-permanent" },
     ],

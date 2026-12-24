@@ -7,7 +7,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After you heal 1 or more horror from an investigator or [[Ally]] asset: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1. Heal 1 horror from an investigator at your location.",
     cardType: "investigator",
     tags: [
-      { type: "timing-after-heal-horror" },
+      { type: "timing-heal-horror", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
       { type: "target-investigator-your-location" },
@@ -26,7 +26,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-ally", value: 1 },
       { type: "target-investigator-your-location" },
       { type: "target-ally-your-location" },
-      { type: "timing-after-heal-horror" },
+      { type: "timing-heal-horror", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-lasting-any", value: 2 },
       { type: "duration-next", window: "round" },
@@ -94,7 +94,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "investigator" },
-      { type: "timing-after-heal-horror" },
+      { type: "timing-heal-horror", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
       { type: "ability-reaction" },
@@ -107,7 +107,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "heal-horror-investigator", value: 2 },
       { type: "heal-horror-ally", value: 2 },
       { type: "target-investigator-your-location" },
@@ -141,7 +141,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "slot-additional-hand", restrictedToTrait: "Tome" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-tome", cardType: "asset" },
@@ -363,7 +363,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "target-enemy-your-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "investigate" },

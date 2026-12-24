@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "timing-after-engage-enemy" },
+      { type: "timing-engage-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-resource", value: 1 },
       { type: "damage-to-engaged-enemy", value: 1 },
@@ -139,7 +139,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "hand-size-max-increase", value: 2 },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-draw-you", value: 2 },
       { type: "ability-reaction" },
     ],
@@ -208,7 +208,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-spawns-your-location" },
+      { type: "timing-enemy-spawns-your-location", timing: "when" },
       { type: "location-move-investigator-self" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -417,7 +417,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
-      { type: "timing-when-defeated" },
+      { type: "timing-defeated", timing: "when" },
       { type: "damage-to-enemy-your-location", value: 2 },
       { type: "target-enemy-your-location" },
       { type: "ability-reaction" },
@@ -512,7 +512,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 2 },
       { type: "target-enemy-engaged-with-you" },
       { type: "damage-redirect-own-attack" },
@@ -529,7 +529,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
-      { type: "exile-self" },
+      { type: "exile", self: true },
       { type: "stats-mod-boost-in-test-agility", value: 3, action: "evade" },
       { type: "target-enemy-engaged-with-you" },
       { type: "enemy-evade-multiple" },
@@ -549,7 +549,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-investigator" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
-      { type: "exile-self" },
+      { type: "exile", self: true },
       { type: "deck-search-investigator", range: { type: "top", cards: 9 }, yours: true },
       { type: "play-area-into-play-from-deck", trait: "Ally", cardType: "asset" },
       { type: "deck-shuffle-player" },
@@ -619,7 +619,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-reaction" },
     ],
@@ -671,7 +671,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "cancel-attack", others: true },
       { type: "chaos-reveal-manual" },
@@ -687,7 +687,7 @@ const taggedCards: TaggedCard[] = [
       text: "Fast. Play when an enemy attacks an investigator at your location.\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal the attacking enemy's damage to itself.",
       tags: [
         { type: "chaos-reveal-token-symbol" },
-        { type: "timing-when-enemy-attacks" },
+        { type: "timing-enemy-attacks", timing: "when" },
         { type: "target-investigator-your-location" },
         { type: "cancel-attack", others: true },
         { type: "chaos-reveal-manual" },
@@ -737,7 +737,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "timing-phase-upkeep-ends", timing: "at/if" },
+      { type: "timing-round-ends", timing: "at/if" },
       { type: "attach-location" },
       { type: "duration-enemy-phase" },
       { type: "location-move-enemy-toward" },
@@ -924,7 +924,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "target-investigator-your-location" },
       { type: "heal-horror-investigator", value: "dynamic" },
       { type: "enemy-value-horror" },
@@ -1122,8 +1122,8 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "event",
     tags: [
-      { type: "timing-when-take-horror" },
-      { type: "timing-when-take-damage" },
+      { type: "timing-take-horror", timing: "when" },
+      { type: "timing-take-damage", timing: "when" },
       { type: "cancel-damage" },
       { type: "cancel-horror" },
       { type: "gain-resource-you", value: "dynamic" },
@@ -1294,7 +1294,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "test-you-perform" },
-      { type: "exile-self" },
+      { type: "exile", self: true },
       { type: "auto-success" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -1465,7 +1465,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "enemy-value-damage" },
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-redirect-attack" },
       { type: "target-enemy-your-location" },
@@ -1479,7 +1479,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "recursion-skill" },
       { type: "ability-reaction" },
@@ -1492,7 +1492,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "stats-mod-set-base", value: 6 },
       { type: "timing-phase-mythos-ends", timing: "at/if" },
       { type: "discard-from-play-self" },
@@ -1507,7 +1507,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After you become engaged with an enemy: Gain 1 resource.\n[elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.",
     cardType: "investigator",
     tags: [
-      { type: "timing-after-engage-enemy" },
+      { type: "timing-engage-enemy", timing: "after" },
       { type: "gain-resource-you", value: 1 },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "damage-plus", value: 1 },
@@ -1519,7 +1519,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location.\n[elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.",
     cardType: "investigator",
     tags: [
-      { type: "timing-after-successfully-investigate" },
+      { type: "timing-successfully-investigate", timing: "after" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "clue-discover-your-location", value: 1 },
       { type: "deck-draw-you", value: 3 },

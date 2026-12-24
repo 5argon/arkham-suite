@@ -24,7 +24,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "damage-plus", value: 1 },
       { type: "target-enemy-attacking" },
       { type: "ability-action" },
@@ -55,7 +55,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-secret", value: "dynamic" },
       { type: "cost-reaction-spend-secret" },
       { type: "location-move-investigator-self", times: "dynamic" },
-      { type: "timing-after-draw-card" },
+      { type: "timing-draw-card", timing: "after" },
       { type: "ability-reaction" },
       { type: "keyword-researched" },
     ],
@@ -67,10 +67,10 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-when-defeated" },
+      { type: "timing-defeated", timing: "when" },
       { type: "uses-x-charge", value: 0 },
       { type: "uses-self-place", usesType: "charge", conditional: true },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-action-spend-charge" },
       { type: "deck-draw-you", value: "dynamic" },
       { type: "gain-resource-you", value: "dynamic" },
@@ -88,7 +88,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "timing-phase-upkeep-ends", timing: "at/if" },
+      { type: "timing-round-ends", timing: "at/if" },
       { type: "uses-x-ammo", value: 5 },
       { type: "cost-action-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -153,7 +153,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-after-play-card", cardType: "event" },
+      { type: "timing-play-card", timing: "after", cardType: "event" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 2 },
       { type: "ability-reaction" },
@@ -169,7 +169,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "trait-support-item" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-search-you", range: { type: "top", cards: 12 } },
       { type: "deck-shuffle-player" },
       { type: "play-area-play-from-other-zone", zone: "attached", trait: "Item" },

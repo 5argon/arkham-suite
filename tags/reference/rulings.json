@@ -9,15 +9,15 @@
     "rulings": [
       "TAGS READ ONLY THE TEXT BOX (owner): nothing is tagged from a card's printed stats: skill icons, health, sanity, level, cost, type. A search asks those as BuildQL fields (`wd >= 1`, `hp >= 2`, `t == \"event\"`). skill-icon-gain is read off \"gains a [wild] icon\".",
       "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is the asset soaking, NOT a self-damage or self-horror cost — never a cost-*-self-damage/horror tag (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528).",
-      "Keywords, abilities, bold actions, timing-play-when and timing-after-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
+      "Keywords, abilities, bold actions, timing-play-when and timing-draw-self follow the text exactly: src/derived.ts reads them off it. Since 2026-12-21 (owner) the pack files write them like any other tag, so a pack file shows all a card has; lint text-tags checks them, and import-cards, apply-taboo and sync-text fill them in.",
       "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search. Bounty Contracts' 'Uses (6 bounties)' also gets no uses-x-* tag.",
       "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded behavior; keyword-bonded + bonded-search carry the archetype.",
-      "A timing WINDOW id stays neutral even when most members are Forced: timing-when-leaves-play also has Tetsuo Mori's [reaction].",
+      "A timing WINDOW id stays neutral even when most members are Forced: timing-leaves-play also has Tetsuo Mori's [reaction].",
       "TimingQualifier conventions: 'at the end of <phase/round/turn>' forced triggers → AtIf; 'when your turn begins' → When; 'would reveal/would advance' pre-windows → Before.",
       "Level variants of the same card may LEGITIMATELY diverge, since the higher level is better on purpose (Survival Instinct 01581 'disengage' vs 02235 'evade'). Never force them to match, but DO check same-name twins for accidental differences (values, missing halves).",
       "Self-damage and self-horror (cost-*-self-damage/horror) are only for VOLUNTARY player-ability cards (asset/event). Harm a card forces on you is not such a cost.",
       "A card playing itself from hand on a special trigger (Cryptic Writings) is play-from-hand, NOT recursion — recursion tags need a non-hand zone.",
-      "Discovery vs investigation payoff: timing-after-discover-clue fires on clue DISCOVERY including testless; timing-after-successfully-investigate requires a successful investigate TEST by someone.",
+      "Discovery vs investigation payoff: timing-discover-clue fires on clue DISCOVERY including testless; timing-successfully-investigate requires a successful investigate TEST by someone.",
       "PLAY ≠ INTO PLAY: a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-deck / play-area-play-from-discard / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play without playing it ('put it into play', 'enters play'). A search that then plays the card is play-area-play-from-deck. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) is played too: play-area-play-from-hand with self: true.",
       "Test-free clue discovery is clue-discover-* alone. Whether a test comes first is Testless's job (c-testless).",
       "Signature investigators and their signature player cards are tagged for EVERY product, parallel investigators (Advanced and Replacement signatures, Directives, Leading Ladies) and novella promos included.",
@@ -103,37 +103,37 @@
       "action: \"fight\" (or evade, investigate) when the test is only that action's (ruled 2026-12-05): \"during the next fight action you perform\" (Snipe), so a widget can tell it needs an enemy to fight."
     ]
   },
-  "timing-after-defeat-enemy": {
+  "timing-defeat-enemy": {
     "rulings": [
       "A PERSISTENT 'when/after you defeat an enemy' window only. A rider on the card's OWN attack ('Fight. If this attack defeats…') does NOT get this tag — the card's own success is skill-test-condition-successful territory (Meat Cleaver, Timeworn Brand, Coup de Grâce, Enchanted Blade(3), Detective's Colt 05009 all stripped).",
       "Renamed from timing-when-defeat-enemy (2026-12-05): nearly every text says \"After you defeat an enemy\". \"When attached enemy is defeated\" (Aember Rot, On the Hunt) is lightly made the same."
     ]
   },
-  "timing-after-successfully-investigate": {
+  "timing-successfully-investigate": {
     "rulings": [
       "PERSISTENT reaction firing after ANY investigation (Dr. Milan Christopher, Scavenging, Vault of Knowledge). A card's own 'Investigate. If you succeed, …' uses skill-test-condition-successful, NOT this tag (Deduction, Pilfer, Winging It, Seeking Answers, Clairvoyance were all de-tagged)."
     ]
   },
-  "timing-after-discover-clue": {
+  "timing-discover-clue": {
     "rulings": [
-      "Fires on clue DISCOVERY including testless discovery (Alice Luxley 05151, Hawk-Eye Camera 05154) — broader than timing-after-successfully-investigate."
+      "Fires on clue DISCOVERY including testless discovery (Alice Luxley 05151, Hawk-Eye Camera 05154) — broader than timing-successfully-investigate."
     ]
   },
-  "timing-after-heal-horror": {
+  "timing-heal-horror": {
     "rulings": [
       "The heal-payoff archetype window (Carolyn Fern 05001, Hypnotic Therapy 05007)."
     ]
   },
-  "timing-after-play-card": {
+  "timing-play-card": {
     "rulings": [
-      "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320). Renamed from timing-after-play-card-of-trait (2026-12-05) since it takes a card type too."
+      "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320). Renamed from timing-play-card-of-trait (2026-12-05) since it takes a card type too."
     ]
   },
-  "timing-when-take-*": {
+  "timing-take-*": {
     "rulings": [
       "A timing WINDOW is neutral — never bake 'forced' into it just because one member responds with a Forced ability (Sophie). How the card responds (Fast event / [reaction] / Forced) is a separate axis.",
       "penalty: true when the trigger is bad for you, a Forced test or limit (ruled 2026-12-05, for the Thorns widget): Enchanted Armor's willpower test, Miskatonic Archaeology Funding's limit on Miskatonic assets. Not a payoff for being hurt (Detective Sherman, Lesson Learned).",
-      "self: true when only damage/horror on this card itself counts, \"placed on / assigned to / dealt to [this card]\" (ruled 2026-12-05, for Isabelle Barnes's direct horror and Marie Lambeau's damage placed on her): Cloak of Resonance, Guard Dog, Detective Sherman, Guardian Angel, Armor of Ardennes, Enchanted Armor, Hunter's Armor's Hexdrinker and Armor of Thorns. Direct damage/horror goes on you, so it never triggers these. Not \"you\" or \"a card you control\" (Jim Culver, Mark Harrigan), nor an attached card that may be you (Spectral Shield). The same detail on timing-when-take-horror."
+      "self: true when only damage/horror on this card itself counts, \"placed on / assigned to / dealt to [this card]\" (ruled 2026-12-05, for Isabelle Barnes's direct horror and Marie Lambeau's damage placed on her): Cloak of Resonance, Guard Dog, Detective Sherman, Guardian Angel, Armor of Ardennes, Enchanted Armor, Hunter's Armor's Hexdrinker and Armor of Thorns. Direct damage/horror goes on you, so it never triggers these. Not \"you\" or \"a card you control\" (Jim Culver, Mark Harrigan), nor an attached card that may be you (Spectral Shield). The same detail on timing-take-horror."
     ]
   },
   "skill-value-*": {
@@ -158,7 +158,7 @@
   },
   "trait-support-*": {
     "rulings": [
-      "trait-support-tarot is for Tarot assets (Anna Kaslow, Moon Pendant). Observed draws from the tarot reading deck, which is not them, so it has none; its reading is tarot-reading; the 22 upright effects it may give, one chosen from 3 random each game, are printed on the reading cards, not on Observed, and are not tagged (owner 2026-12-24).",
+      "trait-support-tarot is for Tarot assets (Anna Kaslow, Moon Pendant). Observed draws from the tarot reading deck, which is not them, so it has none; its reading is tarot {reading}; the 22 upright effects it may give, one chosen from 3 random each game, are printed on the reading cards, not on Observed, and are not tagged (owner 2026-12-24).",
       "Only when the card MECHANICALLY supports trait X: boosts/refills/cares about OTHER cards of that trait. Merely HAVING the trait is not support.",
       "A card that names several traits supports each one, and has a tag for every one it names (owner 2026-12-24): \"a [[Spell]] or [[Ritual]] asset\" is trait-support-spell and trait-support-ritual (Favor of Baalshandor), Antiquary's \"[[Favor]], [[Relic]] or [[Ritual]] cards\" all three, Hidden Pocket's \"[[Clothing]] or [[Armor]] asset\" both. A trait gets its tag with its first card.",
       "A slot only for cards of trait X helps X, so it takes trait-support-X beside its slot-additional-* (Bandolier, Arcane Enlightenment, Daisy's Tote Bag, Sign Magick): whoever looks for Tome support finds the Tome slots there (owner 2026-12-20).",
@@ -194,7 +194,7 @@
       {
         "card": "Hunter's Instinct, Stouthearted",
         "reason": "only react to engaging",
-        "instead": "timing-after-engage-enemy"
+        "instead": "timing-engage-enemy"
       }
     ]
   },
@@ -275,7 +275,7 @@
   },
   "deck-search-reaction": {
     "rulings": [
-      "The FOUND card's own trigger ('when you search your deck and X is among the searched cards' — TDE Research archetype: Occult Evidence 06008, Astounding Revelation 06023, Surprising Find 06278). The searcher-side window is timing-when-search-deck (Mandy). Mandy's search-widening effect ('search 3 additional cards or resolve 1 additional target') deliberately has NO tag yet."
+      "The FOUND card's own trigger ('when you search your deck and X is among the searched cards' — TDE Research archetype: Occult Evidence 06008, Astounding Revelation 06023, Surprising Find 06278). The searcher-side window is timing-search-deck (Mandy). Mandy's search-widening effect ('search 3 additional cards or resolve 1 additional target') deliberately has NO tag yet."
     ]
   },
   "slot-share": {
@@ -526,9 +526,9 @@
       "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-self-place{usesType: evidence} / uses-x-evidence."
     ]
   },
-  "timing-after-draw-card": {
+  "timing-draw-card": {
     "rulings": [
-      "Generic 'after you draw a card' reaction windows (Dream-Enhancing Serum's duplicate trigger). NOT for drawing ITSELF: that is timing-after-draw-self, read off the text (Cryptic Writings) and NOT encounter draws ('You handle this one!' = encounter-offload)."
+      "Generic 'after you draw a card' reaction windows (Dream-Enhancing Serum's duplicate trigger). NOT for drawing ITSELF: that is timing-draw-self, read off the text (Cryptic Writings) and NOT encounter draws ('You handle this one!' = encounter-offload)."
     ]
   },
   "location-ignore-effects": {
@@ -582,7 +582,7 @@
       "Created 2026-12-21 (owner): trauma suffered (\"I'll see you in hell!\", Ghastly Revelation, Ultimate Sacrifice, Bonesaw, In the Thick of It, Arcane Research) or removed (Spiritual Healing). kind is left out when you choose which."
     ]
   },
-  "timing-when-would-be-defeated": {
+  "timing-would-be-defeated": {
     "rulings": [
       "Created 2026-12-21 (owner): what answers being about to be defeated (Perseverance, Cheat Death, St. Hubert's Key, Talisman of Protection, Hank Samson; Oathsworn with asset). The card keeps its damage and horror tags too."
     ]
@@ -687,7 +687,7 @@
       "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change. `is` says which: zero (Exploit Weakness, Shed a Light, Old Keyring 09117) or higher-than-base-skill (Rise to the Occasion, Against All Odds 04202, Signum Crucis), and 'at least 2 higher' is still higher-than-base-skill."
     ]
   },
-  "timing-after-seal-cancel-ignore-token": {
+  "timing-seal-cancel-ignore-token": {
     "rulings": [
       "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*.",
       "`seal: true` when sealing is one of the ways (Oculus Mortuum, Agatha Crane), which makes them Seal cards. The Seal compound follows ArkhamDB's `se` tag, cards with \"seal\" (maintainer ruling 2026-12-04): Hallow, which spends sealed tokens, and Oculus Mortuum are in."
@@ -764,7 +764,7 @@
   },
   "location-clue-zero": {
     "rulings": [
-      "'After the last clue is discovered at/from your location' pairs timing-after-discover-clue with location-clue-zero (swept 2026-09-05: Hawk-Eye Folding Camera, Hiking Boots, Dowsing Rod (4), Misdirection, Lost Arcana, Monterey Jack)."
+      "'After the last clue is discovered at/from your location' pairs timing-discover-clue with location-clue-zero (swept 2026-09-05: Hawk-Eye Folding Camera, Hiking Boots, Dowsing Rod (4), Misdirection, Lost Arcana, Monterey Jack)."
     ]
   },
   "target-enemy-elite-weaker": {
@@ -803,6 +803,36 @@
   "skill-value-succeed-by-dynamic": {
     "rulings": [
       "\"For each point you succeed by\" on the Shotgun family is this tag (test-succeed-by merged in 2026-09-26). Their friendly-fire \"for each point you fail by\" is recorded by damage-instead-fail-range only — it is a drawback, never skill-value-fail-by-*."
+    ]
+  },
+  "customizable": {
+    "rulings": [
+      "Every card about customizable cards (owner 2026-12-24): self when the card has an upgrade sheet (Runic Axe), without it when it works with customizable cards (Refine marks a box on one's sheet)."
+    ]
+  },
+  "exile": {
+    "rulings": [
+      "Named for its prefix, the only tag in it (renamed from exile-self by the owner, 2026-12-24), and widened to every card about exile: self when the card exiles itself (A Test of Will), without it when it exiles another card (Burn After Reading's card from your hand) or cares about exiled ones (Déjà Vu). arkham.life's filters that mean \"exiles itself\" ask for self."
+    ]
+  },
+  "tarot": {
+    "rulings": [
+      "Created 2026-12-24 (owner), in place of tarot-reading: every card about The Circle Undone's Tarot cards in one tag. Alone on a Tarot asset (the 14 of them), support on a card that helps them (Anna Kaslow, Moon Pendant, which keep trait-support-tarot), reading on Observed, which draws from the tarot reading deck."
+    ]
+  },
+  "timing-*": {
+    "rulings": [
+      "Every timing tag says its window in timing (owner 2026-12-24): an event is one tag with timing when or after (timing-enemy-attacks, timing-fail-test), as the phase, skill test and round steps already were, not a timing-when- and a timing-after- tag. \"When ... would\" is when (Lucky!'s would fail), and a trigger worded \"after\" is after even for damage and horror (Jim Culver, Bandages)."
+    ]
+  },
+  "timing-round-ends": {
+    "rulings": [
+      "Created 2026-12-24 (owner): \"at the end of the round\" / \"when the round ends\" is the round's own timing point, after the upkeep phase ends, so it is not timing-phase-upkeep-ends, which keeps \"the end of the upkeep phase\" (Hired Muscle, Treasure Hunter, Priest of Two Faiths)."
+    ]
+  },
+  "timing-round-begins": {
+    "rulings": [
+      "Created 2026-12-24 with timing-round-ends: \"at the start of the round\" / \"at the start of each round\", a Forced ability (Empirical Hypothesis), a play window (Tides of Fate) or uses refilled each round (Physical Training, Runic Axe, beside their uses-replenish)."
     ]
   },
   "timing-skill-st5-determine-skill-value": {
@@ -896,7 +926,7 @@
       "auto-evade = the text says \"automatically evade\" (a whole effect, or a rider after a successful test of any kind), the enemy just tested (Cheap Shot) or a different one (Breaking and Entering, Silas's Net). Each other enemy evaded at once is enemy-evade-multiple (Survival Instinct). testless-evade went 2026-12-05: whether any test was made against that enemy is Testless's job (c-testless)."
     ]
   },
-  "timing-when-leaves-play": {
+  "timing-leaves-play": {
     "rulings": [
       "Bonded plumbing — \"when X leaves play, set the bonded cards aside, out of play\" — is not this window (general bonded ruling; Hallowed Mirror, Occult Lexicon, Miss Doyle, Nightmare Bauble stripped 2026-09-26)."
     ]
@@ -911,7 +941,7 @@
       "penalty: true when the failure branch is bad for you (Medical Texts, Grift) or only undoes the card's own gain (Out the Door). Without it failing has an upside and joins c-fail-benefit: the card, its ammo or its committed cards come back (Stall for Time, .18 Derringer, On the Brink), or something is gained (Take Heart)."
     ]
   },
-  "timing-after-fail-skill-test": {
+  "timing-fail-test": {
     "rulings": [
       "penalty: true for a forced drawback (Marcus Sengstacke)."
     ]
@@ -1030,7 +1060,7 @@
       "READ OFF THE TEXT since 2026-12-04, like ability-* and keyword-* (src/derived.ts, also from upgrade texts): every bold Fight/Evade/Investigate/Parley/Engage/Move/Resign of an ability (\"<b>Fight.</b>\", \"<b>Fight/Evade.</b>\", \"<b>Engage. Fight.</b>\", \"<b>Investigate</b> (your location)\"), not a mention (\"a <b>Fight</b> action\"). Lint `derived-written` refuses a hand-written copy. Write one only for an ability that performs the action without the bold word (Doppelgänger's evasion attempt). An investigator's ability gets none; one that has you take the action is action-take-immediate{action} (Ursula Downs, Daniela Reyes)."
     ]
   },
-  "timing-after-discard-from-hand": {
+  "timing-discard-from-hand": {
     "rulings": [
       "The payoff window \"after you discard 1 or more cards from your hand\" (ruled 2026-12-05): Lawrence Carlisle, Ample Supplies, George Barnaby; self: true when only this card counts (Moonstone). Discarding as a cost is cost-discard-card, and a card discarding itself from hand to use its ability is action-trigger-from-hand{discardInstead}."
     ]
@@ -1082,7 +1112,7 @@
       "The same goes for an ability that performs another action inside its own (community answer 2026-12-05): Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-trigger-ignoring-cost."
     ]
   },
-  "timing-after-place-clue": {
+  "timing-place-clue": {
     "rulings": [
       "Added 2026-12-04 for parallel Rex Murphy's clue-dropping widget: a payoff for placing your clues on your location (Research Notes) or spending them (Press Pass). Placing a clue as a cost or an effect stays cost-*-spend-clue / clue-place-your-location."
     ]
@@ -1118,9 +1148,9 @@
       "Created 2026-12-04 with condition-horror-on-you: an effect that scales with the damage on you takes it with no threshold (Rough, Providential, Calvin Wright, Mark Harrigan's elder sign); one that needs an amount takes comparison/value (Sophie: min 5). Damage on another card (Key of Ys, Relentless) is not on you."
     ]
   },
-  "timing-after-heal-damage": {
+  "timing-heal-damage": {
     "rulings": [
-      "Created 2026-12-04 for Vincent Lee's healing payoff widget: the damage twin of timing-after-heal-horror (Vincent Lee, Surgical Kit's \"when one of your card effects heals damage\"). Soul Sanctification takes both, since its offerings come from damage and/or horror healed past what's there."
+      "Created 2026-12-04 for Vincent Lee's healing payoff widget: the damage twin of timing-heal-horror (Vincent Lee, Surgical Kit's \"when one of your card effects heals damage\"). Soul Sanctification takes both, since its offerings come from damage and/or horror healed past what's there."
     ]
   },
   "stats-mod-add-stat": {
@@ -1128,9 +1158,9 @@
       "toOthers: true when your skill can be added to ANOTHER investigator's test (Double Team, ruled 2026-12-04): that makes it Support. It still uses your skill, so a consumer after support that needs no skill of yours (Preston Fairmont, Carson Sinclair) leaves it out by the tag itself."
     ]
   },
-  "timing-after-evade-enemy": {
+  "timing-evade-enemy": {
     "rulings": [
-      "Any evasion, an automatic one too, with no test or as another test's ST.7 result (Breaking and Entering), triggers the plain \"after you evade\" (Rita Young, Covert Ops). \"After you SUCCESSFULLY evade\" is its own tag, timing-after-successfully-evade-enemy (ruled 2026-12-04 as a detail for Rita Young's evade consequence widget, made a tag 2026-12-05 beside timing-after-successfully-investigate): an automatic evade is not a successful evasion, so it doesn't trigger Sticky Fingers. \"Successfully evaded or defeated\" (Microscope) is successful too."
+      "Any evasion, an automatic one too, with no test or as another test's ST.7 result (Breaking and Entering), triggers the plain \"after you evade\" (Rita Young, Covert Ops). \"After you SUCCESSFULLY evade\" is its own tag, timing-successfully-evade-enemy (ruled 2026-12-04 as a detail for Rita Young's evade consequence widget, made a tag 2026-12-05 beside timing-successfully-investigate): an automatic evade is not a successful evasion, so it doesn't trigger Sticky Fingers. \"Successfully evaded or defeated\" (Microscope) is successful too."
     ],
     "notMembers": [
       {
@@ -1143,9 +1173,9 @@
       }
     ]
   },
-  "timing-when-defeated": {
+  "timing-defeated": {
     "rulings": [
-      "Its own tag, not a detail of timing-when-leaves-play (ruled 2026-12-05, for Tommy Muldoon's defeat payoff widget): a plain tag reads like the card's words, so \"When ... is defeated\" is timing-when-defeated, and c-leaves-play joins the two for \"leaves play in any way\". Rookie Cop, Bodyguard, Brother Xavier, Leather Coat's exile, Decorated Skull after an investigator or Ally asset (beside timing-after-defeat-enemy), Protecting the Anirniq (\"discarded by a card effect or is defeated\" takes both). Not \"would be defeated\", which is prevention (Oathsworn)."
+      "Its own tag, not a detail of timing-leaves-play (ruled 2026-12-05, for Tommy Muldoon's defeat payoff widget): a plain tag reads like the card's words, so \"When ... is defeated\" is timing-defeated, and c-leaves-play joins the two for \"leaves play in any way\". Rookie Cop, Bodyguard, Brother Xavier, Leather Coat's exile, Decorated Skull after an investigator or Ally asset (beside timing-defeat-enemy), Protecting the Anirniq (\"discarded by a card effect or is defeated\" takes both). Not \"would be defeated\", which is prevention (Oathsworn)."
     ]
   },
   "chaos-bag-add-bless": {
@@ -1239,7 +1269,7 @@
   },
   "c-clue-drop": {
     "rulings": [
-      "Exactly 1 of your own clues, as an effect or a cost, since Rex Murphy's parallel front swaps one at a time (owner 2026-12-20). Captivating Discovery places several, Mysteries Remain one from the token bank. Placing clues as a payoff is timing-after-place-clue."
+      "Exactly 1 of your own clues, as an effect or a cost, since Rex Murphy's parallel front swaps one at a time (owner 2026-12-20). Captivating Discovery places several, Mysteries Remain one from the token bank. Placing clues as a payoff is timing-place-clue."
     ]
   },
   "location-move-enemy-connecting-location": {
@@ -1310,12 +1340,12 @@
       {
         "card": "Brother Xavier (02106)",
         "reason": "deals 2 damage to an enemy at your location when he is defeated, by an attack or by damage soaked for another investigator",
-        "instead": "timing-when-defeated and damage-to-enemy-your-location, so c-leaves-play and c-tank"
+        "instead": "timing-defeated and damage-to-enemy-your-location, so c-leaves-play and c-tank"
       },
       {
         "card": "Cloak of Resonance (12058)",
         "reason": "deals 1 damage to an enemy at your location when horror is placed on it, from any source",
-        "instead": "timing-when-take-horror and damage-to-enemy-your-location"
+        "instead": "timing-take-horror and damage-to-enemy-your-location"
       }
     ]
   },

@@ -463,8 +463,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-after-play-card", trait: "Tactic" },
-      { type: "timing-after-play-card", trait: "Trick" },
+      { type: "timing-play-card", timing: "after", trait: "Tactic" },
+      { type: "timing-play-card", timing: "after", trait: "Trick" },
       { type: "action-gain-fast" },
       { type: "cost-discount", value: 2 },
       { type: "stats-mod-boost-in-test-any", value: 2 },
@@ -477,8 +477,8 @@ const taggedCards: TaggedCard[] = [
       text: "[reaction] When you play a [[Tactic]] or [[Trick]] event, exhaust Chuck Fergus: Choose two -\n- That event gains: \"Fast. Play only during your turn.\"\n- That event costs 2 fewer resources to play.\n- You get +2 skill value while performing a skill test during the resolution of that event.",
       tags: [
         { type: "cost-reaction-exhaust-self" },
-        { type: "timing-after-play-card", trait: "Tactic" },
-        { type: "timing-after-play-card", trait: "Trick" },
+        { type: "timing-play-card", timing: "after", trait: "Tactic" },
+        { type: "timing-play-card", timing: "after", trait: "Trick" },
         { type: "action-gain-fast" },
         { type: "timing-during-your-turn" },
         { type: "cost-discount", value: 2 },

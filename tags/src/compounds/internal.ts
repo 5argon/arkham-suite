@@ -14,6 +14,35 @@ const onATestResult: BaseTagType[] = [
  * Sets of tags that other compounds name in their conditions (`onlyWith`, `notWith`), so a condition reads as one
  * idea instead of a long list. Not for finding cards: a card page leaves them out.
  */
+/** The timing tags of an event a card answers, "when" or "after" it (Guard Dog, Roland Banks's window). */
+const EVENT_TIMINGS = [
+  "timing-enters-play",
+  "timing-leaves-play",
+  "timing-defeated",
+  "timing-would-be-defeated",
+  "timing-take-damage",
+  "timing-take-horror",
+  "timing-heal-damage",
+  "timing-heal-horror",
+  "timing-enemy-spawns-your-location",
+  "timing-enemy-enters-location",
+  "timing-enemy-attacks",
+  "timing-engage-enemy",
+  "timing-evade-enemy",
+  "timing-successfully-evade-enemy",
+  "timing-defeat-enemy",
+  "timing-successfully-investigate",
+  "timing-discover-clue",
+  "timing-place-clue",
+  "timing-fail-test",
+  "timing-search-deck",
+  "timing-draw-card",
+  "timing-draw-self",
+  "timing-play-card",
+  "timing-discard-from-hand",
+  "timing-seal-cancel-ignore-token",
+] as const;
+
 export const internal = defineCompounds({
   "c-internal-on-a-test-result": { tags: onATestResult },
   /** Those, and reactions to a test. `c-testless` leaves such a card out. */
@@ -21,15 +50,14 @@ export const internal = defineCompounds({
     tags: [
       ...onATestResult,
       "stats-mod-add-stat",
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
-      "timing-after-fail-skill-test",
-      "timing-after-successfully-investigate",
-      "timing-when-would-fail-test",
+      "timing-evade-enemy",
+      "timing-successfully-evade-enemy",
+      "timing-fail-test",
+      "timing-successfully-investigate",
     ],
   },
   /** A Fast card, a free, reaction or forced ability, or the window one answers (Roland Banks). */
   "c-internal-paid-by-no-action": {
-    tags: ["keyword-fast", "ability-free", "ability-reaction", "ability-forced", ...baseTagsStarting("timing-after-"), ...baseTagsStarting("timing-when-")],
+    tags: ["keyword-fast", "ability-free", "ability-reaction", "ability-forced", ...EVENT_TIMINGS],
   },
 });

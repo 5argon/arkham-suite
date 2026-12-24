@@ -134,8 +134,8 @@ export const enemies = defineCompounds({
   /** On arkham.life: Lucius Galloway, who evades a lot. */
   "c-evade-payoff": {
     tags: [
-      "timing-after-evade-enemy",
-      "timing-after-successfully-evade-enemy",
+      "timing-evade-enemy",
+      "timing-successfully-evade-enemy",
     ],
   },
   /**
@@ -150,7 +150,7 @@ export const enemies = defineCompounds({
     tags: [
       "enemy-engage-with-you",
       "enemy-engage-with-you-multiple",
-      "timing-after-engage-enemy",
+      "timing-engage-enemy",
       "condition-engaged-alone",
     ],
   },
@@ -209,7 +209,7 @@ export const enemies = defineCompounds({
       "damage-to-attacking-enemy",
       "target-enemy-attacking",
       // an enemy at your location, on a card that answers an attack: Retribution
-      { type: "damage-to-enemy-your-location", onlyWith: ["timing-when-enemy-attacks", "timing-after-enemy-attacks"] },
+      { type: "damage-to-enemy-your-location", onlyWith: ["timing-enemy-attacks"] },
     ],
   },
 });

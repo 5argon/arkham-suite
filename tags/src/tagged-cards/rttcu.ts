@@ -8,6 +8,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "buff-asset-health", value: 1 },
       { type: "buff-asset-sanity", value: 1 },
       { type: "timing-game-begins" },
@@ -23,7 +24,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "deck" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
       { type: "play-area-to-deck" },
@@ -38,6 +39,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "cost-free-exhaust-self" },
       { type: "condition-hand-size", comparison: "min", value: 8 },
       { type: "deck-draw-you", value: 1 },
@@ -55,7 +57,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "deck" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
       { type: "play-area-to-deck" },
@@ -70,6 +72,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
       { type: "stats-mod-boost-in-test-any", value: 3 },
@@ -103,6 +106,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "slot-additional-arcane" },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
@@ -133,6 +137,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-revelation" },
       { type: "cancel-encounter-effect" },
@@ -164,6 +169,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "tarot" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 1 },
       { type: "timing-game-begins" },
@@ -178,6 +184,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "tarot", support: true },
       { type: "slot-additional-tarot" },
       { type: "skill-icon-gain", other: true },
       { type: "timing-game-begins" },
@@ -194,7 +201,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "investigator" },
-      { type: "tarot-reading" },
+      { type: "tarot", reading: true },
       { type: "keyword-permanent" },
     ],
   },

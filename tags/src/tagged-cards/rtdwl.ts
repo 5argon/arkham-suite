@@ -79,7 +79,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "location-move-investigator-self" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -129,7 +129,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 3 },
       { type: "damage-redirect-own-attack" },
       { type: "target-enemy-your-location" },

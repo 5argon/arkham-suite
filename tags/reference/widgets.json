@@ -88,7 +88,7 @@
    "why": "Tarot cards, cards that work with them, and cards that use the tarot deck (Observed).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (tr == \"tarot\" | ct ?? [\"trait-support-tarot\", \"tarot-reading\"])",
+     "rule": "lvl >= 0 & (tr == \"tarot\" | ct == \"tarot\")",
      "cards": ["05023", "05027", "05031", "05035", "05039", "05040", "05283", "54001", "54003", "54005", "54007", "54009", "54011", "54012", "54013"]
     }
    ]
@@ -664,7 +664,7 @@
    "why": "Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's \"[[Weapon]] asset\"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct ?? [\"c-asset-handling\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\"] | ct == \"recursion-asset{self:}\" | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-play-from-deck{cardType:asset}\", \"play-area-play-from-discard{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-after-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\", \"trait-support-upgrade{cardType:asset}\"])",
+     "rule": "lvl >= 0 & (ct ?? [\"c-asset-handling\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\"] | ct == \"recursion-asset{self:}\" | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-play-from-deck{cardType:asset}\", \"play-area-play-from-discard{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\", \"trait-support-upgrade{cardType:asset}\"])",
      "cards": ["01526", "01532", "01570", "01573", "01694", "01695", "02018", "02109", "02115", "02147", "02184", "02265", "02270", "03023", "03029", "03149", "03154", "03158", "03197", "03228", "03238", "03304", "04018", "04019", "04020", "04021", "04024", "04104", "04152", "04157", "04193", "04234", "05112", "05152", "05229", "05230", "05231", "05283", "06155", "06161", "06244", "06324", "06326", "06332", "07111", "07261", "07304", "07305", "08019", "08039", "08051", "08060", "08063", "08070", "08072", "08074", "08087", "08089", "08102", "08104", "08106", "08128", "09023", "09027", "09028", "09029", "09036", "09039", "09042", "09061", "09065", "09066", "09067", "09076", "09080", "09087", "09089", "09090", "09091", "09092", "09094", "09095", "09116", "09119", "09120", "10020", "10026", "10027", "10028", "10030", "10031", "10033", "10037", "10041", "10049", "10051", "10054", "10070", "10080", "10092", "10099", "10113", "10115", "10123", "10132", "11022", "11023", "11028", "11029", "11030", "11032", "11040", "11044", "11051", "11057", "11059", "11062", "11075", "11077", "11078", "11080", "11099", "11111", "11116", "11118", "12023", "12052", "12075", "14011", "14021", "14028", "14042", "14045", "51001", "51005", "52002", "52004", "53003", "54001", "54007", "54008", "54012", "60121", "60162", "60163", "60172", "60175", "60181", "60205", "60213", "60220", "60223", "60232", "60260", "60269", "60272", "60309", "60327", "60410", "60429", "60463", "60465", "60471", "60478", "60568"]
     }
    ]
@@ -675,7 +675,7 @@
    "why": "Cards that work with other events: bringing one back (Hunter's Instinct), playing one from elsewhere (Eidetic Memory), reacting to one being played (Ritual Dagger), or fetching or caring about a kind of event the text names (\"[[Insight]] event\").",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct == \"remote-play-event\" | ct == \"recursion-event{self:}\" | ct ?? [\"play-area-play-from-hand{cardType:event}\", \"play-area-play-from-deck{cardType:event}\", \"play-area-play-from-discard{cardType:event}\", \"play-area-into-play-from-hand{cardType:event}\", \"play-area-into-play-from-deck{cardType:event}\", \"play-area-into-play-from-discard{cardType:event}\", \"play-area-play-from-other-zone{cardType:event}\", \"play-area-play-ignoring-cost{cardType:event}\", \"timing-after-play-card{cardType:event}\", \"trait-support-tome{cardType:event}\", \"trait-support-firearm{cardType:event}\", \"trait-support-melee{cardType:event}\", \"trait-support-ranged{cardType:event}\", \"trait-support-spell{cardType:event}\", \"trait-support-insight{cardType:event}\", \"trait-support-tactic{cardType:event}\", \"trait-support-relic{cardType:event}\", \"trait-support-spirit{cardType:event}\", \"trait-support-practiced{cardType:event}\", \"trait-support-innate{cardType:event}\", \"trait-support-illicit{cardType:event}\", \"trait-support-supply{cardType:event}\", \"trait-support-weapon{cardType:event}\", \"trait-support-science{cardType:event}\", \"trait-support-ally{cardType:event}\", \"trait-support-trick{cardType:event}\", \"trait-support-item{cardType:event}\", \"trait-support-fortune{cardType:event}\", \"trait-support-charm{cardType:event}\", \"trait-support-armor{cardType:event}\", \"trait-support-tool{cardType:event}\", \"trait-support-talent{cardType:event}\", \"trait-support-tarot{cardType:event}\", \"trait-support-upgrade{cardType:event}\"])",
+     "rule": "lvl >= 0 & (ct == \"remote-play-event\" | ct == \"recursion-event{self:}\" | ct ?? [\"play-area-play-from-hand{cardType:event}\", \"play-area-play-from-deck{cardType:event}\", \"play-area-play-from-discard{cardType:event}\", \"play-area-into-play-from-hand{cardType:event}\", \"play-area-into-play-from-deck{cardType:event}\", \"play-area-into-play-from-discard{cardType:event}\", \"play-area-play-from-other-zone{cardType:event}\", \"play-area-play-ignoring-cost{cardType:event}\", \"timing-play-card{cardType:event}\", \"trait-support-tome{cardType:event}\", \"trait-support-firearm{cardType:event}\", \"trait-support-melee{cardType:event}\", \"trait-support-ranged{cardType:event}\", \"trait-support-spell{cardType:event}\", \"trait-support-insight{cardType:event}\", \"trait-support-tactic{cardType:event}\", \"trait-support-relic{cardType:event}\", \"trait-support-spirit{cardType:event}\", \"trait-support-practiced{cardType:event}\", \"trait-support-innate{cardType:event}\", \"trait-support-illicit{cardType:event}\", \"trait-support-supply{cardType:event}\", \"trait-support-weapon{cardType:event}\", \"trait-support-science{cardType:event}\", \"trait-support-ally{cardType:event}\", \"trait-support-trick{cardType:event}\", \"trait-support-item{cardType:event}\", \"trait-support-fortune{cardType:event}\", \"trait-support-charm{cardType:event}\", \"trait-support-armor{cardType:event}\", \"trait-support-tool{cardType:event}\", \"trait-support-talent{cardType:event}\", \"trait-support-tarot{cardType:event}\", \"trait-support-upgrade{cardType:event}\"])",
      "cards": ["03264", "03306", "04236", "05235", "05279", "05320", "06024", "07191", "09072", "09095", "10091", "10103", "10128", "11020", "11023", "11103", "11117", "12074", "53010", "60105", "60127", "60231", "60268", "60332", "60475", "60568", "60574", "73059"]
     }
    ]
@@ -686,7 +686,7 @@
    "why": "Cards that work with other skills: committing them from elsewhere (Copycat, Written in the Stars, Daredevil) or to another investigator's test (Bestow Resolve), caring how many are committed, bringing one back (Try and Try Again), adding icons to a committed card (Moon Pendant), or caring about a kind of skill the text names (Practice Makes Perfect). A skill card's rules about itself are left out: Leadership committed to another investigator's test, Persistence committed from the discard pile.",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct == \"commit-found-card\" | (ct ?? [\"commit-other-investigator\", \"commit-from-non-hand\", \"commit-count-condition\", \"recursion-skill\", \"skill-icon-gain\"] & t !== \"skill\") | ct ?? [\"play-area-play-from-hand{cardType:skill}\", \"play-area-play-from-deck{cardType:skill}\", \"play-area-play-from-discard{cardType:skill}\", \"play-area-into-play-from-hand{cardType:skill}\", \"play-area-into-play-from-deck{cardType:skill}\", \"play-area-into-play-from-discard{cardType:skill}\", \"play-area-play-from-other-zone{cardType:skill}\", \"play-area-play-ignoring-cost{cardType:skill}\", \"timing-after-play-card{cardType:skill}\", \"trait-support-tome{cardType:skill}\", \"trait-support-firearm{cardType:skill}\", \"trait-support-melee{cardType:skill}\", \"trait-support-ranged{cardType:skill}\", \"trait-support-spell{cardType:skill}\", \"trait-support-insight{cardType:skill}\", \"trait-support-tactic{cardType:skill}\", \"trait-support-relic{cardType:skill}\", \"trait-support-spirit{cardType:skill}\", \"trait-support-practiced{cardType:skill}\", \"trait-support-innate{cardType:skill}\", \"trait-support-illicit{cardType:skill}\", \"trait-support-supply{cardType:skill}\", \"trait-support-weapon{cardType:skill}\", \"trait-support-science{cardType:skill}\", \"trait-support-ally{cardType:skill}\", \"trait-support-trick{cardType:skill}\", \"trait-support-item{cardType:skill}\", \"trait-support-fortune{cardType:skill}\", \"trait-support-charm{cardType:skill}\", \"trait-support-armor{cardType:skill}\", \"trait-support-tool{cardType:skill}\", \"trait-support-talent{cardType:skill}\", \"trait-support-tarot{cardType:skill}\", \"trait-support-upgrade{cardType:skill}\"])",
+     "rule": "lvl >= 0 & (ct == \"commit-found-card\" | (ct ?? [\"commit-other-investigator\", \"commit-from-non-hand\", \"commit-count-condition\", \"recursion-skill\", \"skill-icon-gain\"] & t !== \"skill\") | ct ?? [\"play-area-play-from-hand{cardType:skill}\", \"play-area-play-from-deck{cardType:skill}\", \"play-area-play-from-discard{cardType:skill}\", \"play-area-into-play-from-hand{cardType:skill}\", \"play-area-into-play-from-deck{cardType:skill}\", \"play-area-into-play-from-discard{cardType:skill}\", \"play-area-play-from-other-zone{cardType:skill}\", \"play-area-play-ignoring-cost{cardType:skill}\", \"timing-play-card{cardType:skill}\", \"trait-support-tome{cardType:skill}\", \"trait-support-firearm{cardType:skill}\", \"trait-support-melee{cardType:skill}\", \"trait-support-ranged{cardType:skill}\", \"trait-support-spell{cardType:skill}\", \"trait-support-insight{cardType:skill}\", \"trait-support-tactic{cardType:skill}\", \"trait-support-relic{cardType:skill}\", \"trait-support-spirit{cardType:skill}\", \"trait-support-practiced{cardType:skill}\", \"trait-support-innate{cardType:skill}\", \"trait-support-illicit{cardType:skill}\", \"trait-support-supply{cardType:skill}\", \"trait-support-weapon{cardType:skill}\", \"trait-support-science{cardType:skill}\", \"trait-support-ally{cardType:skill}\", \"trait-support-trick{cardType:skill}\", \"trait-support-item{cardType:skill}\", \"trait-support-fortune{cardType:skill}\", \"trait-support-charm{cardType:skill}\", \"trait-support-armor{cardType:skill}\", \"trait-support-tool{cardType:skill}\", \"trait-support-talent{cardType:skill}\", \"trait-support-tarot{cardType:skill}\", \"trait-support-upgrade{cardType:skill}\"])",
      "cards": ["02309", "03273", "04159", "05119", "05194", "05195", "06024", "06197", "06236", "06237", "06238", "06240", "07160", "07223", "08034", "08067", "09032", "09060", "11094", "54012", "60255", "60318", "60330"]
     }
    ]
@@ -708,7 +708,7 @@
    "why": "Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)) or for each point taken (Blood Will Have Blood), something a soaking asset does when it is defeated (Brother Xavier's damage, Rookie Cop's clue), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit (\"I've had worse…\", Bandages).",
    "lists": [
     {
-     "rule": "lvl >= 0 & ((t == \"asset\" & (hp >= 1 | sa >= 1) & ct == \"timing-when-defeated\" & ct !== \"exile-self\" & ct !== \"play-area-to-deck{self:true}\") | (ct ?? [\"timing-when-take-damage{penalty:}\", \"timing-when-take-horror{penalty:}\"] & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]) | (ct == \"condition-damage-horror-taken\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]))",
+     "rule": "lvl >= 0 & ((t == \"asset\" & (hp >= 1 | sa >= 1) & ct == \"timing-defeated\" & ct !== \"exile{self:true}\" & ct !== \"play-area-to-deck{self:true}\") | (ct ?? [\"timing-take-damage{penalty:}\", \"timing-take-horror{penalty:}\"] & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]) | (ct == \"condition-damage-horror-taken\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]))",
      "cards": ["01521", "02106", "03315", "04017", "06155", "08079", "09021", "09034", "09041", "09061", "10111", "10119", "10121", "12016", "12027", "12058", "12060", "14002", "60124", "60157", "60177", "60473", "60479"]
     }
    ]
@@ -765,7 +765,7 @@
    "why": "Cards that react to being drawn themselves, mostly to be played on the spot without an action (Cryptic Writings, Winds of Power).",
    "lists": [
     {
-     "rule": "lvl >= 0 & ct == \"timing-after-draw-self\"",
+     "rule": "lvl >= 0 & ct == \"timing-draw-self\"",
      "cards": ["08063", "11031", "60215", "60224"]
     }
    ]
@@ -2184,7 +2184,7 @@
     {
      "investigator": "02002",
      "parallel": "90078",
-     "rule": "ia = \"02002\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-investigate\", \"timing-after-successfully-investigate\"] | (ct !?? [\"action-bold-fight\", \"action-bold-evade\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"skill-test-condition-successful-during-an-evade\", \"timing-after-evade-enemy\", \"timing-after-successfully-evade-enemy\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:evade}\", \"stats-mod-add-stat{action:parley}\"])) & (t !== \"skill\" | int >= 1 | wd >= 1 | ct == \"commit-any-test\")",
+     "rule": "ia = \"02002\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-investigate\", \"timing-successfully-investigate\"] | (ct !?? [\"action-bold-fight\", \"action-bold-evade\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"skill-test-condition-successful-during-an-evade\", \"timing-evade-enemy\", \"timing-successfully-evade-enemy\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:evade}\", \"stats-mod-add-stat{action:parley}\"])) & (t !== \"skill\" | int >= 1 | wd >= 1 | ct == \"commit-any-test\")",
      "cards": ["01553", "01573", "02150", "02229", "03030", "03192", "04107", "06112", "06162", "07114", "09041", "09044", "09050", "09061", "09067", "10029", "10040", "10041", "10044", "10053", "10055", "10059", "10060", "10061", "11033", "11034", "11040", "11049", "12030", "52004", "60228", "60305", "60360", "60411"]
     }
    ]
@@ -2236,12 +2236,12 @@
     {
      "investigator": "02003",
      "parallel": "90084",
-     "rule": "ia = \"02003\" & lvl >= 0 & (ct == \"c-big-money\" | (ct == \"condition-resource{comparison:max}\" & ct == \"exile-self\"))",
+     "rule": "ia = \"02003\" & lvl >= 0 & (ct == \"c-big-money\" | (ct == \"condition-resource{comparison:max}\" & ct == \"exile{self:true}\"))",
      "cards": ["03151", "04156", "05028", "05029", "05030", "08033", "08054", "08057", "08113", "54006", "60369"]
     },
     {
      "investigator": "05003",
-     "rule": "ia = \"05003\" & lvl >= 0 & (ct == \"c-big-money\" | (ct == \"condition-resource{comparison:max}\" & ct == \"exile-self\"))",
+     "rule": "ia = \"05003\" & lvl >= 0 & (ct == \"c-big-money\" | (ct == \"condition-resource{comparison:max}\" & ct == \"exile{self:true}\"))",
      "cards": ["03151", "04156", "05028", "05029", "05030", "08054", "08057", "08113", "54006", "60369"]
     }
    ]
@@ -2638,12 +2638,12 @@
    "lists": [
     {
      "investigator": "05001",
-     "rule": "ia = \"05001\" & lvl >= 0 & ct == \"timing-after-heal-horror\"",
+     "rule": "ia = \"05001\" & lvl >= 0 & ct == \"timing-heal-horror\"",
      "cards": ["09123", "60257"]
     },
     {
      "investigator": "60251",
-     "rule": "ia = \"60251\" & lvl >= 0 & ct == \"timing-after-heal-horror\"",
+     "rule": "ia = \"60251\" & lvl >= 0 & ct == \"timing-heal-horror\"",
      "cards": ["09123", "60257"]
     }
    ]
@@ -2655,7 +2655,7 @@
    "lists": [
     {
      "investigator": "09004",
-     "rule": "ia = \"09004\" & lvl >= 0 & ct == \"timing-after-heal-damage\"",
+     "rule": "ia = \"09004\" & lvl >= 0 & ct == \"timing-heal-damage\"",
      "cards": ["09056", "09123"]
     }
    ]
@@ -2679,7 +2679,7 @@
    "lists": [
     {
      "investigator": "12004",
-     "rule": "ia = \"12004\" & lvl >= 0 & ct == \"timing-after-successfully-investigate\"",
+     "rule": "ia = \"12004\" & lvl >= 0 & ct == \"timing-successfully-investigate\"",
      "cards": ["01533", "08033", "08086", "08104", "08106", "10041", "12030"]
     }
    ]
@@ -2717,7 +2717,7 @@
    "lists": [
     {
      "investigator": "12004",
-     "rule": "ia = \"12004\" & lvl >= 0 & ct == \"timing-after-draw-self\"",
+     "rule": "ia = \"12004\" & lvl >= 0 & ct == \"timing-draw-self\"",
      "cards": ["60215", "60224"]
     }
    ]
@@ -2983,7 +2983,7 @@
    "lists": [
     {
      "investigator": "08004",
-     "rule": "ia = \"08004\" & lvl >= 0 & ct == \"timing-after-draw-self\"",
+     "rule": "ia = \"08004\" & lvl >= 0 & ct == \"timing-draw-self\"",
      "cards": ["08063", "60215"]
     }
    ]
@@ -3043,7 +3043,7 @@
    "lists": [
     {
      "investigator": "07003",
-     "rule": "ia = \"07003\" & lvl >= 0 & ct == \"timing-after-evade-enemy\"",
+     "rule": "ia = \"07003\" & lvl >= 0 & ct == \"timing-evade-enemy\"",
      "cards": ["01546", "03195", "07305", "09073", "10050", "11035"]
     }
    ]
@@ -3091,7 +3091,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
+     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"timing-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
      "cards": ["06203", "11081", "11082", "11083", "11084", "11089"]
     }
    ]
@@ -3199,7 +3199,7 @@
    "lists": [
     {
      "investigator": "11017",
-     "rule": "ia = \"11017\" & lvl >= 0 & (ct == \"timing-after-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
+     "rule": "ia = \"11017\" & lvl >= 0 & (ct == \"timing-discard-from-hand\" | ct == \"action-trigger-from-hand{discardInstead:true}\")",
      "cards": ["06203", "11081", "11082", "11083", "11084", "11089"]
     }
    ]
@@ -3283,7 +3283,7 @@
    "lists": [
     {
      "investigator": "06001",
-     "rule": "ia = \"06001\" & lvl >= 0 & ((ct == \"timing-when-defeated\" & ct !== \"exile-self\" & ct !== \"play-area-to-deck{self:true}\") | ct == \"condition-assets-defeated\")",
+     "rule": "ia = \"06001\" & lvl >= 0 & ((ct == \"timing-defeated\" & ct !== \"exile{self:true}\" & ct !== \"play-area-to-deck{self:true}\") | ct == \"condition-assets-defeated\")",
      "cards": ["02106", "06155", "10115", "10119", "10121", "12016", "12027", "14002", "60157"]
     }
    ]
@@ -3319,7 +3319,7 @@
    "lists": [
     {
      "investigator": "10004",
-     "rule": "ia = \"10004\" & lvl >= 0 & ct == \"timing-after-place-clue\"",
+     "rule": "ia = \"10004\" & lvl >= 0 & ct == \"timing-place-clue\"",
      "cards": ["09045", "09055"]
     }
    ]
@@ -3418,17 +3418,17 @@
    "lists": [
     {
      "investigator": "04003",
-     "rule": "ia = \"04003\" & lvl >= 0 & ct == \"timing-after-evade-enemy\"",
+     "rule": "ia = \"04003\" & lvl >= 0 & ct == \"timing-evade-enemy\"",
      "cards": ["01546", "03195", "07305", "09073", "10050", "11035"]
     },
     {
      "investigator": "05005",
-     "rule": "ia = \"05005\" & lvl >= 0 & ct == \"timing-after-evade-enemy\"",
+     "rule": "ia = \"05005\" & lvl >= 0 & ct == \"timing-evade-enemy\"",
      "cards": ["01583", "09073"]
     },
     {
      "investigator": "12007",
-     "rule": "ia = \"12007\" & lvl >= 0 & ct == \"timing-after-evade-enemy\"",
+     "rule": "ia = \"12007\" & lvl >= 0 & ct == \"timing-evade-enemy\"",
      "cards": ["01546", "03195", "07305", "09073", "10050", "11035"]
     }
    ]
@@ -3440,17 +3440,17 @@
    "lists": [
     {
      "investigator": "04003",
-     "rule": "ia = \"04003\" & lvl >= 0 & ct == \"timing-after-successfully-evade-enemy\"",
+     "rule": "ia = \"04003\" & lvl >= 0 & ct == \"timing-successfully-evade-enemy\"",
      "cards": ["05160", "09067", "10042", "12048", "12054", "60368", "60382"]
     },
     {
      "investigator": "05005",
-     "rule": "ia = \"05005\" & lvl >= 0 & ct == \"timing-after-successfully-evade-enemy\"",
+     "rule": "ia = \"05005\" & lvl >= 0 & ct == \"timing-successfully-evade-enemy\"",
      "cards": ["05160", "09067", "60368", "60382"]
     },
     {
      "investigator": "12007",
-     "rule": "ia = \"12007\" & lvl >= 0 & ct == \"timing-after-successfully-evade-enemy\"",
+     "rule": "ia = \"12007\" & lvl >= 0 & ct == \"timing-successfully-evade-enemy\"",
      "cards": ["09067", "10042", "12048", "12054", "60368", "60382"]
     }
    ]
@@ -3496,7 +3496,7 @@
    "lists": [
     {
      "investigator": "09008",
-     "rule": "ia = \"09008\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-evade\", \"skill-test-condition-successful-during-an-evade\", \"timing-after-evade-enemy\", \"timing-after-successfully-evade-enemy\"] | (ct !?? [\"action-bold-fight\", \"action-bold-investigate\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"timing-after-successfully-investigate\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:investigate}\"])) & (t !== \"skill\" | ag >= 1 | wd >= 1 | ct == \"commit-any-test\")",
+     "rule": "ia = \"09008\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-evade\", \"skill-test-condition-successful-during-an-evade\", \"timing-evade-enemy\", \"timing-successfully-evade-enemy\"] | (ct !?? [\"action-bold-fight\", \"action-bold-investigate\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"timing-successfully-investigate\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:investigate}\"])) & (t !== \"skill\" | ag >= 1 | wd >= 1 | ct == \"commit-any-test\")",
      "cards": ["01553", "02229", "02231", "03030", "03195", "03233", "03268", "04107", "04232", "04309", "06115", "06162", "08114", "08115", "09061", "09067", "11055", "11061", "12053", "12057", "52006", "54005", "60317", "60322", "60324", "60325", "60326", "60360", "60366", "60368", "60382"]
     }
    ]
@@ -3678,7 +3678,7 @@
    "lists": [
     {
      "investigator": "12013",
-     "rule": "ia = \"12013\" & lvl >= 0 & ct == \"timing-when-take-horror{penalty:,self:,source:}\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]",
+     "rule": "ia = \"12013\" & lvl >= 0 & ct == \"timing-take-horror{penalty:,self:,source:}\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]",
      "cards": ["03315", "10111", "12060"]
     }
    ]
@@ -3786,7 +3786,7 @@
    "lists": [
     {
      "investigator": "60451",
-     "rule": "ia = \"60451\" & lvl >= 0 & ct == \"timing-when-take-damage{penalty:,self:}\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]",
+     "rule": "ia = \"60451\" & lvl >= 0 & ct == \"timing-take-damage{penalty:,self:}\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]",
      "cards": ["12060", "60479"]
     }
    ]
@@ -3973,7 +3973,7 @@
    "lists": [
     {
      "investigator": "10015",
-     "rule": "ia = \"10015\" & lvl >= 0 & (ct == \"c-thorns\" | (ct == \"timing-when-enemy-attacks\" & ct ?? [\"damage-to-enemy-your-location\", \"damage-redirect-attack\"]))",
+     "rule": "ia = \"10015\" & lvl >= 0 & (ct == \"c-thorns\" | (ct == \"timing-enemy-attacks{timing:when}\" & ct ?? [\"damage-to-enemy-your-location\", \"damage-redirect-attack\"]))",
      "cards": ["01582", "01691", "03106", "06234", "12026", "60112", "60122", "60473"]
     }
    ]
@@ -3985,7 +3985,7 @@
    "lists": [
     {
      "investigator": "10015",
-     "rule": "ia = \"10015\" & lvl >= 0 & ((t == \"asset\" & (hp >= 1 | sa >= 1) & ct == \"timing-when-defeated\" & ct !== \"exile-self\" & ct !== \"play-area-to-deck{self:true}\") | (ct ?? [\"timing-when-take-damage{penalty:}\", \"timing-when-take-horror{penalty:}\"] & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]) | (ct == \"condition-damage-horror-taken\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]))",
+     "rule": "ia = \"10015\" & lvl >= 0 & ((t == \"asset\" & (hp >= 1 | sa >= 1) & ct == \"timing-defeated\" & ct !== \"exile{self:true}\" & ct !== \"play-area-to-deck{self:true}\") | (ct ?? [\"timing-take-damage{penalty:}\", \"timing-take-horror{penalty:}\"] & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]) | (ct == \"condition-damage-horror-taken\" & ct !?? [\"cancel-damage\", \"cancel-horror\", \"ignore-damage\", \"ignore-horror\", \"c-heal-damage\", \"c-heal-horror\"]))",
      "cards": ["03315", "08079", "10111", "10119", "10121", "60124", "60473"]
     }
    ]
@@ -4305,7 +4305,7 @@
    "lists": [
     {
      "investigator": "11004",
-     "rule": "ia = \"11004\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-evade\", \"skill-test-condition-successful-during-an-evade\", \"timing-after-evade-enemy\", \"timing-after-successfully-evade-enemy\"] | (ct !?? [\"action-bold-fight\", \"action-bold-investigate\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"timing-after-successfully-investigate\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:investigate}\"])) & (t !== \"skill\" | ag >= 1 | wd >= 1 | ct == \"commit-any-test\")",
+     "rule": "ia = \"11004\" & lvl >= 0 & ct == \"c-succeed-by\" & (ct ?? [\"action-bold-evade\", \"skill-test-condition-successful-during-an-evade\", \"timing-evade-enemy\", \"timing-successfully-evade-enemy\"] | (ct !?? [\"action-bold-fight\", \"action-bold-investigate\", \"action-bold-parley\", \"skill-test-condition-successful-during-an-attack\", \"timing-successfully-investigate\", \"damage-plus\", \"c-test-initiate\"] & ct !?? [\"stats-mod-add-stat{action:fight}\", \"stats-mod-add-stat{action:investigate}\"])) & (t !== \"skill\" | ag >= 1 | wd >= 1 | ct == \"commit-any-test\")",
      "cards": ["01553", "02229", "02231", "03030", "03195", "03233", "04107", "04232", "06112", "06115", "06162", "09041", "09050", "09061", "09067", "10053", "10055", "11033", "11034", "11049", "11055", "11101", "12053", "52006", "60317", "60322", "60324", "60325", "60360", "60366", "60368"]
     }
    ]
@@ -4558,7 +4558,7 @@
     {
      "investigator": "02002",
      "parallel": "90078",
-     "rule": "(ia = \"02002\" | ia = \"90078\") & lvl >= 0 & ct ?? [\"c-clue-drop\", \"timing-after-place-clue\"]",
+     "rule": "(ia = \"02002\" | ia = \"90078\") & lvl >= 0 & ct ?? [\"c-clue-drop\", \"timing-place-clue\"]",
      "cards": ["02302", "03150", "04154", "09045", "09046", "09049", "09054", "09055"]
     }
    ]

@@ -81,6 +81,6 @@ export const assets = defineCompounds({
     ],
   },
   "c-leaves-play": {
-    tags: ["timing-when-leaves-play", "timing-when-defeated"],
+    tags: ["timing-leaves-play", "timing-defeated"],
   },
 });

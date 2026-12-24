@@ -70,7 +70,7 @@ export const tests = defineCompounds({
   /** On arkham.life: Stella Clark, who wants to fail. */
   "c-fail-benefit": {
     tags: [
-      { type: "timing-after-fail-skill-test", unless: { penalty: true } },
+      { type: "timing-fail-test", where: { timing: "after" }, unless: { penalty: true } },
       { type: "skill-test-condition-fail", unless: { penalty: true } },
       "test-repeat-failed",
       "cancel-failed-test-effects",

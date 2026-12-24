@@ -149,7 +149,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "gain-resource-you", value: 1 },
-      { type: "timing-after-fail-skill-test", penalty: true },
+      { type: "timing-fail-test", timing: "after", penalty: true },
       { type: "ability-forced" },
     ],
   },
@@ -233,7 +233,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-successfully-evade-enemy" },
+      { type: "timing-successfully-evade-enemy", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "clue-discover-connecting-location", value: 1 },
@@ -333,7 +333,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "gain-resource-you", value: 1 },
-      { type: "timing-after-fail-skill-test", penalty: true },
+      { type: "timing-fail-test", timing: "after", penalty: true },
       { type: "ability-forced" },
     ],
   },
@@ -433,7 +433,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "timing-after-successfully-evade-enemy" },
+      { type: "timing-successfully-evade-enemy", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "clue-discover-connecting-location", value: 1 },

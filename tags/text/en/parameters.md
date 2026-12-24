@@ -292,6 +292,10 @@ How many cards from the top or the bottom of the deck it looks through, or `all`
 
 Where the other investigator can be: at `your-location`, at a `connecting` one too, or at `any` location.
 
+## reading
+
+It draws from the tarot reading deck.
+
 ## refund
 
 It only gives back what this card made you spend.
@@ -336,7 +340,7 @@ The card brings back itself, not another card of that type.
 
 Only your own investigator, never another one.
 
-### timing-when-take-*
+### timing-take-*
 
 Only damage or horror on this card itself counts, so direct damage or horror never does.
 
@@ -360,7 +364,7 @@ Where it comes from.
 
 Where the committed card comes from.
 
-### timing-when-take-*
+### timing-take-*
 
 `enemy-attack` when it only answers an enemy's attack. Left out when the damage or horror can come from anything.
 
@@ -371,6 +375,10 @@ Which of your actions count: those of the `turn`, `round` or `phase`, or those o
 ## stat
 
 The skill whose test it replaces.
+
+## support
+
+It helps cards of that kind rather than being one.
 
 ## supportType
 

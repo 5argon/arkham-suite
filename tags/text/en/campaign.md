@@ -1,6 +1,6 @@
-# Between scenarios
+# Between scenarios and others
 
-Experience, exile, and what happens to your deck after a scenario.
+Experience, exile, and what happens to your deck after a scenario, and a few things beside, such as The Circle Undone's Tarot cards.
 
 ## Compounds
 
@@ -50,29 +50,29 @@ Customizable cards with an upgrade sheet.
 
 ### customizable
 
-Comes with an upgrade sheet: spend experience to check boxes and unlock new abilities (e.g. [Runic Axe](/card/09022)).
+An upgrade sheet, where experience checks boxes to unlock new abilities: a card that has one, or one that works with them (e.g. [Runic Axe](/card/09022), [Refine](/card/09121)).
 
-Has an upgrade sheet. What an upgrade gives has tags like the printed text, each naming its `upgrade`, which tells the level it takes.
+Has an upgrade sheet, with `self` ([Runic Axe](/card/09022)). What an upgrade gives has tags like the printed text, each naming its `upgrade`, which tells the level it takes. Without `self`, the card works with customizable cards ([Refine](/card/09121) marks a box on one's sheet).
 
 ## exile
 
 Exile: cards removed from your deck when used, bought back with experience.
 
-### exile-self
+### exile
 
-This card is exiled when used: removed from your deck until you spend experience to buy it again (e.g. [A Test of Will](/card/03156)).
+Exile, removing a card from your deck until you spend experience to buy it again: the card exiling itself, or working with exiled cards (e.g. [A Test of Will](/card/03156), [Déjà Vu](/card/60531)).
 
-Leaves your deck when used, and has to be bought again with experience. Coming back from the discard pile is discard-from-play, gone for this scenario only is `remove-from-game-self`.
+Leaves your deck when used, and has to be bought again with experience. Coming back from the discard pile is discard-from-play, gone for this scenario only is `remove-from-game-self`. With `self`, the card exiles itself ([A Test of Will](/card/03156)). Without it, it exiles another card ([Burn After Reading](/card/08076)'s card from your hand, beside its own `self`) or cares about exiled ones ([Déjà Vu](/card/60531) makes them cheaper to buy back).
 
-## tarot-reading
+## tarot
 
-The Circle Undone's tarot reading deck.
+The Circle Undone's Tarot cards.
 
-### tarot-reading
+### tarot
 
-Draws from the tarot reading deck before each game, for an upright effect of yours (e.g. [Observed](/card/54013)).
+A Tarot card, one that helps them, or one that draws from the tarot reading deck (e.g. [The Moon • XVIII](/card/05031), [Anna Kaslow](/card/05283), [Observed](/card/54013)).
 
-The effects are printed on the reading cards, so they are not tagged here. Tarot assets in your deck are `trait-support-tarot`.
+Alone, the card is a Tarot asset, which takes a tarot slot ([Death • XIII](/card/05027)). With `support`, it helps Tarot cards ([Anna Kaslow](/card/05283)'s slots, [Moon Pendant](/card/54012)), and has `trait-support-tarot` too. With `reading`, it draws from the tarot reading deck before each game ([Observed](/card/54013)), whose 22 effects are printed on the reading cards and not tagged.
 
 ## trauma
 

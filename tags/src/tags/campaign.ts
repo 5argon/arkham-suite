@@ -9,17 +9,24 @@ export const campaign = defineCategory({
     "campaign-deck-swap-between-games": {},
   },
   customizable: {
-    "customizable": {},
+    "customizable": {
+      /** The card itself has an upgrade sheet (Runic Axe). Without it, it works with customizable cards (Refine). */
+      "self?": "yes",
+    },
   },
   exile: {
-    "exile-self": {},
+    "exile": {
+      /** The card exiles itself (A Test of Will). Without it, it exiles another card or cares about exiled ones (Déjà Vu). */
+      "self?": "yes",
+    },
   },
-  "tarot-reading": {
+  tarot: {
     /**
-     * Draws from the tarot reading deck of The Circle Undone, before each game: Observed. Not Tarot assets,
-     * which are trait-support-tarot.
+     * The Circle Undone's Tarot cards: a Tarot asset itself (The Moon • XVIII), with support a card that helps
+     * them (Anna Kaslow, Moon Pendant, beside trait-support-tarot), with reading one that draws from the tarot
+     * reading deck (Observed).
      */
-    "tarot-reading": {},
+    tarot: { "support?": "yes", "reading?": "yes" },
   },
   trauma: {
     "trauma-suffer": {

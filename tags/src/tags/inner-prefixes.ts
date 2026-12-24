@@ -22,7 +22,7 @@ export const innerPrefixes = {
   uses: ["uses-support", "uses-x"],
   trait: ["trait-support"],
   heal: ["heal-damage", "heal-horror"],
-  timing: ["timing-phase", "timing-skill", "timing-when", "timing-after", "timing-game"],
+  timing: ["timing-round", "timing-phase", "timing-skill", "timing-game"],
 } as const satisfies { readonly [P in TagPrefix]?: readonly `${P}-${string}`[] };
 
 /** Such as `cost-action`. */

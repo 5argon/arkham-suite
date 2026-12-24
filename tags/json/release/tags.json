@@ -53,8 +53,8 @@
    "description": "When an ability can be used, how long it lasts, and what has to be true first."
   },
   "campaign": {
-   "name": "Between scenarios",
-   "description": "Experience, exile, and what happens to your deck after a scenario."
+   "name": "Between scenarios and others",
+   "description": "Experience, exile, and what happens to your deck after a scenario, and a few things beside, such as The Circle Undone's Tarot cards."
   },
   "internal": {
    "name": "Internal",
@@ -278,9 +278,9 @@
    "category": "targeting",
    "description": "What an effect can target: an enemy, an investigator or an Ally, where they are, and which ones it can't."
   },
-  "tarot-reading": {
+  "tarot": {
    "category": "campaign",
-   "description": "The Circle Undone's tarot reading deck."
+   "description": "The Circle Undone's Tarot cards."
   },
   "test": {
    "category": "tests",
@@ -497,6 +497,11 @@
    "category": "protection",
    "description": "Heals horror. The end of the name says from whom."
   },
+  "timing-round": {
+   "prefix": "timing",
+   "category": "timing",
+   "description": "The start and the end of a round, a timing point of its own, not of any phase."
+  },
   "timing-phase": {
    "prefix": "timing",
    "category": "timing",
@@ -506,16 +511,6 @@
    "prefix": "timing",
    "category": "timing",
    "description": "A step of a skill test, numbered ST.1 to ST.8 in the rules."
-  },
-  "timing-when": {
-   "prefix": "timing",
-   "category": "timing",
-   "description": "\"When\" something happens, before it takes effect."
-  },
-  "timing-after": {
-   "prefix": "timing",
-   "category": "timing",
-   "description": "\"After\" something has happened."
   },
   "timing-game": {
    "prefix": "timing",
@@ -2212,7 +2207,15 @@
   },
   "customizable": {
    "prefix": "customizable",
-   "description": "Comes with an upgrade sheet: spend experience to check boxes and unlock new abilities (e.g. Runic Axe)."
+   "description": "An upgrade sheet, where experience checks boxes to unlock new abilities: a card that has one, or one that works with them (e.g. Runic Axe, Refine).",
+   "parameters": {
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "damage-instead-fail-range": {
    "prefix": "damage",
@@ -3255,9 +3258,17 @@
     }
    }
   },
-  "exile-self": {
+  "exile": {
    "prefix": "exile",
-   "description": "This card is exiled when used: removed from your deck until you spend experience to buy it again (e.g. A Test of Will)."
+   "description": "Exile, removing a card from your deck until you spend experience to buy it again: the card exiling itself, or working with exiled cards (e.g. A Test of Will, Déjà Vu).",
+   "parameters": {
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "gain-resource-investigator": {
    "prefix": "gain",
@@ -5143,9 +5154,23 @@
    "innerPrefix": "target-investigator",
    "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is target-investigator-any-location."
   },
-  "tarot-reading": {
-   "prefix": "tarot-reading",
-   "description": "Draws from the tarot reading deck before each game, for an upright effect of yours (e.g. Observed)."
+  "tarot": {
+   "prefix": "tarot",
+   "description": "A Tarot card, one that helps them, or one that draws from the tarot reading deck (e.g. The Moon • XVIII, Anna Kaslow, Observed).",
+   "parameters": {
+    "support": {
+     "description": "It helps cards of that kind rather than being one.",
+     "values": [
+      true
+     ]
+    },
+    "reading": {
+     "description": "It draws from the tarot reading deck.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "test-difficulty-condition": {
    "prefix": "test-difficulty",
@@ -5299,16 +5324,40 @@
     }
    }
   },
-  "timing-after-defeat-enemy": {
+  "timing-defeat-enemy": {
    "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is timing-when-defeated."
+   "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is timing-defeated.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
-  "timing-after-discard-from-hand": {
+  "timing-defeated": {
    "prefix": "timing",
-   "innerPrefix": "timing-after",
+   "description": "Triggers when a card is defeated, usually the card itself (e.g. Rookie Cop), or one it watches (e.g. Tommy Muldoon's assets).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
+  },
+  "timing-discard-from-hand": {
+   "prefix": "timing",
    "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
    "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    },
     "self": {
      "description": "It is only about this card itself.",
      "values": [
@@ -5317,46 +5366,130 @@
     }
    }
   },
-  "timing-after-discover-clue": {
+  "timing-discover-clue": {
    "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered (e.g. Alice Luxley)."
-  },
-  "timing-after-draw-card": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself."
-  },
-  "timing-after-draw-self": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Reacts to being drawn itself, usually to be played on the spot (e.g. Cryptic Writings, Winds of Power)."
-  },
-  "timing-after-enemy-attacks": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after an enemy attacks you or an investigator at your location, even if the attack was canceled (e.g. Daniela Reyes)."
-  },
-  "timing-after-engage-enemy": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers when or after you become engaged with an enemy (e.g. Zoey's Cross)."
-  },
-  "timing-after-enters-play": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw (e.g. Research Librarian)."
-  },
-  "timing-after-evade-enemy": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is timing-after-successfully-evade-enemy."
-  },
-  "timing-after-fail-skill-test": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count.",
+   "description": "Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered (e.g. Alice Luxley).",
    "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-draw-card": {
+   "prefix": "timing",
+   "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-draw-self": {
+   "prefix": "timing",
+   "description": "Reacts to being drawn itself, usually to be played on the spot (e.g. Cryptic Writings, Winds of Power).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-during-your-turn": {
+   "prefix": "timing",
+   "description": "Can only be played or used during your turn, or triggers on something you do during your turn (e.g. Working a Hunch)."
+  },
+  "timing-enemy-attacks": {
+   "prefix": "timing",
+   "description": "Triggers when an enemy attacks you or an investigator at your location (e.g. Dodge, Daniela Reyes).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    }
+   }
+  },
+  "timing-enemy-enters-location": {
+   "prefix": "timing",
+   "description": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
+  },
+  "timing-enemy-spawns-your-location": {
+   "prefix": "timing",
+   "description": "Triggers when an enemy spawns at your location (e.g. Disc of Itzamna).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
+  },
+  "timing-engage-enemy": {
+   "prefix": "timing",
+   "description": "Triggers when or after you become engaged with an enemy (e.g. Zoey's Cross).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-enters-play": {
+   "prefix": "timing",
+   "description": "Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw (e.g. Research Librarian).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-evade-enemy": {
+   "prefix": "timing",
+   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is timing-successfully-evade-enemy.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-fail-test": {
+   "prefix": "timing",
+   "description": "Triggers when you fail a skill test (e.g. Lucky!, Rabbit's Foot).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    },
     "penalty": {
      "description": "What happens is bad for you.",
      "values": [
@@ -5364,76 +5497,6 @@
      ]
     }
    }
-  },
-  "timing-after-heal-damage": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers when or after you heal damage, rewarding the healing rather than doing it (e.g. Vincent Lee, Surgical Kit)."
-  },
-  "timing-after-heal-horror": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern)."
-  },
-  "timing-after-place-clue": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass)."
-  },
-  "timing-after-play-card": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea).",
-   "parameters": {
-    "trait": {
-     "description": "The trait that the other card has.",
-     "values": [
-      "Creature",
-      "Illicit",
-      "Insight",
-      "Item",
-      "Spell",
-      "Tactic",
-      "Tome",
-      "Trick",
-      "Upgrade"
-     ]
-    },
-    "cardType": {
-     "description": "The type that the other card has to be. Left out when the text names no type.",
-     "values": [
-      "asset",
-      "event"
-     ]
-    }
-   }
-  },
-  "timing-after-seal-cancel-ignore-token": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
-   "parameters": {
-    "seal": {
-     "description": "Sealing a token is one of the things that it answers.",
-     "values": [
-      true
-     ]
-    }
-   }
-  },
-  "timing-after-successfully-evade-enemy": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers)."
-  },
-  "timing-after-successfully-investigate": {
-   "prefix": "timing",
-   "innerPrefix": "timing-after",
-   "description": "Triggers each time you successfully investigate (e.g. Dr. Milan Christopher); a card's own \"Investigate. If you succeed...\" bonus doesn't count."
-  },
-  "timing-during-your-turn": {
-   "prefix": "timing",
-   "description": "Can only be played or used during your turn, or triggers on something you do during your turn (e.g. Working a Hunch)."
   },
   "timing-game-begins": {
    "prefix": "timing",
@@ -5449,6 +5512,42 @@
    "prefix": "timing",
    "innerPrefix": "timing-game",
    "description": "Triggers when the game ends (or when you resign or are eliminated), often costing or rewarding you based on the card's state (e.g. Green Man Medallion)."
+  },
+  "timing-heal-damage": {
+   "prefix": "timing",
+   "description": "Triggers when or after you heal damage, rewarding the healing rather than doing it (e.g. Vincent Lee, Surgical Kit).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-heal-horror": {
+   "prefix": "timing",
+   "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-leaves-play": {
+   "prefix": "timing",
+   "description": "Triggers when a card leaves play or is discarded, usually the card itself (e.g. Key of Ys). Being defeated is timing-defeated.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-phase-enemy-begins": {
    "prefix": "timing",
@@ -5603,7 +5702,82 @@
   "timing-phase-upkeep-ends": {
    "prefix": "timing",
    "innerPrefix": "timing-phase",
-   "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle).",
+   "description": "Triggers at the end of the upkeep phase, in those words (e.g. Hired Muscle). The end of the round comes after it and is timing-round-ends.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "at/if"
+     ]
+    }
+   }
+  },
+  "timing-place-clue": {
+   "prefix": "timing",
+   "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
+  },
+  "timing-play-card": {
+   "prefix": "timing",
+   "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    },
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Creature",
+      "Illicit",
+      "Insight",
+      "Item",
+      "Spell",
+      "Tactic",
+      "Tome",
+      "Trick",
+      "Upgrade"
+     ]
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    }
+   }
+  },
+  "timing-play-when": {
+   "prefix": "timing",
+   "description": "Played only when, after or if something happens, read off the card's \"Play when...\" (e.g. Ward of Protection). Not \"Play only during your turn\"."
+  },
+  "timing-round-begins": {
+   "prefix": "timing",
+   "innerPrefix": "timing-round",
+   "description": "Something happens at the start of each round (e.g. Empirical Hypothesis, Physical Training's refill).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "at/if"
+     ]
+    }
+   }
+  },
+  "timing-round-ends": {
+   "prefix": "timing",
+   "innerPrefix": "timing-round",
+   "description": "Something happens at the end of the round (e.g. Lure).",
    "parameters": {
     "timing": {
      "description": "When it happens: before, when, at/if or after.",
@@ -5614,9 +5788,35 @@
     }
    }
   },
-  "timing-play-when": {
+  "timing-seal-cancel-ignore-token": {
    "prefix": "timing",
-   "description": "Played only when, after or if something happens, read off the card's \"Play when...\" (e.g. Ward of Protection). Not \"Play only during your turn\"."
+   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    },
+    "seal": {
+     "description": "Sealing a token is one of the things that it answers.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
+  "timing-search-deck": {
+   "prefix": "timing",
+   "description": "Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. Mandy Thompson).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    }
+   }
   },
   "timing-skill-st1-determine-skill-type": {
    "prefix": "timing",
@@ -5718,41 +5918,41 @@
     }
    }
   },
-  "timing-when-defeated": {
+  "timing-successfully-evade-enemy": {
    "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when a card is defeated, usually the card itself (e.g. Rookie Cop), or one it watches (e.g. Tommy Muldoon's assets)."
+   "description": "Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers).",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
-  "timing-when-enemy-attacks": {
+  "timing-successfully-investigate": {
    "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when an enemy attacks you or an investigator at your location, before the attack resolves, such as to cancel it (e.g. Dodge)."
+   "description": "Triggers each time you successfully investigate (e.g. Dr. Milan Christopher); a card's own \"Investigate. If you succeed...\" bonus doesn't count.",
+   "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after"
+     ]
+    }
+   }
   },
-  "timing-when-enemy-enters-location": {
+  "timing-take-damage": {
    "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap)."
-  },
-  "timing-when-enemy-spawns-your-location": {
-   "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when an enemy spawns at your location (e.g. Disc of Itzamna)."
-  },
-  "timing-when-leaves-play": {
-   "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when a card leaves play or is discarded, usually the card itself (e.g. Key of Ys). Being defeated is timing-when-defeated."
-  },
-  "timing-when-search-deck": {
-   "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. Mandy Thompson)."
-  },
-  "timing-when-take-damage": {
-   "prefix": "timing",
-   "innerPrefix": "timing-when",
    "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. Guard Dog).",
    "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    },
     "source": {
      "description": "enemy-attack when it only answers an enemy's attack. Left out when the damage or horror can come from anything.",
      "values": [
@@ -5773,11 +5973,17 @@
     }
    }
   },
-  "timing-when-take-horror": {
+  "timing-take-horror": {
    "prefix": "timing",
-   "innerPrefix": "timing-when",
    "description": "Triggers when horror is dealt to or placed on you or one of your cards (e.g. Agnes Baker); some count only horror from an enemy attack.",
    "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "after",
+      "when"
+     ]
+    },
     "source": {
      "description": "enemy-attack when it only answers an enemy's attack. Left out when the damage or horror can come from anything.",
      "values": [
@@ -5798,11 +6004,16 @@
     }
    }
   },
-  "timing-when-would-be-defeated": {
+  "timing-would-be-defeated": {
    "prefix": "timing",
-   "innerPrefix": "timing-when",
    "description": "Triggers when you would be defeated, to keep you in the game (e.g. Perseverance).",
    "parameters": {
+    "timing": {
+     "description": "When it happens: before, when, at/if or after.",
+     "values": [
+      "when"
+     ]
+    },
     "asset": {
      "description": "It is an asset that would be defeated, not you.",
      "values": [
@@ -5810,11 +6021,6 @@
      ]
     }
    }
-  },
-  "timing-when-would-fail-test": {
-   "prefix": "timing",
-   "innerPrefix": "timing-when",
-   "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is timing-after-fail-skill-test."
   },
   "trait-gain": {
    "prefix": "trait",
@@ -7972,10 +8178,10 @@
    "description": "Payoffs that fire after a successful investigation or a clue discovery.",
    "members": [
     {
-     "tag": "timing-after-successfully-investigate"
+     "tag": "timing-successfully-investigate"
     },
     {
-     "tag": "timing-after-discover-clue"
+     "tag": "timing-discover-clue"
     }
    ]
   },
@@ -8770,7 +8976,7 @@
      "tag": "enemy-engage-with-you-multiple"
     },
     {
-     "tag": "timing-after-engage-enemy"
+     "tag": "timing-engage-enemy"
     },
     {
      "tag": "condition-engaged-alone"
@@ -8857,10 +9063,10 @@
    "description": "Rewarded for evading in general: a trigger after you evade (Pickpocketing). Cards that do the evading are c-evade.",
    "members": [
     {
-     "tag": "timing-after-evade-enemy"
+     "tag": "timing-evade-enemy"
     },
     {
-     "tag": "timing-after-successfully-evade-enemy"
+     "tag": "timing-successfully-evade-enemy"
     }
    ]
   },
@@ -8896,7 +9102,10 @@
    "description": "Turns failure into upside, or softens it: payoffs for failing, retries, getting the card back, or failing by another amount (Stella Clark). Not turning the failure into a success.",
    "members": [
     {
-     "tag": "timing-after-fail-skill-test",
+     "tag": "timing-fail-test",
+     "where": {
+      "timing": "after"
+     },
      "unless": {
       "penalty": true
      }
@@ -9262,19 +9471,16 @@
      "tag": "stats-mod-add-stat"
     },
     {
-     "tag": "timing-after-evade-enemy"
+     "tag": "timing-evade-enemy"
     },
     {
-     "tag": "timing-after-successfully-evade-enemy"
+     "tag": "timing-successfully-evade-enemy"
     },
     {
-     "tag": "timing-after-fail-skill-test"
+     "tag": "timing-fail-test"
     },
     {
-     "tag": "timing-after-successfully-investigate"
-    },
-    {
-     "tag": "timing-when-would-fail-test"
+     "tag": "timing-successfully-investigate"
     }
    ]
   },
@@ -9361,85 +9567,79 @@
      "tag": "ability-forced"
     },
     {
-     "tag": "timing-after-enemy-attacks"
+     "tag": "timing-enters-play"
     },
     {
-     "tag": "timing-after-enters-play"
+     "tag": "timing-leaves-play"
     },
     {
-     "tag": "timing-after-successfully-investigate"
+     "tag": "timing-defeated"
     },
     {
-     "tag": "timing-after-fail-skill-test"
+     "tag": "timing-would-be-defeated"
     },
     {
-     "tag": "timing-after-engage-enemy"
+     "tag": "timing-take-damage"
     },
     {
-     "tag": "timing-after-evade-enemy"
+     "tag": "timing-take-horror"
     },
     {
-     "tag": "timing-after-successfully-evade-enemy"
+     "tag": "timing-heal-damage"
     },
     {
-     "tag": "timing-after-defeat-enemy"
+     "tag": "timing-heal-horror"
     },
     {
-     "tag": "timing-after-play-card"
+     "tag": "timing-enemy-spawns-your-location"
     },
     {
-     "tag": "timing-after-heal-horror"
+     "tag": "timing-enemy-enters-location"
     },
     {
-     "tag": "timing-after-heal-damage"
+     "tag": "timing-enemy-attacks"
     },
     {
-     "tag": "timing-after-discover-clue"
+     "tag": "timing-engage-enemy"
     },
     {
-     "tag": "timing-after-discard-from-hand"
+     "tag": "timing-evade-enemy"
     },
     {
-     "tag": "timing-after-place-clue"
+     "tag": "timing-successfully-evade-enemy"
     },
     {
-     "tag": "timing-after-draw-card"
+     "tag": "timing-defeat-enemy"
     },
     {
-     "tag": "timing-after-draw-self"
+     "tag": "timing-successfully-investigate"
     },
     {
-     "tag": "timing-after-seal-cancel-ignore-token"
+     "tag": "timing-discover-clue"
     },
     {
-     "tag": "timing-when-enemy-attacks"
+     "tag": "timing-place-clue"
     },
     {
-     "tag": "timing-when-enemy-spawns-your-location"
+     "tag": "timing-fail-test"
     },
     {
-     "tag": "timing-when-enemy-enters-location"
+     "tag": "timing-search-deck"
     },
     {
-     "tag": "timing-when-leaves-play"
+     "tag": "timing-draw-card"
     },
     {
-     "tag": "timing-when-defeated"
+     "tag": "timing-draw-self"
     },
     {
-     "tag": "timing-when-would-be-defeated"
+     "tag": "timing-play-card"
     },
     {
-     "tag": "timing-when-take-damage"
+     "tag": "timing-discard-from-hand"
     },
     {
-     "tag": "timing-when-take-horror"
-    },
-    {
-     "tag": "timing-when-would-fail-test"
-    },
-    {
-     "tag": "timing-when-search-deck"
+     "tag": "timing-seal-cancel-ignore-token"
     }
    ]
   },
@@ -9571,10 +9771,10 @@
    "description": "Triggers when a card leaves play in any way, being defeated included (e.g. Key of Ys, Rookie Cop).",
    "members": [
     {
-     "tag": "timing-when-leaves-play"
+     "tag": "timing-leaves-play"
     },
     {
-     "tag": "timing-when-defeated"
+     "tag": "timing-defeated"
     }
    ]
   },
@@ -9931,7 +10131,7 @@
      "tag": "chaos-reveal-sealed-instead"
     },
     {
-     "tag": "timing-after-seal-cancel-ignore-token",
+     "tag": "timing-seal-cancel-ignore-token",
      "where": {
       "seal": true
      }
@@ -10308,8 +10508,7 @@
     {
      "tag": "damage-to-enemy-your-location",
      "onlyWith": [
-      "timing-when-enemy-attacks",
-      "timing-after-enemy-attacks"
+      "timing-enemy-attacks"
      ]
     }
    ]

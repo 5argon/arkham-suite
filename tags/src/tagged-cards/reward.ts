@@ -41,7 +41,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-after-play-card", cardType: "event" },
+      { type: "timing-play-card", timing: "after", cardType: "event" },
       { type: "timing-during-your-turn" },
       { type: "cost-reaction-exhaust-self" },
       { type: "trait-support-insight", cardType: "event" },

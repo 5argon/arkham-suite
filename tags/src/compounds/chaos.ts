@@ -45,7 +45,7 @@ export const chaos = defineCompounds({
       "chaos-seal-revealed",
       { type: "chaos-spend-sealed", unless: { implied: true } },
       "chaos-reveal-sealed-instead",
-      { type: "timing-after-seal-cancel-ignore-token", where: { seal: true } },
+      { type: "timing-seal-cancel-ignore-token", where: { seal: true } },
     ],
   },
   /**

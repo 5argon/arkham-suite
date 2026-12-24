@@ -79,14 +79,14 @@ Almost every mistake here came from matching a word on the card to a word in a t
 
 **A plain tag reads like the card's words**, split up and made a little consistent. When the words name a
 different thing it is its own tag, even where the rules nest one in the other: "When Rookie Cop is defeated"
-is `timing-when-defeated`, though a defeated card leaves play. Grouping them is a compound's job
+is `timing-defeated`, though a defeated card leaves play. Grouping them is a compound's job
 (`c-leaves-play`). A parameter narrows the same words (an amount, a token), it never renames them.
 
 **A tag is** an effect, a cost (before the colon), a condition or restriction, or a timing window that the
 card states. It is not a word that appears, nor something you infer.
 
 **Never written by hand**: compounds (`c-*`). **Written, but never chosen**: what `src/derived.ts` reads
-off the text, `ability-*`, `action-bold-*`, `keyword-*`, `timing-play-when`, `timing-after-draw-self`.
+off the text, `ability-*`, `action-bold-*`, `keyword-*`, `timing-play-when`, `timing-draw-self`.
 `yarn import-cards` writes them for a new card and lint `text-tags` keeps them matching the text. Add an
 `action-bold-*` yourself only for an ability that performs the action without the bold word (Doppelgänger),
 and allow it in `reference/lint-allow.json`. A card that has you TAKE an

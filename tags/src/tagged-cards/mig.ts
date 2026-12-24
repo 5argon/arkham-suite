@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "timing-after-play-card", cardType: "event" },
+      { type: "timing-play-card", timing: "after", cardType: "event" },
       { type: "cost-reaction-exhaust-self" },
       { type: "remote-play-event" },
       { type: "deck-draw-you", value: 1 },
@@ -52,7 +52,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-agility", value: 1 },
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "test-repeat-failed" },
       { type: "stats-mod-boost-in-test-any", value: 1 },
@@ -123,7 +123,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "timing-skill-st7-apply-results", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
@@ -152,7 +152,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "attach-location" },
       { type: "limit-trait", trait: "Trap", per: "location" },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-agility", value: 1, action: "evade" },
@@ -174,7 +174,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
@@ -213,13 +213,13 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "limit-self", per: "location" },
       { type: "attach-location" },
-      { type: "timing-phase-upkeep-ends", timing: "when" },
+      { type: "timing-round-ends", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "gain-resource-investigator", value: 1 },
       { type: "heal-damage-investigator", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "discard-from-play-self" },
       { type: "ability-reaction" },
       { type: "ability-forced" },
@@ -234,7 +234,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "attach-location" },
       { type: "limit-trait", trait: "Trap", per: "location" },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
@@ -310,7 +310,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "target-enemy-trait", trait: "Creature" },
       { type: "target-enemy-trait", trait: "Monster" },
       { type: "target-enemy-your-location" },
@@ -356,7 +356,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "limit-self", per: "investigator" },
       { type: "uses-x-supply", value: 3 },
-      { type: "timing-after-engage-enemy" },
+      { type: "timing-engage-enemy", timing: "after" },
       { type: "cost-reaction-spend-supply" },
       { type: "cost-reaction-exhaust-self" },
       { type: "discard-pile-to-hand" },
@@ -426,7 +426,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "attach-location" },
       { type: "limit-trait", trait: "Trap", per: "location" },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "chaos-reveal-manual" },
@@ -476,7 +476,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "timing-when-enemy-enters-location" },
+      { type: "timing-enemy-enters-location", timing: "when" },
       { type: "cost-reaction-discard-self" },
       { type: "damage-to-each-enemy", value: 3 },
       { type: "deal-damage-investigator", value: 3 },

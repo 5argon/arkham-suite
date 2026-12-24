@@ -53,7 +53,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "deck-draw-you", value: 1 },
       { type: "trait-support-spell" },
-      { type: "timing-after-play-card", trait: "Spell" },
+      { type: "timing-play-card", timing: "after", trait: "Spell" },
       { type: "ability-reaction" },
     ],
   },
@@ -66,7 +66,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-discard", cardType: "event" },
       { type: "recursion-event" },
       { type: "investigator-restriction" },
-      { type: "timing-after-play-card", cardType: "event" },
+      { type: "timing-play-card", timing: "after", cardType: "event" },
       { type: "recursion-play-from-discard" },
       { type: "play-area-to-deck" },
       { type: "discard-pile-to-deck", bottom: true },
@@ -154,7 +154,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-when-take-damage", source: "enemy-attack", self: true },
+      { type: "timing-take-damage", timing: "when", source: "enemy-attack", self: true },
       { type: "damage-to-attacking-enemy", value: 1 },
       { type: "ability-reaction" },
     ],
@@ -166,7 +166,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -179,7 +179,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "cancel-attack", others: true },
       { type: "keyword-fast" },
@@ -299,7 +299,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-search-you", range: "all" },
       { type: "deck-shuffle-player" },
       { type: "trait-support-tome", cardType: "asset" },
@@ -314,7 +314,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-intellect", value: 1 },
-      { type: "timing-after-successfully-investigate" },
+      { type: "timing-successfully-investigate", timing: "after" },
       { type: "gain-resource-you", value: 1 },
       { type: "ability-reaction" },
     ],
@@ -421,7 +421,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "timing-when-enemy-spawns-your-location" },
+      { type: "timing-enemy-spawns-your-location", timing: "when" },
       { type: "target-enemy-non-elite" },
       { type: "cost-reaction-discard-self" },
       { type: "enemy-mitigation-discard" },
@@ -492,7 +492,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
-      { type: "timing-after-evade-enemy" },
+      { type: "timing-evade-enemy", timing: "after" },
       { type: "ability-reaction" },
     ],
   },
@@ -718,7 +718,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "doom-add", target: "self" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
@@ -861,7 +861,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-successfully-investigate" },
+      { type: "timing-successfully-investigate", timing: "after" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "cost-reaction-exhaust-self" },
       { type: "discard-pile-to-hand" },
@@ -894,7 +894,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
@@ -949,7 +949,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "skill-value-fail-by-or-less", value: 2 },
       { type: "clue-discover-your-location", value: 2 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
@@ -965,7 +965,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "stats-mod-boost-in-test-any", value: 2 },
-      { type: "timing-when-would-fail-test" },
+      { type: "timing-fail-test", timing: "when" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -990,7 +990,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "enemy-value-damage" },
       { type: "damage-redirect-attack" },
@@ -1009,7 +1009,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-enemy-your-location" },
       { type: "enemy-mitigation-back-to-encounter-deck" },
       { type: "deck-shuffle-into-encounter" },
-      { type: "timing-after-evade-enemy" },
+      { type: "timing-evade-enemy", timing: "after" },
       { type: "target-enemy-non-weakness" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -1024,7 +1024,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "deck-draw-you", value: 1 },
-      { type: "timing-when-would-fail-test" },
+      { type: "timing-fail-test", timing: "when" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -1184,8 +1184,8 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "event",
     tags: [
-      { type: "timing-when-take-damage" },
-      { type: "timing-when-take-horror" },
+      { type: "timing-take-damage", timing: "when" },
+      { type: "timing-take-horror", timing: "when" },
       { type: "cancel-damage" },
       { type: "cancel-horror" },
       { type: "gain-resource-you", value: "dynamic" },
@@ -1305,7 +1305,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "damage-redirect-attack" },
       { type: "enemy-value-damage" },
@@ -1367,7 +1367,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After you defeat an enemy: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1 for each clue on your location.",
     cardType: "investigator",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "location-clue-exist" },
     ],
@@ -1404,7 +1404,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "condition-horror-on-you" },
-      { type: "timing-when-take-horror" },
+      { type: "timing-take-horror", timing: "after" },
       { type: "damage-to-enemy-your-location", value: 1 },
       { type: "target-enemy-your-location" },
     ],

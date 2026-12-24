@@ -574,12 +574,12 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	calvinSelfHarm: backGrid('regular', hurtsYourself),
 	calvinCritical: backGrid('regular', hasTag('c-critical')),
 	tankingCards: backGrid('regular', hasTag('c-tank')),
-	healHorrorPayoff: backGrid('regular', hasTag('timing-after-heal-horror')),
-	healDamagePayoff: backGrid('regular', hasTag('timing-after-heal-damage')),
+	healHorrorPayoff: backGrid('regular', hasTag('timing-heal-horror')),
+	healDamagePayoff: backGrid('regular', hasTag('timing-heal-damage')),
 	mateoElderSign: frontCards('regular', forcesElderSign),
 	joe2InvestigateAssets: backGrid('regular', assetWithAction(BasicAction.Investigate)),
 	joe2InvestigateEvents: backGrid('regular', eventWithAction(BasicAction.Investigate)),
-	joe2DrawTrigger: backGrid('regular', hasTag('timing-after-draw-self')),
+	joe2DrawTrigger: backGrid('regular', hasTag('timing-draw-self')),
 	joe2HandDiscard: backGrid('regular', discardsFromHand),
 	joe2BigHand: backGrid('regular', hasTag('c-big-hand')),
 	dexter2FastAssets: backGrid('regular', allOf(ofCardType(CardType.Asset), isFast)),
@@ -645,7 +645,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	danielaThorns: backGrid('regular', hasTag('c-thorns')),
 	danielaAttackCancel: backGrid('regular', hasTag('cancel-attack')),
 	unconditionalEvents: backGrid('regular', isUnconditionalEvent),
-	normanDrawTrigger: backGrid('regular', hasTag('timing-after-draw-self')),
+	normanDrawTrigger: backGrid('regular', hasTag('timing-draw-self')),
 	joeUnconditionalInsights: backGrid('regular', allOf(isUnconditionalEvent, hasTrait('insight'))),
 	patriceUnconditionalEvents: backGrid('regular', isUnconditionalEvent),
 	normanSkills: backGrid('regular', ofCardType(CardType.Skill)),
@@ -692,7 +692,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 		anyOf(
 			hasTag('c-thorns'),
 			allOf(
-				hasTag('timing-when-enemy-attacks'),
+				hasTagWhere('timing-enemy-attacks', { timing: 'when' }),
 				hasTag('damage-to-enemy-your-location', 'damage-redirect-attack')
 			)
 		)

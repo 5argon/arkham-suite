@@ -86,7 +86,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
-      { type: "timing-when-defeated" },
+      { type: "timing-defeated", timing: "when" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-reaction" },
     ],
@@ -99,7 +99,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-ammo", value: 3 },
-      { type: "timing-after-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "after" },
       { type: "cost-reaction-spend-ammo" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "damage-plus", value: 1 },
@@ -115,7 +115,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "trait-support-firearm" },
       { type: "trait-support-upgrade" },
@@ -146,7 +146,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "target-investigator-your-location" },
       { type: "gain-resource-investigator", value: "dynamic" },
       { type: "enemy-value-health" },
@@ -209,12 +209,12 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "after" },
       { type: "target-enemy-non-elite" },
       { type: "auto-evade" },
       { type: "attach-enemy" },
       { type: "enemy-does-not-ready" },
-      { type: "timing-phase-upkeep-ends", timing: "at/if" },
+      { type: "timing-round-ends", timing: "at/if" },
       { type: "discard-from-play-self" },
       { type: "ability-forced" },
       { type: "keyword-fast" },
@@ -373,7 +373,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
-      { type: "timing-when-take-damage", self: true },
+      { type: "timing-take-damage", timing: "after", self: true },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-reaction" },
@@ -426,7 +426,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "slot-additional-hand", restrictedToTrait: "Firearm" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-firearm" },

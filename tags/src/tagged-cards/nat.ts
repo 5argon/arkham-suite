@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "heal-damage-you", value: 3 },
       { type: "deck-search-you", range: "all" },
       { type: "deck-search-discard", range: "all" },
@@ -57,7 +57,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-combat", value: 1, action: "fight" },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "deck-shuffle-player" },
@@ -73,8 +73,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-charge", value: 4 },
-      { type: "timing-when-take-damage", source: "enemy-attack" },
-      { type: "timing-when-take-horror", source: "enemy-attack" },
+      { type: "timing-take-damage", timing: "when", source: "enemy-attack" },
+      { type: "timing-take-horror", timing: "when", source: "enemy-attack" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-charge" },
       { type: "cancel-damage" },
@@ -90,7 +90,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-combat", value: 1 },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "ability-reaction" },
@@ -155,7 +155,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "after" },
       { type: "target-enemy-attacking" },
       { type: "action-bold-fight" },
       { type: "keyword-fast" },
@@ -169,7 +169,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "cancel-attack", others: true },
       { type: "target-investigator-your-location" },
       { type: "keyword-fast" },
@@ -198,7 +198,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "deck-draw-you", value: 2 },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -260,7 +260,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "clue-discover-your-location", value: 2 },
       { type: "keyword-fast" },
@@ -287,7 +287,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "target-enemy-attacking" },
@@ -319,7 +319,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-when-take-damage", source: "enemy-attack" },
+      { type: "timing-take-damage", timing: "after", source: "enemy-attack" },
       { type: "clue-discover-your-location", value: 2 },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -360,7 +360,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-combat", value: 2, action: "fight" },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
       { type: "deck-shuffle-player" },
@@ -377,7 +377,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "clue-discover-connecting-location", value: 1 },
@@ -420,6 +420,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "timing-round-begins", timing: "at/if" },
       { type: "uses-x-resource", value: 2 },
       { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },

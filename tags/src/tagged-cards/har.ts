@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-draw-you", value: 1 },
       { type: "deck-draw-investigator", value: 1 },
       { type: "target-investigator-your-location" },
-      { type: "timing-after-draw-card" },
+      { type: "timing-draw-card", timing: "after" },
     ],
   },
   {
@@ -21,7 +21,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "hand-size-max-increase", value: 2 },
-      { type: "timing-after-successfully-investigate" },
+      { type: "timing-successfully-investigate", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "target-investigator-your-location" },
       { type: "deck-draw-investigator", value: 1 },
@@ -76,7 +76,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "damage-to-enemy-your-location", value: 2 },
-      { type: "timing-when-enemy-spawns-your-location" },
+      { type: "timing-enemy-spawns-your-location", timing: "when" },
       { type: "target-enemy-non-elite" },
       { type: "cost-reaction-discard-self" },
       { type: "auto-evade" },
@@ -154,7 +154,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "hand-size-max-increase", value: 2 },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "deck-draw-you", value: 2 },
       { type: "ability-reaction" },
     ],
@@ -198,7 +198,7 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-resource-you", value: 2 },
       { type: "timing-during-your-turn" },
       { type: "ability-reaction" },
-      { type: "timing-after-draw-self" },
+      { type: "timing-draw-self", timing: "after" },
     ],
   },
   {
@@ -257,7 +257,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "play-area-to-hand" },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "cost-discount", value: 2 },
@@ -322,7 +322,7 @@ const taggedCards: TaggedCard[] = [
       { type: "condition-hand-size", comparison: "min", value: 10 },
       { type: "timing-during-your-turn" },
       { type: "ability-reaction" },
-      { type: "timing-after-draw-self" },
+      { type: "timing-draw-self", timing: "after" },
     ],
   },
   {
@@ -436,8 +436,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "limit-self", per: "deck" },
       { type: "slot-additional-ally", restrictedToTrait: "Miskatonic" },
-      { type: "timing-when-take-damage", penalty: true },
-      { type: "timing-when-take-horror", penalty: true },
+      { type: "timing-take-damage", timing: "when", penalty: true },
+      { type: "timing-take-horror", timing: "when", penalty: true },
       { type: "ability-forced" },
       { type: "keyword-permanent" },
     ],

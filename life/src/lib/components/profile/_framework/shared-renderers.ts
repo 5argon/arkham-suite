@@ -1007,7 +1007,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		skip: (c) => c.payload.settings.tabooVersions === 'regular'
 	},
 	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
-	drawTriggerCards: cardScanUtilization(hasTag('timing-after-draw-self')),
+	drawTriggerCards: cardScanUtilization(hasTag('timing-draw-self')),
 	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),

@@ -9,6 +9,8 @@ const condition = defineParameters({
 
 export const timing = defineCategory({
   timing: {
+    "timing-round-begins": { timing: "timing" },
+    "timing-round-ends": { timing: "timing" },
     "timing-phase-mythos-begins": { timing: "timing" },
     "timing-phase-mythos-place-doom": { timing: "timing" },
     "timing-phase-mythos-check-doom": { timing: "timing" },
@@ -37,16 +39,16 @@ export const timing = defineCategory({
     "timing-skill-st6-determine-result": { timing: "timing" },
     "timing-skill-st7-apply-results": { timing: "timing" },
     "timing-skill-st8-test-ends": { timing: "timing" },
-    "timing-when-enemy-attacks": {},
-    "timing-when-enemy-spawns-your-location": {},
-    "timing-when-enemy-enters-location": {},
-    "timing-when-leaves-play": {},
-    "timing-when-defeated": {},
-    "timing-when-would-be-defeated": {
+    "timing-enters-play": { timing: "timing" },
+    "timing-leaves-play": { timing: "timing" },
+    "timing-defeated": { timing: "timing" },
+    "timing-would-be-defeated": {
+      timing: "timing",
       /** An asset would be defeated, not you (Oathsworn). */
       "asset?": "yes",
     },
-    "timing-when-take-damage": {
+    "timing-take-damage": {
+      timing: "timing",
       "source?": ["enemy-attack"],
       /**
        * Only damage on this card itself counts, "placed on / assigned to / dealt to [this card]" (Guard
@@ -59,7 +61,8 @@ export const timing = defineCategory({
        */
       "penalty?": "yes",
     },
-    "timing-when-take-horror": {
+    "timing-take-horror": {
+      timing: "timing",
       "source?": ["enemy-attack"],
       /**
        * Only horror on this card itself counts (Cloak of Resonance, Guard Dog): direct horror never
@@ -72,36 +75,40 @@ export const timing = defineCategory({
        */
       "penalty?": "yes",
     },
-    "timing-when-would-fail-test": {},
-    "timing-when-search-deck": {},
-    "timing-after-enemy-attacks": {},
-    "timing-after-enters-play": {},
-    "timing-after-successfully-investigate": {},
-    "timing-after-fail-skill-test": {
+    "timing-heal-damage": { timing: "timing" },
+    "timing-heal-horror": { timing: "timing" },
+    "timing-enemy-spawns-your-location": { timing: "timing" },
+    "timing-enemy-enters-location": { timing: "timing" },
+    "timing-enemy-attacks": { timing: "timing" },
+    "timing-engage-enemy": { timing: "timing" },
+    "timing-evade-enemy": { timing: "timing" },
+    "timing-successfully-evade-enemy": { timing: "timing" },
+    "timing-defeat-enemy": { timing: "timing" },
+    "timing-successfully-investigate": { timing: "timing" },
+    "timing-discover-clue": { timing: "timing" },
+    "timing-place-clue": { timing: "timing" },
+    "timing-fail-test": {
+      timing: "timing",
       /** What the trigger does is bad for you (Marcus Sengstacke's horror). */
       "penalty?": "yes",
     },
-    "timing-after-engage-enemy": {},
-    "timing-after-evade-enemy": {},
-    "timing-after-successfully-evade-enemy": {},
-    "timing-after-defeat-enemy": {},
-    "timing-after-play-card": {
+    "timing-search-deck": { timing: "timing" },
+    "timing-draw-card": { timing: "timing" },
+    "timing-draw-self": { timing: "timing" },
+    "timing-play-card": {
+      timing: "timing",
       /** The played card's trait, e.g. "Spell", "Item", "Tactic". */
       "trait?": "text",
       /** The played card's type, when the trigger keys on type instead of trait. */
       "cardType?": ["event", "asset", "skill"],
     },
-    "timing-after-heal-horror": {},
-    "timing-after-heal-damage": {},
-    "timing-after-discover-clue": {},
-    "timing-after-discard-from-hand": {
+    "timing-discard-from-hand": {
+      timing: "timing",
       /** Only this card being discarded ("After you discard Moonstone from your hand"). */
       "self?": "yes",
     },
-    "timing-after-place-clue": {},
-    "timing-after-draw-card": {},
-    "timing-after-draw-self": {},
-    "timing-after-seal-cancel-ignore-token": {
+    "timing-seal-cancel-ignore-token": {
+      timing: "timing",
       /** Sealing a token is one of the ways (not Jacqueline Fine, who only looks for canceled and ignored). */
       "seal?": "yes",
     },

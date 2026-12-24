@@ -131,7 +131,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-after-fail-skill-test" },
+      { type: "timing-fail-test", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: "dynamic" } },
       { type: "deck-draw-you", value: 1 },

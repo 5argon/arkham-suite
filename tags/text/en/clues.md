@@ -38,7 +38,7 @@ Clues from a location other than yours ([Seeking Answers](/card/02023)). How man
 
 Places 1 of your clues on your location, as an effect or as a cost ([Forewarned](/card/03150), [Quick Study](/card/04154)).
 
-Clue dropping, as players call it. Not several clues at once ([Captivating Discovery](/card/09047)), nor one from the token bank ([Mysteries Remain](/card/98005)). Rewards for placing your clues are `timing-after-place-clue` ([Research Notes](/card/09045)).
+Clue dropping, as players call it. Not several clues at once ([Captivating Discovery](/card/09047)), nor one from the token bank ([Mysteries Remain](/card/98005)). Rewards for placing your clues are `timing-place-clue` ([Research Notes](/card/09045)).
 
 ### c-clue-payoff
 

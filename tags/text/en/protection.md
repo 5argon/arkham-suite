@@ -32,7 +32,7 @@ From you, another investigator, an asset or this card ([Vincent Lee](/card/09004
 
 Removes horror: from you, another investigator, an ally/asset, or this card (e.g. [Peter Sylvestre](/card/02033)).
 
-From you, another investigator, an asset or this card. Paying off a heal ([Private Practice](/card/60257)) is `timing-after-heal-horror`.
+From you, another investigator, an asset or this card. Paying off a heal ([Private Practice](/card/60257)) is `timing-heal-horror`.
 
 ### c-heal-ally
 

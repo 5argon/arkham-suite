@@ -280,11 +280,11 @@ export const isEvadePayoff = hasTag('c-evade-payoff');
 
 /** Rewarded after any evade, an automatic one too, as another test's ST.7 result (Pickpocketing,
  *  Dirty Fighting, Covert Ops). */
-export const isAnyEvadePayoff = hasTag('timing-after-evade-enemy');
+export const isAnyEvadePayoff = hasTag('timing-evade-enemy');
 
 /** Rewarded only after a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast); an
  *  automatic evade is no successful one. */
-export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-enemy');
+export const isSuccessfulEvadePayoff = hasTag('timing-successfully-evade-enemy');
 
 /** A Fight that costs an action, which an extra action only for fighting can be spent on: an asset's
  *  [action] Fight, or a Fight on no icon of its own (an upgrade's form, Hyperphysical Shotcaster) on a card
@@ -520,12 +520,12 @@ export const returnsFromDiscard = anyOf(
 /** Rewarded for discarding from hand: after you discard (Lawrence Carlisle, Moonstone), or using itself
  *  from hand by discarding it (Anchor Chain). */
 export const isDiscardPayoff = anyOf(
-	hasTag('timing-after-discard-from-hand'),
+	hasTag('timing-discard-from-hand'),
 	hasTagWhere('action-trigger-from-hand', { discardInstead: true })
 );
 
 /** Rewarded after a successful investigation, at ST.6 (Dr. Milan Christopher, Scavenging). */
-export const isSuccessfulInvestigationPayoff = hasTag('timing-after-successfully-investigate');
+export const isSuccessfulInvestigationPayoff = hasTag('timing-successfully-investigate');
 
 /** Evades: a bold Evade, or taking an evade action without one (Grappling Hook, Discipline). */
 export const performsEvade = anyOf(
@@ -542,11 +542,11 @@ export const evadesOrExhaustsEnemy = anyOf(performsEvade, hasTag('auto-evade', '
 export const placesOwnClue = hasTag('c-clue-drop');
 
 /** Rewarded after you place clues on a location (Research Notes, Press Pass). */
-export const isClueDropPayoff = hasTag('timing-after-place-clue');
+export const isClueDropPayoff = hasTag('timing-place-clue');
 
 /** The clue dropping archetype: drops 1 of your clues (`placesOwnClue`), or pays off dropping them
  *  (Research Notes, Press Pass). */
-export const isClueDropping = hasTag('c-clue-drop', 'timing-after-place-clue');
+export const isClueDropping = hasTag('c-clue-drop', 'timing-place-clue');
 
 /** Leaves play by its own text: discards itself (`c-discards-itself`), or goes back to your hand or deck
  *  itself (Magnifying Glass), not another card (Survival Technique). */
@@ -600,8 +600,8 @@ const notOnOtherTest = allOf(
 		'action-bold-parley',
 		'skill-test-condition-successful-during-an-attack',
 		'skill-test-condition-successful-during-an-evade',
-		'timing-after-evade-enemy',
-		'timing-after-successfully-evade-enemy',
+		'timing-evade-enemy',
+		'timing-successfully-evade-enemy',
 		'damage-plus',
 		'c-test-initiate'
 	),
@@ -619,7 +619,7 @@ const hasIntellectIcon: CardFilter = queried((c) => (c.skillIntellect ?? 0) > 0,
  *  test (not Overpower, nor Switchblade's Fight). */
 export const isInvestigationSucceedBy = allOf(
 	hasTag('c-succeed-by'),
-	anyOf(hasTag('action-bold-investigate', 'timing-after-successfully-investigate'), notOnOtherTest),
+	anyOf(hasTag('action-bold-investigate', 'timing-successfully-investigate'), notOnOtherTest),
 	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon, hasTag('commit-any-test'))
 );
 
@@ -632,7 +632,7 @@ const notOnNonEvadeTest = allOf(
 		'action-bold-investigate',
 		'action-bold-parley',
 		'skill-test-condition-successful-during-an-attack',
-		'timing-after-successfully-investigate',
+		'timing-successfully-investigate',
 		'damage-plus',
 		'c-test-initiate'
 	),
@@ -648,8 +648,8 @@ export const isEvasionSucceedBy = allOf(
 		hasTag(
 			'action-bold-evade',
 			'skill-test-condition-successful-during-an-evade',
-			'timing-after-evade-enemy',
-			'timing-after-successfully-evade-enemy'
+			'timing-evade-enemy',
+			'timing-successfully-evade-enemy'
 		),
 		notOnNonEvadeTest
 	),
@@ -834,8 +834,8 @@ export const soaksFourOrMore = allOf(
  *  on defeat (Leather Coat), nor one that only shuffles itself back (Improvised Shield). */
 export const paysOffDefeat = anyOf(
 	allOf(
-		hasTag('timing-when-defeated'),
-		lacksTag('exile-self'),
+		hasTag('timing-defeated'),
+		lacksTagWhere('exile', { self: true }),
 		lacksTagWhere('play-area-to-deck', { self: true })
 	),
 	hasTag('condition-assets-defeated')
@@ -845,7 +845,10 @@ export const paysOffDefeat = anyOf(
  *  Loan). */
 export const isBigMoney = anyOf(
 	hasTag('c-big-money'),
-	allOf(hasTagWhere('condition-resource', { comparison: 'max' }), hasTag('exile-self'))
+	allOf(
+		hasTagWhere('condition-resource', { comparison: 'max' }),
+		hasTagWhere('exile', { self: true })
+	)
 );
 
 /** Gains resources, for you or an investigator you choose (`c-gain-resource`). Not a refund of what the
@@ -905,7 +908,7 @@ const CARD_TYPE_TAGS = [
 	'play-area-into-play-from-discard',
 	'play-area-play-from-other-zone',
 	'play-area-play-ignoring-cost',
-	'timing-after-play-card',
+	'timing-play-card',
 	...[
 		'tome',
 		'firearm',
@@ -1001,14 +1004,11 @@ const keepsHurt = lacksTag(
 export const isHurtPayoff = anyOf(
 	allOf(
 		isSoakAsset,
-		hasTag('timing-when-defeated'),
-		lacksTag('exile-self'),
+		hasTag('timing-defeated'),
+		lacksTagWhere('exile', { self: true }),
 		lacksTagWhere('play-area-to-deck', { self: true })
 	),
-	allOf(
-		hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
-		keepsHurt
-	),
+	allOf(hasTagWhere(['timing-take-damage', 'timing-take-horror'], { penalty: '' }), keepsHurt),
 	allOf(hasTag('condition-damage-horror-taken'), keepsHurt)
 );
 
@@ -1016,7 +1016,7 @@ export const isHurtPayoff = anyOf(
  *  on you from anything. Not one on horror placed on the card itself (Cloak of Resonance), nor only
  *  from an enemy attack (Armor of Thorns), nor one that stops, heals or works against you. */
 export const isDirectHorrorPayoff = allOf(
-	hasTagWhere('timing-when-take-horror', { penalty: '', self: '', source: '' }),
+	hasTagWhere('timing-take-horror', { penalty: '', self: '', source: '' }),
 	keepsHurt
 );
 
@@ -1024,7 +1024,7 @@ export const isDirectHorrorPayoff = allOf(
  *  one on damage placed on the card itself (Guard Dog, Detective Sherman), nor one that stops, heals
  *  or works against you. */
 export const isDamageOnYouPayoff = allOf(
-	hasTagWhere('timing-when-take-damage', { penalty: '', self: '' }),
+	hasTagWhere('timing-take-damage', { penalty: '', self: '' }),
 	keepsHurt
 );
 
@@ -1055,8 +1055,9 @@ export const addsTwoCurses = hasTagWhere(
 /** A talent that turns your resources into skill value. */
 export const isResourceTalent = allOf(hasTrait('talent'), pumpsOwnResources);
 
-/** A Tarot card, one that works with them, or one that uses the tarot reading deck (Observed). */
-export const isTarot = anyOf(hasTrait('tarot'), hasTag('trait-support-tarot', 'tarot-reading'));
+/** The whole tarot system: a Tarot card, one that works with them, or one that uses the tarot reading
+ *  deck (Observed). The trait keeps the two Tarot weaknesses, which have no tags. */
+export const isTarot = anyOf(hasTrait('tarot'), hasTag('tarot'));
 
 let _circleUndoneMultiClass: Set<string> | null = null;
 /** The multi-class assets of The Circle Undone, and their upgrades, which are of one class each. */

@@ -8,7 +8,7 @@ type BoldActionTag = Extract<BaseTagType, `action-bold-${string}`>;
 /**
  * Tags the text box always tells: the kinds of ability a card has (`ability-*`), the actions its abilities
  * perform in bold (`action-bold-*`), its keywords (`keyword-*`), when it can be played (`timing-play-when`)
- * and a reaction to drawing itself (`timing-after-draw-self`). The pack files write them like any other tag,
+ * and a reaction to drawing itself (`timing-draw-self`). The pack files write them like any other tag,
  * so a pack file shows all a card has. Lint `text-tags` checks them against the text, and the scripts that
  * write a card's text (`import-cards`, `apply-taboo`, `sync-text`) fill them in. A bold action can also be
  * written for an ability that performs one without the bold word (Doppelgänger's "perform an evasion
@@ -125,7 +125,7 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
   }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as BaseTag);
   if (cardType !== "investigator" && PLAY_WHEN.test(text)) tags.push({ type: "timing-play-when" } as BaseTag);
-  if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: "timing-after-draw-self" } as BaseTag);
+  if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: "timing-draw-self", timing: "after" } as BaseTag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: "keyword-dreaming", value: Number(dreaming[1]) });
   const printed = new Set<string>(tags.map((t) => t.type));
@@ -140,7 +140,7 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
 
 /** Whether the text decides a tag of this kind. */
 export const isReadOffText = (type: string): boolean =>
-  /^(ability-|keyword-|action-bold-)/.test(type) || type === "timing-play-when" || type === "timing-after-draw-self";
+  /^(ability-|keyword-|action-bold-)/.test(type) || type === "timing-play-when" || type === "timing-draw-self";
 
 /** A card's tags, then those its text gives that it lacks: what a script writes for a new or changed text. */
 export function withTextTags(card: TaggedCard): BaseTag[] {

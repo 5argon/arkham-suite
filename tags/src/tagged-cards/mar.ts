@@ -7,7 +7,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] After damage is placed on Marie Lambeau: Draw 2 cards and discard 1 of them. (Limit once per phase.)\n[elder_sign] effect: +0. If you succeed, heal 1 damage.",
     cardType: "investigator",
     tags: [
-      { type: "timing-when-take-damage" },
+      { type: "timing-take-damage", timing: "after" },
       { type: "deck-draw-you", value: 2 },
       { type: "deck-discard-card-choose" },
       { type: "skill-test-condition-successful" },
@@ -50,7 +50,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "doom-add", target: "self" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
@@ -231,7 +231,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-charm", cardType: "asset" },
       { type: "play-area-to-deck" },
       { type: "deck-shuffle-into-player" },
-      { type: "timing-phase-upkeep-ends", timing: "at/if" },
+      { type: "timing-round-ends", timing: "at/if" },
       { type: "keyword-fast" },
     ],
   },
@@ -323,7 +323,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-enemy-non-elite" },
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "cancel-attack", others: true },
       { type: "heal-damage-investigator", value: 2 },
@@ -338,7 +338,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "damage-to-enemy-your-location", value: "dynamic" },
       { type: "target-enemy-your-location" },
@@ -377,7 +377,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-add-stat", from: "willpower", action: "fight" },
-      { type: "timing-after-play-card", trait: "Spell" },
+      { type: "timing-play-card", timing: "after", trait: "Spell" },
       { type: "cost-reaction-self-damage" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-shuffle-into-player" },
@@ -438,8 +438,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-constant-willpower", value: 1 },
-      { type: "timing-when-take-damage" },
-      { type: "timing-when-take-horror" },
+      { type: "timing-take-damage", timing: "after" },
+      { type: "timing-take-horror", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
       { type: "gain-resource-you", value: 1 },

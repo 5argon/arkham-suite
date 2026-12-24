@@ -81,8 +81,8 @@ export const clues = defineCompounds({
   },
   "c-clue-payoff": {
     tags: [
-      "timing-after-successfully-investigate",
-      "timing-after-discover-clue",
+      "timing-successfully-investigate",
+      "timing-discover-clue",
     ],
   },
   "c-off-stat-investigate": {

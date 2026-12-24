@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
       { type: "tank-move-damage-horror", scope: "self" },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "deck-shuffle-into-player" },
-      { type: "timing-when-defeated" },
+      { type: "timing-defeated", timing: "when" },
       { type: "play-area-to-deck" },
     ],
   },
@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] When an investigator at your location would search their deck or the encounter deck: They may either search 3 additional cards or resolve 1 additional target of the search. (Limit once per round.)\n[elder_sign] effect: +0. Search the top 3 cards of your deck for a card and either draw it or commit it to this test, if able. Shuffle your deck.",
     cardType: "investigator",
     tags: [
-      { type: "timing-when-search-deck" },
+      { type: "timing-search-deck", timing: "when" },
       { type: "target-investigator-your-location" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
       { type: "deck-draw-you", value: 1 },
@@ -118,7 +118,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "ability-reaction" },
       { type: "ability-forced" },
@@ -312,7 +312,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
-      { type: "timing-after-play-card", cardType: "event" },
+      { type: "timing-play-card", timing: "after", cardType: "event" },
       { type: "commit-from-non-hand", source: "attached" },
       { type: "ability-reaction" },
       { type: "as-if", alters: ["in-hand"] },
@@ -392,7 +392,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "deck" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
       { type: "ability-forced" },
@@ -404,7 +404,7 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miss Doyle). Fast.\n<b>Forced</b> - After Hope enters play: Discard Zeal and Augur.\n[action] If Hope is ready, exhaust or discard him: <b>Evade.</b> Attempt to evade with a base [agility] value of 5. (If you discarded Hope, this test is automatically successful. Then, you may shuffle Hope into your deck to put Zeal or Augur into play from your discard pile.)",
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
       { type: "stats-mod-set-base", value: 5 },
@@ -424,7 +424,7 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Miss Doyle). Fast.\n<b>Forced</b> - After Zeal enters play: Discard Hope and Augur.\n[action] If Zeal is ready, exhaust or discard her: <b>Fight.</b> Fight with a base [combat] value of 5. (If you discarded Zeal, this test is automatically successful. Then, you may shuffle Zeal into your deck to put Hope or Augur into play from your discard pile.)",
     cardType: "asset",
     tags: [
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
       { type: "stats-mod-set-base", value: 5 },
@@ -450,7 +450,7 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-success", action: "investigate" },
       { type: "deck-shuffle-into-player" },
       { type: "play-area-into-play-from-discard", named: true },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "ability-action" },
       { type: "ability-forced" },
       { type: "action-bold-investigate", trigger: "action" },
@@ -637,7 +637,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
-      { type: "timing-when-defeated" },
+      { type: "timing-defeated", timing: "when" },
       { type: "deck-search-discard", range: "all" },
       { type: "deck-search-investigator", range: { type: "top", cards: 9 } },
       { type: "discard-pile-to-hand" },
@@ -701,7 +701,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-draw-card" },
+      { type: "timing-draw-card", timing: "after" },
       { type: "condition-copies", zone: "hand" },
       { type: "cost-reaction-exhaust-self" },
       { type: "deck-draw-you", value: 1 },
@@ -972,7 +972,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-after-discard-from-hand", self: true },
+      { type: "timing-discard-from-hand", timing: "after", self: true },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "recursion-play-from-discard" },
@@ -1015,7 +1015,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-when-enemy-attacks" },
+      { type: "timing-enemy-attacks", timing: "when" },
       { type: "target-enemy-non-elite" },
       { type: "target-investigator-your-location" },
       { type: "target-investigator-connecting-location" },
@@ -1213,7 +1213,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "limit-self", per: "deck" },
       { type: "uses-x-charge", value: 0 },
-      { type: "timing-after-defeat-enemy" },
+      { type: "timing-defeat-enemy", timing: "after" },
       { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "bonded-search" },
       { type: "ability-free" },
@@ -1465,7 +1465,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "play-area-play-ignoring-cost", trait: "Spell" },
-      { type: "timing-after-play-card", trait: "Spell" },
+      { type: "timing-play-card", timing: "after", trait: "Spell" },
       { type: "cost-reaction-exhaust-self" },
       { type: "test-initiate-willpower", difficulty: "dynamic" },
       { type: "skill-test-condition-successful" },
@@ -1483,7 +1483,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "limit-self", per: "deck" },
-      { type: "timing-after-enters-play" },
+      { type: "timing-enters-play", timing: "after" },
       { type: "bonded-search" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -1508,7 +1508,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "timing-after-successfully-investigate" },
+      { type: "timing-successfully-investigate", timing: "after" },
       { type: "skill-value-succeed-by-or-more", value: 2 },
       { type: "cost-reaction-exhaust-self" },
       { type: "trait-support-item" },

@@ -81,7 +81,7 @@ const taggedCards: TaggedCard[] = [
       { type: "heal-horror-ally", value: 1 },
       { type: "target-investigator-your-location" },
       { type: "target-ally-your-location" },
-      { type: "timing-after-heal-horror" },
+      { type: "timing-heal-horror", timing: "after" },
     ],
   },
   {
