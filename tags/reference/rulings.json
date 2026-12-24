@@ -48,7 +48,7 @@
   },
   "uses-self-place": {
     "rulings": [
-      "The card places a use-token on ITSELF (.18 Derringer, Chainsaw, Ornate Bow). Distinct from uses-support (places on OTHER cards) and uses-replenish (capped auto/triggered refill). An 'on fail' condition is carried by the card's skill-test-condition-fail, not by this tag.",
+      "The card places a use-token on ITSELF (.18 Derringer, Chainsaw). Ornate Bow refills up to its printed limit, which is uses-replenish. Distinct from uses-support (places on OTHER cards) and uses-replenish (capped auto/triggered refill). An 'on fail' condition is carried by the card's skill-test-condition-fail, not by this tag.",
       "Resources placed on it \"as\" a type are uses of that type (community ruling, owner 2026-12-24: the Uses keyword only sets what a card starts with), so building them up is this tag too, usesType the type: Michael Leigh's evidence, Blood of Thoth's offerings, Borrowed Time's clicks, Archaic Glyphs' secrets. A printed Uses (0) built up is the same (Decorated Skull). Card-local uses are not your resource pool, which is why none of this is Big Money.",
       "Not tokens that pile up only as a drawback (owner 2026-12-24): Fake Credentials' suspicion raises its own test's difficulty (test-difficulty-increase), Purifying Corruption's corruption removes it from the game at 3 (remove-from-game-self). Nor tokens placed all at once with nothing adding more (Breach the Door's leads: location-shroud-reduction). Nor what is not a use: Relentless's damage, Embezzled Treasure's resources moved from your pool."
     ]

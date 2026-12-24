@@ -194,8 +194,9 @@ has: players read it and type it as it is. Add it under its prefix in `src/tags/
 it takes, and describe it in `text/en/<category>.md`.
 
 Those texts are what players learn the tags from, and the owner rewrites them. The first paragraph is one
-plain sentence with one real card as the example. The rest says what it is not and which tag that is, with
-more cards, and can go as deep as it needs. Link a card as `[Knife](/card/01086)`, name a tag in backticks,
+plain sentence, with one real card as the example only when the tag has few cards (under 10): in a bigger one
+any example is arbitrary, so it has none. The rest says what it is not and which tag that is, naming cards
+where they mark that line, and can go as deep as it needs. Don't restate the first paragraph in the second. Link a card as `[Knife](/card/01086)`, name a tag in backticks,
 and write no em dash. Lint checks the links, the names and that an example has the tag. `README.md` in this
 package has the format. Never reword a text the owner wrote unless asked.
 

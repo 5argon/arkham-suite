@@ -16,17 +16,17 @@ Which enemy an effect can target: where it is, what it is engaged with, or what 
 
 ### target-enemy-your-location
 
-The effect targets an enemy at your location, whether or not it is engaged with you (e.g. [Beat Cop](/card/01018)).
+The effect targets an enemy at your location, whether or not it is engaged with you.
 
 ### target-enemy-connecting-location
 
-The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. [Marksmanship](/card/04104)).
+The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar.
 
-Works on an enemy at a connecting location. Moving one to a connecting location is a move-* tag.
+Works on an enemy at a connecting location. Moving one to a connecting location is `location-move-enemy-connecting-location`.
 
 ### target-enemy-engaged-with-you
 
-The effect targets, or scales with, enemies already engaged with you (e.g. [Mano a Mano](/card/03229)).
+The effect targets, or scales with, enemies already engaged with you.
 
 Works on "an enemy engaged with you" ([Flamethrower](/card/04305), [Mano a Mano](/card/03229), [Oops!](/card/02113)). It makes none engage, so it is not in `c-engagement`.
 
@@ -40,7 +40,7 @@ The effect targets, or gets a bonus against, an enemy that is not engaged with y
 
 ### target-enemy-exhausted
 
-Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. [Sneak Attack](/card/01052)).
+Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first.
 
 Only an exhausted enemy, or better against one ([Sneak Attack](/card/01052)).
 
@@ -52,7 +52,7 @@ An attack of yours targets the enemy that attacked you: the counterattack ("This
 
 ### target-enemy-non-elite
 
-Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. [Disc of Itzamna](/card/60207)). A weaker version against Elites is `target-enemy-elite-weaker`.
+Only works against non-Elite enemies; an Elite enemy is unaffected. A weaker version against Elites is `target-enemy-elite-weaker`.
 
 ### target-enemy-elite-weaker
 
@@ -72,7 +72,7 @@ Only enemies of a printed trait (Monster, Humanoid, ...). Weakness (`target-enem
 
 ### target-investigator-your-location
 
-The effect targets or helps an investigator at your location (e.g. [First Aid](/card/01019)). One at any location is `target-investigator-any-location`.
+The effect targets or helps an investigator at your location. One at any location is `target-investigator-any-location`.
 
 Often a multiplayer support card.
 
@@ -80,7 +80,7 @@ Often a multiplayer support card.
 
 The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. [Guardian Angel](/card/07006)).
 
-Works on an investigator at a connecting location. Moving one there is move-investigator-*.
+Works on an investigator at a connecting location. Moving one there is `location-move-investigator-*`.
 
 ### target-investigator-*
 
@@ -88,12 +88,12 @@ Where an investigator can be for an effect to target them.
 
 ### target-investigator-any-location
 
-The effect reaches an investigator at any location, wherever they are (e.g. [Ward of Protection](/card/03270)).
+The effect reaches an investigator at any location, wherever they are.
 
 An investigator at your location is `target-investigator-your-location`, and one at a connecting location is `target-investigator-connecting-location`.
 
 ### target-ally-your-location
 
-The effect targets an Ally asset at your location, yours or another investigator's (e.g. [Inspiring Presence](/card/03228)).
+The effect targets an Ally asset at your location, yours or another investigator's.
 
 Any ally at your location, not only yours.

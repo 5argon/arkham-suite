@@ -32,15 +32,13 @@ Answers treacheries and encounter effects: cancels, discards, blanks, skips or r
 
 Draws, looks at, searches, or discards from the encounter deck.
 
-Draws, looks at, reveals, searches or discards cards of the encounter deck.
-
 ## doom
 
 Doom: placing it, removing it, moving it, stalling the agenda, or caring how much there is.
 
 ### doom-add
 
-Adds doom, as an effect or as a cost, on itself, another card you control, an enemy or the agenda (e.g. [Arcane Initiate](/card/01063), [Blood Pact](/card/07158)).
+Adds doom, as an effect or as a cost, on itself, another card you control, an enemy or the agenda.
 
 Every card that puts doom somewhere. `target` says where: "self" is the card itself ([Arcane Initiate](/card/01063)'s "Place 1 doom on it", and every card paying doom as a cost, [Blood Pact](/card/07158), [Ceremonial Sickle](/card/09082)), "own-card" another card you control ([Word of Woe](/card/09012), [Amina Zidane](/card/09011), [Marie Lambeau](/card/05006)), "enemy" an enemy ([Whispers of Doom](/card/11072), [String of Curses](/card/09088)), "agenda" the current agenda ([Fickle Fortune](/card/09118)). Doom paid as a cost has `cost-add-doom-self` too. Doom on your cards or an enemy is in `c-doom-play`.
 ### doom-check
@@ -49,7 +47,7 @@ Only works, scales, or triggers when there is doom on your cards or doom is plac
 
 ### doom-remove
 
-Removes doom from a card: your own, an enemy, the agenda or any card in play (e.g. [Moonlight Ritual](/card/02267)).
+Removes doom from a card: your own, an enemy, the agenda or any card in play.
 
 Takes doom off. `from` says where: "own-card" is the cleanup side of playing with doom (the [Ceremonial Sickle](/card/09082)'s own doom, [Moonlight Ritual](/card/02267)), "enemy" an enemy's ([Vamp](/card/10074)), "agenda" the current agenda's ([Burn After Reading](/card/08076)), "any-card" whichever card in play ([Hallow](/card/07301)). Doom cancelled as it is placed is `doom-cancel` ([Fortune or Fate](/card/05237)).
 
@@ -80,8 +78,6 @@ Cancel doom as it is placed, in the word cancel. `target` says on what: "scenari
 ### doom-not-counted
 
 Doom on a card does not count towards the agenda's doom threshold (e.g. [Elle Rubash](/card/09092)).
-
-Doom on a card "does not count towards the agenda's doom threshold" ([Elle Rubash](/card/09092): 1 on each attached asset).
 
 ## encounter
 

@@ -6,7 +6,7 @@ When an ability can be used, how long it lasts, and what has to be true first.
 
 ### c-lasting-effect
 
-Stays in effect for a while: until the end of the turn, phase, round or game, or until your next test (e.g. [Mind over Matter](/card/01036)).
+Stays in effect for a while: until the end of the turn, phase, round or game, or until your next test.
 
 A lasting effect, as the rulebook calls it (1.089): it outlasts the ability that made it. "For this test" is one too by the rulebook, but nearly every test effect is, so it is left out.
 
@@ -24,13 +24,13 @@ The start and the end of a round, a timing point of its own, not of any phase.
 
 ### timing-round-begins
 
-Something happens at the start of each round (e.g. [Empirical Hypothesis](/card/09041), [Physical Training](/card/60131)'s refill).
+Something happens at the start of each round.
 
 "At the start of the round": a Forced ability ([Empirical Hypothesis](/card/09041)), a window to play in ([Tides of Fate](/card/07030)), or uses refilled each round ([Physical Training](/card/60131), [Runic Axe](/card/09022)). The mythos phase beginning is `timing-phase-mythos-begins`.
 
 ### timing-round-ends
 
-Something happens at the end of the round (e.g. [Lure](/card/02156)).
+Something happens at the end of the round.
 
 "At the end of the round" or "when the round ends" ([Lure](/card/02156), [Mirror Form](/card/60465), [Grievous Wound](/card/09027)), after the upkeep phase ends, which is `timing-phase-upkeep-ends` ([Hired Muscle](/card/02027)).
 
@@ -64,7 +64,7 @@ Triggers at the start of the investigation phase (e.g. [Joe Diamond](/card/05002
 
 ### timing-phase-investigation-turn-begins
 
-Triggers when or after your turn begins (e.g. [Leo Anderson](/card/04001)).
+Triggers when or after your turn begins.
 
 ### timing-phase-investigation-take-action
 
@@ -124,15 +124,15 @@ A step of a skill test, numbered ST.1 to ST.8 in the rules.
 
 ### timing-skill-st1-determine-skill-type
 
-Triggers as a skill test begins, before cards are committed, such as changing which skill is tested (e.g. [Money Talks](/card/05029)).
+Triggers as a skill test begins, before cards are committed, such as changing which skill is tested.
 
 ### timing-skill-st2-commit-cards
 
-Triggers when or after cards are committed to a skill test (e.g. [Grisly Totem](/card/05119)).
+Triggers when or after cards are committed to a skill test.
 
 ### timing-skill-st3-reveal-chaos-token
 
-Triggers around revealing chaos tokens in a skill test, including "if a skull, cultist, tablet or elder thing is revealed" riders (e.g. [Shrivelling](/card/01060)).
+Triggers around revealing chaos tokens in a skill test, including "if a skull, cultist, tablet or elder thing is revealed" riders.
 
 ### timing-skill-st4-apply-chaos-effect
 
@@ -144,19 +144,19 @@ Triggers at the skill test step where your modified skill value is totaled, afte
 
 ### timing-skill-st6-determine-result
 
-Triggers when a skill test would succeed or fail, while the result can still change (e.g. [Lucky!](/card/01080)).
+Triggers when a skill test would succeed or fail, while the result can still change.
 
 ### timing-skill-st7-apply-results
 
-Triggers after you succeed at or fail a skill test, as its results are applied (e.g. [Lucky Cigarette Case](/card/04107)).
+Triggers after you succeed at or fail a skill test, as its results are applied.
 
 ### timing-skill-st8-test-ends
 
-Triggers when or after a skill test ends, once all its results have resolved (e.g. [Live and Learn](/card/04200)).
+Triggers when or after a skill test ends, once all its results have resolved.
 
 ### timing-enemy-attacks
 
-Triggers when an enemy attacks you or an investigator at your location (e.g. [Dodge](/card/01023), [Daniela Reyes](/card/08001)).
+Triggers when an enemy attacks you or an investigator at your location.
 
 `timing` "when" is before the attack resolves, such as to cancel it ([Dodge](/card/01023)); "after" is once it has, even if it was canceled ([Daniela Reyes](/card/08001)).
 
@@ -166,7 +166,7 @@ Triggers when an enemy spawns at your location (e.g. [Disc of Itzamna](/card/602
 
 ### timing-enemy-enters-location
 
-Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. [Snare Trap](/card/03199)).
+Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to.
 
 An enemy enters a location (moves into or spawns at it): the Trap cycle's attached location ([Snare Trap](/card/03199), [Decoy Trap](/card/60562)), your location ([Gather Intel](/card/12036)). An enemy spawning specifically is `timing-enemy-spawns-your-location`.
 
@@ -178,7 +178,7 @@ Window: a card leaves play, said in those words or as being discarded ([Key of Y
 
 ### timing-defeated
 
-Triggers when a card is defeated, usually the card itself (e.g. [Rookie Cop](/card/60157)), or one it watches (e.g. [Tommy Muldoon](/card/06001)'s assets).
+Triggers when a card is defeated, usually the card itself, or one it watches (e.g. [Tommy Muldoon](/card/06001)'s assets).
 
 Window: a card is defeated, usually the card itself ([Rookie Cop](/card/60157), [Bodyguard](/card/12016), [Leather Coat](/card/60521)'s exile), or one it watches ([Tommy Muldoon](/card/06001)'s assets, [Decorated Skull](/card/04026) after an investigator, Ally asset or enemy). "Would be defeated" is prevention, not this (Oathsworn). Defeating an enemy yourself is `timing-defeat-enemy`.
 
@@ -190,19 +190,19 @@ Window: you would be defeated, by damage, horror or both ("damage and/or horror 
 
 ### timing-take-damage
 
-Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. [Guard Dog](/card/01021)).
+Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack.
 
 Window: damage is dealt to / placed on you or one of your cards, "when" it is ([Armor of Ardennes](/card/03305), ["I've had worse…"](/card/05315), [Guard Dog](/card/01021)) or "after" ([Jim Culver](/card/12060), [Bandages](/card/08073)). `source: "enemy-attack"` when only an enemy attack's damage counts ([Guard Dog](/card/01021), [Flesh Ward](/card/60106), [Survival Knife](/card/04017), [Lesson Learned](/card/60124)).
 
 ### timing-take-horror
 
-Triggers when horror is dealt to or placed on you or one of your cards (e.g. [Agnes Baker](/card/01004)); some count only horror from an enemy attack.
+Triggers when horror is dealt to or placed on you or one of your cards; some count only horror from an enemy attack.
 
 The horror twin of `timing-take-damage`, with the same `source` narrowing.
 
 ### timing-fail-test
 
-Triggers when you fail a skill test (e.g. [Lucky!](/card/01080), [Rabbit's Foot](/card/01075)).
+Triggers when you fail a skill test.
 
 `timing` "when" is while it would fail, so a last-second boost can still save it ([Lucky!](/card/01080)); "after" is once it has failed, turning it into a benefit ([Rabbit's Foot](/card/01075)). A card's own "if you fail" clause is `skill-test-condition-fail`.
 
@@ -214,11 +214,11 @@ When an investigator would search a deck, the encounter deck included ([Mandy Th
 
 ### timing-enters-play
 
-Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw (e.g. [Research Librarian](/card/01032)).
+Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw.
 
 ### timing-successfully-investigate
 
-Triggers each time you successfully investigate (e.g. [Dr. Milan Christopher](/card/01033)); a card's own "Investigate. If you succeed..." bonus doesn't count.
+Triggers each time you successfully investigate; a card's own "Investigate. If you succeed..." bonus doesn't count.
 
 ### timing-engage-enemy
 
@@ -240,13 +240,13 @@ Triggers after you successfully evade an enemy, which an automatic evasion is no
 
 ### timing-defeat-enemy
 
-Triggers after you (or someone at your location) defeat an enemy (e.g. [Roland Banks](/card/01001)); a weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
+Triggers after you (or someone at your location) defeat an enemy; a weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
 
 "After you defeat an enemy" ([Roland Banks](/card/01001)), or one at your location is defeated ([Bounty](/card/60161)), or an attached enemy ([On the Hunt](/card/08028)). A weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
 
 ### timing-play-card
 
-Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. [Heirloom of Hyperborea](/card/01012)).
+Triggers when or after you play a card of a certain trait or type, such as a Spell or any event.
 
 Reaction/forced trigger firing "after you play a card" of trait X ([Heirloom of Hyperborea](/card/01012): a Spell) or of card type Y ([Wendy's Amulet](/card/01014), Double Double: "after you play an event"). Give at least one of `trait` / `cardType`. Distinct from trait-support-X (synergy, not a timing window).
 
@@ -264,7 +264,7 @@ Triggers when or after you heal damage, rewarding the healing rather than doing 
 
 ### timing-discover-clue
 
-Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered (e.g. [Alice Luxley](/card/05151)).
+Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered.
 
 "After you discover a clue", with a test or without ([Alice Luxley](/card/05151), [Hawk-Eye Folding Camera](/card/05154)). After a successful investigation is `timing-successfully-investigate`.
 
@@ -284,7 +284,7 @@ Reaction window after your clues are placed on your location, or spent ([Researc
 
 Triggers when or after you draw cards from your deck (e.g. [Dream-Enhancing Serum](/card/06159)); not encounter draws, nor a card reacting to being drawn itself.
 
-Reaction window "after you draw a card" (conditions may narrow which card: [Dream-Enhancing Serum](/card/06159) fires on drawing a duplicate). Not for a card reacting to drawing itself ([Cryptic Writings](/card/60215): a play-from-hand trigger) and not for encounter draws (["You handle this one!"](/card/04028)).
+Reaction window "after you draw a card" (conditions may narrow which card: [Dream-Enhancing Serum](/card/06159) fires on drawing a duplicate). Not for a card reacting to drawing itself ([Cryptic Writings](/card/60215): `timing-draw-self`) and not for encounter draws (["You handle this one!"](/card/04028)).
 
 ### timing-draw-self
 
@@ -300,11 +300,11 @@ Reaction window after you seal, cancel, or ignore a chaos token, the payoff for 
 
 ### timing-during-your-turn
 
-Can only be played or used during your turn, or triggers on something you do during your turn (e.g. [Working a Hunch](/card/01037)).
+Can only be played or used during your turn, or triggers on something you do during your turn.
 
 ### timing-play-when
 
-Played only when, after or if something happens, read off the card's "Play when..." (e.g. [Ward of Protection](/card/01065)). Not "Play only during your turn".
+Played only when, after or if something happens, read off the card's "Play when...". Not "Play only during your turn".
 
 Its play instructions name a moment or a condition, read off the text like Fast: "Play when you draw a non-weakness treachery" ([Ward of Protection](/card/01065)), "Play after...", "Play only if...", "Play only as your first action", "Play during a skill test", "Play immediately after...", "Play this card only after..." ([Honed Instinct](/card/09061)), "Play during your turn only if..." ([End of the Road](/card/09104)). Not "Play only during your turn" (`timing-during-your-turn`) nor "Play during any player window", which is the same as when you can use a [free] ability.
 
@@ -318,7 +318,7 @@ Triggers before, when or after you draw your opening hand, such as setting cards
 
 ### timing-game-begins
 
-Takes effect as the game begins: start with a card in play or extra resources, or put a card from your opening hand into play (e.g. [Ace of Swords](/card/05023)).
+Takes effect as the game begins: start with a card in play or extra resources, or put a card from your opening hand into play.
 
 ### timing-game-ends
 
@@ -338,7 +338,7 @@ The effect applies during the enemy phase (e.g. [Lure](/card/02156)).
 
 ### duration-next
 
-A one-shot effect that applies to your next skill test, attack, or similar event, then ends (e.g. [Fieldwork](/card/03024)).
+A one-shot effect that applies to your next skill test, attack, or similar event, then ends.
 
 A one-shot effect that applies to the next occurrence of something (usually your next skill test or attack) and then ends: [Fieldwork](/card/03024), [Iron Sights](/card/60163), [One in the Chamber](/card/09029), [The Red Clock](/card/08053). Distinct from the until-end-* family, which lasts the whole window.
 
@@ -348,11 +348,11 @@ The effect lasts until the end of the phase (e.g. [Encyclopedia](/card/60208)).
 
 ### duration-until-end-round
 
-The effect lasts until the end of the round (e.g. [Mind over Matter](/card/01036)).
+The effect lasts until the end of the round.
 
 ### duration-until-end-turn
 
-The effect lasts until the end of the turn (e.g. [Will to Survive](/card/01085)).
+The effect lasts until the end of the turn.
 
 ## delayed-effect
 
@@ -360,7 +360,7 @@ Something set up to happen later, on its own, as the rulebook's delayed effects 
 
 ### delayed-effect
 
-Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn (e.g. [Sleight of Hand](/card/03029)). When is `at`.
+Sets up something to happen later on its own, such as returning a card to your hand at the end of your turn. When is `at`.
 
 Happens at that moment like a Forced ability, without being one printed on a card: at the end of your turn ([Hit and Run](/card/09066), [Backstab](/card/60329)), the round ([A Chance Encounter](/card/02270), [Tides of Fate](/card/07030)), the phase ([Joe Diamond](/card/05002)), at the start of the next phase ([Black Market](/card/08055)) or the end of the game ([Memories of Another Life](/card/11125)). Not when the current test ends ("after this test ends, draw 1 card"), which nearly every test card does.
 
@@ -416,7 +416,7 @@ The same for the horror on the investigator ([Fight or Flight](/card/03155)'s +X
 
 ### condition-hand-size
 
-Only works or scales based on how many cards are in your hand (e.g. [Higher Education](/card/60211)).
+Only works or scales based on how many cards are in your hand.
 
 Needs a number of cards in your hand, with the `value` ([Higher Education](/card/60211) at 5 or more), or grows with each of them, without one ([Extensive Research](/card/60216)). `min` is better with more cards and `max` with fewer ([Last Chance](/card/04036)).
 
@@ -434,15 +434,13 @@ Depends on the clues you hold: at a threshold ([Newspaper](/card/02155), 2 or mo
 
 ### condition-copies
 
-Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. [Three Aces](/card/06199)).
+Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed.
 
 Depends on several copies of a card, its own unless `of` says otherwise: [Segment of Onyx](/card/06021) (3 in play), [Three Aces](/card/06199) (3 committed), [Fortuitous Discovery](/card/06034) (in the discard pile), [Dream-Enhancing Serum](/card/06159), [Mind's Eye](/card/06328), [Spiritual Resolve](/card/06323), [Easy Mark](/card/06026) (in hand). `of: "chosen"` is another card you pick ([Lucid Dreaming](/card/06205)). `zone` is where they are counted.
 
 ### condition-failed-tests
 
 Scales with how many skill tests were failed (e.g. [Lifeline](/card/09110)).
-
-Scales with how many skill tests an investigator failed ([Lifeline](/card/09110)).
 
 ### condition-actions
 
@@ -454,16 +452,10 @@ Scales with how many actions were taken: "for each action you performed this tur
 
 Scales with the damage and/or horror you just took, "for each point of damage and/or horror you took" (e.g. [Blood Will Have Blood](/card/08079)).
 
-Scales with the damage and/or horror you just took, "for each point of damage and/or horror you took" ([Blood Will Have Blood](/card/08079), [Retribution](/card/60473)).
-
 ### condition-assets-defeated
 
 Scales with the assets its effect defeated, "for each asset defeated" (e.g. [Wrong Place, Right Time](/card/10115)).
 
-Scales with the assets its effect defeated, "for each asset defeated by this effect" ([Wrong Place, Right Time](/card/10115)).
-
 ### condition-additional-tokens-revealed
 
 Scales with the chaos tokens revealed beyond the first, "for each additional chaos token revealed" (e.g. [Confidence](/card/11097)).
-
-Scales with the chaos tokens revealed beyond the first, "for each additional chaos token revealed during this skill test" ([Confidence](/card/11097)).

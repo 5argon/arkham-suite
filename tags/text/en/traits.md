@@ -32,11 +32,11 @@ Helps cards of the trait: finds them, makes them cheaper, or makes them better.
 
 ### trait-support-tome
 
-Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one (e.g. [Research Librarian](/card/01032)).
+Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one.
 
 ### trait-support-firearm
 
-Supports Firearm assets with extra ammo, attack bonuses, searches or discounts (e.g. [Extra Ammunition](/card/01026)).
+Supports Firearm assets with extra ammo, attack bonuses, searches or discounts.
 
 ### trait-support-melee
 
@@ -48,7 +48,7 @@ Boosts attacks made with Ranged assets (e.g. [Marksmanship](/card/04104)).
 
 ### trait-support-spell
 
-Finds, discounts, recharges or rewards playing Spell cards (e.g. [Book of Shadows](/card/03154)).
+Finds, discounts, recharges or rewards playing Spell cards.
 
 ### trait-support-ritual
 
@@ -58,7 +58,7 @@ A card that names Spell and Ritual helps both, so it has both tags ([Uncage the 
 
 ### trait-support-insight
 
-Finds, replays or rewards Insight events (e.g. [Eidetic Memory](/card/03306)).
+Finds, replays or rewards Insight events.
 
 ### trait-support-tactic
 
@@ -94,7 +94,7 @@ Finds or stores Supply cards (e.g. [Backpack](/card/04037)).
 
 ### trait-support-weapon
 
-Finds, plays or upgrades Weapon assets (e.g. [Prepared for the Worst](/card/02184)).
+Finds, plays or upgrades Weapon assets.
 
 ### trait-support-science
 
@@ -102,7 +102,7 @@ Powers up or rewards controlling Science assets (e.g. [Fine Tuning](/card/10054)
 
 ### trait-support-ally
 
-Retrieves, plays, trades or protects Ally assets (e.g. [A Chance Encounter](/card/02270)).
+Retrieves, plays, trades or protects Ally assets.
 
 ### trait-support-trick
 
@@ -114,7 +114,7 @@ Brings back or rewards Trap cards (e.g. [Miguel de la Cruz](/card/60551)).
 
 ### trait-support-item
 
-Retrieves, discounts, plays or trades Item assets (e.g. [Scavenging](/card/01073)).
+Retrieves, discounts, plays or trades Item assets.
 
 ### trait-support-fortune
 
@@ -134,7 +134,7 @@ Works with Clothing assets, attaching to one or caring about it (e.g. [Hidden Po
 
 ### trait-support-tool
 
-Discounts, boosts or rewards controlling Tool assets (e.g. [Wilson Richards](/card/10001)).
+Discounts, boosts or rewards controlling Tool assets.
 
 ### trait-support-talent
 
@@ -168,12 +168,12 @@ Printed limits on how many copies there can be, of cards with a trait or of the 
 
 ### limit-trait
 
-A printed limit on cards with a trait (e.g. [Moxie](/card/03111): Limit 1 Composure in play).
+A printed limit on cards with a trait.
 
 `per` says whose limit: each investigator's ([Fox Mask](/card/10067), [Track Shoes](/card/05036), and [Moxie](/card/03111)'s "in play", which counts per investigator too), each location's ([Decoy Trap](/card/60562), and a Trap limited where it is attached, [Rope Trap](/card/60578)), or the deck's ([Sacred Covenant](/card/07110)). A limit on the card itself is `limit-self`.
 
 ### limit-self
 
-A printed limit on copies of the card itself, "Limit 1 per deck" (e.g. [Occult Lexicon](/card/05316)).
+A printed limit on copies of the card itself, "Limit 1 per deck".
 
 `per` says whose limit: the deck's ([Occult Lexicon](/card/05316)), each investigator's ([Hunter's Instinct](/card/12074)), each location's ([Map the Area](/card/09048)), each asset it attaches to ([Enchant Weapon](/card/07261)) or each enemy ([Hunter's Mark](/card/11026)). "Limit 1 attached asset" (Quickdraw Holster) is how many cards it holds, not a limit on it.

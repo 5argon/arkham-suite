@@ -14,19 +14,19 @@ Spends resources, as a cost or in its effect: a payoff for a 'big money' economy
 
 ### c-cost-spend-charge
 
-Spends charges, at any timing (e.g. [Shrivelling](/card/01560)).
+Spends charges, at any timing.
 
 ### c-cost-spend-ammo
 
-Spends ammo, at any timing (e.g. [.45 Automatic](/card/01516)).
+Spends ammo, at any timing.
 
 ### c-cost-spend-secret
 
-Spends secrets, at any timing (e.g. [Mr. "Rook"](/card/05153)).
+Spends secrets, at any timing.
 
 ### c-cost-spend-supply
 
-Spends supplies, at any timing (e.g. [First Aid](/card/01519)).
+Spends supplies, at any timing.
 
 ### c-cost-discard-self
 
@@ -76,11 +76,11 @@ The cost of an [action] ability, before the colon.
 
 ### cost-action-discard-self
 
-An action ability that costs discarding this card (e.g. [Knife](/card/01086)).
+An action ability that costs discarding this card.
 
 ### cost-action-exhaust-self
 
-An action ability that costs exhausting this card (e.g. [Burglary](/card/01045)).
+An action ability that costs exhausting this card.
 
 ### cost-action-multiple
 
@@ -92,31 +92,25 @@ An action ability that costs resources, from your pool or from resources such as
 
 ### cost-action-spend-secret
 
-An action ability that costs secrets (e.g. [In the Know](/card/03027)).
-
-An [action] ability that spends a secret.
+An action ability that costs secrets.
 
 ### cost-action-spend-charge
 
-An action ability that costs charges, usually a spell (e.g. [Shrivelling](/card/01060)); a firearm spending ammo is `cost-action-spend-ammo`.
+An action ability that costs charges, usually a spell; a firearm spending ammo is `cost-action-spend-ammo`.
 
 An [action] ability that spends a charge of this card. Ammo is `cost-action-spend-ammo`.
 
 ### cost-action-spend-ammo
 
-An action ability that costs ammo, usually a firearm's attack (e.g. [.45 Automatic](/card/01016)).
-
-An [action] ability that spends an ammo of this card.
+An action ability that costs ammo, usually a firearm's attack.
 
 ### cost-action-spend-supply
 
-An action ability that costs supplies (e.g. [First Aid](/card/01019)).
-
-An [action] ability that spends a supply of this card.
+An action ability that costs supplies.
 
 ### cost-discount
 
-Reduces the cost of other cards you or others play (e.g. [Ever Vigilant](/card/03023)); a card lowering only its own cost is `cost-discount-self`.
+Reduces the cost of other cards you or others play; a card lowering only its own cost is `cost-discount-self`.
 
 Makes other cards cheaper ([Fence](/card/04108), [Chuck Fergus](/card/09072), [Ever Vigilant](/card/03023), [Robes of Endless Night](/card/60412)), so it is in `c-economy`. A card that makes only itself cheaper is `cost-discount-self`.
 
@@ -140,15 +134,15 @@ A free triggered ability that costs discarding this card (e.g. [Stray Cat](/card
 
 ### cost-free-exhaust-self
 
-A free triggered ability that costs exhausting this card (e.g. [Arcane Initiate](/card/01063)).
+A free triggered ability that costs exhausting this card.
 
 ### cost-free-spend-charge
 
-A free triggered ability that costs charges (e.g. [Bangle of Jinxes](/card/08075)).
+A free triggered ability that costs charges.
 
 ### cost-free-spend-resource
 
-A free triggered ability that costs resources, from your pool or from the card itself (e.g. [Physical Training](/card/01017)).
+A free triggered ability that costs resources, from your pool or from the card itself.
 
 ### cost-free-spend-secret
 
@@ -176,7 +170,7 @@ Spends or places one of your own clues.
 
 A free triggered ability that costs offerings (e.g. [Wolf Mask](/card/10023)).
 
-Spends an offering ([Jacob Morrison](/card/07309)).
+Spends an offering ([Offering Bowl](/card/60456)).
 
 ### cost-free-spend-durability
 
@@ -188,19 +182,19 @@ Take damage as an additional cost to play or as an optional price in the effect,
 
 ### cost-self-horror
 
-Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability (e.g. [Ward of Protection](/card/01065)).
+Take horror as an additional cost or built-in price of the card's effect, not as the cost of a free or reaction triggered ability.
 
 Takes horror yourself in the effect, not before the colon of a [free] or [reaction] ability ([Ward of Protection](/card/01065): "Cancel ... you take 1 horror").
 
 ### cost-discard-card
 
-Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. [Cornered](/card/04160)).
+Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability.
 
 Discard other cards as a cost, whatever the ability's icon, from your hand ([action] [Archaic Glyphs](/card/03025), [free] ["Ashcan" Pete](/card/02005), [reaction] [Wendy Adams](/card/01005)) or an asset you control ([Sacrifice](/card/04234), [Summoned Servitor](/card/09080)). Discarding this card is `cost-*-discard-self`.
 
 ### cost-add-doom-self
 
-Places doom on itself as a cost, trading doom for power (e.g. [Blood Pact](/card/07158)).
+Places doom on itself as a cost, trading doom for power.
 
 Places doom on itself to activate an ability. It has `doom-add` with `target: self` as well, where every card adding doom is found. Doom on another card you control ([Word of Woe](/card/09012)), or placed as an effect, is `doom-add` alone.
 
@@ -216,7 +210,7 @@ A cost on top of the printed one to play the card.
 
 ### cost-play-spend-action
 
-As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. [Bank Job](/card/10069)).
+As an additional cost to play it, spend one or more actions on top of its resource cost.
 
 "Double": an action as an additional cost to play this card. The `cost-*-spend-*` tags are for costs before a colon.
 
@@ -229,8 +223,6 @@ As an additional cost to play a card, exhaust this card ([Dayana Esperence](/car
 ### cost-play-spend-secret
 
 As an additional cost to play a card, spend a secret from this card (e.g. [Dayana Esperence](/card/05279)).
-
-As an additional cost to play a card, spend a secret from this card ([Dayana Esperence](/card/05279)).
 
 ### cost-commit-spend-resource
 
@@ -250,13 +242,13 @@ An additional cost after the colon: "you may discard Broken Bottle to deal +1 da
 
 ### cost-effect-exhaust-self
 
-Exhausts itself while its effect resolves, to get something for it (e.g. [Machete](/card/12020)).
+Exhausts itself while its effect resolves, to get something for it.
 
 An additional cost after the colon: "you may exhaust Machete to deal +1 damage" ([Machete](/card/12020), [Ceremonial Sickle](/card/09082), [Old Compass](/card/12083)). Before the colon it is `cost-action-exhaust-self`, `cost-free-exhaust-self` or `cost-reaction-exhaust-self`. An effect that ignores costs doesn't skip it.
 
 ### cost-effect-spend-charge
 
-Spends charges while its effect resolves, to get something for them (e.g. [Cosmic Flame](/card/12059)).
+Spends charges while its effect resolves, to get something for them.
 
 ### cost-effect-spend-secret
 
@@ -264,7 +256,7 @@ Spends secrets while its effect resolves, or turns them into something else (e.g
 
 ### cost-effect-spend-resource
 
-Spends resources as part of its effect, not to use an ability (e.g. ["You've had worse..."](/card/11054)).
+Spends resources as part of its effect, not to use an ability.
 
 You may spend resources while the effect resolves, for more of it ([Contingency](/card/60383), ["You've had worse..."](/card/11054), [Friends in Low Places](/card/09060)). Before the colon of an ability it is `cost-action-spend-resource`, `cost-free-spend-resource` or `cost-reaction-spend-resource`. Not what you must pay to keep a card in play ([Hired Muscle](/card/02027)).
 
@@ -282,7 +274,7 @@ A reaction that costs discarding this card (e.g. [Disc of Itzamna](/card/60207))
 
 ### cost-reaction-exhaust-self
 
-A reaction that costs exhausting this card (e.g. [Rabbit's Foot](/card/01075)).
+A reaction that costs exhausting this card.
 
 ### cost-reaction-self-horror
 
@@ -326,11 +318,11 @@ Gaining resources, for you or another investigator, or moving them to one.
 
 ### gain-resource-you
 
-You gain resources (e.g. [Hot Streak](/card/50006)).
+You gain resources.
 
 ### gain-resource-investigator
 
-Another investigator, or whoever performs the test, gains resources: economy support for the team (e.g. [Stand Together](/card/60118)).
+Another investigator, or whoever performs the test, gains resources: economy support for the team.
 
 ### gain-resource-move-investigator
 

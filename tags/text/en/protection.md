@@ -26,11 +26,9 @@ Every `c-support` card, and the ones that need teammates without helping them: p
 
 Removes damage: from you, another investigator, an ally/asset, or this card ([Vincent Lee](/card/09004)).
 
-From you, another investigator, an asset or this card ([Vincent Lee](/card/09004)).
-
 ### c-heal-horror
 
-Removes horror: from you, another investigator, an ally/asset, or this card (e.g. [Peter Sylvestre](/card/02033)).
+Removes horror: from you, another investigator, an ally/asset, or this card.
 
 From you, another investigator, an asset or this card. Paying off a heal ([Private Practice](/card/60257)) is `timing-heal-horror`.
 
@@ -42,7 +40,7 @@ Heals an ally asset (damage or horror), keeping your allies alive ([First Aid](/
 
 ### c-critical
 
-Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. [Desperate Search](/card/03117), [Fight or Flight](/card/03155)).
+Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you.
 
 Critical counts both ways to be defeated, by damage or by horror: a card with little health or sanity left ([Desperate Search](/card/03117), [Sacrificial Doll](/card/60458)), or one that scales with the damage or horror on you ([Fight or Flight](/card/03155), [Rough](/card/60572)).
 
@@ -54,15 +52,15 @@ Takes attacks, encounter cards, damage or horror meant for others. A card that o
 
 ### c-cancel-effect
 
-Cancels a card or game effect other than a chaos token: an attack, damage, horror, a revelation and more ([Diana Stanley](/card/05004)).
+Cancels a card or game effect other than a chaos token: an attack, damage, horror, a revelation and more.
 
-Cancels a card or game effect, in those words: every `cancel-*` tag but chaos tokens, which are `cancel-chaos` ([Diana Stanley](/card/05004)). Ignoring is `c-ignore-effect`.
+Cancels a card or game effect, in those words: every `cancel-*` tag but chaos tokens, which are `cancel-chaos`. Ignoring is `c-ignore-effect`. [Diana Stanley](/card/05004) wants these.
 
 ### c-ignore-effect
 
-Ignores a card or game effect other than a chaos token: part of an effect, a keyword, what a location triggers, or attacks of opportunity ([Diana Stanley](/card/05004)).
+Ignores a card or game effect other than a chaos token: part of an effect, a keyword, what a location triggers, or attacks of opportunity.
 
-Ignores a card or game effect, in those words: an aspect of an effect, a keyword, what a location triggers, attacks of opportunity ([Diana Stanley](/card/05004)). Chaos tokens are Ignore Token; ignoring a cost is not ignoring an effect.
+Ignores a card or game effect, in those words: an aspect of an effect, a keyword, what a location triggers, attacks of opportunity. Chaos tokens are `c-ignore-token`, and ignoring a cost is not ignoring an effect. [Diana Stanley](/card/05004) wants these.
 
 ## heal
 
@@ -74,15 +72,15 @@ Heals damage. The end of the name says from whom.
 
 ### heal-damage-you
 
-Heals damage from your own investigator (e.g. [Second Wind](/card/04149)).
+Heals damage from your own investigator.
 
 ### heal-damage-investigator
 
-Heals damage from an investigator you choose, including other players (e.g. [Emergency Aid](/card/02105)).
+Heals damage from an investigator you choose, including other players.
 
 ### heal-damage-ally
 
-Heals damage from an Ally or other asset, keeping it in play longer (e.g. [Inspiring Presence](/card/03228)).
+Heals damage from an Ally or other asset, keeping it in play longer.
 
 ### heal-damage-self
 
@@ -96,15 +94,15 @@ Heals horror. The end of the name says from whom.
 
 ### heal-horror-you
 
-Heals horror from your own investigator (e.g. [Moment of Respite](/card/02273)).
+Heals horror from your own investigator.
 
 ### heal-horror-investigator
 
-Heals horror from an investigator you choose, including other players (e.g. [Liquid Courage](/card/02024)).
+Heals horror from an investigator you choose, including other players.
 
 ### heal-horror-ally
 
-Heals horror from an Ally or other asset, keeping it in play longer (e.g. [Inspiring Presence](/card/03228)).
+Heals horror from an Ally or other asset, keeping it in play longer.
 
 ### heal-horror-self
 
@@ -118,7 +116,7 @@ Dealing damage or horror to investigators, yourself or others: the other side of
 
 ### deal-damage-investigator
 
-Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. [Dynamite Blast](/card/01024)).
+Deals damage to an investigator, yourself or others, as an effect or penalty.
 
 ### deal-horror-investigator
 
@@ -182,7 +180,7 @@ Take another investigator's encounter card instead of them.
 
 ### tank-redirect-damage-horror
 
-Lets you or your cards take damage or horror dealt to other investigators (e.g. [True Grit](/card/03021)); taking the whole enemy attack instead is `tank-redirect-attack`.
+Lets you or your cards take damage or horror dealt to other investigators; taking the whole enemy attack instead is `tank-redirect-attack`.
 
 Accept damage/horror dealt to others (e.g. at your location) onto yourself.
 
@@ -200,17 +198,17 @@ Cancelling, in those words. Ignoring an aspect of an effect is `ignore-*` ([Deny
 
 ### cancel-attack
 
-Cancel an enemy attack, including attacks of opportunity (e.g. [Dodge](/card/01023)).
+Cancel an enemy attack, including attacks of opportunity.
 
 ### cancel-chaos
 
-Cancel a revealed chaos token, or the card effect it triggers, often returning it to the bag and revealing a new one (e.g. [Counterspell](/card/04110)).
+Cancel a revealed chaos token, or the card effect it triggers, often returning it to the bag and revealing a new one.
 
 Cancel a chaos token, in those words. Ignoring one is `chaos-ignore-*`, and revealing several to choose which to resolve is `chaos-reveal-more` with `choose`.
 
 ### cancel-damage
 
-Cancel damage as it is dealt or assigned, so it is never placed (e.g. [Armor of Ardennes](/card/03305)).
+Cancel damage as it is dealt or assigned, so it is never placed.
 
 ### cancel-encounter-draw
 
@@ -224,19 +222,17 @@ With `others`, the card can be another investigator's ([Dark Insight](/card/0501
 
 ### cancel-horror
 
-Cancel horror as it is dealt or assigned, so it is never placed (e.g. [Devil's Luck](/card/03157)).
+Cancel horror as it is dealt or assigned, so it is never placed.
 
 ### cancel-revelation
 
-Cancel the revelation effect of a treachery as it is drawn (e.g. [Forewarned](/card/03150)).
+Cancel the revelation effect of a treachery as it is drawn.
 
 With `others`, the treachery can be another investigator's: one at your location ([A Test of Will](/card/03156), [Ward of Radiance](/card/07031)) or any investigator (["Fool me once..."](/card/06156)), which makes it support.
 
 ### cancel-failed-test-effects
 
 Cancel all effects of a failed skill test (e.g. [Neither Rain nor Snow](/card/60502)).
-
-Cancel all effects/consequences of a (failed) skill test (e.g. [Neither Rain nor Snow](/card/60502)).
 
 ### cancel-weakness-draw
 
@@ -254,7 +250,7 @@ Cancel an effect of one of your own cards: [Eldritch Inspiration](/card/05033) c
 
 Ignoring part of an effect, in those words, so it resolves without that part for you (e.g. [Deny Existence](/card/05032)).
 
-You ignore an aspect of an effect, in those words: it still resolves, without that part for you ([Deny Existence](/card/05032)). A drawn weakness sent back without resolving is lightly made the same ([All In](/card/04309)). Cancelling is `cancel-*`; [Diana Stanley](/card/05004) takes either (`c-cancel-effect`, `c-ignore-effect`).
+You ignore an aspect of an effect, in those words: it still resolves, without that part for you ([Deny Existence](/card/05032)). Cancelling is `cancel-*`. [Diana Stanley](/card/05004) takes either (`c-cancel-effect`, `c-ignore-effect`).
 
 ### ignore-damage
 

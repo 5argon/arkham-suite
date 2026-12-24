@@ -8,8 +8,6 @@ Experience, exile, and what happens to your deck after a scenario, and a few thi
 
 Earns experience or victory points, or makes upgrading and purchasing cards cheaper.
 
-Deck Progression: earns experience, banks victory points, or makes buying with it cheaper or free.
-
 ## campaign
 
 Benefits between scenarios, such as improving your deck for less experience.
@@ -17,8 +15,6 @@ Benefits between scenarios, such as improving your deck for less experience.
 ### campaign-deck-swap-between-games
 
 Swaps cards of your deck between scenarios (e.g. [Adaptable](/card/02110)).
-
-Swap cards of your deck for others between scenarios ([Adaptable](/card/02110)).
 
 ### campaign-experience
 
@@ -42,15 +38,13 @@ Purchasing cards costs less experience, new ones ([Pelt Shipment](/card/10109)) 
 
 Marks a checkbox on an upgrade sheet without spending experience (e.g. [Refine](/card/09121)).
 
-Marks a checkbox on an upgrade sheet without spending experience ([Refine](/card/09121), [The Raven Quill](/card/09042)).
-
 ## customizable
 
 Customizable cards with an upgrade sheet.
 
 ### customizable
 
-An upgrade sheet, where experience checks boxes to unlock new abilities: a card that has one, or one that works with them (e.g. [Runic Axe](/card/09022), [Refine](/card/09121)).
+An upgrade sheet, where experience checks boxes to unlock new abilities: a card that has one, or one that works with them.
 
 Has an upgrade sheet, with `self` ([Runic Axe](/card/09022)). What an upgrade gives has tags like the printed text, each naming its `upgrade`, which tells the level it takes. Without `self`, the card works with customizable cards ([Refine](/card/09121) marks a box on one's sheet).
 
@@ -60,7 +54,7 @@ Exile: cards removed from your deck when used, bought back with experience.
 
 ### exile
 
-Exile, removing a card from your deck until you spend experience to buy it again: the card exiling itself, or working with exiled cards (e.g. [A Test of Will](/card/03156), [Déjà Vu](/card/60531)).
+Exile, removing a card from your deck until you spend experience to buy it again: the card exiling itself, or working with exiled cards.
 
 Leaves your deck when used, and has to be bought again with experience. Coming back from the discard pile is discard-from-play, gone for this scenario only is `remove-from-game-self`. With `self`, the card exiles itself ([A Test of Will](/card/03156)). Without it, it exiles another card ([Burn After Reading](/card/08076)'s card from your hand, beside its own `self`) or cares about exiled ones ([Déjà Vu](/card/60531) makes them cheaper to buy back).
 
@@ -70,7 +64,7 @@ The Circle Undone's Tarot cards.
 
 ### tarot
 
-A Tarot card, one that helps them, or one that draws from the tarot reading deck (e.g. [The Moon • XVIII](/card/05031), [Anna Kaslow](/card/05283), [Observed](/card/54013)).
+A Tarot card, one that helps them, or one that draws from the tarot reading deck.
 
 Alone, the card is a Tarot asset, which takes a tarot slot ([Death • XIII](/card/05027)). With `support`, it helps Tarot cards ([Anna Kaslow](/card/05283)'s slots, [Moon Pendant](/card/54012)), and has `trait-support-tarot` too. With `reading`, it draws from the tarot reading deck before each game ([Observed](/card/54013)), whose 22 effects are printed on the reading cards and not tagged.
 

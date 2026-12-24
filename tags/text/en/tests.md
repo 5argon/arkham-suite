@@ -6,13 +6,11 @@ Passing skill tests, failing them, and what happens either way.
 
 ### c-test-initiate
 
-Starts a skill test of its own, of any skill (e.g. [Breach the Door](/card/09026)).
-
-Test initiate: the card starts a skill test of its own, of any skill ("Test [willpower] (3)").
+Starts a skill test of its own, of any skill.
 
 ### c-testless
 
-Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy (e.g. [Sneak Attack](/card/01052), [Stray Cat](/card/01076)). Not an effect during a skill test, such as an "if successful" result or an automatic success ([Cheap Shot](/card/03194), [Toe to Toe](/card/08020)).
+Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy. Not an effect during a skill test, such as an "if successful" result or an automatic success ([Cheap Shot](/card/03194), [Toe to Toe](/card/08020)).
 
 A result with no skill test, so whatever your skills: clues, damage, evading, moving or removing an enemy ([Sneak Attack](/card/01052), [Stray Cat](/card/01076), [Lola Santiago](/card/04196)). By the rules, an effect during skill test timing is part of the test: "if this test is successful", or an amount succeeded or failed by, resolves in ST.7 ([Cheap Shot](/card/03194)'s evade, [Long Shot](/card/10116)'s damage), and "automatically succeeds" still makes the test ([Toe to Toe](/card/08020)), unlike "automatically evades" ([Stray Cat](/card/01076)). Such a card is left out, and so is one waiting on a test's result first ([Belly of the Beast](/card/05160) after an evade, ["Look what I found!"](/card/01079) after a failed one).
 
@@ -98,19 +96,19 @@ Has you or another investigator test combat against a difficulty set by the card
 
 ### test-initiate-intellect
 
-Has you or another investigator test intellect against a difficulty set by the card, outside a normal investigation (e.g. [Medical Texts](/card/01035)).
+Has you or another investigator test intellect against a difficulty set by the card, outside a normal investigation.
 
 ### test-initiate-willpower
 
-Has you or another investigator test willpower against a difficulty set by the card (e.g. [Liquid Courage](/card/02024)).
+Has you or another investigator test willpower against a difficulty set by the card.
 
 ### test-you-perform
 
-Only works on skill tests you perform yourself, not on other investigators' tests (e.g. [Opportunist](/card/01053)).
+Only works on skill tests you perform yourself, not on other investigators' tests.
 
 ### test-on-treachery
 
-A skill test on a treachery or during its revelation: a bonus for it, a way through it, or what passing it does (e.g. [Tooth of Eztli](/card/04023), [Tennessee Sour Mash](/card/05117)).
+A skill test on a treachery or during its revelation: a bonus for it, a way through it, or what passing it does.
 
 A skill test on a treachery, or during a revelation effect: a bonus for it ([Tooth of Eztli](/card/04023), [Tennessee Sour Mash](/card/05117), ["Let me handle this!"](/card/03022)), a way through it ([Pnakotic Manuscripts](/card/04307)), or what passing it does ([The Eye of Truth](/card/06325)). A skill test "on an encounter card" is one too, a treachery being an encounter card ([Grizzled](/card/09101), [Ruth Westmacott](/card/98020)), even where it also takes in fighting and evading.
 
@@ -118,15 +116,13 @@ A skill test on a treachery, or during a revelation effect: a bonus for it ([Too
 
 Lets you attempt a failed skill test again (e.g. [Live and Learn](/card/04200)).
 
-Attempts a failed test again ("attempt that test again").
-
 ## test-difficulty
 
 Raising or lowering a skill test's difficulty, or caring what it is.
 
 ### test-difficulty-reduce
 
-Lowers a skill test's difficulty directly, rather than boosting your skill or reducing a location's shroud (e.g. [Fine Clothes](/card/02272)).
+Lowers a skill test's difficulty directly, rather than boosting your skill or reducing a location's shroud.
 
 Lowers the difficulty of a test itself, not a shroud, and not by raising your skill value.
 
@@ -148,21 +144,21 @@ Effects that depend on a skill test succeeding or failing, including on an attac
 
 ### skill-test-condition-successful
 
-Has an effect that happens only if the skill test succeeds (e.g. [Fearless](/card/01067)); success effects on an attack or evasion are `skill-test-condition-successful-during-an-attack` and `skill-test-condition-successful-during-an-evade`.
+Has an effect that happens only if the skill test succeeds; success effects on an attack or evasion are `skill-test-condition-successful-during-an-attack` and `skill-test-condition-successful-during-an-evade`.
 
 ### skill-test-condition-fail
 
-Has an effect that happens only if the skill test fails, either a consolation or a penalty (e.g. [Take Heart](/card/04201)).
+Has an effect that happens only if the skill test fails, either a consolation or a penalty.
 
 Does something when a test fails. `penalty` when that something is bad for you ([Medical Texts](/card/01035) dealing damage, Grift's attack), or only undoes the card's own gain ([Out the Door](/card/60370)); without it failing has an upside, such as getting the card back ([Stall for Time](/card/10114)) or the ammo ([.18 Derringer](/card/60505)).
 
 ### skill-test-condition-successful-during-an-attack
 
-Has an effect that happens only if an attack succeeds, such as extra damage (e.g. [Vicious Blow](/card/01025)).
+Has an effect that happens only if an attack succeeds, such as extra damage.
 
 ### skill-test-condition-successful-during-an-evade
 
-Has an effect that happens only if an evasion attempt succeeds (e.g. [Blinding Light](/card/01066)).
+Has an effect that happens only if an evasion attempt succeeds.
 
 When a test made during an evade succeeds.
 
@@ -176,13 +172,13 @@ Asks how much you succeed by.
 
 ### skill-value-succeed-by-dynamic
 
-The effect grows with how much you succeed by, "for each point you succeed by" (e.g. [Shotgun](/card/01029)).
+The effect grows with how much you succeed by, "for each point you succeed by".
 
 The effect scales with the margin you succeed by: "for each point you succeed by" (the Shotguns' damage, [Hold Up](/card/10026)'s resources). Margin tags mark a margin the card rewards; a penalty keyed to a margin (Divination's "if you succeed by 0, discard a card") is untagged.
 
 ### skill-value-succeed-by-or-more
 
-Gives a bonus only if you succeed by a set amount or more, such as 2 or more (e.g. [Switchblade](/card/01044)).
+Gives a bonus only if you succeed by a set amount or more, such as 2 or more.
 
 ### skill-value-fail-*
 
@@ -202,7 +198,7 @@ A benefit that grows with how much you fail a skill test by (e.g. [Rabbit's Foot
 
 ### skill-value-succeed-by-exactly
 
-Pays off only when you succeed by an exact amount (e.g. [Katana](/card/10021)).
+Pays off only when you succeed by an exact amount.
 
 ### skill-value-fail-by-exactly
 
@@ -222,7 +218,7 @@ A boost that stays for a while, so it goes with a `duration-*` tag (Encyclopedia
 
 ### stats-mod-add-stat
 
-Adds the value of a second skill on top of the skill being tested (e.g. [Lockpicks](/card/60305)).
+Adds the value of a second skill on top of the skill being tested.
 
 Adds a second skill to the test's. Swapping them is `stats-mod-use-instead-of`, a flat +N is a boost.
 
@@ -232,23 +228,23 @@ A bonus for one skill test.
 
 ### stats-mod-boost-in-test-combat
 
-Gives you a combat bonus for a single skill test, such as one attack (e.g. [Machete](/card/01020)).
+Gives you a combat bonus for a single skill test, such as one attack.
 
 ### stats-mod-boost-in-test-agility
 
-Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. [Hard Knocks](/card/01049)).
+Gives you an agility bonus for a single skill test, such as one evasion attempt.
 
 ### stats-mod-boost-in-test-intellect
 
-Gives you an intellect bonus for a single skill test, such as one investigation (e.g. [Hyperawareness](/card/01034)).
+Gives you an intellect bonus for a single skill test, such as one investigation.
 
 ### stats-mod-boost-in-test-willpower
 
-Gives you a willpower bonus for a single skill test (e.g. [Arcane Studies](/card/01062)).
+Gives you a willpower bonus for a single skill test.
 
 ### stats-mod-boost-in-test-any
 
-Adds to your skill value for a single skill test, whatever skill is being tested (e.g. [Lucky!](/card/01080)).
+Adds to your skill value for a single skill test, whatever skill is being tested.
 
 ### stats-mod-boost-lasting-*
 
@@ -272,7 +268,7 @@ Gives a willpower bonus that lasts beyond one test, such as until the end of the
 
 ### stats-mod-boost-lasting-any
 
-Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. [Encyclopedia](/card/60208)).
+Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase.
 
 ### stats-mod-boost-constant-*
 
@@ -280,27 +276,27 @@ A bonus for as long as the card is in play.
 
 ### stats-mod-boost-constant-combat
 
-An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. [Beat Cop](/card/01018)).
+An always-on combat bonus while the card is in play, sometimes only under a condition.
 
 ### stats-mod-boost-constant-agility
 
-An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. [Cat Burglar](/card/01055)).
+An always-on agility bonus while the card is in play, sometimes only under a condition.
 
 ### stats-mod-boost-constant-intellect
 
-An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. [Magnifying Glass](/card/01030)).
+An always-on intellect bonus while in play, sometimes only under a condition such as while investigating.
 
 ### stats-mod-boost-constant-willpower
 
-An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. [Holy Rosary](/card/01059)).
+An always-on willpower bonus while the card is in play, sometimes only under a condition.
 
 ### stats-mod-boost-constant-any
 
-An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. [Key of Ys](/card/03315)).
+An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions.
 
 ### stats-mod-pump-resource
 
-Spend resources as many times as you like for a bigger skill bonus: the more you pay, the more you get (e.g. [Physical Training](/card/01017)).
+Spend resources as many times as you like for a bigger skill bonus: the more you pay, the more you get.
 
 The more you spend, the more you get.
 
@@ -318,15 +314,13 @@ Skill value from the resources you hold ("+1 skill value for every 5 resources",
 
 ### stats-mod-set-base
 
-Sets a skill's base value to a fixed number instead of adding a bonus (e.g. [Duke](/card/02014)).
+Sets a skill's base value to a fixed number instead of adding a bonus.
 
 Sets the base value of a skill ("attack with a base [combat] skill of 6"). Adding to it is a boost, using another skill is `stats-mod-use-instead-of`.
 
 ### stats-mod-use-instead-of
 
-Lets a test use one skill in place of another, such as agility instead of combat (e.g. [Backstab](/card/01051)).
-
-One test uses another skill ("this attack uses [agility] instead of [combat]").
+Lets a test use one skill in place of another, such as agility instead of combat.
 
 ## commit
 
@@ -334,15 +328,11 @@ Committing cards to skill tests: to other investigators, from outside your hand,
 
 ### commit-other-investigator
 
-Commit cards to another investigator's skill test, sometimes even at a different location (e.g. [Fighting Lessons](/card/09030)).
-
-Commits to another investigator's skill test, at their location or farther away.
+Commit cards to another investigator's skill test, sometimes even at a different location.
 
 ### commit-from-non-hand
 
-Commit cards from somewhere other than your hand: your deck, a discard pile, or cards attached or set beneath (e.g. [Persistence](/card/10118)).
-
-Commit a card from somewhere other than your hand.
+Commit cards from somewhere other than your hand: your deck, a discard pile, or cards attached or set beneath.
 
 ### commit-found-card
 
@@ -352,15 +342,15 @@ Finds a skill card and commits it.
 
 ### commit-max
 
-Limits how many can be committed to one skill test, usually "Max 1 committed per skill test" (e.g. [Guts](/card/01089)).
+Limits how many can be committed to one skill test, usually "Max 1 committed per skill test".
 
 A cap on the maximum number of cards committed (per skill test).
 
 ### commit-benefits-performer
 
-Its benefit goes to the investigator performing the test, so it fully helps whoever you commit it to (e.g. [Take Heart](/card/04201)).
+Its benefit goes to the investigator performing the test, so it fully helps whoever you commit it to.
 
-Its effect goes to "the [evading/investigating/performing] investigator", who may be another player ([Eureka!](/card/03231), [Take Heart](/card/04201)): Support. An effect for "you" ([Guts](/card/01089)) is not. When they move, it is move-investigator-performer.
+Its effect goes to "the [evading/investigating/performing] investigator", who may be another player ([Eureka!](/card/03231), [Take Heart](/card/04201)): Support. An effect for "you" ([Guts](/card/01089)) is not. When they move, it is `location-move-investigator-performer`.
 
 ### commit-during-*
 
@@ -420,7 +410,7 @@ Skill icons for committing: cards that gain icons.
 
 ### skill-icon-gain
 
-A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. [Leadership](/card/02260)).
+A committed card gains extra skill icons, often wild icons or a number that scales with a count.
 
 A committed card gains skill icons, by itself or from another card, often scaling. Raising the skill value itself is a `stats-mod-*` boost.
 
@@ -430,12 +420,12 @@ Automatic results with no skill test: automatically succeed, or automatically ev
 
 ### auto-evade
 
-The card automatically evades an enemy: as its whole effect, or as a bonus after a successful test such as an attack (e.g. [Cheap Shot](/card/03194)).
+The card automatically evades an enemy: as its whole effect, or as a bonus after a successful test such as an attack.
 
 The card says an enemy is automatically evaded: as its whole effect ([Stray Cat](/card/01076)), or as a bonus after a successful test of any kind ([Cheap Shot](/card/03194) after an attack, ["Make 'em sing"](/card/60160) after a parley). Whether that enemy was ever tested against is worked out by `c-testless` from the other tags.
 
 ### auto-success
 
-Makes a skill test automatically succeed (e.g. [Stroke of Luck](/card/02271)).
+Makes a skill test automatically succeed.
 
 Only a card that says the test automatically succeeds, because the rules then count its total difficulty as 0. A failed test that becomes a success by 0 ([Lab Coat](/card/09050), [Scrape By](/card/12082)) is `skill-value-margin-adjust` with `set`.

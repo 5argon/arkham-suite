@@ -6,7 +6,7 @@ Putting cards into play, the slots they take, and the tokens on them.
 
 ### c-asset-handling
 
-Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. [Trusted](/card/04019), [Extra Ammunition](/card/01026)). Not one that can give resources instead ([Emergency Cache](/card/01088)) or attach to an investigator ([Spectral Shield](/card/11071)).
+Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one. Not one that can give resources instead ([Emergency Cache](/card/01088)) or attach to an investigator ([Spectral Shield](/card/11071)).
 
 Does nothing without an asset in play: it attaches to one, places uses on it, readies, resolves, returns or discards it ([Trusted](/card/04019), [Extra Ammunition](/card/01026), [Galvanize](/card/60121), [Hand-Eye Coordination](/card/10030), [Calling in Favors](/card/03158), [Sacrifice](/card/04234)), or moves your damage onto assets ([Wrong Place, Right Time](/card/10115)). Not returning only itself to hand ([Magnifying Glass](/card/01030)), not uses as one choice beside another ([Emergency Cache](/card/01088)), and not an attachment an investigator can take instead ([Spectral Shield](/card/11071)).
 
@@ -36,21 +36,21 @@ Starts with uses of its own, "Uses (3 supplies)" ([Canteen](/card/60573), [Ventu
 
 ### c-evidence
 
-Holds evidence ([Darrell Simmons](/card/09015)).
+Holds evidence or gathers it on itself.
 
-Holds evidence ([Darrell Simmons](/card/09015)).
+A printed "Uses (X evidence)" or evidence placed on itself, as uses of that type. [Darrell Simmons](/card/09015) wants these.
 
 ### c-discards-itself
 
-Discards itself from play by its own text: as an effect, as an ability's cost, or once its uses run out (e.g. [Lantern](/card/03036), [First Aid](/card/01019)).
+Discards itself from play by its own text: as an effect, as an ability's cost, or once its uses run out.
 
-Discards itself: the card discards itself from play by its own text, as an effect ([Archaic Glyphs](/card/03025)), as the cost of an ability ([Lantern](/card/03036), [Beat Cop](/card/01018)), or once its uses run out ([First Aid](/card/01019), [Lockpicks](/card/60305)).
+The card discards itself from play by its own text, as an effect ([Archaic Glyphs](/card/03025)), as the cost of an ability ([Lantern](/card/03036), [Beat Cop](/card/01018)), or once its uses run out ([First Aid](/card/01019), [Lockpicks](/card/60305)).
 
 ### c-leaves-play
 
-Triggers when a card leaves play in any way, being defeated included (e.g. [Key of Ys](/card/03315), [Rookie Cop](/card/60157)).
+Triggers when a card leaves play in any way, being defeated included.
 
-Leaves play: a card leaving play in any way. A defeated card leaves play too, so "when ... is defeated" ([Rookie Cop](/card/60157)) joins "when ... leaves play" ([Key of Ys](/card/03315)).
+A card leaving play in any way. A defeated card leaves play too, so "when ... is defeated" ([Rookie Cop](/card/60157)) joins "when ... leaves play" ([Key of Ys](/card/03315)).
 
 ## play-area
 
@@ -60,11 +60,11 @@ What a play may be, in the card's words: each parameter narrows it, none leaves 
 
 ### play-area-to-hand
 
-Returns a card from play to your hand, often to replay it or save it from the discard pile (e.g. [Magnifying Glass](/card/01040)).
+Returns a card from play to your hand, often to replay it or save it from the discard pile.
 
 ### play-area-to-deck
 
-Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom (e.g. [Improvised Shield](/card/09103)).
+Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom.
 
 ### play-area-play-*
 
@@ -72,19 +72,19 @@ Plays a card as part of the effect, or uses an investigator's card (`play-area-p
 
 ### play-area-play-from-hand
 
-Plays a card from your hand as part of its effect, often cheaper (e.g. [Ever Vigilant](/card/03023), [Primed for Action](/card/11023)), or plays itself ([Winds of Power](/card/08063)).
+Plays a card from your hand as part of its effect, often cheaper, or plays itself ([Winds of Power](/card/08063)).
 
 "Play a card from your hand" as part of this effect, paying its cost or less ([Ever Vigilant](/card/03023), [Primed for Action](/card/11023), [Prestidigitation](/card/12052)), "Play it" ([Winds of Power](/card/08063), of itself). Putting it into play instead, without playing it, is `play-area-into-play-from-hand`.
 
 ### play-area-play-from-deck
 
-Plays a card from your deck, paying its cost or less, usually after searching for it (e.g. [Calling in Favors](/card/03158)).
+Plays a card from your deck, paying its cost or less, usually after searching for it.
 
 A search that ends with "play it" ([Calling in Favors](/card/03158), [Prepared for the Worst](/card/09036)), or with `top`, playing the top card of your deck ([Norman Withers](/card/08004)). Putting it into play instead, without playing it, is `play-area-into-play-from-deck` ([Dr. Elli Horowitz](/card/04021)).
 
 ### play-area-play-from-discard
 
-Plays a card from a discard pile, paying its cost or less (e.g. [Wendy's Amulet](/card/01014)).
+Plays a card from a discard pile, paying its cost or less.
 
 Another card ([Wendy's Amulet](/card/01014), [De Vermis Mysteriis](/card/05235)), or with `self`, the card itself ([Winging It](/card/04272)). With `only`, it can only be played from there ([A Glimmer of Hope](/card/06245)). Putting it into play instead, without playing it, is `play-area-into-play-from-discard`.
 
@@ -94,7 +94,7 @@ Puts a card into play without playing it.
 
 ### play-area-into-play-from-hand
 
-Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. [Sleight of Hand](/card/03029)).
+Puts a card from your hand directly into play, skipping the normal play action or cost.
 
 Into play from hand, without playing it.
 
@@ -134,11 +134,11 @@ Cards that attach to an asset, enemy, investigator, or location.
 
 ### attach-asset
 
-Attaches to an asset to upgrade it, or attaches assets to itself to hold them (e.g. [Trusted](/card/04019)).
+Attaches to an asset to upgrade it, or attaches assets to itself to hold them.
 
 ### attach-enemy
 
-Attaches to an enemy, hindering it or rewarding you while it stays attached (e.g. [Bind Monster](/card/02031)).
+Attaches to an enemy, hindering it or rewarding you while it stays attached.
 
 ### attach-investigator
 
@@ -148,7 +148,7 @@ Attaches to an investigator ([Delay the Inevitable](/card/05021), so it stays wi
 
 ### attach-location
 
-Attaches to a location, changing what happens there for enemies or investigators (e.g. [Barricade](/card/01038)).
+Attaches to a location, changing what happens there for enemies or investigators.
 
 ## ready
 
@@ -156,7 +156,7 @@ Readying exhausted cards so they can be used again.
 
 ### ready-self
 
-Readies itself after being exhausted, so you can use its exhaust ability again (e.g. [Mauser C96](/card/60306)).
+Readies itself after being exhausted, so you can use its exhaust ability again.
 
 Ready (unexhaust) this card.
 
@@ -172,13 +172,13 @@ Who controls a card: giving an asset to another investigator.
 
 ### control-transfer-asset
 
-Move control of an asset between investigators: give it, take it, or play it under someone else's control (e.g. [Teamwork](/card/02018)).
+Move control of an asset between investigators: give it, take it, or play it under someone else's control.
 
 An asset changes hands: given ([Teamwork](/card/02018), [Solemn Vow](/card/06020)), left to be taken ([Pitchfork](/card/10110)), or attached to a card another investigator controls, who takes control of it ([Enchant Weapon](/card/07261)). Resources are `gain-resource-move-investigator`.
 
 ## slot
 
-Asset slots: extra slots, converting a slot, sharing one, or taking up no slot.
+Asset slots: extra slots, sharing one, or taking up no slot.
 
 ### slot-additional-accessory
 
@@ -194,7 +194,7 @@ Gives you an extra arcane slot, sometimes only for certain traits such as Spell 
 
 ### slot-additional-hand
 
-Gives you an extra hand slot, sometimes only for certain traits such as Weapon or Tome (e.g. [Bandolier](/card/02147)).
+Gives you an extra hand slot, sometimes only for certain traits such as Weapon or Tome.
 
 ### slot-additional-tarot
 
@@ -202,7 +202,7 @@ Gives you an extra tarot slot (e.g. [Anna Kaslow](/card/05283)).
 
 ### slot-ignore
 
-Lets certain assets take up none of the slots they normally would (e.g. [Detective's Colt 1911s](/card/05009)).
+Lets certain assets take up none of the slots they normally would.
 
 A card takes up no slot ([Abigail Foreman](/card/06324)'s attached Tome).
 
@@ -218,15 +218,15 @@ Uses: charges, ammo, supplies, evidence and the like on a card, printed or place
 
 ### uses-replenish
 
-Refills its own uses up to a limit, each round or when a condition is met (e.g. [Physical Training](/card/60131)).
+Refills its own uses up to a limit, each round or when a condition is met.
 
 Refills a pool of uses, each round or on a trigger (`conditional`). `usesType` is the pool.
 
 ### uses-self-place
 
-Places uses on itself, putting back one it spent or building them up from none (e.g. [.18 Derringer](/card/60505), [Michael Leigh](/card/08086)).
+Places uses on itself, putting back one it spent or building them up from none.
 
-Puts a spent use back ([.18 Derringer](/card/60505) after a failed attack, [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"), or builds them up from none: a printed "Uses (0 charges)" ([Decorated Skull](/card/04026), [Mortar and Pestle](/card/11037)), or resources placed on it "as evidence" or "as an offering", which are uses of that type ([Michael Leigh](/card/08086), [The Hungering Blade](/card/06018)). Tokens that pile up only as a drawback are not this ([Fake Credentials](/card/10066)'s suspicion). On other cards is uses-support, a refill up to a limit `uses-replenish`.
+Puts a spent use back ([.18 Derringer](/card/60505) after a failed attack, [Chainsaw](/card/60529)), or builds them up from none: a printed "Uses (0 charges)" ([Decorated Skull](/card/04026), [Mortar and Pestle](/card/11037)), or resources placed on it "as evidence" or "as an offering", which are uses of that type ([Michael Leigh](/card/08086), [The Hungering Blade](/card/06018)). Tokens that pile up only as a drawback are not this ([Fake Credentials](/card/10066)'s suspicion), and a refill up to a printed limit is `uses-replenish` ([Ornate Bow](/card/04204)'s "nock another arrow"). On other cards is uses-support, a refill up to a limit `uses-replenish`.
 
 ### uses-x-*
 
@@ -234,19 +234,19 @@ The card enters play with these tokens, "Uses (3 charges)".
 
 ### uses-x-ammo
 
-Has a printed ammo pool, "Uses (X ammo)", spent to fuel its abilities (e.g. [.45 Automatic](/card/01016)).
+Has a printed ammo pool, "Uses (X ammo)", spent to fuel its abilities.
 
 ### uses-x-charge
 
-Has a printed charge pool, "Uses (X charges)", spent to fuel its abilities (e.g. [Shrivelling](/card/01060)).
+Has a printed charge pool, "Uses (X charges)", spent to fuel its abilities.
 
 ### uses-x-supply
 
-Has a printed supply pool, "Uses (X supplies)", spent to fuel its abilities (e.g. [Flashlight](/card/01087)).
+Has a printed supply pool, "Uses (X supplies)", spent to fuel its abilities.
 
 ### uses-x-secret
 
-Has a printed secret pool, "Uses (X secrets)", spent to fuel its abilities (e.g. [Old Book of Lore](/card/06279)).
+Has a printed secret pool, "Uses (X secrets)", spent to fuel its abilities.
 
 ### uses-x-evidence
 
@@ -258,7 +258,7 @@ Has a printed offering pool, "Uses (X offerings)", spent to fuel its abilities (
 
 ### uses-x-resource
 
-Has a printed pool of resources on the card, "Uses (X resources)", kept separate from your resource pool (e.g. [Physical Training](/card/60131)).
+Has a printed pool of resources on the card, "Uses (X resources)", kept separate from your resource pool.
 
 Resources kept on the card. Resources for your pool are `gain-resource-*`.
 
@@ -344,11 +344,11 @@ Puts these tokens on your other cards.
 
 ### uses-support-ammo
 
-Gives your Firearms more ammo, by adding it to them or holding ammo they can spend as if it were their own (e.g. [Extra Ammunition](/card/01026), [Cleaning Kit](/card/10020)).
+Gives your Firearms more ammo, by adding it to them or holding ammo they can spend as if it were their own.
 
 ### uses-support-charge
 
-Gives your assets more charges, by adding or moving charges onto them or holding charges they can spend as if they were their own (e.g. [Book of Shadows](/card/03154), [Lost Arcana](/card/11078)).
+Gives your assets more charges, by adding or moving charges onto them or holding charges they can spend as if they were their own.
 
 ### uses-support-supply
 
@@ -356,7 +356,7 @@ Gives your assets more supplies, by adding them or holding supplies they can spe
 
 ### uses-support-secret
 
-Gives your assets more secrets, by adding or moving secrets onto them or holding secrets they can spend as if they were their own (e.g. [Truth from Fiction](/card/04152), [Typewriter](/card/60272)).
+Gives your assets more secrets, by adding or moving secrets onto them or holding secrets they can spend as if they were their own.
 
 ### uses-support-evidence
 
@@ -379,11 +379,11 @@ Cards discarding themselves from play, and discarding treacheries already in pla
 
 ### discard-from-play-self
 
-Discards itself from play through its own effect or a Forced condition, not merely as an ability's cost (e.g. [Baseball Bat](/card/01074)).
+Discards itself from play through its own effect or a Forced condition, not merely as an ability's cost.
 
 ### discard-from-play-self-no-uses
 
-Discards itself once it runs out of uses or sealed tokens (e.g. [First Aid](/card/01019)).
+Discards itself once it runs out of uses or sealed tokens.
 
 ### discard-treachery-in-play
 

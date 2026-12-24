@@ -6,13 +6,13 @@ Fighting, evading and engaging enemies, and stopping what they do.
 
 ### c-pvp
 
-Hurts other investigators with its own effect: a blast that hits everyone at a location, or a heal that can hurt instead (e.g. [Dynamite Blast](/card/01524), [Medical Texts](/card/01535)).
+Hurts other investigators with its own effect: a blast that hits everyone at a location, or a heal that can hurt instead.
 
 Damage or horror that its effect deals to other investigators, as well as to you ([Dynamite Blast](/card/01524), ["Devil"](/card/10119), [Medical Texts](/card/01535)). Not a failed attack that hits the investigator engaged with the enemy ([Shotgun](/card/01529), `damage-instead-fail-range`), nor only your own investigator (`self`).
 
 ### c-enemy-handling
 
-Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. [Backstab](/card/01051), [Elusive](/card/01050)). Not one that only names enemies (Barricade).
+Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one. Not one that only names enemies (Barricade).
 
 Does nothing without an enemy there: it fights, evades or engages one (bold or not), damages, moves, exhausts, defeats, readies or attaches to one, reads its values, or helps the next fight ([Snipe](/card/08087)). Naming an enemy is not enough: Barricade keeps them out, [Custom Ammunition](/card/04193) adds damage against a trait.
 
@@ -36,19 +36,19 @@ Area damage, and evading, disengaging from or engaging several at once ([Dynamit
 
 ### c-off-stat-fight
 
-Fight with a stat other than combat: use it instead, or add it on top (e.g. [Spectral Razor](/card/06201)).
+Fight with a stat other than combat: use it instead, or add it on top.
 
 Fights without [combat], or adds another skill to an attack ([Spectral Razor](/card/06201), [Mind over Matter](/card/01036)). Evading the same way is `c-off-stat-evade`.
 
 ### c-off-stat-evade
 
-Evade with a stat other than agility: use it instead, or add it on top (e.g. [Slip Away](/card/04232)).
+Evade with a stat other than agility: use it instead, or add it on top.
 
 Evades without [agility], or adds another skill to an evasion attempt ([Slip Away](/card/04232), [Mind over Matter](/card/01036)). Fighting the same way is `c-off-stat-fight`.
 
 ### c-fight
 
-The fight mechanic: Fight actions, boosts and other skills for an attack, making fights easier, and extra attacks (e.g. [Machete](/card/01520)). Extra damage is `c-efficient-damage`.
+The fight mechanic: Fight actions, boosts and other skills for an attack, making fights easier, and extra attacks. Extra damage is `c-efficient-damage`.
 
 Fights with an action, more easily or with another skill, or twice in one ([Machete](/card/01520), [Flurry of Blows](/card/10037)). A combat boost in general is `c-combat-boost`, and extra damage is `c-efficient-damage`.
 
@@ -66,7 +66,7 @@ Rewards evading in general, with a trigger after evading ([Pickpocketing](/card/
 
 ### c-evade-consequence
 
-Automatically evades an enemy as a skill test's result (e.g. [Cheap Shot](/card/03194), [Breaking and Entering](/card/07114)): it counts for "after you evade" ([Rita Young](/card/05005)), not for "after you successfully evade" ([Sticky Fingers](/card/12048)).
+Automatically evades an enemy as a skill test's result: it counts for "after you evade" ([Rita Young](/card/05005)), not for "after you successfully evade" ([Sticky Fingers](/card/12048)).
 
 Evade Consequence: an enemy automatically evaded as a skill test's result, in ST.7 ([Cheap Shot](/card/03194) after an attack, [Breaking and Entering](/card/07114) after an investigation, [Stunning Blow](/card/04112)). It counts as evading for "after you evade" ([Rita Young](/card/05005), [Covert Ops](/card/12008)), not as a successful evasion ([Sticky Fingers](/card/12048)). An automatic evade with no test ([Stray Cat](/card/01076)) is not one.
 
@@ -85,7 +85,7 @@ Gets rid of it or pushes it away ([Bait and Switch](/card/02034), [Warning Shot]
 
 ### c-enemy-location-control
 
-Decides where an enemy is: moves it, or keeps it from moving (e.g. [Banish](/card/05113), [Barricade](/card/01538)).
+Decides where an enemy is: moves it, or keeps it from moving.
 
 Moving it one step, anywhere, to you or by swapping places, sending every moving enemy toward a location ([Lure](/card/02156)), pinning it where it is ([Virescent Rot](/card/10090)), or walling off a location.
 
@@ -123,7 +123,7 @@ Gives an enemy the retaliate keyword, so a failed attack against it provokes an 
 
 ### enemy-does-not-ready
 
-Keeps an enemy from readying, so it stays exhausted through the next upkeep phase or while the card is attached (e.g. [Slip Away](/card/04232)).
+Keeps an enemy from readying, so it stays exhausted through the next upkeep phase or while the card is attached.
 
 ### enemy-cannot-*
 
@@ -161,13 +161,13 @@ Only works while you are not engaged with any enemies (e.g. [Pathfinder](/card/0
 
 ### enemy-engage-with-you
 
-Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. [Heroic Rescue](/card/03106)). Effects on enemies already engaged with you are `target-enemy-engaged-with-you`.
+Forces an enemy to engage you, pulling it off a teammate or onto you to tank it. Effects on enemies already engaged with you are `target-enemy-engaged-with-you`.
 
-Forces an enemy to engage you ([Taunt](/card/02017), [Heroic Rescue](/card/03106), [On the Hunt](/card/03263), ["Get over here!"](/card/60114)). Working on one already engaged with you is engage-target-engaged.
+Forces an enemy to engage you ([Taunt](/card/02017), [Heroic Rescue](/card/03106), [On the Hunt](/card/03263), ["Get over here!"](/card/60114)). Working on one already engaged with you is `target-enemy-engaged-with-you`.
 
 ### enemy-engage-disengage
 
-Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. [Elusive](/card/01050)).
+Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready.
 
 Disengages an enemy, or you from each enemy engaged with you. `withoutExhaust`: the enemy stays ready ([Stealth](/card/03028)).
 
@@ -181,13 +181,9 @@ An enemy stays engaged where it would disengage: "do not disengage from that ene
 
 Evades several or all enemies at once, such as each enemy engaged with you or at your location (e.g. [Cunning Distraction](/card/01078)).
 
-Evades each enemy engaged with you or at your location.
-
 ### enemy-engage-with-you-multiple
 
 Engages several or all enemies at your location with you at once, pulling the whole fight onto you (e.g. [Taunt](/card/02017)).
-
-Engages several enemies at your location at once.
 
 ### enemy-mitigation-*
 
@@ -209,7 +205,7 @@ Shuffles an enemy back into the encounter deck, or places it on the top or botto
 
 ### enemy-ignore-keyword
 
-Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. [.45 Automatic](/card/03190)).
+Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy.
 
 Ignores one keyword of an enemy ([.45 Automatic (2)](/card/03190) ignores Retaliate). Blanking the whole card is `encounter-blank-text`.
 
@@ -245,7 +241,7 @@ Reduces an enemy's printed health ("attacked enemy gets -1 health", [Wither (4)]
 
 ### enemy-value-horror
 
-Uses an enemy's horror value as a number, such as healing, a test's difficulty or a reward (e.g. [Hand of Fate](/card/07020)).
+Uses an enemy's horror value as a number, such as healing, a test's difficulty or a reward.
 
 ### enemy-value-remaining-health
 
@@ -255,7 +251,7 @@ Depends on the damage on an enemy or its remaining health: at an amount ([Garrot
 
 ### enemy-value-health
 
-Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty (e.g. [Ancestral Token](/card/10019)).
+Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty.
 
 Uses an enemy's printed health as a number ([Ancestral Token](/card/10019), [Blackmail File](/card/10064)).
 
@@ -267,7 +263,7 @@ Dealing damage: extra damage, spreading it, redirecting it, moving yours onto an
 
 ### damage-plus
 
-An attack or other damage effect deals extra damage (e.g. [.45 Automatic](/card/01016)).
+An attack or other damage effect deals extra damage.
 
 Deals more damage. `attack: "any"` when it adds to an attack (or other damage) that is not the card's own ([Vicious Blow](/card/01025), [Marksmanship](/card/04104), [Enchant Weapon](/card/07261), [Hunter's Mark](/card/11026): and can go with any weapon.
 
@@ -307,21 +303,17 @@ Moves damage from you or your cards onto an enemy (e.g. [Drain Essence](/card/10
 
 ### damage-to-enemy-your-location
 
-Deal damage to an enemy at your location (e.g. [Beat Cop](/card/01018)).
+Deal damage to an enemy at your location.
 
 Deal damage to an enemy at your location ([Beat Cop](/card/01018)). Pairs with `target-enemy-your-location`.
 
 ### damage-to-each-enemy
 
-Deal damage to each enemy at a location, or to several at once (e.g. [Dynamite Blast](/card/01024)).
-
-Deal damage to each enemy at a location, or to several at once ([Dynamite Blast](/card/01024), [Stir the Pot](/card/10073)).
+Deal damage to each enemy at a location, or to several at once.
 
 ### damage-to-enemy-connecting-location
 
 Deal damage to an enemy at a connecting location or farther away (e.g. [Dynamite Blast](/card/01024)).
-
-Deal damage to an enemy at a connecting location or farther away ([Dynamite Blast](/card/01024), [Long Shot](/card/10116)).
 
 ### damage-to-attacking-enemy
 
@@ -332,8 +324,6 @@ Deal damage to the attacking enemy ([Guard Dog](/card/01021)). A card responding
 ### damage-to-evaded-enemy
 
 Deal damage to the enemy you just evaded (e.g. [Blinding Light](/card/01066)).
-
-Deal damage to the enemy you just evaded, only that one ([Blinding Light](/card/01066)).
 
 ### damage-to-engaged-enemy
 

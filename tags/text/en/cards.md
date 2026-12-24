@@ -14,7 +14,7 @@ For yourself or another investigator ([Harvey Walters](/card/60201)).
 
 Searches an investigator's deck, or pays off being found by a search ([Mandy Thompson](/card/06002)).
 
-Deck search: searches an investigator's deck or pays off being found by a search ([Mandy Thompson](/card/06002), beside the encounter deck's `deck-search-encounter`). Search is the wider family.
+Searches an investigator's deck or pays off being found by a search ([Mandy Thompson](/card/06002), beside the encounter deck's `deck-search-encounter`). Search is the wider family.
 
 ### c-player-deck-look-reveal
 
@@ -30,7 +30,7 @@ The encounter deck or an investigator's, shuffled after a search ([Research Libr
 
 ### c-big-hand
 
-Cares about how many cards are in your hand: scaling with, or raising, your hand size, or starting with more of them (e.g. [Laboratory Assistant](/card/02020), [Studious](/card/05276)).
+Cares about how many cards are in your hand: scaling with, or raising, your hand size, or starting with more of them.
 
 Better with many cards in hand, or makes the hand bigger ([Laboratory Assistant](/card/02020), [Studious](/card/05276)).
 
@@ -49,8 +49,6 @@ Plays, commits or puts into play from the discard pile, or returns its cards to 
 ### c-dreaming
 
 Dreaming cards and everything that works with dreams.
-
-Dreaming: the dreaming cards of Power of the Dreamlands and everything that works with dreams.
 
 ## deck
 
@@ -90,11 +88,11 @@ Draws cards.
 
 ### deck-draw-you
 
-Draw cards from your deck (e.g. [Rabbit's Foot](/card/01075)).
+Draw cards from your deck.
 
 ### deck-draw-investigator
 
-Lets you choose an investigator, possibly another player, to draw cards (e.g. [Cryptic Research](/card/01043)).
+Lets you choose an investigator, possibly another player, to draw cards.
 
 Any investigator, you included.
 
@@ -106,7 +104,7 @@ Draw up to your maximum hand size. `value` is "dynamic".
 
 ### deck-draw-encounter
 
-Voluntarily draw cards from the encounter deck, usually for a payoff (e.g. [Drawn to the Flame](/card/01064)).
+Voluntarily draw cards from the encounter deck, usually for a payoff.
 
 Draw from the encounter deck by choice ([Drawn to the Flame](/card/01064), [Delve Too Deep](/card/02111)).
 
@@ -190,11 +188,11 @@ With `discardPile`, it searches the encounter discard pile too (["Where's the pa
 
 ### deck-search-you
 
-Search your deck for a card (e.g. [Research Librarian](/card/01032)).
+Search your deck for a card.
 
 ### deck-search-investigator
 
-Lets you choose an investigator, possibly another player, to search their deck for a card (e.g. [No Stone Unturned](/card/03026)).
+Lets you choose an investigator, possibly another player, to search their deck for a card.
 
 Any investigator's deck, yours included.
 
@@ -216,7 +214,7 @@ Shuffling back the cards a search, a look or a reveal left behind is this too ([
 
 ### deck-shuffle-player
 
-Shuffle an investigator's deck, usually after searching it (e.g. [Research Librarian](/card/01032)).
+Shuffle an investigator's deck, usually after searching it.
 
 Shuffling back the cards a search, a look or a reveal left behind is this too ([Rabbit's Foot](/card/50010), [Jeremiah Kirby](/card/08032), [Psychoanalysis](/card/60264)): they never left the deck. A card that did, from your hand, play or discard pile, is `deck-shuffle-into-player`.
 
@@ -228,7 +226,7 @@ An encounter card you drew goes back too ([Dr. William T. Maleson](/card/02302),
 
 ### deck-shuffle-into-player
 
-Shuffle a card into an investigator's deck, from your hand, play or discard pile (e.g. [Quantum Flux](/card/03196)).
+Shuffle a card into an investigator's deck, from your hand, play or discard pile.
 
 A card shuffling itself back instead of being discarded ([Winging It](/card/04272), [Improvised Shield](/card/09103)), a weakness sent back ([All In](/card/04309)), and bonded cards brought in ([Hallowed Mirror](/card/05313)) are this. Shuffling the deck after searching it is `deck-shuffle-player`.
 
@@ -260,11 +258,11 @@ Getting cards back out of the discard pile, into your hand or your deck.
 
 ### discard-pile-to-hand
 
-Return cards from your discard pile to your hand, or play them from there (e.g. [Scavenging](/card/01073)).
+Return cards from your discard pile to your hand, or play them from there.
 
 ### discard-pile-to-deck
 
-Puts cards from a discard pile back into a deck: the whole pile, chosen cards, or a card played from there (e.g. [Quantum Flux](/card/03196)).
+Puts cards from a discard pile back into a deck: the whole pile, chosen cards, or a card played from there.
 
 A card that was in a discard pile ends up back in a deck: the whole pile ([Quantum Flux](/card/03196)), chosen cards ([Respite](/card/60577)), or a card used from the discard pile that then returns ([Isabelle Barnes](/card/12013), [Persistence](/card/10118), [Winging It](/card/04272)).
 
@@ -274,33 +272,29 @@ Using cards again: getting them back from the discard pile, playing them from th
 
 ### recursion-asset
 
-Gets an asset back from the discard pile, into your hand or straight into play (e.g. [A Chance Encounter](/card/02270)).
+Gets an asset back from the discard pile, into your hand or straight into play.
 
 With `self`, the card comes back itself ([Improvised Shield](/card/09103), [Moonstone](/card/06203)). Playing it straight from the discard pile is `recursion-play-from-discard` too ([William Yorick](/card/03005)).
 
 ### recursion-event
 
-Gets an event back after it has been played, usually returning it from your discard pile to your hand (e.g. [The Book of War](/card/11020)).
+Gets an event back after it has been played, usually returning it from your discard pile to your hand.
 
 Playing one from the discard pile is this too, with `recursion-play-from-discard` ([Wendy's Amulet](/card/01514)). With `self`, the card comes back itself ([Winging It](/card/04272), [A Glimmer of Hope](/card/06245)).
 
 ### recursion-skill
 
-Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile (e.g. [Try and Try Again](/card/04159)).
+Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile.
 
 With `self`, the card comes back itself ([Persistence](/card/10118)).
 
 ### recursion-play-from-discard
 
-Play a card directly from your discard pile, without returning it to your hand first (e.g. [Improvised Weapon](/card/04033)).
-
-Plays a card straight from the discard pile, not returned to hand first.
+Play a card directly from your discard pile, without returning it to your hand first.
 
 ### recursion-self-to-hand
 
-Returns itself to your hand instead of being discarded, often when you succeed by enough, so you can use it again (e.g. [Opportunist](/card/01053)).
-
-Returns itself to hand instead of being discarded, often when a test succeeds by enough.
+Returns itself to your hand instead of being discarded, often when you succeed by enough, so you can use it again.
 
 ### recursion-replay
 
@@ -314,11 +308,11 @@ Which investigators can have the card in their deck.
 
 ### investigator-restriction
 
-Can only go in the deck of the investigator it names, like a signature card (e.g. [Roland's .38 Special](/card/01006)).
+Can only go in the deck of the investigator it names, like a signature card.
 
 ### investigator-trait-restriction
 
-Can only go in the deck of an investigator with a trait it names, which makes it a Specialist card (e.g. [Library Pass](/card/11118)).
+Can only go in the deck of an investigator with a trait it names, which makes it a Specialist card.
 
 ## bonded
 
@@ -326,7 +320,7 @@ Bonded cards: set aside outside your deck and brought in by their partner card.
 
 ### bonded-search
 
-Searches your bonded cards for one, into your hand, your deck or play (e.g. [Hallowed Mirror](/card/05313)).
+Searches your bonded cards for one, into your hand, your deck or play.
 
 Searches your set-aside bonded cards, in those words ([Gate Box](/card/06013), [Hallowed Mirror](/card/05313), [Occult Lexicon](/card/05316), [Dream Diary](/card/06112), [Empty Vessel](/card/06276)). It is not a search of your deck, so it has no range and is not in `c-deck-search`. Taking a set-aside bonded card without searching is not this tag ([Vincent Lee](/card/09004), [Hank Samson](/card/10015)).
 
@@ -344,8 +338,6 @@ Takes dreams off a dreaming card, so it wakes sooner ([Knight's Longsword](/card
 
 Moves dreams from one dreaming card to another (e.g. [Grimoire of Ages](/card/14016)).
 
-Moves dreams from one dreaming card to another ([Grimoire of Ages](/card/14016), [Lunar Charts](/card/14017)).
-
 ### dream-place
 
 Places dreams on a dreaming card, as a cost or a drawback (e.g. [Enchanting Fife](/card/14043)).
@@ -362,8 +354,6 @@ Flips a card in play facedown with dreams on it: an asset you control, as a cost
 
 Counts the dreams on a dreaming card (e.g. [Veil of Thalarion](/card/14048)).
 
-Counts the dreams on a dreaming card ([Veil of Thalarion](/card/14048), [Sigil of Thalarion](/card/14052)).
-
 ### dream-play
 
 Helps play dreaming cards: more of them, for no cost or with fewer dreams (e.g. [Staff of Atal](/card/14070)).
@@ -376,6 +366,4 @@ Cards that remove themselves from the game for the rest of the scenario.
 
 ### remove-from-game-self
 
-Removes itself from the game after use or as a cost: gone for this scenario, but unlike exile it needs no XP to return (e.g. [The Gold Pocket Watch](/card/02305)).
-
-Removes itself from the game, for the rest of this scenario only. Exile is for the campaign.
+Removes itself from the game after use or as a cost: gone for this scenario, but unlike exile it needs no XP to return.
