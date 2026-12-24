@@ -4148,11 +4148,27 @@
   },
   "recursion-asset": {
    "prefix": "recursion",
-   "description": "Gets an asset back from the discard pile, into your hand or straight into play (e.g. A Chance Encounter)."
+   "description": "Gets an asset back from the discard pile, into your hand or straight into play (e.g. A Chance Encounter).",
+   "parameters": {
+    "self": {
+     "description": "The card brings back itself, not another card of that type.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "recursion-event": {
    "prefix": "recursion",
-   "description": "Gets an event back after it has been played, usually returning it from your discard pile to your hand (e.g. The Book of War)."
+   "description": "Gets an event back after it has been played, usually returning it from your discard pile to your hand (e.g. The Book of War).",
+   "parameters": {
+    "self": {
+     "description": "The card brings back itself, not another card of that type.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "recursion-play-from-discard": {
    "prefix": "recursion",
@@ -4168,7 +4184,15 @@
   },
   "recursion-skill": {
    "prefix": "recursion",
-   "description": "Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile (e.g. Try and Try Again)."
+   "description": "Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile (e.g. Try and Try Again).",
+   "parameters": {
+    "self": {
+     "description": "The card brings back itself, not another card of that type.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "remote-investigate": {
    "prefix": "remote",
@@ -9021,13 +9045,13 @@
      "tag": "skill-test-condition-successful"
     },
     {
-     "tag": "skill-test-condition-fail"
-    },
-    {
      "tag": "skill-test-condition-successful-during-an-attack"
     },
     {
      "tag": "skill-test-condition-successful-during-an-evade"
+    },
+    {
+     "tag": "skill-test-condition-fail"
     },
     {
      "tag": "skill-value-succeed-by-exactly"
@@ -9105,13 +9129,13 @@
      "tag": "skill-test-condition-successful"
     },
     {
-     "tag": "skill-test-condition-fail"
-    },
-    {
      "tag": "skill-test-condition-successful-during-an-attack"
     },
     {
      "tag": "skill-test-condition-successful-during-an-evade"
+    },
+    {
+     "tag": "skill-test-condition-fail"
     },
     {
      "tag": "skill-value-succeed-by-exactly"

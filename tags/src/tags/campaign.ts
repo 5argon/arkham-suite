@@ -2,11 +2,11 @@ import { defineCategory } from "../define.ts";
 
 export const campaign = defineCategory({
   campaign: {
-    "campaign-deck-swap-between-games": {},
     "campaign-experience": {},
-    "campaign-upgrade-discount": {},
     "campaign-purchase-discount": {},
+    "campaign-upgrade-discount": {},
     "campaign-upgrade-sheet": {},
+    "campaign-deck-swap-between-games": {},
   },
   customizable: {
     "customizable": {},

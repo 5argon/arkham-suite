@@ -1740,6 +1740,8 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-hand", trait: "Spell" },
       { type: "play-area-play-from-hand", trait: "Ritual" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Spell" },
+      { type: "recursion-asset" },
+      { type: "recursion-event" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Ritual" },
       { type: "recursion-play-from-discard" },
       { type: "cost-discount", value: 3 },
@@ -1927,6 +1929,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-asset", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true, only: true },
       { type: "timing-when-defeated" },
       { type: "deck-shuffle-into-player" },

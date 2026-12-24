@@ -1239,6 +1239,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "deck-shuffle-into-player" },
       { type: "enemy-value-fight-reduction" },
@@ -1303,6 +1304,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "deck-shuffle-into-player" },
       { type: "location-shroud-reduction", value: 1 },
@@ -1319,6 +1321,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "deck-shuffle-into-player" },
       { type: "enemy-value-evade-reduction" },

@@ -1329,6 +1329,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "cost-add-doom-self", value: 1 },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Spell", cardType: "event" },
+      { type: "recursion-event" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-spell", cardType: "event" },

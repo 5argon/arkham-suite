@@ -972,6 +972,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "recursion-play-from-discard" },
+      { type: "recursion-asset", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "ability-reaction" },
     ],
@@ -1174,6 +1175,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "discard-pile-to-hand" },
       { type: "recursion-self-to-hand" },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true, only: true },

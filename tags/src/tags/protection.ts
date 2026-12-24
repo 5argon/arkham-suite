@@ -39,12 +39,12 @@ export const protection = defineCategory({
     "deal-horror-investigator": { value: "amount", "self?": "yes" },
   },
   buff: {
+    "buff-investigator-health": buffInvestigatorStats,
+    "buff-investigator-sanity": buffInvestigatorStats,
     "buff-asset-health": { value: "number" },
     "buff-asset-sanity": { value: "number" },
     "buff-cannot-attack-you": {},
     "buff-cannot-engage-you": {},
-    "buff-investigator-health": buffInvestigatorStats,
-    "buff-investigator-sanity": buffInvestigatorStats,
   },
   tank: {
     "tank-redirect-attack": {},
@@ -53,6 +53,8 @@ export const protection = defineCategory({
     "tank-move-damage-horror": { "scope?": ["cross-investigator", "self", "offload"] },
   },
   cancel: {
+    "cancel-damage": {},
+    "cancel-horror": {},
     "cancel-attack": {
       /**
        * The attack can be on another investigator: "when an enemy attacks an investigator at your location"
@@ -60,15 +62,13 @@ export const protection = defineCategory({
        */
       "others?": "yes",
     },
-    "cancel-chaos": {},
-    "cancel-damage": {},
+    "cancel-revelation": {},
     "cancel-encounter-draw": {},
     "cancel-encounter-effect": {},
-    "cancel-horror": {},
-    "cancel-revelation": {},
-    "cancel-failed-test-effects": {},
     "cancel-weakness-draw": {},
     "cancel-doom": { target: ["scenario-card", "enemy"] },
+    "cancel-chaos": {},
+    "cancel-failed-test-effects": {},
     "cancel-own-effect": {},
   },
   ignore: {
@@ -77,8 +77,8 @@ export const protection = defineCategory({
     "ignore-lose-action": {},
     "ignore-lose-resource": {},
     "ignore-discard-from-hand": {},
-    "ignore-use-instead-of": { "stat?": "skill" },
     "ignore-weakness-draw": {},
+    "ignore-use-instead-of": { "stat?": "skill" },
   },
   defeat: {
     "defeat-self": {},

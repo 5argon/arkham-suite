@@ -276,13 +276,19 @@ Using cards again: getting them back from the discard pile, playing them from th
 
 Gets an asset back from the discard pile, into your hand or straight into play (e.g. [A Chance Encounter](/card/02270)).
 
+With `self`, the card comes back itself ([Improvised Shield](/card/09103), [Moonstone](/card/06203)). Playing it straight from the discard pile is `recursion-play-from-discard` too ([William Yorick](/card/03005)).
+
 ### recursion-event
 
 Gets an event back after it has been played, usually returning it from your discard pile to your hand (e.g. [The Book of War](/card/11020)).
 
+Playing one from the discard pile is this too, with `recursion-play-from-discard` ([Wendy's Amulet](/card/01514)). With `self`, the card comes back itself ([Winging It](/card/04272), [A Glimmer of Hope](/card/06245)).
+
 ### recursion-skill
 
 Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile (e.g. [Try and Try Again](/card/04159)).
+
+With `self`, the card comes back itself ([Persistence](/card/10118)).
 
 ### recursion-play-from-discard
 

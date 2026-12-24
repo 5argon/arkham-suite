@@ -485,7 +485,8 @@
   },
   "recursion-*": {
     "rulings": [
-      "Recursion = playing/retrieving from a non-hand zone (discard, deck, exile). A card played normally from HAND — even on a special trigger like 'when you draw it' (Cryptic Writings) — is not recursion."
+      "Recursion = playing/retrieving from a non-hand zone (discard, deck, exile). A card played normally from HAND — even on a special trigger like 'when you draw it' (Cryptic Writings) — is not recursion.",
+      "recursion-asset, -event and -skill name the type that comes back, the card itself included with self (owner 2026-12-24): Improvised Shield, Winging It, Persistence. A card working with your other cards of that type leaves self out, as the Asset, Event and Skill Support widgets do. Played straight from the discard pile, it has recursion-play-from-discard too, itself or another (Improvised Weapon, Wendy's Amulet, William Yorick)."
     ]
   },
   "cost-discount": {

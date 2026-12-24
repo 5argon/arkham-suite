@@ -28,8 +28,31 @@ export const costs = defineCategory({
     "cost-action-spend-supply": {},
     "cost-action-spend-secret": {},
     "cost-action-multiple": {},
+    "cost-self-damage": {},
+    "cost-self-horror": {},
+    "cost-discard-card": {
+      /**
+       * Where the discarded cards come from: "from your hand" (Cornered), "an asset you control"
+       * (Sacrifice, Explosive Ward's arcane slots), or "from your hand or play area" (Act of Desperation).
+       */
+      from: ["hand", "play", "either"],
+      /** The discard is up to you, "You may discard" (Uncage the Soul): the card works without it. */
+      "optional?": "yes",
+      /**
+       * It exiles the card instead of discarding it, "Exile a level 0-5 card in your hand" (Burn After
+       * Reading): nothing that answers a discard sees it.
+       */
+      "exile?": "yes",
+    },
+    "cost-add-doom-self": { value: "number" },
+    "cost-commit-spend-resource": {
+      /** How many resources it spends, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
+      value: "amount",
+      "comparison?": ["max"],
+    },
     "cost-discount": costDiscount,
     "cost-discount-self": costDiscount,
+    "cost-pay-for": { "traits?": "texts" },
     "cost-free-exhaust-self": {},
     "cost-free-discard-self": {},
     "cost-free-self-damage": {},
@@ -54,32 +77,9 @@ export const costs = defineCategory({
     "cost-free-spend-secret": {},
     "cost-free-spend-offering": {},
     "cost-free-spend-durability": {},
-    "cost-self-damage": {},
-    "cost-self-horror": {},
-    "cost-discard-card": {
-      /**
-       * Where the discarded cards come from: "from your hand" (Cornered), "an asset you control"
-       * (Sacrifice, Explosive Ward's arcane slots), or "from your hand or play area" (Act of Desperation).
-       */
-      from: ["hand", "play", "either"],
-      /** The discard is up to you, "You may discard" (Uncage the Soul): the card works without it. */
-      "optional?": "yes",
-      /**
-       * It exiles the card instead of discarding it, "Exile a level 0-5 card in your hand" (Burn After
-       * Reading): nothing that answers a discard sees it.
-       */
-      "exile?": "yes",
-    },
-    "cost-add-doom-self": { value: "number" },
-    "cost-pay-for": { "traits?": "texts" },
     "cost-play-exhaust-self": {},
     "cost-play-spend-action": {},
     "cost-play-spend-secret": {},
-    "cost-commit-spend-resource": {
-      /** How many resources it spends, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
-      value: "amount",
-      "comparison?": ["max"],
-    },
     "cost-effect-exhaust-self": {},
     "cost-effect-discard-self": {},
     "cost-effect-spend-resource": {

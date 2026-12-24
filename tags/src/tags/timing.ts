@@ -112,8 +112,6 @@ export const timing = defineCategory({
     "timing-game-ends": {},
   },
   duration: {
-    "duration-enemy-phase": {},
-    "duration-until-end-game": {},
     "duration-next": {
       /**
        * The "next" must happen within this window, or the effect lapses; omit when unbounded (The Red
@@ -121,9 +119,11 @@ export const timing = defineCategory({
        */
       "window?": ["turn", "phase", "round"],
     },
+    "duration-until-end-turn": {},
     "duration-until-end-phase": {},
     "duration-until-end-round": {},
-    "duration-until-end-turn": {},
+    "duration-until-end-game": {},
+    "duration-enemy-phase": {},
   },
   "delayed-effect": {
     /**
@@ -138,11 +138,18 @@ export const timing = defineCategory({
     "phase-repeat": {},
   },
   condition: {
-    "condition-resource": condition,
-    "condition-sanity": condition,
     "condition-health": condition,
+    "condition-sanity": condition,
     "condition-damage-on-you": { "comparison?": ["min", "max"], "value?": "number" },
     "condition-horror-on-you": { "comparison?": ["min", "max"], "value?": "number" },
+    "condition-damage-horror-taken": {},
+    "condition-resource": condition,
+    "condition-clue-held": {
+      /** Leave out when it scales. */
+      "comparison?": ["min", "max"],
+      /** Leave out when it scales. */
+      "value?": "number",
+    },
     "condition-hand-size": {
       /**
        * "min" = more cards in hand is better (Higher Education's 5 or more, Extensive Research's discount),
@@ -152,23 +159,16 @@ export const timing = defineCategory({
       /** Left out when the effect grows with each card in hand. */
       "value?": "number",
     },
-    "condition-engaged-alone": {},
-    "condition-clue-held": {
-      /** Leave out when it scales. */
-      "comparison?": ["min", "max"],
-      /** Leave out when it scales. */
-      "value?": "number",
-    },
-    "condition-copies": { "zone?": ["in-play", "hand", "discard", "committed"], "of?": ["self", "chosen"] },
-    "condition-failed-tests": {},
     "condition-actions": {
       /** Which actions count. */
       span: ["turn", "round", "phase", "ability"],
       /** More actions work against you (Take the Initiative loses a [wild] for each). */
       "penalty?": "yes",
     },
-    "condition-damage-horror-taken": {},
+    "condition-engaged-alone": {},
+    "condition-copies": { "zone?": ["in-play", "hand", "discard", "committed"], "of?": ["self", "chosen"] },
     "condition-assets-defeated": {},
+    "condition-failed-tests": {},
     "condition-additional-tokens-revealed": {},
   },
 });

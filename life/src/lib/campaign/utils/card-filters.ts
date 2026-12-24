@@ -939,25 +939,27 @@ const namesCardType = (cardType: 'asset' | 'event' | 'skill'): CardFilter =>
 /** Works with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard
  *  pile (Scavenging), more slots for them (Bandolier, Astral Mirror) or a kind of them taking none
  *  (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset (Prepared for the
- *  Worst). Not a card giving itself away (Hatchet) or sharing or freeing its own slot (Sled Dog,
- *  Sacrificial Doll). */
+ *  Worst). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog,
+ *  Sacrificial Doll), or coming back itself (Improvised Shield). */
 export const supportsAssets = anyOf(
 	hasTag(
 		'c-asset-handling',
-		'recursion-asset',
 		'buff-asset-health',
 		'buff-asset-sanity',
 		'c-additional-slot',
 		'slot-convert'
 	),
+	hasTagWhere('recursion-asset', { self: '' }),
 	hasTagWhere('slot-ignore', { restrictedToTrait: { not: '' } }),
 	namesCardType('asset')
 );
 
 /** Works with other events: bringing one back (Hunter's Instinct), playing one from elsewhere (Eidetic
- *  Memory), reacting to one being played (Ritual Dagger), or caring about a kind of event. */
+ *  Memory), reacting to one being played (Ritual Dagger), or caring about a kind of event. Not one coming
+ *  back itself (Winging It). */
 export const supportsEvents = anyOf(
-	hasTag('recursion-event', 'remote-play-event'),
+	hasTag('remote-play-event'),
+	hasTagWhere('recursion-event', { self: '' }),
 	namesCardType('event')
 );
 

@@ -1844,7 +1844,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "commit-from-non-hand", source: "discard", self: true },
-      { type: "recursion-skill" },
+      { type: "recursion-skill", self: true },
       { type: "deck-shuffle-into-player" },
       { type: "timing-skill-st8-test-ends", timing: "after" },
       { type: "discard-pile-to-deck" },
@@ -1997,6 +1997,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-x-charge", value: 4 },
       { type: "play-area-play-from-other-zone", zone: "discard", cardType: "event" },
+      { type: "recursion-event" },
       { type: "recursion-play-from-discard" },
       { type: "action-support-parley" },
       { type: "as-if", alters: ["in-hand"] },

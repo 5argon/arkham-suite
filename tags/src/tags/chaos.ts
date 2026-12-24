@@ -32,10 +32,27 @@ export const chaos = defineCategory({
     "chaos-downside-resource": { value: "number" },
     "chaos-downside-discard": {},
     "chaos-downside-fail": {},
+    "chaos-predict": {},
     "chaos-do-not-reveal": {},
     "chaos-ignore-effect": {},
     "chaos-ignore-modifier": {},
     "chaos-change-modifier": { "treatAs?": "number" },
+    "chaos-treat-token-as": {
+      to: [...TOKENS, "0"],
+    },
+    "chaos-resolve-additional": {
+      /** The token whose effect it resolves on top of the others (Evanescent Ascension: your [elder_sign] effect). */
+      token: TOKENS,
+    },
+    "chaos-seal-token": {
+      /** `"any"` is a token of your choice, searched out of the bag. */
+      token: { several: [...TOKENS, "0", "plus-1", "any"] },
+    },
+    "chaos-seal-revealed": {},
+    "chaos-spend-sealed": {
+      /** It takes tokens from cards in play, so sealed ones, without saying "seal" (A Watchful Peace). */
+      "implied?": "yes",
+    },
     "chaos-reveal-token": { token: { several: TOKENS } },
     "chaos-reveal-token-symbol": {
       /** The one symbol it leaves out ("a non-[elder_sign] chaos token with a symbol", Nkosi Mabati). */
@@ -56,22 +73,5 @@ export const chaos = defineCategory({
     },
     "chaos-reveal-another-instead": {},
     "chaos-reveal-sealed-instead": {},
-    "chaos-treat-token-as": {
-      to: [...TOKENS, "0"],
-    },
-    "chaos-resolve-additional": {
-      /** The token whose effect it resolves on top of the others (Evanescent Ascension: your [elder_sign] effect). */
-      token: TOKENS,
-    },
-    "chaos-predict": {},
-    "chaos-seal-token": {
-      /** `"any"` is a token of your choice, searched out of the bag. */
-      token: { several: [...TOKENS, "0", "plus-1", "any"] },
-    },
-    "chaos-seal-revealed": {},
-    "chaos-spend-sealed": {
-      /** It takes tokens from cards in play, so sealed ones, without saying "seal" (A Watchful Peace). */
-      "implied?": "yes",
-    },
   },
 });

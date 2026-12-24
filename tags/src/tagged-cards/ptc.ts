@@ -151,6 +151,7 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful" },
       { type: "timing-after-defeat-enemy" },
       { type: "play-area-play-from-other-zone", zone: "discard", cardType: "asset" },
+      { type: "recursion-play-from-discard" },
       { type: "recursion-asset" },
       { type: "discard-pile-to-hand" },
     ],
@@ -686,6 +687,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "play-area-from-investigator" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
+      { type: "recursion-event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-insight", cardType: "event" },
       { type: "remove-from-game-self" },

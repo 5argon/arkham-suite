@@ -38,12 +38,12 @@ const clueDiscover = defineParameters({
 
 export const clues = defineCategory({
   clue: {
+    "clue-discover-your-location": clueDiscover,
+    "clue-discover-connecting-location": clueDiscover,
+    "clue-discover-any-location": clueDiscover,
     "clue-discover-additional-this-location": clueAdditional,
     "clue-discover-additional-connecting-location": clueAdditionalElsewhere,
     "clue-discover-additional-any-location": clueAdditionalElsewhere,
-    "clue-discover-any-location": clueDiscover,
-    "clue-discover-connecting-location": clueDiscover,
-    "clue-discover-your-location": clueDiscover,
     "clue-place-your-location": {
       value: "number",
       /** The clue comes from the token bank, not from you (Mysteries Remain). */
@@ -52,6 +52,16 @@ export const clues = defineCategory({
     "clue-move": {},
   },
   location: {
+    "location-clue-exist": {},
+    "location-clue-zero": {},
+    "location-enemy-exist": {
+      /** An exhausted one ("if there is an exhausted enemy at your location", Forensic Kit, Clean Sneak). */
+      "exhausted?": "yes",
+    },
+    "location-enemy-zero": {},
+    "location-shroud-dependent": {},
+    "location-shroud-reduction": { value: "amount" },
+    "location-ignore-effects": {},
     "location-create-connection": {},
     "location-move-investigator-self": moveInvestigator,
     "location-move-investigator-performer": moveInvestigator,
@@ -64,16 +74,6 @@ export const clues = defineCategory({
     },
     "location-move-enemy-any-location": {},
     "location-move-enemy-swap": {},
-    "location-clue-exist": {},
-    "location-clue-zero": {},
-    "location-enemy-zero": {},
-    "location-enemy-exist": {
-      /** An exhausted one ("if there is an exhausted enemy at your location", Forensic Kit, Clean Sneak). */
-      "exhausted?": "yes",
-    },
-    "location-ignore-effects": {},
-    "location-shroud-dependent": {},
-    "location-shroud-reduction": { value: "amount" },
   },
   remote: {
     "remote-investigate": {},

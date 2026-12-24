@@ -77,6 +77,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-seal-cancel-ignore-token", seal: true },
       { type: "timing-phase-investigation-turn-ends", timing: "at/if" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Spell", cardType: "event" },
+      { type: "recursion-event" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-spell", cardType: "event" },
@@ -95,6 +96,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-seal-cancel-ignore-token", seal: true },
       { type: "timing-phase-investigation-turn-ends", timing: "at/if" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Spell", cardType: "event" },
+      { type: "recursion-event" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-spell", cardType: "event" },
@@ -1357,6 +1359,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-asset", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true, only: true },
       { type: "timing-when-defeated" },
       { type: "deck-shuffle-into-player" },
@@ -1435,6 +1438,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "discard-pile-to-hand" },
       { type: "recursion-self-to-hand" },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true, only: true },
@@ -1467,6 +1471,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "deck-shuffle-into-player" },
       { type: "deck-draw-you", value: 1 },

@@ -15,10 +15,10 @@ const statsModBoostPassives = defineParameters({ value: "amount", "action?": "te
 
 export const tests = defineCategory({
   test: {
-    "test-initiate-agility": { difficulty: "amount" },
-    "test-initiate-combat": { difficulty: "amount" },
-    "test-initiate-intellect": { difficulty: "amount" },
     "test-initiate-willpower": { difficulty: "amount" },
+    "test-initiate-intellect": { difficulty: "amount" },
+    "test-initiate-combat": { difficulty: "amount" },
+    "test-initiate-agility": { difficulty: "amount" },
     "test-you-perform": {
       /** Only a test of that action: "during the next fight action you perform" (Snipe). */
       "action?": ["fight", "evade", "investigate"],
@@ -37,9 +37,9 @@ export const tests = defineCategory({
   },
   "skill-test-condition": {
     "skill-test-condition-successful": {},
-    "skill-test-condition-fail": { "penalty?": "yes" },
     "skill-test-condition-successful-during-an-attack": {},
     "skill-test-condition-successful-during-an-evade": {},
+    "skill-test-condition-fail": { "penalty?": "yes" },
   },
   "skill-value": {
     "skill-value-succeed-by-exactly": { value: "amount" },
@@ -59,6 +59,14 @@ export const tests = defineCategory({
     },
   },
   "stats-mod": {
+    "stats-mod-use-instead-of": {
+      /** The skill that is used. */
+      use: "skill",
+      /** The skill it replaces. */
+      insteadOf: "skill",
+      /** Only for this action. */
+      "action?": "test action",
+    },
     "stats-mod-add-stat": {
       /** The skill that is added. */
       from: "skill",
@@ -69,6 +77,17 @@ export const tests = defineCategory({
        * performing investigator's attack). Support.
        */
       "toOthers?": "yes",
+    },
+    "stats-mod-set-base": {
+      value: "number",
+      /** Only for this action. */
+      "action?": "test action",
+    },
+    "stats-mod-pump-resource": { valuePerPump: "number" },
+    "stats-mod-pump-uses": { valuePerPump: "number", usesType: "text" },
+    "stats-mod-from-resource": {
+      /** Resources held per +1. */
+      resourcesPerPoint: "number",
     },
     "stats-mod-boost-in-test-willpower": statsModBoostInTests,
     "stats-mod-boost-in-test-intellect": statsModBoostInTests,
@@ -85,45 +104,26 @@ export const tests = defineCategory({
     "stats-mod-boost-constant-combat": statsModBoostPassives,
     "stats-mod-boost-constant-agility": statsModBoostPassives,
     "stats-mod-boost-constant-any": statsModBoostPassives,
-    "stats-mod-pump-resource": { valuePerPump: "number" },
-    "stats-mod-pump-uses": { valuePerPump: "number", usesType: "text" },
-    "stats-mod-from-resource": {
-      /** Resources held per +1. */
-      resourcesPerPoint: "number",
-    },
-    "stats-mod-set-base": {
-      value: "number",
-      /** Only for this action. */
-      "action?": "test action",
-    },
-    "stats-mod-use-instead-of": {
-      /** The skill that is used. */
-      use: "skill",
-      /** The skill it replaces. */
-      insteadOf: "skill",
-      /** Only for this action. */
-      "action?": "test action",
-    },
   },
   commit: {
     "commit-other-investigator": { "range?": ["your-location", "connecting", "any"] },
+    "commit-benefits-performer": {},
     "commit-from-non-hand": {
       "source?": ["deck-top", "discard", "attached"],
       /** Only this card itself ("You may commit Persistence to a skill test from your discard pile"). */
       "self?": "yes",
     },
     "commit-found-card": { "source?": ["own-deck", "investigator-discard"] },
+    "commit-any-test": {},
+    "commit-after-reveal": {},
     "commit-max": { "value?": "number" },
-    "commit-benefits-performer": {},
+    "commit-count-condition": {},
     "commit-during-investigation": {},
     "commit-during-attack": {},
     "commit-during-evade": {},
     "commit-during-parley": {},
     /** Only a test of a basic action, which a parley never is. */
     "commit-during-basic-action": { "action?": ["fight", "investigate", "evade"] },
-    "commit-count-condition": {},
-    "commit-any-test": {},
-    "commit-after-reveal": {},
   },
   "skill-icon": {
     "skill-icon-gain": {

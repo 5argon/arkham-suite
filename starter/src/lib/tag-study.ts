@@ -25,19 +25,14 @@ export interface TagLayout {
 	longerPrefixes: LongerPrefix[];
 }
 
-/** Prefixes whose tags follow the order things happen in. The rest are in the order of their names, which
- *  keeps the ones that go on with the same word together (`stats-mod-pump-`). */
-const IN_ORDER: ReadonlySet<TagPrefix> = new Set(['timing', 'phase', 'duration']);
-
-/** The tags of a prefix that some card has, laid out by the inner prefixes the tags package declares. Those
- *  of an inner prefix are in the order the tags package declares them, which puts the ones learned together
- *  side by side (`chaos-bag-add-bless`, `chaos-bag-remove-bless`). */
+/** The tags of a prefix that some card has, laid out by the inner prefixes the tags package declares, in the
+ *  order it declares them: the ones learned together side by side (`recursion-asset`, `recursion-event`,
+ *  `recursion-skill`), or the order things happen in (`timing-phase-`). */
 export function studyPrefix(prefix: TagPrefix): TagLayout {
-	const used = tagsOfPrefix(prefix);
-	const tags = IN_ORDER.has(prefix) ? used : [...used].sort((a, b) => a.localeCompare(b, 'en'));
+	const tags = tagsOfPrefix(prefix);
 	const inner: readonly string[] = innerPrefixes[prefix as keyof typeof innerPrefixes] ?? [];
 	const longerPrefixes = inner
-		.map((start) => ({ prefix: `${start}-`, tags: used.filter((t) => innerPrefixOf(t) === start) }))
+		.map((start) => ({ prefix: `${start}-`, tags: tags.filter((t) => innerPrefixOf(t) === start) }))
 		.filter(({ tags }) => tags.length > 0);
 	return { longerPrefixes, single: tags.filter((t) => innerPrefixOf(t) === undefined) };
 }

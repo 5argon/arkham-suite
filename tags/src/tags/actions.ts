@@ -16,15 +16,6 @@ export const actions = defineCategory({
     "ability-forced": {},
   },
   action: {
-    "action-gain-fast": {},
-    "action-trigger-ignoring-cost": {
-      /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
-      "zone?": ["discard"],
-    },
-    "action-trigger-from-hand": {
-      /** True when activating discards the card instead of exhausting it. */
-      "discardInstead?": "yes",
-    },
     "action-additional": {
       "canOnlyBeUsedTo?": "action",
       /** Assume 1 action if not specified. */
@@ -45,6 +36,18 @@ export const actions = defineCategory({
        */
       "action?": "action",
     },
+    "action-gain-fast": {},
+    "action-trigger-ignoring-cost": {
+      /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
+      "zone?": ["discard"],
+    },
+    "action-trigger-from-hand": {
+      /** True when activating discards the card instead of exhausting it. */
+      "discardInstead?": "yes",
+    },
+    "action-lose": {},
+    "action-end-turn": {},
+    "action-support-parley": {},
     "action-bold-investigate": actionBold,
     "action-bold-move": actionBold,
     "action-bold-fight": actionBold,
@@ -52,9 +55,6 @@ export const actions = defineCategory({
     "action-bold-evade": actionBold,
     "action-bold-parley": actionBold,
     "action-bold-resign": actionBold,
-    "action-lose": {},
-    "action-end-turn": {},
-    "action-support-parley": {},
   },
   keyword: {
     "keyword-fast": {},

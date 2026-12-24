@@ -332,6 +332,10 @@ Sealing a token is one of the things that it answers.
 
 It is only about this card itself.
 
+### recursion-*
+
+The card brings back itself, not another card of that type.
+
 ### deal-*
 
 Only your own investigator, never another one.

@@ -257,6 +257,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "play-area-play-from-other-zone", zone: "discard", cardType: "event" },
+      { type: "recursion-event" },
       { type: "recursion-play-from-discard" },
       { type: "timing-after-play-card", cardType: "event" },
       { type: "play-area-to-deck" },

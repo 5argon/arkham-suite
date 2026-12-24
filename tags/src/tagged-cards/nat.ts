@@ -25,6 +25,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: "all" },
       { type: "deck-search-discard", range: "all" },
       { type: "play-area-play-from-other-zone", zone: "discard", trait: "Weapon", cardType: "asset" },
+      { type: "recursion-play-from-discard" },
       { type: "play-area-play-from-other-zone", zone: "deck", trait: "Weapon", cardType: "asset" },
       { type: "trait-support-weapon", cardType: "asset" },
       { type: "deck-shuffle-player" },

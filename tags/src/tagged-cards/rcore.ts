@@ -64,6 +64,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "play-area-play-from-other-zone", zone: "discard", cardType: "event" },
+      { type: "recursion-event" },
       { type: "investigator-restriction" },
       { type: "timing-after-play-card", cardType: "event" },
       { type: "recursion-play-from-discard" },

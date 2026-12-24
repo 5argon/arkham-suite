@@ -393,6 +393,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "recursion-play-from-discard" },
+      { type: "recursion-event", self: true },
       { type: "play-area-play-from-other-zone", zone: "discard", self: true },
       { type: "dream-flip-asset", value: 2 },
       { type: "discard-pile-to-deck", bottom: true },

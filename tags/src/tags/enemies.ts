@@ -8,14 +8,21 @@ const damageToEnemy = defineParameters({
 
 export const enemies = defineCategory({
   enemy: {
+    "enemy-exhaust": {},
     "enemy-does-not-ready": {},
+    "enemy-evade-multiple": {},
+    "enemy-ignore-keyword": {
+      /** Such as "Retaliate". */
+      keyword: "text",
+      /** The enemy LOSES the keyword for a while (Ofuda) instead of you ignoring it. */
+      "loses?": "yes",
+    },
     "enemy-gain-alert": {},
     "enemy-gain-aloof": {},
     "enemy-gain-retaliate": {},
     "enemy-cannot-attack": {},
     "enemy-cannot-move": {},
     "enemy-cannot-move-into-location": {},
-    "enemy-exhaust": {},
     "enemy-engage-with-you": {},
     "enemy-engage-with-you-multiple": {},
     "enemy-engage-stay": {},
@@ -25,16 +32,9 @@ export const enemies = defineCategory({
       "fromAll?": "yes",
     },
     "enemy-engage-none": {},
-    "enemy-evade-multiple": {},
     "enemy-mitigation-defeat": {},
     "enemy-mitigation-discard": {},
     "enemy-mitigation-back-to-encounter-deck": {},
-    "enemy-ignore-keyword": {
-      /** Such as "Retaliate". */
-      keyword: "text",
-      /** The enemy LOSES the keyword for a while (Ofuda) instead of you ignoring it. */
-      "loses?": "yes",
-    },
     "enemy-value-fight": {},
     "enemy-value-fight-reduction": {},
     "enemy-value-health": {},
@@ -47,15 +47,15 @@ export const enemies = defineCategory({
   },
   damage: {
     "damage-plus": { value: "amount", "attack?": ["any"] },
+    "damage-spread": { value: "amount" },
     "damage-instead-range": { from: "number", to: "number" },
     "damage-instead-fail-range": { from: "number", to: "number" },
     "damage-redirect-attack": {},
-    "damage-spread": { value: "amount" },
-    "damage-move-to-enemy": {},
     "damage-redirect-own-attack": {
       /** The attack is the card's own Fight ability (.45 Thompson), not one of another card (Oops!). */
       "ownFight?": "yes",
     },
+    "damage-move-to-enemy": {},
     "damage-to-engaged-enemy": damageToEnemy,
     "damage-to-attacking-enemy": damageToEnemy,
     "damage-to-evaded-enemy": damageToEnemy,

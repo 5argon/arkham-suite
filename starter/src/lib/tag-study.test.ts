@@ -24,12 +24,13 @@ describe('the pages to learn the tags', () => {
 		expect([...shown].sort()).toEqual(baseTagTypes.filter(countOf).sort());
 	});
 
-	it('are in the order of their names, which keeps the ones that go on with the same word together', () => {
-		const { single } = studyPrefix('stats-mod');
-		expect(single).toEqual([...single].sort((a, b) => a.localeCompare(b, 'en')));
-		const pumps = single.flatMap((tag, i) => (tag.startsWith('stats-mod-pump-') ? [i] : []));
-		expect(pumps.length).toBe(2);
-		expect(pumps[1] - pumps[0]).toBe(1);
+	it('are in the order the tags package declares them, which puts the ones learned together side by side', () => {
+		const { single } = studyPrefix('recursion');
+		expect(single.slice(0, 3)).toEqual(['recursion-asset', 'recursion-event', 'recursion-skill']);
+		const bag = studyPrefix('chaos').longerPrefixes.find(
+			({ prefix }) => prefix === 'chaos-bag-'
+		)!.tags;
+		expect(bag.indexOf('chaos-bag-remove-bless') - bag.indexOf('chaos-bag-add-bless')).toBe(1);
 	});
 
 	it('follow the order things happen in, for timing', () => {

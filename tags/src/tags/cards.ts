@@ -2,6 +2,11 @@ import { defineParameters, defineCategory } from "../define.ts";
 
 const deckLook = defineParameters({ value: "amount", reorder: "boolean" });
 
+const recursion = defineParameters({
+  /** It brings back itself (Improvised Shield, Persistence), not another card of the type. */
+  "self?": "yes",
+});
+
 export const cards = defineCategory({
   deck: {
     "deck-discard-card-choose": {},
@@ -49,8 +54,8 @@ export const cards = defineCategory({
   },
   hand: {
     "hand-size-max-increase": { value: "amount" },
-    "hand-opening-increase": { value: "amount" },
     "hand-size-max-decrease": { value: "amount" },
+    "hand-opening-increase": { value: "amount" },
   },
   "discard-pile": {
     "discard-pile-to-hand": {},
@@ -63,9 +68,9 @@ export const cards = defineCategory({
     },
   },
   recursion: {
-    "recursion-asset": {},
-    "recursion-event": {},
-    "recursion-skill": {},
+    "recursion-asset": recursion,
+    "recursion-event": recursion,
+    "recursion-skill": recursion,
     "recursion-play-from-discard": {},
     "recursion-self-to-hand": {},
     "recursion-replay": {},
@@ -81,11 +86,11 @@ export const cards = defineCategory({
     "bonded-search": {},
   },
   dream: {
-    "dream-remove": { value: "amount" },
-    "dream-move": { value: "amount" },
     "dream-place": { value: "amount" },
-    "dream-flip-asset": { value: "amount" },
+    "dream-move": { value: "amount" },
+    "dream-remove": { value: "amount" },
     "dream-condition": {},
+    "dream-flip-asset": { value: "amount" },
     "dream-play": {},
   },
   "remove-from-game": {
