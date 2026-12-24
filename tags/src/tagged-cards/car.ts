@@ -195,8 +195,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "deck-look-you", value: 3, reorder: true },
-      { type: "deck-look-investigator", value: 3, reorder: true },
+      { type: "deck-reveal-you", value: 3, reorder: true },
+      { type: "deck-reveal-investigator", value: 3, reorder: true },
       { type: "deck-draw-investigator", value: 1 },
       { type: "deck-shuffle-player" },
       { type: "heal-horror-investigator", value: 2 },
@@ -339,7 +339,7 @@ const taggedCards: TaggedCard[] = [
       { type: "enemy-value-remaining-health" },
       { type: "skill-test-condition-successful" },
       { type: "enemy-mitigation-back-to-encounter-deck" },
-      { type: "deck-shuffle-encounter" },
+      { type: "deck-shuffle-into-encounter" },
       { type: "action-bold-parley" },
     ],
   },
@@ -396,11 +396,11 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "deck-look-investigator", value: 3, reorder: false },
+      { type: "deck-reveal-investigator", value: 3, reorder: false },
       { type: "deck-draw-investigator", value: 1 },
       { type: "deck-shuffle-player" },
       { type: "heal-horror-investigator", value: 2 },
-      { type: "deck-look-you", value: 3, reorder: false },
+      { type: "deck-reveal-you", value: 3, reorder: false },
     ],
   },
   {

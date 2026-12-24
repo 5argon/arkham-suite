@@ -127,4 +127,11 @@ export const costs = defineCategory({
     "gain-resource-investigator": { value: "amount" },
     "gain-resource-move-investigator": {},
   },
+  lose: {
+    /**
+     * Losing resources from your pool as a penalty, not spending them to pay for something (Earthly
+     * Serenity on a success by 0). A loss on a chaos token keeps chaos-downside-resource beside it.
+     */
+    "lose-resource-you": { value: "amount" },
+  },
 });

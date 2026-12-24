@@ -251,7 +251,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "deck-search-encounter", range: { type: "top", cards: 9 } },
+      { type: "deck-search-encounter", range: { type: "top", cards: 9 }, cardType: "enemy" },
       { type: "deck-draw-encounter", value: 1 },
       { type: "deck-shuffle-encounter" },
       { type: "deck-draw-you", value: 1 },
@@ -408,7 +408,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "location-enemy-zero" },
       { type: "discard-pile-to-deck" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-play-when" },
     ],

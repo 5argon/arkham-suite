@@ -311,7 +311,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-phase-mythos-draw-encounter", timing: "when" },
-      { type: "deck-search-encounter", range: { type: "top", cards: 9 } },
+      { type: "deck-search-encounter", range: { type: "top", cards: 9 }, cardType: "enemy" },
       { type: "enemy-engage-with-you" },
       { type: "deck-shuffle-encounter" },
       { type: "keyword-fast" },
@@ -409,8 +409,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "chaos-reveal-more" },
-      { type: "chaos-reveal-more-choose" },
+      { type: "chaos-reveal-more", choose: true },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "keyword-fast" },
@@ -1088,7 +1087,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "discard-pile-to-deck" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "deck-draw-you", value: 1 },
       { type: "remove-from-game-self" },
     ],

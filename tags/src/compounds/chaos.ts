@@ -6,7 +6,6 @@ export const chaos = defineCompounds({
       "chaos-reveal-more",
       "chaos-reveal-another-instead",
       "chaos-reveal-sealed-instead",
-      "chaos-reveal-more-choose",
       "chaos-ignore-effect",
       "chaos-ignore-modifier",
       "chaos-do-not-reveal",
@@ -33,7 +32,8 @@ export const chaos = defineCompounds({
   /** On arkham.life: Diana Stanley, and Agatha Crane, who wants chaos tokens ignored. */
   "c-ignore-token": {
     tags: [
-      "chaos-reveal-more-choose",
+      // choosing which token to resolve ignores the rest (Olive McBride)
+      { type: "chaos-reveal-more", where: { choose: true } },
       "chaos-ignore-effect",
       "chaos-ignore-modifier",
     ],

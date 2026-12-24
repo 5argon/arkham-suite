@@ -176,12 +176,12 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "cancel-encounter-effect" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "investigator-restriction" },
       { type: "target-investigator-your-location" },
       { type: "cancel-revelation" },
       { type: "cancel-weakness-draw" },
-      { type: "deck-shuffle-encounter" },
+      { type: "deck-shuffle-into-encounter" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -1547,7 +1547,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "ability-forced" },
     ],
   },
@@ -1592,7 +1592,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "ability-forced" },
     ],
   },
@@ -1619,7 +1619,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "event",
     tags: [
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "deck-draw-fill-hand", value: "dynamic" },
       { type: "remove-from-game-self" },
     ],

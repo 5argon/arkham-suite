@@ -88,7 +88,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-discount", value: 2 },
       { type: "trait-support-spell", cardType: "event" },
       { type: "play-area-to-deck" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "heal-damage-you", value: 1 },
     ],
   },

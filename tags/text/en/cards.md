@@ -16,11 +16,17 @@ Searches an investigator's deck, or pays off being found by a search ([Mandy Tho
 
 Deck search: searches an investigator's deck or pays off being found by a search ([Mandy Thompson](/card/06002), beside the encounter deck's `deck-search-encounter`). Search is the wider family.
 
-### c-player-deck-look
+### c-player-deck-look-reveal
 
-Look at / reorder the top of a player deck: yours or an ally's.
+Looks at or reveals the top cards of an investigator's deck, yours or another's.
 
-Yours or another investigator's.
+Looking ([Scrying](/card/01061)) and revealing ([Unbridled Knowledge](/card/12043)) both show the top of the deck, so a deck built to know what comes next wants both.
+
+### c-deck-shuffle
+
+Leaves a deck shuffled, so its top cards are no longer known.
+
+The encounter deck or an investigator's, shuffled after a search ([Research Librarian](/card/01032)) or with a card shuffled into it ([Close Call](/card/01083), [Quantum Flux](/card/03196)).
 
 ### c-big-hand
 
@@ -116,9 +122,9 @@ Looks at the top cards of a deck, and what is done with them.
 
 ### deck-look-you
 
-Look at or reveal the top cards of your deck, maybe reordering them, without searching (e.g. [Unbridled Knowledge](/card/12043)).
+Look at the top cards of your deck, maybe reordering them, without searching (e.g. [Scrying](/card/01061)).
 
-Look at the top cards of your deck, and reorder them or not, without taking a certain one out, which is `deck-search-*` ([Gloria Goldberg](/card/11014) works on these). Another investigator's deck is `deck-look-investigator`. A card that looks at any investigator's deck has both, since yours is one of them ([Scrying](/card/01061)).
+Look at the top cards of your deck, and reorder them or not, without taking a certain one out, which is `deck-search-*`. Revealing them for everyone to see is `deck-reveal-you` ([Unbridled Knowledge](/card/12043)). Another investigator's deck is `deck-look-investigator`. A card that looks at any investigator's deck has both, since yours is one of them ([Scrying](/card/01061)).
 
 ### deck-look-encounter
 
@@ -128,15 +134,15 @@ Look at cards of the encounter deck, in those words ([Gloria Goldberg](/card/110
 
 ### deck-look-investigator
 
-Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. [Parallel Fates](/card/08066)).
+Look at the top cards of another investigator's deck, maybe reordering them (e.g. [Parallel Fates](/card/08066)).
 
-Look at the top cards of another investigator's deck.
+Look at the top cards of another investigator's deck. Revealing them is `deck-reveal-investigator`.
 
 ### deck-look-place-bottom
 
 Put a looked-at card on the bottom of its deck instead of back on top (e.g. [Alyssa Graham](/card/02232)).
 
-A looked-at card goes to the bottom of the deck. Goes with a `deck-look-*` tag.
+A looked-at card goes to the bottom of the deck. Goes with a `deck-look-*` or `deck-reveal-*` tag, which says which deck ([Antediluvian Hymn](/card/10093) reveals).
 
 ### deck-look-to-hand
 
@@ -144,11 +150,27 @@ Adds cards you looked at to a hand, without searching (e.g. [Scroll of Secrets](
 
 Adds looked-at cards to your hand ([Friends in Low Places](/card/09060)) or to their owner's ([Scroll of Secrets](/card/05116)). It finds a card the way a search does, though the text does not search. Accompanies a `deck-look-*` tag.
 
+### deck-reveal-*
+
+Reveals cards from a deck for everyone to see.
+
 ### deck-reveal-encounter
 
 Reveals cards from the encounter deck for everyone to see (e.g. [Antediluvian Hymn](/card/10093)).
 
 Reveal cards of the encounter deck, seen by everyone, and deal with them ([Antediluvian Hymn](/card/10093), [Nature of the Beast](/card/09111)).
+
+### deck-reveal-you
+
+Reveal the top cards of your deck for everyone to see, maybe reordering them (e.g. [Unbridled Knowledge](/card/12043)).
+
+Revealing, in those words ([Jeremiah Kirby](/card/08032)), or playing with the top card revealed ([Norman Withers](/card/08004)). Looking at them is `deck-look-you`. A card that reveals from any investigator's deck has `deck-reveal-investigator` too, since yours is one of them ([Black Market](/card/08055)).
+
+### deck-reveal-investigator
+
+Reveal the top cards of another investigator's deck for everyone to see (e.g. [Psychoanalysis](/card/60264)).
+
+Revealing, in those words ([Heed the Dream](/card/09115) reveals from each investigator's deck). Looking at them is `deck-look-investigator`.
 
 ### deck-search-*
 
@@ -161,6 +183,10 @@ Search a discard pile, yours or another investigator's, for a card (e.g. [Smuggl
 ### deck-search-encounter
 
 Search the encounter deck for a card, usually to pull out an enemy (e.g. [On the Hunt](/card/03263)).
+
+With `cardType: enemy`, it searches for an enemy to bring into play ([Kicking the Hornet's Nest](/card/09068), [Stalk Prey](/card/60567)). [Otherworld Codex](/card/06158) searches for any card, and has no `cardType`.
+
+With `discardPile`, it searches the encounter discard pile too (["Where's the party?"](/card/11053)). An investigator's discard pile is `deck-search-discard`.
 
 ### deck-search-you
 
@@ -178,13 +204,33 @@ Triggers when this card is among the cards searched from your deck (e.g. [Surpri
 
 Reacts to being found: "[reaction] When you search your deck and X is among the searched cards" ([Occult Evidence](/card/06008), [Astounding Revelation](/card/06023), [Surprising Find](/card/06278)). It searches nothing itself, so it has no `range`.
 
+### deck-shuffle-*
+
+Shuffles a deck, or shuffles cards into it.
+
 ### deck-shuffle-encounter
 
-Shuffle cards, often an enemy, into the encounter deck, or shuffle the encounter deck (e.g. [Close Call](/card/01083)).
+Shuffle the encounter deck, usually after searching it (e.g. [On the Hunt](/card/03263)).
+
+Shuffling back the cards a search, a look or a reveal left behind is this too ([Otherworld Codex](/card/06158), [Parallel Fates](/card/60415)): they never left the deck. A card that did, such as an enemy in play, is `deck-shuffle-into-encounter`.
 
 ### deck-shuffle-player
 
-Shuffle cards into a player deck, or shuffle it after a search (e.g. [Quantum Flux](/card/03196)).
+Shuffle an investigator's deck, usually after searching it (e.g. [Research Librarian](/card/01032)).
+
+Shuffling back the cards a search, a look or a reveal left behind is this too ([Rabbit's Foot](/card/50010), [Jeremiah Kirby](/card/08032), [Psychoanalysis](/card/60264)): they never left the deck. A card that did, from your hand, play or discard pile, is `deck-shuffle-into-player`.
+
+### deck-shuffle-into-encounter
+
+Shuffle a card into the encounter deck, often an enemy in play (e.g. [Close Call](/card/01083)).
+
+An encounter card you drew goes back too ([Dr. William T. Maleson](/card/02302), [Nine of Rods](/card/54009)), and so does one from outside the game ([Stargazing](/card/06027)). Shuffling the deck after searching it is `deck-shuffle-encounter`.
+
+### deck-shuffle-into-player
+
+Shuffle a card into an investigator's deck, from your hand, play or discard pile (e.g. [Quantum Flux](/card/03196)).
+
+A card shuffling itself back instead of being discarded ([Winging It](/card/04272), [Improvised Shield](/card/09103)), a weakness sent back ([All In](/card/04309)), and bonded cards brought in ([Hallowed Mirror](/card/05313)) are this. Shuffling the deck after searching it is `deck-shuffle-player`.
 
 ## hand
 

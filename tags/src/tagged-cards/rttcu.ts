@@ -24,7 +24,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "play-area-to-deck" },
       { type: "ability-reaction" },
       { type: "ability-forced" },
@@ -55,7 +55,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "play-area-to-deck" },
       { type: "ability-reaction" },
       { type: "ability-forced" },
@@ -133,7 +133,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-revelation" },
       { type: "cancel-encounter-effect" },
-      { type: "deck-shuffle-encounter" },
+      { type: "deck-shuffle-into-encounter" },
       { type: "deck-draw-encounter", value: 1 },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },

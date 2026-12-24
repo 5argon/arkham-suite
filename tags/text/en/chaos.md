@@ -198,11 +198,7 @@ Reveal additional chaos tokens for a skill test, often so you can pick which one
 
 Reveal more tokens than the skill test asks for ([Grotesque Statue](/card/60421), ["Eat lead!"](/card/52002), [Katarina Sojka](/card/11069)). Replacing the revealed token with another is `chaos-reveal-another-instead`.
 
-### chaos-reveal-more-choose
-
-Reveal more chaos tokens than the test asks for, then choose which of them to resolve (e.g. [Olive McBride](/card/04197)).
-
-The cards reveal several tokens ([Grotesque Statue](/card/60421), [Dark Prophecy](/card/04032), [Against All Odds](/card/04202)), you choose which to resolve and ignore the rest. [Jacqueline Fine](/card/60401) chooses the other way, the tokens she cancels. Every one of them also has `chaos-reveal-more`. Revealing until a symbol comes up, with no choice of which to resolve ([Katarina Sojka](/card/11069)), is `chaos-reveal-more` and `chaos-ignore-effect`.
+With `choose`, you choose among the tokens revealed which to resolve and ignore the rest ([Grotesque Statue](/card/60421), [Dark Prophecy](/card/04032), [Against All Odds](/card/04202)). [Jacqueline Fine](/card/60401) chooses the other way, the tokens she cancels. Revealing until a symbol comes up, with no choice of which to resolve ([Katarina Sojka](/card/11069)), has no `choose`, and has `chaos-ignore-effect` for the rest.
 
 ### chaos-reveal-manual
 

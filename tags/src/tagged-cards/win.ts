@@ -230,7 +230,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-found-card", source: "own-deck" },
       { type: "commit-from-non-hand", source: "deck-top" },
       { type: "deck-discard-deck" },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "timing-skill-st2-commit-cards", timing: "after" },
     ],
     taboo: {

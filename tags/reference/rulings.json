@@ -587,6 +587,16 @@
       "Created 2026-12-21 (owner): what answers being about to be defeated (Perseverance, Cheat Death, St. Hubert's Key, Talisman of Protection, Hank Samson; Oathsworn with asset). The card keeps its damage and horror tags too."
     ]
   },
+  "lose-resource-you": {
+    "rulings": [
+      "Created 2026-12-24 (owner): resources you lose as a penalty, never ones spent to pay (cost-*-spend-resource). Earthly Serenity's \"if you succeed by 0, lose 1 resource\"; Ineffable Truth's loss on a token keeps chaos-downside-resource beside it, as Rite of Seeking has action-lose beside chaos-downside-action."
+    ]
+  },
+  "c-self-damage": {
+    "rulings": [
+      "Damage you take from your own card counts, whatever the reason: a cost, a chaos token, or a penalty the card deals you (Blur's \"if you succeed by 0, take 1 damage\", deal-damage-investigator with self) (owner 2026-12-24). Calvin Wright and Marie Lambeau want all of it."
+    ]
+  },
   "c-pvp": {
     "rulings": [
       "Created 2026-12-21 (owner, named for hurting the others on purpose): deal-damage-investigator and deal-horror-investigator that can reach other investigators. Not damage-instead-fail-range, the Shotgun family's failed attack. self marks the ones that only hurt you (Blur, Blood Curse (0), Calvin Wright's elder sign)."
@@ -909,12 +919,64 @@
   "chaos-ignore-effect": {
     "rulings": [
       "Only the word ignore (ruled 2026-12-05, the replaced: true detail is gone): a token treated as something else takes the treat-as tag, chaos-change-modifier with treatAs: 0 for \"treat its modifier as 0\" (Jim Culver, Accursed), chaos-treat-token-as with to: \"0\" for \"treat it as a 0 token\" (Snipe). The Black Cat's own effects instead of the symbol's are its chaos-change-modifier and chaos-reveal-payoff; Ancient Covenant's \"Do not reveal another token\" is chaos-do-not-reveal.",
-      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-reveal-more-choose."
+      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-reveal-more with choose."
+    ]
+  },
+  "deck-search-encounter": {
+    "rulings": [
+      "Searching the encounter discard pile too is discardPile on this tag (owner 2026-12-24): \"Search the encounter deck and discard pile\" (\"Where's the party?\"). deck-search-discard is for an investigator's discard pile, yours or another's.",
+      "cardType: enemy is a search \"for an enemy\", in those words (owner 2026-12-24): On the Hunt, Kicking the Hornet's Nest, \"Where's the party?\", Stalk Prey, Paint the Town Red. Otherworld Codex chooses any non-Elite card, so it has none."
+    ]
+  },
+  "c-deck-shuffle": {
+    "rulings": [
+      "Created 2026-12-24 (owner): every deck-shuffle-* tag, since a card shuffled into a deck shuffles it too. The tags stay apart because the words name different things, a deck or a card going into it."
+    ]
+  },
+  "deck-look-you": {
+    "rulings": [
+      "Only \"look at\" in the card's words; revealing is deck-reveal-you (owner 2026-12-24)."
+    ],
+    "notMembers": [
+      {
+        "card": "Livre d'Eibon",
+        "reason": "swaps or commits the top card of your deck without looking at it; it works on Norman Withers's revealed top card"
+      }
+    ]
+  },
+  "deck-reveal-you": {
+    "rulings": [
+      "Created 2026-12-24 (owner), as deck-reveal-encounter for player decks: \"reveal\" in the card's words (Unbridled Knowledge, Jeremiah Kirby), or playing with the top card revealed (Norman Withers). A card revealing from each or any investigator's deck has deck-reveal-investigator too (Psychoanalysis, Black Market, Heed the Dream)."
+    ]
+  },
+  "deck-reveal-investigator": {
+    "rulings": [
+      "Created 2026-12-24 (owner): another investigator's deck revealed, in those words (Psychoanalysis, Black Market, Heed the Dream). Looking is deck-look-investigator. c-support and c-player-deck-look-reveal take both."
+    ]
+  },
+  "deck-shuffle-encounter": {
+    "rulings": [
+      "Split from deck-shuffle-into-encounter (owner 2026-12-24): this tag shuffles the deck itself, after a search, or with the cards a search, look or reveal left behind (Otherworld Codex's searched cards, Parallel Fates's looked-at ones), which never left it."
+    ]
+  },
+  "deck-shuffle-player": {
+    "rulings": [
+      "Split from deck-shuffle-into-player (owner 2026-12-24): this tag shuffles the deck itself, after a search, or with the cards a search, look or reveal left behind (Rabbit's Foot, Jeremiah Kirby, Daredevil (2)'s other revealed cards), which never left it. A deck search carries it even where the text leaves the shuffle to the rules (Anna Kaslow, Dirty Deeds)."
+    ]
+  },
+  "deck-shuffle-into-encounter": {
+    "rulings": [
+      "A card that left the encounter deck going back in (owner 2026-12-24): an enemy in play (Close Call, Persuasion), an encounter card just drawn (Dr. William T. Maleson, Nine of Rods), or one from outside the game (Stargazing)."
+    ]
+  },
+  "deck-shuffle-into-player": {
+    "rulings": [
+      "A card that left an investigator's deck going back in (owner 2026-12-24): from hand (Glimpse the Unthinkable), play (Tommy Muldoon, Improvised Shield), the discard pile (Quantum Flux, Respite), a weakness drawn or discarded (All In, Daredevil (0), Written in the Stars), set aside (Black Market), or bonded cards brought in (Hallowed Mirror). Smuggled Goods shuffles itself in, and has no deck-shuffle-player for its search of the top 9."
     ]
   },
   "deck-look-to-hand": {
     "rulings": [
-      "2026-12-04: Scroll of Secrets and Friends in Low Places look at cards and add some to a hand. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-to-hand, and c-player-deck-look has them. No compound joins looking to searching, or all searches whatever the pile (owner 2026-12-20)."
+      "2026-12-04: Scroll of Secrets and Friends in Low Places look at cards and add some to a hand. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-to-hand, and c-player-deck-look-reveal has them. No compound joins looking to searching, or all searches whatever the pile (owner 2026-12-20)."
     ]
   },
   "deck-reveal-encounter": {
@@ -1020,9 +1082,9 @@
       }
     ]
   },
-  "chaos-reveal-more-choose": {
+  "chaos-reveal-more": {
     "rulings": [
-      "Reveals more tokens than the test asks for and lets you choose among them (owner 2026-12-24), so every member also has chaos-reveal-more. Choosing the tokens to cancel instead of the ones to resolve (Jacqueline Fine) is the same choice."
+      "choose is a parameter, not a tag of its own (owner 2026-12-24): a card that lets you choose among the tokens revealed always reveals more. Choosing the tokens to cancel instead of the ones to resolve (Jacqueline Fine) is the same choice."
     ]
   },
   "condition-health": {

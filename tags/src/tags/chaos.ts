@@ -50,8 +50,13 @@ export const chaos = defineCategory({
       "penalty?": "yes",
     },
     "chaos-reveal-token-modifier": { modifier: ["negative", "non-negative"] },
-    "chaos-reveal-more": {},
-    "chaos-reveal-more-choose": {},
+    "chaos-reveal-more": {
+      /**
+       * You choose among the tokens revealed: which to resolve, ignoring the rest (Olive McBride, Dark
+       * Prophecy), or which to cancel (Jacqueline Fine). Left out when the card says which (Katarina Sojka).
+       */
+      "choose?": "yes",
+    },
     "chaos-reveal-manual": {},
     "chaos-reveal-another-instead": {},
     "chaos-reveal-sealed-instead": {},

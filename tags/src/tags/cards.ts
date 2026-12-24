@@ -19,8 +19,19 @@ export const cards = defineCategory({
     "deck-look-place-bottom": {},
     "deck-look-to-hand": {},
     "deck-reveal-encounter": { value: "amount" },
+    "deck-reveal-you": deckLook,
+    "deck-reveal-investigator": deckLook,
     "deck-search-discard": { range: "range" },
-    "deck-search-encounter": { range: "range" },
+    "deck-search-encounter": {
+      range: "range",
+      /** It searches the encounter discard pile too ("Where's the party?"). */
+      "discardPile?": "yes",
+      /**
+       * What it searches for, in the card's words ("for an enemy", On the Hunt). Left out for any card
+       * (Otherworld Codex).
+       */
+      "cardType?": ["enemy"],
+    },
     "deck-search-you": { range: "range" },
     "deck-search-investigator": {
       range: "range",
@@ -33,6 +44,8 @@ export const cards = defineCategory({
     "deck-search-reaction": {},
     "deck-shuffle-encounter": {},
     "deck-shuffle-player": {},
+    "deck-shuffle-into-encounter": {},
+    "deck-shuffle-into-player": {},
   },
   hand: {
     "hand-size-max-increase": { value: "amount" },

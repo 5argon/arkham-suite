@@ -273,7 +273,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "deck-draw-you", value: 1 },
-      { type: "deck-shuffle-player" },
+      { type: "deck-shuffle-into-player" },
       { type: "deck-draw-you", value: "dynamic" },
     ],
   },

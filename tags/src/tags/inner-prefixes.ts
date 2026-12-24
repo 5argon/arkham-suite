@@ -17,7 +17,7 @@ export const innerPrefixes = {
   "stats-mod": ["stats-mod-boost-constant", "stats-mod-boost-in-test", "stats-mod-boost-lasting"],
   commit: ["commit-during"],
   chaos: ["chaos-bag", "chaos-downside", "chaos-reveal"],
-  deck: ["deck-discard", "deck-draw", "deck-look", "deck-search"],
+  deck: ["deck-discard", "deck-draw", "deck-look", "deck-reveal", "deck-search", "deck-shuffle"],
   "play-area": ["play-area-into", "play-area-play"],
   uses: ["uses-support", "uses-x"],
   trait: ["trait-support"],

@@ -38,7 +38,7 @@ Discards itself as a cost: of an ability, from play ([Beat Cop](/card/01018)) or
 
 Pay with your own health to activate an ability.
 
-Damage to yourself, as a cost or from a chaos token.
+Damage to yourself, as a cost, from a chaos token, or as a penalty of the card itself ([Blur](/card/08109) when you succeed by 0).
 
 ### c-self-horror
 
@@ -337,3 +337,13 @@ Another investigator, or whoever performs the test, gains resources: economy sup
 Moves or trades resources between investigators rather than gaining new ones (e.g. [Teamwork](/card/02018)).
 
 Moves resources between investigators' pools. No value, since the amount varies.
+
+## lose
+
+Losing resources from your pool.
+
+### lose-resource-you
+
+You lose resources as a penalty (e.g. [Earthly Serenity](/card/08117) when you succeed by 0).
+
+Paying resources for a card or an ability is spending them, a `cost-*-spend-resource`. A loss when a chaos token is revealed has `chaos-downside-resource` too ([Ineffable Truth](/card/60409)).

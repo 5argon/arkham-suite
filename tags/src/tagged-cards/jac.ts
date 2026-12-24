@@ -9,12 +9,11 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "target-investigator-your-location" },
-      { type: "chaos-reveal-more" },
+      { type: "chaos-reveal-more", choose: true },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "deck-draw-you", value: 1 },
       { type: "timing-after-seal-cancel-ignore-token" },
-      { type: "chaos-reveal-more-choose" },
     ],
   },
   {
@@ -143,6 +142,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-to-evaded-enemy", value: 1 },
       { type: "ability-action" },
       { type: "action-bold-evade", trigger: "action" },
+      { type: "lose-resource-you", value: 1 },
     ],
   },
   {
@@ -287,8 +287,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
-      { type: "chaos-reveal-more" },
-      { type: "chaos-reveal-more-choose" },
+      { type: "chaos-reveal-more", choose: true },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -299,8 +298,7 @@ const taggedCards: TaggedCard[] = [
       tags: [
         { type: "chaos-reveal-token-symbol", except: "elder-sign" },
         { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
-        { type: "chaos-reveal-more" },
-        { type: "chaos-reveal-more-choose" },
+        { type: "chaos-reveal-more", choose: true },
         { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail"] },
         { type: "keyword-fast" },
         { type: "timing-play-when" },
@@ -361,8 +359,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-charge", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "cost-reaction-spend-charge" },
-      { type: "chaos-reveal-more" },
-      { type: "chaos-reveal-more-choose" },
+      { type: "chaos-reveal-more", choose: true },
       { type: "ability-reaction" },
     ],
   },
@@ -490,6 +487,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-action" },
       { type: "action-bold-evade", trigger: "action" },
+      { type: "lose-resource-you", value: 1 },
     ],
   },
   {
@@ -580,6 +578,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "ability-action" },
       { type: "action-bold-evade", trigger: "action" },
+      { type: "lose-resource-you", value: 2 },
     ],
   },
 ];

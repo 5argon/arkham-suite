@@ -55,6 +55,8 @@ export const costs = defineCompounds({
       "cost-reaction-self-damage",
       "cost-self-damage",
       "chaos-downside-damage",
+      // a penalty your own card deals you (Blur on a success by 0)
+      { type: "deal-damage-investigator", where: { self: true } },
     ],
   },
   /**

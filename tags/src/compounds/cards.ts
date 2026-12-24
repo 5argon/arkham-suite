@@ -17,8 +17,21 @@ export const cards = defineCompounds({
       "deck-search-reaction",
     ],
   },
-  "c-player-deck-look": {
-    tags: ["deck-look-you", "deck-look-investigator"],
+  "c-player-deck-look-reveal": {
+    tags: [
+      "deck-look-you",
+      "deck-look-investigator",
+      "deck-reveal-you",
+      "deck-reveal-investigator",
+    ],
+  },
+  "c-deck-shuffle": {
+    tags: [
+      "deck-shuffle-encounter",
+      "deck-shuffle-player",
+      "deck-shuffle-into-encounter",
+      "deck-shuffle-into-player",
+    ],
   },
   /** On arkham.life: Harvey Walters and Joe Diamond, who want a big hand. */
   "c-big-hand": {

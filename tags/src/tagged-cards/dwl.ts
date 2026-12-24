@@ -1370,7 +1370,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-clue" },
       { type: "cancel-encounter-draw" },
-      { type: "deck-shuffle-encounter" },
+      { type: "deck-shuffle-into-encounter" },
       { type: "deck-draw-encounter", value: 1 },
       { type: "ability-reaction" },
     ],

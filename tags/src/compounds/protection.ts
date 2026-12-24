@@ -7,6 +7,7 @@ export const protection = defineCompounds({
       "deck-draw-investigator",
       { type: "deck-search-investigator", unless: { yours: true } },
       "deck-look-investigator",
+      "deck-reveal-investigator",
       "heal-damage-investigator",
       "heal-horror-investigator",
       { type: "heal-damage-ally", unless: { yours: true } },

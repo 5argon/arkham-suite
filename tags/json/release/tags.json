@@ -218,6 +218,10 @@
    "category": "clues",
    "description": "Locations: moving investigators and enemies; shroud; connections; and effects scoped to your or a connecting location."
   },
+  "lose": {
+   "category": "costs",
+   "description": "Losing resources from your pool."
+  },
   "phase": {
    "category": "timing",
    "description": "Skipping or repeating a phase."
@@ -435,10 +439,20 @@
    "category": "cards",
    "description": "Looks at the top cards of a deck, and what is done with them."
   },
+  "deck-reveal": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Reveals cards from a deck for everyone to see."
+  },
   "deck-search": {
    "prefix": "deck",
    "category": "cards",
    "description": "Searches a deck or a discard pile for a card."
+  },
+  "deck-shuffle": {
+   "prefix": "deck",
+   "category": "cards",
+   "description": "Shuffles a deck, or shuffles cards into it."
   },
   "play-area-into": {
    "prefix": "play-area",
@@ -1201,12 +1215,15 @@
   "chaos-reveal-more": {
    "prefix": "chaos",
    "innerPrefix": "chaos-reveal",
-   "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride)."
-  },
-  "chaos-reveal-more-choose": {
-   "prefix": "chaos",
-   "innerPrefix": "chaos-reveal",
-   "description": "Reveal more chaos tokens than the test asks for, then choose which of them to resolve (e.g. Olive McBride)."
+   "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride).",
+   "parameters": {
+    "choose": {
+     "description": "You choose among the tokens revealed, which to resolve or which to cancel. Left out when the card says which.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "chaos-reveal-payoff": {
    "prefix": "chaos",
@@ -2565,14 +2582,13 @@
   "deck-look-investigator": {
    "prefix": "deck",
    "innerPrefix": "deck-look",
-   "description": "Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates).",
+   "description": "Look at the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates).",
    "parameters": {
     "value": {
      "description": "How many cards. dynamic is a number that isn't fixed, like X.",
      "values": [
       1,
       3,
-      5,
       6
      ]
     },
@@ -2598,16 +2614,14 @@
   "deck-look-you": {
    "prefix": "deck",
    "innerPrefix": "deck-look",
-   "description": "Look at or reveal the top cards of your deck, maybe reordering them, without searching (e.g. Unbridled Knowledge).",
+   "description": "Look at the top cards of your deck, maybe reordering them, without searching (e.g. Scrying).",
    "parameters": {
     "value": {
      "description": "How many cards. dynamic is a number that isn't fixed, like X.",
      "values": [
       1,
       3,
-      5,
       6,
-      8,
       9
      ]
     },
@@ -2622,6 +2636,7 @@
   },
   "deck-reveal-encounter": {
    "prefix": "deck",
+   "innerPrefix": "deck-reveal",
    "description": "Reveals cards from the encounter deck for everyone to see (e.g. Antediluvian Hymn).",
    "parameters": {
     "value": {
@@ -2631,6 +2646,50 @@
       3,
       5,
       "dynamic"
+     ]
+    }
+   }
+  },
+  "deck-reveal-investigator": {
+   "prefix": "deck",
+   "innerPrefix": "deck-reveal",
+   "description": "Reveal the top cards of another investigator's deck for everyone to see (e.g. Psychoanalysis).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      3,
+      5
+     ]
+    },
+    "reorder": {
+     "description": "true when you choose the order in which the cards go back, and false when you can't.",
+     "values": [
+      false,
+      true
+     ]
+    }
+   }
+  },
+  "deck-reveal-you": {
+   "prefix": "deck",
+   "innerPrefix": "deck-reveal",
+   "description": "Reveal the top cards of your deck for everyone to see, maybe reordering them (e.g. Unbridled Knowledge).",
+   "parameters": {
+    "value": {
+     "description": "How many cards. dynamic is a number that isn't fixed, like X.",
+     "values": [
+      1,
+      3,
+      5,
+      8
+     ]
+    },
+    "reorder": {
+     "description": "true when you choose the order in which the cards go back, and false when you can't.",
+     "values": [
+      false,
+      true
      ]
     }
    }
@@ -2661,6 +2720,18 @@
        "cards": 9
       },
       "all"
+     ]
+    },
+    "discardPile": {
+     "description": "It searches the encounter discard pile too.",
+     "values": [
+      true
+     ]
+    },
+    "cardType": {
+     "description": "The type of card it searches the encounter deck for: enemy. Left out when it can be any card.",
+     "values": [
+      "enemy"
      ]
     }
    }
@@ -2736,11 +2807,23 @@
   },
   "deck-shuffle-encounter": {
    "prefix": "deck",
-   "description": "Shuffle cards, often an enemy, into the encounter deck, or shuffle the encounter deck (e.g. Close Call)."
+   "innerPrefix": "deck-shuffle",
+   "description": "Shuffle the encounter deck, usually after searching it (e.g. On the Hunt)."
+  },
+  "deck-shuffle-into-encounter": {
+   "prefix": "deck",
+   "innerPrefix": "deck-shuffle",
+   "description": "Shuffle a card into the encounter deck, often an enemy in play (e.g. Close Call)."
+  },
+  "deck-shuffle-into-player": {
+   "prefix": "deck",
+   "innerPrefix": "deck-shuffle",
+   "description": "Shuffle a card into an investigator's deck, from your hand, play or discard pile (e.g. Quantum Flux)."
   },
   "deck-shuffle-player": {
    "prefix": "deck",
-   "description": "Shuffle cards into a player deck, or shuffle it after a search (e.g. Quantum Flux)."
+   "innerPrefix": "deck-shuffle",
+   "description": "Shuffle an investigator's deck, usually after searching it (e.g. Research Librarian)."
   },
   "defeat-self": {
    "prefix": "defeat",
@@ -3661,6 +3744,19 @@
       1,
       2,
       "dynamic"
+     ]
+    }
+   }
+  },
+  "lose-resource-you": {
+   "prefix": "lose",
+   "description": "You lose resources as a penalty (e.g. Earthly Serenity when you succeed by 0).",
+   "parameters": {
+    "value": {
+     "description": "How much. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      2
      ]
     }
    }
@@ -7527,9 +7623,6 @@
      "tag": "chaos-reveal-sealed-instead"
     },
     {
-     "tag": "chaos-reveal-more-choose"
-    },
-    {
      "tag": "chaos-ignore-effect"
     },
     {
@@ -7969,6 +8062,24 @@
     },
     {
      "tag": "deck-search-reaction"
+    }
+   ]
+  },
+  "c-deck-shuffle": {
+   "category": "cards",
+   "description": "Leaves a deck shuffled, so its top cards are no longer known.",
+   "members": [
+    {
+     "tag": "deck-shuffle-encounter"
+    },
+    {
+     "tag": "deck-shuffle-player"
+    },
+    {
+     "tag": "deck-shuffle-into-encounter"
+    },
+    {
+     "tag": "deck-shuffle-into-player"
     }
    ]
   },
@@ -8850,7 +8961,10 @@
    "description": "Ignores a chaos token, its effects or its modifier (Agatha Crane).",
    "members": [
     {
-     "tag": "chaos-reveal-more-choose"
+     "tag": "chaos-reveal-more",
+     "where": {
+      "choose": true
+     }
     },
     {
      "tag": "chaos-ignore-effect"
@@ -9376,15 +9490,21 @@
     }
    ]
   },
-  "c-player-deck-look": {
+  "c-player-deck-look-reveal": {
    "category": "cards",
-   "description": "Look at / reorder the top of a player deck: yours or an ally's.",
+   "description": "Looks at or reveals the top cards of an investigator's deck, yours or another's.",
    "members": [
     {
      "tag": "deck-look-you"
     },
     {
      "tag": "deck-look-investigator"
+    },
+    {
+     "tag": "deck-reveal-you"
+    },
+    {
+     "tag": "deck-reveal-investigator"
     }
    ]
   },
@@ -9493,6 +9613,12 @@
     },
     {
      "tag": "chaos-downside-damage"
+    },
+    {
+     "tag": "deal-damage-investigator",
+     "where": {
+      "self": true
+     }
     }
    ]
   },
@@ -9607,6 +9733,9 @@
     },
     {
      "tag": "deck-look-investigator"
+    },
+    {
+     "tag": "deck-reveal-investigator"
     },
     {
      "tag": "heal-damage-investigator"

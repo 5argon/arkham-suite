@@ -64,9 +64,17 @@ The only action that the additional action can be used for. Left out when it can
 
 The type that the other card has to be. Left out when the text names no type.
 
+### deck-search-encounter
+
+The type of card it searches the encounter deck for: `enemy`. Left out when it can be any card.
+
 ## choice
 
 It is one side of a choice, and the other side needs nothing in play.
+
+## choose
+
+You choose among the tokens revealed, which to resolve or which to cancel. Left out when the card says which.
 
 ## cls
 
@@ -123,6 +131,10 @@ The difficulty of the test. `dynamic` is one that isn't a fixed number, such as 
 ## discardInstead
 
 The asset is discarded instead of exhausted.
+
+## discardPile
+
+It searches the encounter discard pile too.
 
 ## double
 
