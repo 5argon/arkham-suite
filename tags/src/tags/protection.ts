@@ -75,7 +75,6 @@ export const protection = defineCategory({
       "others?": "yes",
     },
     "cancel-weakness-draw": {},
-    "cancel-doom": { target: ["scenario-card", "enemy"] },
     "cancel-chaos": {},
     "cancel-failed-test-effects": {},
     "cancel-own-effect": {},

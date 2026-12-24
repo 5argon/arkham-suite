@@ -202,7 +202,7 @@ Discard other cards as a cost, whatever the ability's icon, from your hand ([act
 
 Places doom on itself as a cost, trading doom for power (e.g. [Blood Pact](/card/07158)).
 
-Places doom on itself to activate an ability. Doom on another card you control ([Word of Woe](/card/09012)), or placed as an effect, is `doom-add`.
+Places doom on itself to activate an ability. It has `doom-add` with `target: self` as well, where every card adding doom is found. Doom on another card you control ([Word of Woe](/card/09012)), or placed as an effect, is `doom-add` alone.
 
 ### cost-pay-for
 

@@ -916,6 +916,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "stats-mod-boost-in-test-willpower", value: 2 },
       { type: "stats-mod-boost-in-test-combat", value: 2 },
       { type: "ability-free" },
@@ -932,6 +933,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "doom-check" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic", action: "fight" },

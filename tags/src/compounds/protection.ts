@@ -128,7 +128,7 @@ export const protection = defineCompounds({
       "cancel-encounter-effect",
       "cancel-revelation",
       "cancel-failed-test-effects",
-      "cancel-doom",
+      "doom-cancel",
       "cancel-own-effect",
       "cancel-weakness-draw",
     ],

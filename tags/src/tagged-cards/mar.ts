@@ -51,7 +51,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "doom-add", target: "own-card" },
+      { type: "doom-add", target: "self" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
       { type: "deck-draw-you", value: 1 },
@@ -356,6 +356,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "stats-mod-use-instead-of", use: "willpower", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-willpower", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },

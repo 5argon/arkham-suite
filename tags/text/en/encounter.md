@@ -40,10 +40,9 @@ Doom: placing it, removing it, moving it, stalling the agenda, or caring how muc
 
 ### doom-add
 
-Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. [Arcane Initiate](/card/01063)).
+Adds doom, as an effect or as a cost, on itself, another card you control, an enemy or the agenda (e.g. [Arcane Initiate](/card/01063), [Blood Pact](/card/07158)).
 
-Places doom. `target` says where: "own-card" is doom on an asset or investigator you control, as Marie and Amina play ([Arcane Initiate](/card/01063), [Ghastly Possession](/card/09090)), "agenda" puts it on the current agenda ([Fickle Fortune](/card/09118)), "enemy" on an enemy ([Whispers of Doom](/card/11072), [String of Curses](/card/09088)). Doom on your own cards or on an enemy is in `c-doom-play`.
-
+Every card that puts doom somewhere. `target` says where: "self" is the card itself ([Arcane Initiate](/card/01063)'s "Place 1 doom on it", and every card paying doom as a cost, [Blood Pact](/card/07158), [Ceremonial Sickle](/card/09082)), "own-card" another card you control ([Word of Woe](/card/09012), [Amina Zidane](/card/09011), [Marie Lambeau](/card/05006)), "enemy" an enemy ([Whispers of Doom](/card/11072), [String of Curses](/card/09088)), "agenda" the current agenda ([Fickle Fortune](/card/09118)). Doom paid as a cost has `cost-add-doom-self` too. Doom on your cards or an enemy is in `c-doom-play`.
 ### doom-check
 
 Only works, scales, or triggers when there is doom on your cards or doom is placed on one (e.g. [Prophesy](/card/05034), [Blood of Thoth](/card/11065)).
@@ -52,13 +51,13 @@ Only works, scales, or triggers when there is doom on your cards or doom is plac
 
 Removes doom from a card: your own, an enemy, the agenda or any card in play (e.g. [Moonlight Ritual](/card/02267)).
 
-Takes doom off. `from` says where: "own-card" is the cleanup side of playing with doom (the [Ceremonial Sickle](/card/09082)'s own doom, [Moonlight Ritual](/card/02267)), "enemy" an enemy's ([Vamp](/card/10074)), "agenda" the current agenda's ([Burn After Reading](/card/08076)), "any-card" whichever card in play ([Hallow](/card/07301)). Doom cancelled as it is placed is `cancel-doom` ([Fortune or Fate](/card/05237)).
+Takes doom off. `from` says where: "own-card" is the cleanup side of playing with doom (the [Ceremonial Sickle](/card/09082)'s own doom, [Moonlight Ritual](/card/02267)), "enemy" an enemy's ([Vamp](/card/10074)), "agenda" the current agenda's ([Burn After Reading](/card/08076)), "any-card" whichever card in play ([Hallow](/card/07301)). Doom cancelled as it is placed is `doom-cancel` ([Fortune or Fate](/card/05237)).
 
 ### doom-prevent-advance
 
 The agenda cannot advance by reaching its doom threshold (e.g. [Mystifying Song](/card/05018)).
 
-"The agenda cannot advance by reaching its doom threshold" ([Mystifying Song](/card/05018)). Doom that cannot be placed is `doom-cannot-be-placed` (Handcuffs), doom that does not count is `doom-not-counted` ([Elle Rubash](/card/09092)), doom cancelled as it is placed is `cancel-doom` ([Fortune or Fate](/card/05237)).
+"The agenda cannot advance by reaching its doom threshold" ([Mystifying Song](/card/05018)). Doom that cannot be placed is `doom-cannot-be-placed` (Handcuffs), doom that does not count is `doom-not-counted` ([Elle Rubash](/card/09092)), doom cancelled as it is placed is `doom-cancel` ([Fortune or Fate](/card/05237)).
 
 ### doom-move
 
@@ -71,6 +70,12 @@ Relocate doom from one card to another place it still counts: between two cards 
 Doom cannot be placed on a card, such as an attached enemy (e.g. [Handcuffs](/card/04265)).
 
 "Doom cannot be placed on" a card ([Handcuffs](/card/04265): the attached enemy). `target` says where, as `doom-add`.
+
+### doom-cancel
+
+Cancels doom as it is placed, on any scenario card or on an enemy (e.g. [Fortune or Fate](/card/05237)).
+
+Cancel doom as it is placed, in the word cancel. `target` says on what: "scenario-card" any scenario card, the agenda among them ([Fortune or Fate](/card/05237)), "enemy" an enemy ([Tidal Memento](/card/90038)). It is in the cancel compounds too (`c-cancel-effect`).
 
 ### doom-not-counted
 

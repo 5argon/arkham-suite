@@ -1337,6 +1337,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-action-exhaust-self" },
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "play-area-play-from-discard", trait: "Spell", cardType: "event" },
       { type: "recursion-event" },
       { type: "play-area-play-from-discard", trait: "Insight", cardType: "event" },
@@ -1368,7 +1369,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "exile-self" },
-      { type: "cancel-doom", target: "scenario-card" },
+      { type: "doom-cancel", target: "scenario-card" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],

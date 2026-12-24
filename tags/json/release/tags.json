@@ -910,19 +910,6 @@
    "prefix": "cancel",
    "description": "Cancel damage as it is dealt or assigned, so it is never placed (e.g. Armor of Ardennes)."
   },
-  "cancel-doom": {
-   "prefix": "cancel",
-   "description": "Cancels doom as it is placed, on any scenario card or on an enemy (e.g. Fortune or Fate).",
-   "parameters": {
-    "target": {
-     "description": "What it is for.",
-     "values": [
-      "enemy",
-      "scenario-card"
-     ]
-    }
-   }
-  },
   "cancel-encounter-draw": {
    "prefix": "cancel",
    "description": "Cancel the drawing of an encounter card and draw a different one instead (e.g. Dr. William T. Maleson); cancelling a drawn card's effects is cancel-encounter-effect."
@@ -2899,14 +2886,28 @@
   },
   "doom-add": {
    "prefix": "doom",
-   "description": "Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. Arcane Initiate).",
+   "description": "Adds doom, as an effect or as a cost, on itself, another card you control, an enemy or the agenda (e.g. Arcane Initiate, Blood Pact).",
    "parameters": {
     "target": {
      "description": "What the doom is on.",
      "values": [
       "agenda",
       "enemy",
-      "own-card"
+      "own-card",
+      "self"
+     ]
+    }
+   }
+  },
+  "doom-cancel": {
+   "prefix": "doom",
+   "description": "Cancels doom as it is placed, on any scenario card or on an enemy (e.g. Fortune or Fate).",
+   "parameters": {
+    "target": {
+     "description": "What the doom is on.",
+     "values": [
+      "enemy",
+      "scenario-card"
      ]
     }
    }
@@ -7512,7 +7513,7 @@
      "tag": "doom-prevent-advance"
     },
     {
-     "tag": "cancel-doom",
+     "tag": "doom-cancel",
      "where": {
       "target": "scenario-card"
      }
@@ -7803,7 +7804,7 @@
      "tag": "cancel-failed-test-effects"
     },
     {
-     "tag": "cancel-doom"
+     "tag": "doom-cancel"
     },
     {
      "tag": "cancel-own-effect"
@@ -8409,7 +8410,7 @@
      "tag": "doom-not-counted"
     },
     {
-     "tag": "cancel-doom"
+     "tag": "doom-cancel"
     }
    ]
   },

@@ -721,7 +721,8 @@
   },
   "doom-add": {
     "rulings": [
-      "target (added 2026-09-05): 'own-card' = doom placed on an asset/investigator you control (Arcane Initiate, Marie's elder sign, Amina's enters-play doom, Ghastly Possession); 'agenda' = doom on the current agenda (Fickle Fortune's heal-for-doom choice); 'enemy' = doom on an enemy (Whispers of Doom, String of Curses). Doom on your own card or an enemy joins c-doom-play. Doom on the agenda joins no compound (owner, 2026-12-20, when the compound for all three was removed). cost-add-doom-self stays the COST-side sibling."
+      "Every card that adds doom, as an effect or as a cost alike (owner 2026-12-24), so a search for doom-add finds Blood Pact. target: 'self' = on the card itself (Arcane Initiate's \"on it\", and every cost-add-doom-self card beside its cost tag); 'own-card' = another card you control (Word of Woe, Will of the Cosmos, Marie's elder sign, Amina's enters-play doom, Ghastly Possession); 'enemy' (Whispers of Doom, String of Curses); 'agenda' (Fickle Fortune's heal-for-doom choice).",
+      "Doom on your own cards or an enemy joins c-doom-play. Doom on the agenda joins no compound (owner, 2026-12-20, when the compound for all three was removed). cost-add-doom-self stays, the cost family's tag for doom paid as a cost."
     ]
   },
   "hand-size-max-decrease": {
@@ -831,12 +832,13 @@
   },
   "doom-prevent-advance": {
     "rulings": [
-      "Only \"the agenda cannot advance by reaching its doom threshold\" (Mystifying Song). Split by wording 2026-12-05, for the Agenda Doom widget: \"doom cannot be placed on it\" is doom-cannot-be-placed{target} (Handcuffs), \"does not count towards the agenda's doom threshold\" is doom-not-counted (Elle Rubash), \"Cancel 1 doom just placed\" / \"Cancel that effect\" is cancel-doom{target} (Fortune or Fate on any scenario card, Tidal Memento on an enemy). Fortune or Fate no longer also takes doom-remove: cancelling is its word."
+      "Only \"the agenda cannot advance by reaching its doom threshold\" (Mystifying Song). Split by wording 2026-12-05, for the Agenda Doom widget: \"doom cannot be placed on it\" is doom-cannot-be-placed{target} (Handcuffs), \"does not count towards the agenda's doom threshold\" is doom-not-counted (Elle Rubash), \"Cancel 1 doom just placed\" / \"Cancel that effect\" is doom-cancel{target} (Fortune or Fate on any scenario card, Tidal Memento on an enemy). Fortune or Fate no longer also takes doom-remove: cancelling is its word."
     ]
   },
-  "cancel-doom": {
+  "doom-cancel": {
     "rulings": [
-      "target says on what (2026-12-05): \"scenario-card\" when any scenario card, the agenda among them (Fortune or Fate), \"enemy\" for an enemy only (Tidal Memento). Only scenario-card is Agenda Doom: the agenda's clock."
+      "target says on what (2026-12-05): \"scenario-card\" when any scenario card, the agenda among them (Fortune or Fate), \"enemy\" for an enemy only (Tidal Memento). Only scenario-card is Agenda Doom: the agenda's clock.",
+      "In the doom prefix (renamed from cancel-doom by the owner, 2026-12-24) so that every card about doom is found under doom-. The cancel compounds keep it (c-cancel-effect, c-doom-control)."
     ]
   },
   "cost-self-damage": {

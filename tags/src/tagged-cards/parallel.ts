@@ -244,7 +244,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-sealed-instead" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "test-you-perform" },
-      { type: "cancel-doom", target: "enemy" },
+      { type: "doom-cancel", target: "enemy" },
       { type: "ability-reaction" },
       { type: "keyword-permanent" },
     ],

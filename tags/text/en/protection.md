@@ -244,12 +244,6 @@ Cancel a weakness as it is drawn (e.g. [Ikiaq](/card/07267)).
 
 Cancel a drawn weakness's effects, in the word cancel (e.g. [Ikiaq](/card/07267)). [All In](/card/04309) shuffles drawn weaknesses back "without resolving" them, neither cancel nor ignore, so it is only `deck-shuffle-into-player`.
 
-### cancel-doom
-
-Cancels doom as it is placed, on any scenario card or on an enemy (e.g. [Fortune or Fate](/card/05237)).
-
-Cancel doom as it is placed. `target` says on what: "scenario-card" any scenario card, the agenda among them ([Fortune or Fate](/card/05237)), "enemy" an enemy ([Tidal Memento](/card/90038)).
-
 ### cancel-own-effect
 
 Cancels an effect of one of your own cards, such as what a symbol would trigger (e.g. [Eldritch Inspiration](/card/05033)).

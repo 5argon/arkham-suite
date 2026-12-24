@@ -8,7 +8,7 @@ export const encounter = defineCompounds({
       "doom-prevent-advance",
       "doom-cannot-be-placed",
       "doom-not-counted",
-      "cancel-doom",
+      "doom-cancel",
     ],
   },
   "c-agenda-doom": {
@@ -16,7 +16,7 @@ export const encounter = defineCompounds({
       { type: "doom-remove", where: { from: "agenda" } },
       { type: "doom-remove", where: { from: "any-card" } },
       "doom-prevent-advance",
-      { type: "cancel-doom", where: { target: "scenario-card" } },
+      { type: "doom-cancel", where: { target: "scenario-card" } },
     ],
   },
   /** On arkham.life: Amina Zidane and Marie Lambeau, who want doom on their cards. */

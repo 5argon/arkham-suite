@@ -873,6 +873,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "stats-mod-boost-in-test-willpower", value: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 3 },
       { type: "ability-free" },
@@ -1043,6 +1044,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "target-investigator-any-location" },
       { type: "cost-add-doom-self", value: 1 },
+      { type: "doom-add", target: "self" },
       { type: "deck-look-investigator", value: 1, reorder: false },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "cost-free-exhaust-self" },

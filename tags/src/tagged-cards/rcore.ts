@@ -719,7 +719,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-enters-play" },
-      { type: "doom-add", target: "own-card" },
+      { type: "doom-add", target: "self" },
       { type: "cost-free-exhaust-self" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
       { type: "deck-draw-you", value: 1 },
