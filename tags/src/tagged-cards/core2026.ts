@@ -983,6 +983,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "chaos-reveal-token-symbol" },
       { type: "stats-mod-add-stat", from: "willpower", action: "investigate" },
       { type: "skill-test-condition-successful" },

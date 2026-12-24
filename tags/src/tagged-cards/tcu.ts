@@ -175,11 +175,11 @@ const taggedCards: TaggedCard[] = [
     text: "Diana Stanley deck only.\nFast. Play when an investigator at your location draws an encounter card or a weakness.\nCancel all of that card's effects and shuffle it back into its deck. <i>(Do not draw a new card to replace it.)</i>",
     cardType: "event",
     tags: [
-      { type: "cancel-encounter-effect" },
+      { type: "cancel-encounter-effect", others: true },
       { type: "deck-shuffle-into-player" },
       { type: "investigator-restriction" },
       { type: "target-investigator-your-location" },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "cancel-weakness-draw" },
       { type: "deck-shuffle-into-encounter" },
       { type: "keyword-fast" },
@@ -698,6 +698,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "deck-discard-encounter" },
       { type: "deck-discard-deck" },
       { type: "uses-x-secret", value: 3 },
@@ -714,6 +715,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability is now a [fast] ability.",
       text: "Uses (3 secrets).\n[fast] Exhaust Scroll of Secrets and spend 1 secret: Look at the bottom card of any investigator's deck or the encounter deck. Then, either discard that card, add it to its owner's hand, place it on the bottom of its deck, or place it on the top of its deck.",
       tags: [
+        { type: "target-investigator-any-location" },
         { type: "deck-discard-encounter" },
         { type: "deck-discard-deck" },
         { type: "uses-x-secret", value: 3 },
@@ -1004,6 +1006,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "uses-x-secret", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-secret" },
@@ -1020,6 +1023,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability is now a [fast] ability.",
       text: "Uses (3 secrets).\n[fast] Exhaust Scroll of Secrets and spend 1 secret: Look at the bottom 3 cards of any investigator's deck or the encounter deck. You may discard 1 of those cards. You may add 1 of those cards to its owner's hand. Place the rest of those cards on either the top or bottom of their deck, in any order.",
       tags: [
+        { type: "target-investigator-any-location" },
         { type: "uses-x-secret", value: 3 },
         { type: "cost-free-exhaust-self" },
         { type: "cost-free-spend-secret" },
@@ -1041,6 +1045,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "uses-x-secret", value: 4 },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-spend-secret" },
@@ -1057,6 +1062,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [action] ability is now a [fast] ability.",
       text: "Uses (4 secrets).\n[fast] Exhaust Scroll of Secrets and spend 1 secret: Look at the top or bottom card of any investigator's deck or the encounter deck. Then, either discard that card, add it to its owner's hand, place it on the bottom of its deck, or place it on top of its deck.",
       tags: [
+        { type: "target-investigator-any-location" },
         { type: "uses-x-secret", value: 4 },
         { type: "cost-free-exhaust-self" },
         { type: "cost-free-spend-secret" },
@@ -1637,6 +1643,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "play-area-play-from-investigator" },
       { type: "play-area-play-from-other-zone", zone: "other-hand" },
       { type: "deck-draw-investigator", value: 1 },

@@ -687,6 +687,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "uses-x-charge", value: 3 },
       { type: "cost-action-exhaust-self" },
       { type: "deck-look-you", value: 3, reorder: true },
@@ -1286,6 +1287,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "uses-x-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },

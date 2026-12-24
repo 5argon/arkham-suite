@@ -895,7 +895,7 @@
    "description": "Cancel an enemy attack, including attacks of opportunity (e.g. Dodge).",
    "parameters": {
     "others": {
-     "description": "The attack can be on another investigator. Left out when it has to be on you.",
+     "description": "It can be another investigator's: the attack on them, or the treachery or encounter card they draw. Left out when it has to be yours.",
      "values": [
       true
      ]
@@ -929,7 +929,15 @@
   },
   "cancel-encounter-effect": {
    "prefix": "cancel",
-   "description": "Cancel all effects of a drawn encounter card, not only a treachery's revelation (e.g. Dark Insight)."
+   "description": "Cancel all effects of a drawn encounter card, not only a treachery's revelation (e.g. Dark Insight).",
+   "parameters": {
+    "others": {
+     "description": "It can be another investigator's: the attack on them, or the treachery or encounter card they draw. Left out when it has to be yours.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "cancel-failed-test-effects": {
    "prefix": "cancel",
@@ -945,7 +953,15 @@
   },
   "cancel-revelation": {
    "prefix": "cancel",
-   "description": "Cancel the revelation effect of a treachery as it is drawn (e.g. Forewarned)."
+   "description": "Cancel the revelation effect of a treachery as it is drawn (e.g. Forewarned).",
+   "parameters": {
+    "others": {
+     "description": "It can be another investigator's: the attack on them, or the treachery or encounter card they draw. Left out when it has to be yours.",
+     "values": [
+      true
+     ]
+    }
+   }
   },
   "cancel-weakness-draw": {
    "prefix": "cancel",
@@ -9702,6 +9718,18 @@
      }
     },
     {
+     "tag": "cancel-revelation",
+     "where": {
+      "others": true
+     }
+    },
+    {
+     "tag": "cancel-encounter-effect",
+     "where": {
+      "others": true
+     }
+    },
+    {
      "tag": "target-investigator-any-location"
     },
     {
@@ -10116,8 +10144,35 @@
      }
     },
     {
+     "tag": "cancel-revelation",
+     "where": {
+      "others": true
+     }
+    },
+    {
+     "tag": "cancel-encounter-effect",
+     "where": {
+      "others": true
+     }
+    },
+    {
      "tag": "target-investigator-any-location"
     }
+   ]
+  },
+  "c-support-remote": {
+   "category": "protection",
+   "description": "Helps another investigator who isn't at your location.",
+   "members": [
+    {
+     "tag": "target-investigator-connecting-location"
+    },
+    {
+     "tag": "target-investigator-any-location"
+    }
+   ],
+   "onlyWith": [
+    "c-support"
    ]
   },
   "c-tank": {

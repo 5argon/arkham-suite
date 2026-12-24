@@ -1040,6 +1040,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "cost-add-doom-self", value: 1 },
       { type: "deck-look-investigator", value: 1, reorder: false },
       { type: "stats-mod-boost-constant-intellect", value: 1 },

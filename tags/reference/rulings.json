@@ -599,7 +599,13 @@
   },
   "c-support": {
     "rulings": [
-      "control-transfer-asset counts, every kind of it (owner 2026-12-24): an asset given or played under another investigator's control (Teamwork, Untimely Transaction, Solemn Vow), attached to one they control (Enchant Weapon, Oathsworn), or left at a location for anyone there to take (Pitchfork, Hatchet), which gives them a weapon their deckbuilding may not allow."
+      "control-transfer-asset counts, every kind of it (owner 2026-12-24): an asset given or played under another investigator's control (Teamwork, Untimely Transaction, Solemn Vow), attached to one they control (Enchant Weapon, Oathsworn), or left at a location for anyone there to take (Pitchfork, Hatchet), which gives them a weapon their deckbuilding may not allow.",
+      "Canceling another investigator's treachery or encounter card counts, as canceling an attack on them does (owner 2026-12-24): cancel-revelation and cancel-encounter-effect with others (A Test of Will, Ward of Radiance, Dark Insight, Foresight, \"Fool me once...\")."
+    ]
+  },
+  "c-support-remote": {
+    "rulings": [
+      "Created 2026-12-24 (owner): c-support cards with target-investigator-connecting-location or -any-location, for a team that splits up. About four in five support cards help only investigators at your location, so this is the short list. A card's reach is its target tag: \"any investigator's deck\", \"choose an investigator\", \"each investigator\" with no location is -any-location (Scrying, Archive of Conduits, Fickle Fortune), and committing to another investigator's test is at your location by the rules."
     ]
   },
   "c-multiplayer": {

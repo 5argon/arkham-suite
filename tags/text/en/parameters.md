@@ -262,7 +262,7 @@ The icons go to another card, not to this one.
 
 ## others
 
-The attack can be on another investigator. Left out when it has to be on you.
+It can be another investigator's: the attack on them, or the treachery or encounter card they draw. Left out when it has to be yours.
 
 ## ownFight
 

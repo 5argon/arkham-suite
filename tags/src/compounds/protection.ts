@@ -29,8 +29,11 @@ const helpsOthers = [
   "commit-other-investigator",
   // your skill added to another investigator's test (Double Team)
   { type: "stats-mod-add-stat", where: { toOthers: true } },
-  // canceling an attack on another investigator at your location (Dodge, Bulwark)
+  // canceling an attack on another investigator at your location (Dodge, Bulwark), or their treachery or
+  // encounter card (A Test of Will, Dark Insight)
   { type: "cancel-attack", where: { others: true } },
+  { type: "cancel-revelation", where: { others: true } },
+  { type: "cancel-encounter-effect", where: { others: true } },
   // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))
   "target-investigator-any-location",
 ] as const;
@@ -39,6 +42,11 @@ export const protection = defineCompounds({
   /** On arkham.life: Carson Sinclair and Preston Fairmont, who help the others best. */
   "c-support": {
     tags: helpsOthers,
+  },
+  "c-support-remote": {
+    // support that reaches a teammate who isn't with you: at a connecting location or anywhere
+    tags: ["target-investigator-connecting-location", "target-investigator-any-location"],
+    onlyWith: ["c-support"],
   },
   "c-multiplayer": {
     tags: [

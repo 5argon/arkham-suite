@@ -360,6 +360,7 @@ const taggedCards: TaggedCard[] = [
     text: "Bonded (Stargazing).\n<b>Revelation</b> - Remove The Stars Are Right from the game. Choose an investigator. That investigator draws 1 card, gains 1 resource, and may take an immediate action as if it were their turn (this action does not count toward the number of actions that investigator can take each turn).",
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "action-take-immediate", target: "investigator" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "gain-resource-investigator", value: 1 },
@@ -511,6 +512,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "tank-redirect-encounter" },
       { type: "encounter-offload" },
       { type: "timing-phase-mythos-draw-encounter", timing: "when" },
@@ -652,8 +654,9 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "cost-reaction-discard-self" },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "ability-reaction" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

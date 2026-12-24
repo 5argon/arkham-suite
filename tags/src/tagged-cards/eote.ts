@@ -569,6 +569,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
@@ -588,6 +589,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
@@ -606,6 +608,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
@@ -626,6 +629,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
@@ -647,6 +651,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "aoo-no-provoke" },
@@ -704,7 +709,8 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "cancel-revelation" },
+      { type: "target-investigator-any-location" },
+      { type: "cancel-revelation", others: true },
       { type: "deck-draw-encounter", value: 1 },
       { type: "cost-reaction-spend-resource", value: 2 },
       { type: "deck-draw-you", value: 1 },
@@ -793,6 +799,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "timing-phase-investigation-begins", timing: "at/if" },
       { type: "deck-reveal-you", value: 5, reorder: false },
       { type: "deck-reveal-investigator", value: 5, reorder: false },
@@ -935,8 +942,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "cancel-encounter-effect" },
-      { type: "cancel-revelation" },
+      { type: "cancel-encounter-effect", others: true },
+      { type: "cancel-revelation", others: true },
       { type: "cancel-weakness-draw" },
       { type: "cost-discount", value: 2 },
       { type: "keyword-fast" },
@@ -960,6 +967,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "deck-look-you", value: 6, reorder: true },
       { type: "deck-look-investigator", value: 6, reorder: true },
       { type: "deck-look-encounter", value: 6, reorder: true },
@@ -2017,6 +2025,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "classes-in-control", reward: "effect" },
       { type: "location-move-investigator-self", alongside: true },
       { type: "damage-to-enemy-your-location", value: 1 },

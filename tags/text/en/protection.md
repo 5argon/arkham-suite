@@ -11,6 +11,12 @@ Helps other investigators, not just yourself: healing them, sharing draws and se
 Helps other investigators: drawing, searching, healing, moving them, giving them resources, actions or assets, committing to their tests, taking hits for them. An asset given ([Untimely Transaction](/card/08051)), attached to theirs ([Enchant Weapon](/card/07261)) or left at a location for anyone there to take ([Pitchfork](/card/10110)) counts. Healing only your own cards ("an Ally asset you control", [Extra Rations](/card/60570)) is not.
 
 
+### c-support-remote
+
+Helps another investigator who isn't at your location.
+
+The `c-support` cards that reach a connecting location ([Heroic Rescue](/card/03106), [Guardian Angel](/card/07006)) or any location ([Ward of Protection](/card/03270), [First Watch](/card/06110), [Scroll of Secrets](/card/05116)). Most support helps only investigators at your location, including every card committed to another investigator's test.
+
 ### c-multiplayer
 
 Does more with other investigators in the game, whether it helps them or draws on them.
@@ -214,6 +220,8 @@ Cancel the drawing of an encounter card and draw a different one instead (e.g. [
 
 Cancel all effects of a drawn encounter card, not only a treachery's revelation (e.g. [Dark Insight](/card/05014)).
 
+With `others`, the card can be another investigator's ([Dark Insight](/card/05014), [Foresight](/card/08064)), which makes it support.
+
 ### cancel-horror
 
 Cancel horror as it is dealt or assigned, so it is never placed (e.g. [Devil's Luck](/card/03157)).
@@ -221,6 +229,8 @@ Cancel horror as it is dealt or assigned, so it is never placed (e.g. [Devil's L
 ### cancel-revelation
 
 Cancel the revelation effect of a treachery as it is drawn (e.g. [Forewarned](/card/03150)).
+
+With `others`, the treachery can be another investigator's: one at your location ([A Test of Will](/card/03156), [Ward of Radiance](/card/07031)) or any investigator (["Fool me once..."](/card/06156)), which makes it support.
 
 ### cancel-failed-test-effects
 

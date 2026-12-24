@@ -1202,6 +1202,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "uses-x-charge", value: 3 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-charge" },
@@ -1389,7 +1390,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "exile-self" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

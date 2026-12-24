@@ -172,7 +172,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-investigator-your-location" },
       { type: "test-initiate-willpower", difficulty: 3 },
       { type: "skill-test-condition-successful" },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
     ],
@@ -320,7 +320,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "target-investigator-your-location" },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "test-initiate-willpower", difficulty: 3 },
       { type: "skill-test-condition-fail", penalty: true },
       { type: "exile-self" },

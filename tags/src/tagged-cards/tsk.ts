@@ -901,11 +901,12 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-reaction-spend-clue" },
       { type: "deck-draw-encounter", value: 1 },
-      { type: "cancel-encounter-effect" },
-      { type: "cancel-revelation" },
+      { type: "cancel-encounter-effect", others: true },
+      { type: "cancel-revelation", others: true },
       { type: "ability-reaction" },
     ],
   },
@@ -2026,6 +2027,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "action-take-immediate", target: "investigator" },
       { type: "deck-discard-card-random" },
       { type: "action-lose" },
@@ -2040,6 +2042,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "action-additional", target: "investigator" },
       { type: "exile-self" },
       { type: "timing-phase-investigation-turn-ends", timing: "before" },
@@ -2114,6 +2117,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "deck-shuffle-into-player" },
       { type: "deck-reveal-you", value: 3, reorder: false },
@@ -2157,6 +2161,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "doom-add", target: "agenda" },
       { type: "heal-damage-investigator", value: 3 },
       { type: "heal-horror-investigator", value: 3 },

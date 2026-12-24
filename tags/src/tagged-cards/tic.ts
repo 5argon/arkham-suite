@@ -439,7 +439,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-investigator-your-location" },
       { type: "chaos-reveal-manual" },
       { type: "chaos-reveal-token", token: ["elder-sign", "bless"] },
-      { type: "cancel-revelation" },
+      { type: "cancel-revelation", others: true },
       { type: "chaos-reveal-payoff" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

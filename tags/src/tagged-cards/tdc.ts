@@ -594,6 +594,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "deck-draw-investigator", value: 1 },
     ],
   },
@@ -1276,6 +1277,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "timing-phase-mythos-draw-encounter", timing: "when" },
       { type: "deck-draw-encounter", value: "dynamic" },
       { type: "phase-skip" },

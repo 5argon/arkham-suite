@@ -128,6 +128,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "target-investigator-any-location" },
       { type: "deck-search-investigator", range: { type: "top", cards: 9 } },
       { type: "play-area-play-from-deck", cardType: "asset", level: 0 },
       { type: "dream-play" },

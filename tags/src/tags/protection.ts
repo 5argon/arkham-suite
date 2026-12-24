@@ -62,9 +62,18 @@ export const protection = defineCategory({
        */
       "others?": "yes",
     },
-    "cancel-revelation": {},
+    "cancel-revelation": {
+      /**
+       * The treachery can be another investigator's: "when an investigator at your location draws" (A Test of
+       * Will), "when any investigator draws" ("Fool me once..."). Without it, only one you draw (Ward of Protection).
+       */
+      "others?": "yes",
+    },
     "cancel-encounter-draw": {},
-    "cancel-encounter-effect": {},
+    "cancel-encounter-effect": {
+      /** The encounter card can be another investigator's (Dark Insight, Foresight). */
+      "others?": "yes",
+    },
     "cancel-weakness-draw": {},
     "cancel-doom": { target: ["scenario-card", "enemy"] },
     "cancel-chaos": {},
