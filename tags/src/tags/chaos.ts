@@ -16,32 +16,26 @@ const TOKENS = ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder
 export const chaos = defineCategory({
   chaos: {
     "chaos-bag-add-bless": chaosBag,
-    "chaos-bag-add-curse": chaosBag,
     "chaos-bag-remove-bless": chaosBag,
-    "chaos-bag-remove-curse": chaosBag,
-    "chaos-bag-replace": { ...chaosBag, from: ["bless", "curse"], to: ["bless", "curse"] },
     "chaos-bag-return-bless": {},
+    "chaos-bag-add-curse": chaosBag,
+    "chaos-bag-remove-curse": chaosBag,
     "chaos-bag-return-curse": {},
+    "chaos-bag-replace": { ...chaosBag, from: ["bless", "curse"], to: ["bless", "curse"] },
+    "chaos-bag-count-condition": {
+      /** Which tokens are counted; "both" when the bag's bless and curse tokens are compared. */
+      token: ["bless", "curse", "both"],
+    },
     "chaos-downside-damage": { value: "number" },
     "chaos-downside-horror": { value: "number" },
-    "chaos-downside-resource": { value: "number" },
     "chaos-downside-action": { "value?": "number" },
+    "chaos-downside-resource": { value: "number" },
     "chaos-downside-discard": {},
     "chaos-downside-fail": {},
     "chaos-do-not-reveal": {},
     "chaos-ignore-effect": {},
     "chaos-ignore-modifier": {},
     "chaos-change-modifier": { "treatAs?": "number" },
-    "chaos-reveal-before-effect": {},
-    "chaos-treat-token-as": {
-      to: [...TOKENS, "0"],
-    },
-    "chaos-resolve-additional": {
-      /** The token whose effect it resolves on top of the others (Evanescent Ascension: your [elder_sign] effect). */
-      token: TOKENS,
-    },
-    "chaos-reveal-payoff": {},
-    "chaos-predict": {},
     "chaos-reveal-token": { token: { several: TOKENS } },
     "chaos-reveal-token-symbol": {
       /** The one symbol it leaves out ("a non-[elder_sign] chaos token with a symbol", Nkosi Mabati). */
@@ -50,6 +44,9 @@ export const chaos = defineCategory({
       "penalty?": "yes",
     },
     "chaos-reveal-token-modifier": { modifier: ["negative", "non-negative"] },
+    "chaos-reveal-payoff": {},
+    "chaos-reveal-before-effect": {},
+    "chaos-reveal-manual": {},
     "chaos-reveal-more": {
       /**
        * You choose among the tokens revealed: which to resolve, ignoring the rest (Olive McBride, Dark
@@ -57,9 +54,16 @@ export const chaos = defineCategory({
        */
       "choose?": "yes",
     },
-    "chaos-reveal-manual": {},
     "chaos-reveal-another-instead": {},
     "chaos-reveal-sealed-instead": {},
+    "chaos-treat-token-as": {
+      to: [...TOKENS, "0"],
+    },
+    "chaos-resolve-additional": {
+      /** The token whose effect it resolves on top of the others (Evanescent Ascension: your [elder_sign] effect). */
+      token: TOKENS,
+    },
+    "chaos-predict": {},
     "chaos-seal-token": {
       /** `"any"` is a token of your choice, searched out of the bag. */
       token: { several: [...TOKENS, "0", "plus-1", "any"] },
@@ -68,10 +72,6 @@ export const chaos = defineCategory({
     "chaos-spend-sealed": {
       /** It takes tokens from cards in play, so sealed ones, without saying "seal" (A Watchful Peace). */
       "implied?": "yes",
-    },
-    "chaos-bag-count-condition": {
-      /** Which tokens are counted; "both" when the bag's bless and curse tokens are compared. */
-      token: ["bless", "curse", "both"],
     },
   },
 });

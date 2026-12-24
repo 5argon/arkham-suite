@@ -45,11 +45,11 @@ export const actions = defineCategory({
        */
       "action?": "action",
     },
+    "action-bold-investigate": actionBold,
+    "action-bold-move": actionBold,
     "action-bold-fight": actionBold,
     "action-bold-engage": actionBold,
     "action-bold-evade": actionBold,
-    "action-bold-investigate": actionBold,
-    "action-bold-move": actionBold,
     "action-bold-parley": actionBold,
     "action-bold-resign": actionBold,
     "action-lose": {},

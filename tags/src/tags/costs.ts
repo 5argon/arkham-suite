@@ -7,9 +7,8 @@ const costDiscount = defineParameters({
 
 export const costs = defineCategory({
   cost: {
-    "cost-action-discard-self": {},
     "cost-action-exhaust-self": {},
-    "cost-action-multiple": {},
+    "cost-action-discard-self": {},
     "cost-action-spend-resource": {
       /**
        * Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card
@@ -24,16 +23,17 @@ export const costs = defineCategory({
       value: "amount",
       "comparison?": ["max"],
     },
-    "cost-action-spend-secret": {},
     "cost-action-spend-charge": {},
     "cost-action-spend-ammo": {},
     "cost-action-spend-supply": {},
+    "cost-action-spend-secret": {},
+    "cost-action-multiple": {},
     "cost-discount": costDiscount,
     "cost-discount-self": costDiscount,
-    "cost-free-self-damage": {},
-    "cost-free-discard-self": {},
     "cost-free-exhaust-self": {},
-    "cost-free-spend-charge": {},
+    "cost-free-discard-self": {},
+    "cost-free-self-damage": {},
+    "cost-free-self-horror": {},
     "cost-free-spend-resource": {
       /**
        * Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card
@@ -48,10 +48,10 @@ export const costs = defineCategory({
       value: "amount",
       "comparison?": ["max"],
     },
-    "cost-free-spend-secret": {},
-    "cost-free-spend-supply": {},
-    "cost-free-self-horror": {},
     "cost-free-spend-clue": {},
+    "cost-free-spend-charge": {},
+    "cost-free-spend-supply": {},
+    "cost-free-spend-secret": {},
     "cost-free-spend-offering": {},
     "cost-free-spend-durability": {},
     "cost-self-damage": {},
@@ -72,18 +72,16 @@ export const costs = defineCategory({
     },
     "cost-add-doom-self": { value: "number" },
     "cost-pay-for": { "traits?": "texts" },
-    "cost-play-spend-action": {},
     "cost-play-exhaust-self": {},
+    "cost-play-spend-action": {},
     "cost-play-spend-secret": {},
     "cost-commit-spend-resource": {
       /** How many resources it spends, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
       value: "amount",
       "comparison?": ["max"],
     },
-    "cost-effect-discard-self": {},
     "cost-effect-exhaust-self": {},
-    "cost-effect-spend-charge": {},
-    "cost-effect-spend-secret": {},
+    "cost-effect-discard-self": {},
     "cost-effect-spend-resource": {
       /** As on cost-*-spend-resource: the card's own ("card", evidence on Microscope), or "either". */
       "source?": ["card", "either"],
@@ -91,11 +89,12 @@ export const costs = defineCategory({
       value: "amount",
       "comparison?": ["max"],
     },
-    "cost-reaction-self-damage": {},
-    "cost-reaction-discard-self": {},
+    "cost-effect-spend-charge": {},
+    "cost-effect-spend-secret": {},
     "cost-reaction-exhaust-self": {},
+    "cost-reaction-discard-self": {},
+    "cost-reaction-self-damage": {},
     "cost-reaction-self-horror": {},
-    "cost-reaction-spend-charge": {},
     "cost-reaction-spend-resource": {
       /**
        * Which resources: your POOL when left out (Zoey's Cross, Lucky Dice), the card's own ("card",
@@ -111,9 +110,10 @@ export const costs = defineCategory({
       "comparison?": ["max"],
     },
     "cost-reaction-spend-clue": {},
-    "cost-reaction-spend-secret": {},
-    "cost-reaction-spend-supply": {},
+    "cost-reaction-spend-charge": {},
     "cost-reaction-spend-ammo": {},
+    "cost-reaction-spend-supply": {},
+    "cost-reaction-spend-secret": {},
   },
   gain: {
     "gain-resource-you": {

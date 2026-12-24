@@ -235,7 +235,9 @@ call. Look before proposing, change with the tools, then judge what moved as abo
   happens.
 - An inner prefix gathers the tags of a prefix that go on with the same words (`cost-action-` in `cost-`). It is
   listed in `src/tags/inner-prefixes.ts`, never found from the names, so a new tag joins one only by its name
-  starting so. A tag alone under a prefix is named the prefix itself (`limit`, `delayed-effect`).
+  starting so. The Tag Explorer shows an inner prefix's tags in the order `src/tags/<category>.ts` declares
+  them: declare a new one beside the tags it is learned with (`chaos-bag-return-bless` after
+  `chaos-bag-remove-bless`). A tag alone under a prefix is named the prefix itself (`limit`, `delayed-effect`).
 - `-self` at the end is this card itself (`ready-self`, `cost-effect-discard-self`). Damage and horror you take
   are the verbs `self-damage` and `self-horror`.
 - A compound is named after what its members share. One that gathers a cost across its timings leaves the

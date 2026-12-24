@@ -9030,25 +9030,25 @@
      "tag": "skill-test-condition-successful-during-an-evade"
     },
     {
-     "tag": "skill-value-succeed-by-dynamic"
+     "tag": "skill-value-succeed-by-exactly"
     },
     {
      "tag": "skill-value-succeed-by-or-more"
     },
     {
-     "tag": "skill-value-succeed-by-exactly"
+     "tag": "skill-value-succeed-by-dynamic"
     },
     {
-     "tag": "skill-value-fail-by-or-less"
+     "tag": "skill-value-fail-by-exactly"
     },
     {
      "tag": "skill-value-fail-by-or-more"
     },
     {
-     "tag": "skill-value-fail-by-dynamic"
+     "tag": "skill-value-fail-by-or-less"
     },
     {
-     "tag": "skill-value-fail-by-exactly"
+     "tag": "skill-value-fail-by-dynamic"
     },
     {
      "tag": "skill-value-margin-adjust"
@@ -9114,25 +9114,25 @@
      "tag": "skill-test-condition-successful-during-an-evade"
     },
     {
-     "tag": "skill-value-succeed-by-dynamic"
+     "tag": "skill-value-succeed-by-exactly"
     },
     {
      "tag": "skill-value-succeed-by-or-more"
     },
     {
-     "tag": "skill-value-succeed-by-exactly"
+     "tag": "skill-value-succeed-by-dynamic"
     },
     {
-     "tag": "skill-value-fail-by-or-less"
+     "tag": "skill-value-fail-by-exactly"
     },
     {
      "tag": "skill-value-fail-by-or-more"
     },
     {
-     "tag": "skill-value-fail-by-dynamic"
+     "tag": "skill-value-fail-by-or-less"
     },
     {
-     "tag": "skill-value-fail-by-exactly"
+     "tag": "skill-value-fail-by-dynamic"
     },
     {
      "tag": "skill-value-margin-adjust"

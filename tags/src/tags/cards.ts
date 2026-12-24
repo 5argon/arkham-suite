@@ -11,17 +11,25 @@ export const cards = defineCategory({
     "deck-draw-you": { value: "amount" },
     "deck-draw-investigator": { value: "amount" },
     "deck-draw-fill-hand": { value: "amount" },
-    "deck-draw-encounter": { value: "amount" },
     "deck-draw-attached": { value: "amount" },
+    "deck-draw-encounter": { value: "amount" },
     "deck-look-you": deckLook,
-    "deck-look-encounter": deckLook,
     "deck-look-investigator": deckLook,
+    "deck-look-encounter": deckLook,
     "deck-look-place-bottom": {},
     "deck-look-to-hand": {},
-    "deck-reveal-encounter": { value: "amount" },
     "deck-reveal-you": deckLook,
     "deck-reveal-investigator": deckLook,
-    "deck-search-discard": { range: "range" },
+    "deck-reveal-encounter": { value: "amount" },
+    "deck-search-you": { range: "range" },
+    "deck-search-investigator": {
+      range: "range",
+      /**
+       * What it finds is yours, "put it into play under your control" (Flare): no help to the investigator
+       * whose deck it is.
+       */
+      "yours?": "yes",
+    },
     "deck-search-encounter": {
       range: "range",
       /** It searches the encounter discard pile too ("Where's the party?"). */
@@ -32,20 +40,12 @@ export const cards = defineCategory({
        */
       "cardType?": ["enemy"],
     },
-    "deck-search-you": { range: "range" },
-    "deck-search-investigator": {
-      range: "range",
-      /**
-       * What it finds is yours, "put it into play under your control" (Flare): no help to the investigator
-       * whose deck it is.
-       */
-      "yours?": "yes",
-    },
+    "deck-search-discard": { range: "range" },
     "deck-search-reaction": {},
-    "deck-shuffle-encounter": {},
     "deck-shuffle-player": {},
-    "deck-shuffle-into-encounter": {},
     "deck-shuffle-into-player": {},
+    "deck-shuffle-encounter": {},
+    "deck-shuffle-into-encounter": {},
   },
   hand: {
     "hand-size-max-increase": { value: "amount" },
