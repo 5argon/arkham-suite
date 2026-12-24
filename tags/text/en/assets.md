@@ -26,7 +26,7 @@ Any kind of slot ([Book of Shadows](/card/01070), [Charisma](/card/02158)).
 
 Lets you play more assets than your slots hold: an extra slot, a card that takes up no slot, copies sharing one, or a slot that holds another kind ([Detective's Colt 1911s](/card/05009)).
 
-An extra slot of any kind (`c-additional-slot`, [Book of Shadows](/card/01070)), a card that ignores its slot (`slot-ignore`, [Trigger Man](/card/09076)), copies that share one slot (`slot-share`, [Empower Self](/card/06241)), or a slot of one kind that holds cards of another (`slot-convert`, [The Hierophant • V](/card/54007)).
+An extra slot of any kind (`c-additional-slot`, [Book of Shadows](/card/01070)), a card that ignores its slot (`slot-ignore`, [Trigger Man](/card/09076)), or copies that share one slot (`slot-share`, [Empower Self](/card/06241)).
 
 ### c-uses
 
@@ -68,13 +68,25 @@ Sends a card back into your deck instead of the discard pile, shuffled in or pla
 
 ### play-area-play-*
 
-Plays a card as part of the effect.
+Plays a card as part of the effect, or uses an investigator's card (`play-area-play-from-investigator`).
 
 ### play-area-play-from-hand
 
 Plays a card from your hand as part of its effect, often cheaper (e.g. [Ever Vigilant](/card/03023), [Primed for Action](/card/11023)), or plays itself ([Winds of Power](/card/08063)).
 
 "Play a card from your hand" as part of this effect, paying its cost or less ([Ever Vigilant](/card/03023), [Primed for Action](/card/11023), [Prestidigitation](/card/12052)), "Play it" ([Winds of Power](/card/08063), of itself). Putting it into play instead, without playing it, is `play-area-into-play-from-hand`.
+
+### play-area-play-from-deck
+
+Plays a card from your deck, paying its cost or less, usually after searching for it (e.g. [Calling in Favors](/card/03158)).
+
+A search that ends with "play it" ([Calling in Favors](/card/03158), [Prepared for the Worst](/card/09036)), or with `top`, playing the top card of your deck ([Norman Withers](/card/08004)). Putting it into play instead, without playing it, is `play-area-into-play-from-deck` ([Dr. Elli Horowitz](/card/04021)).
+
+### play-area-play-from-discard
+
+Plays a card from a discard pile, paying its cost or less (e.g. [Wendy's Amulet](/card/01014)).
+
+Another card ([Wendy's Amulet](/card/01014), [De Vermis Mysteriis](/card/05235)), or with `self`, the card itself ([Winging It](/card/04272)). With `only`, it can only be played from there ([A Glimmer of Hope](/card/06245)). Putting it into play instead, without playing it, is `play-area-into-play-from-discard`.
 
 ### play-area-into-*
 
@@ -100,15 +112,15 @@ Into play from a discard pile, the card or a copy.
 
 ### play-area-play-from-other-zone
 
-Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. [Wendy's Amulet](/card/01014)).
+Plays a card, paying its cost, from another investigator's hand, from under or on a card, or from cards set aside (e.g. [Bob Jenkins](/card/08016)).
 
-Plays a card, for its cost, from a zone other than your hand, or lets another investigator play it. Without playing it is the into-play tags, back to hand first is recursion.
+Plays a card, for its cost, from a zone that is not a hand, deck or discard pile of yours, or lets another investigator play it. From your deck or a discard pile is `play-area-play-from-deck` or `play-area-play-from-discard`.
 
-### play-area-from-investigator
+### play-area-play-from-investigator
 
-Plays or puts into play a card from another investigator's deck, discard pile or hand (e.g. [A Chance Encounter](/card/02270)).
+Plays, puts into play or commits a card from an investigator's deck, discard pile or hand, which can be yours (e.g. [A Chance Encounter](/card/02270)).
 
-Puts into play or uses another investigator's card, from their deck ([Flare](/card/02115)) or discard pile ([A Chance Encounter](/card/02270)). Helping them search their own deck is `deck-search-investigator`.
+Puts an investigator's card into play from their deck ([Flare](/card/02115)) or discard pile ([A Chance Encounter](/card/02270)), plays one from another investigator's hand (["You owe me one!"](/card/05319)), or commits one from another's discard pile ([Copycat](/card/60330)). The `play-area-play-from-*` or `play-area-into-play-*` tag beside it says which zone. Helping them search their own deck is `deck-search-investigator`.
 
 ### play-area-play-ignoring-cost
 
@@ -156,13 +168,7 @@ Ready another asset.
 
 ## control
 
-Who controls a card: targeting your own cards, or giving an asset to another investigator.
-
-### control-your-card
-
-The effect targets a card you control, such as one of your assets, rather than something chosen by location (e.g. [Moonlight Ritual](/card/02267)).
-
-Works on an asset or investigator you control, wherever it is ([Moonlight Ritual](/card/02267)).
+Who controls a card: giving an asset to another investigator.
 
 ### control-transfer-asset
 
@@ -194,12 +200,6 @@ Gives you an extra hand slot, sometimes only for certain traits such as Weapon o
 
 Gives you an extra tarot slot (e.g. [Anna Kaslow](/card/05283)).
 
-### slot-convert
-
-Lets slots of one type hold cards that normally take up another type (e.g. [The Hierophant • V](/card/54007)).
-
-A slot of one type can hold cards of another ("arcane slots can hold accessory-slot cards, and vice versa", The Hierophant).
-
 ### slot-ignore
 
 Lets certain assets take up none of the slots they normally would (e.g. [Detective's Colt 1911s](/card/05009)).
@@ -214,19 +214,7 @@ Several copies take up one slot ("Up to 3 [Empower Self](/card/06241) cards take
 
 ## uses
 
-Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing tokens elsewhere, or building them up.
-
-### uses-accumulate
-
-Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. [Decorated Skull](/card/04026)).
-
-Collects resources from the token pool on this card under another name, `tokenName` (evidence, leads, offering), to be spent later. It starts with none. A printed amount is `uses-x-*`, tokens on another card `uses-support-*`.
-
-### uses-marker
-
-Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. [Archive of Conduits](/card/08033)).
-
-Puts its tokens on locations, enemies or investigators as markers, to be used later ([Archive of Conduits](/card/08033), [Darrell's Kodak](/card/09016)). On other player cards is uses-support.
+Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing them elsewhere, or building them up from none.
 
 ### uses-replenish
 
@@ -236,9 +224,9 @@ Refills a pool of uses, each round or on a trigger (`conditional`). `usesType` i
 
 ### uses-self-place
 
-Places a use token back on itself, often refunding one after a failed attack (e.g. [.18 Derringer](/card/60505)).
+Places uses on itself, putting back one it spent or building them up from none (e.g. [.18 Derringer](/card/60505), [Mortar and Pestle](/card/11037)).
 
-Puts uses on itself ([.18 Derringer](/card/60505), [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"). On other cards is uses-support, a refill up to a limit `uses-replenish`.
+Puts a spent use back ([.18 Derringer](/card/60505) after a failed attack, [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"), or builds them up from a printed "Uses (0 charges)" ([Mortar and Pestle](/card/11037), [Decorated Skull](/card/04026)). Its `uses-x-*` with value 0 says it starts empty. On other cards is uses-support, a refill up to a limit `uses-replenish`.
 
 ### uses-x-*
 
@@ -373,6 +361,27 @@ Gives your assets more secrets, by adding or moving secrets onto them or holding
 ### uses-support-evidence
 
 Adds evidence to an asset you control (e.g. [Darrell Simmons](/card/09015)).
+
+
+## marker
+
+Something put on a location, enemy or investigator for later effects there.
+
+### marker
+
+Puts something on locations, enemies or investigators that its later effects use (e.g. [Archive of Conduits](/card/08033)).
+
+Its uses moved there ([Archive of Conduits](/card/08041)'s leylines) or resources placed there under a name ([Darrell's Kodak](/card/09016)'s evidence on enemies and treacheries). On another player card is `uses-support-*`.
+
+## token
+
+Tokens a card builds up on itself without a Uses keyword.
+
+### token-accumulate
+
+Builds up tokens on itself as you play, then spends them for a payoff (e.g. [Michael Leigh](/card/08086)).
+
+Resources placed on the card under another name, `tokenName`: "as evidence" ([Michael Leigh](/card/08086), [Microscope](/card/10042)), "as an offering" ([The Hungering Blade](/card/06018)), or a name of its own ([Borrowed Time](/card/04308)'s clicks). They are not uses: a printed "Uses (0 charges)" built up is `uses-self-place` ([Decorated Skull](/card/04026)). Tokens that pile up only as a drawback are not this either ([Fake Credentials](/card/10066)'s suspicion).
 
 ## discard
 

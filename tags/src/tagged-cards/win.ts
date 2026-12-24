@@ -428,7 +428,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     tags: [
       { type: "commit-from-non-hand", source: "discard" },
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "commit-found-card", source: "investigator-discard" },
       { type: "deck-search-discard", range: "all" },
       { type: "discard-pile-to-deck", bottom: true },

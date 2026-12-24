@@ -22,7 +22,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "timing-phase-investigation-begins", timing: "when" },
-      { type: "play-area-play-from-other-zone", zone: "top-deck" },
+      { type: "play-area-play-from-deck", top: true },
       { type: "cost-discount", value: 2 },
       { type: "duration-until-end-phase" },
       { type: "trait-support-insight", cardType: "event" },
@@ -841,7 +841,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-accumulate", tokenName: "evidence" },
+      { type: "token-accumulate", tokenName: "evidence" },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-discover-clue" },
@@ -1187,8 +1187,8 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: "all" },
       { type: "deck-search-investigator", range: "all" },
       { type: "deck-search-discard", range: "all" },
-      { type: "play-area-play-from-other-zone", zone: "deck" },
-      { type: "play-area-play-from-other-zone", zone: "discard" },
+      { type: "play-area-play-from-deck" },
+      { type: "play-area-play-from-discard" },
       { type: "play-area-play-ignoring-cost" },
       { type: "exile-self" },
       { type: "cost-action-multiple" },
@@ -1293,7 +1293,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-supply", value: 0 },
-      { type: "uses-accumulate" },
+      { type: "uses-self-place", usesType: "supply" },
       { type: "cost-free-exhaust-self" },
       { type: "cost-action-exhaust-self" },
       { type: "cost-action-discard-self" },
@@ -1328,9 +1328,9 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-action-exhaust-self" },
       { type: "cost-add-doom-self", value: 1 },
-      { type: "play-area-play-from-other-zone", zone: "discard", trait: "Spell", cardType: "event" },
+      { type: "play-area-play-from-discard", trait: "Spell", cardType: "event" },
       { type: "recursion-event" },
-      { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
+      { type: "play-area-play-from-discard", trait: "Insight", cardType: "event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-spell", cardType: "event" },
       { type: "trait-support-insight", cardType: "event" },
@@ -1632,7 +1632,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "play-area-play-from-other-zone", zone: "other-hand" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "deck-draw-you", value: 1 },

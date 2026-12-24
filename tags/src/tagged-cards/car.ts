@@ -291,7 +291,6 @@ const taggedCards: TaggedCard[] = [
       { type: "skill-test-condition-successful-during-an-evade" },
       { type: "heal-horror-you", value: 2 },
       { type: "heal-horror-ally", value: 2, yours: true },
-      { type: "control-your-card" },
       { type: "action-bold-evade" },
     ],
   },

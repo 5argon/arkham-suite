@@ -8,8 +8,14 @@ Healing damage and horror, taking hits for others, and canceling or ignoring bad
 
 Helps other investigators, not just yourself: healing them, sharing draws and searches, or making their cards better.
 
-Helps other investigators: drawing, searching, healing, moving them, giving them resources or actions, committing to their tests, taking hits for them. Healing only your own cards ("an Ally asset you control", [Extra Rations](/card/60570)) is not.
+Helps other investigators: drawing, searching, healing, moving them, giving them resources, actions or assets, committing to their tests, taking hits for them. An asset given ([Untimely Transaction](/card/08051)), attached to theirs ([Enchant Weapon](/card/07261)) or left at a location for anyone there to take ([Pitchfork](/card/10110)) counts. Healing only your own cards ("an Ally asset you control", [Extra Rations](/card/60570)) is not.
 
+
+### c-multiplayer
+
+Does more with other investigators in the game, whether it helps them or draws on them.
+
+Every `c-support` card, and the ones that need teammates without helping them: playing or committing their cards ([A Chance Encounter](/card/02270), [Copycat](/card/60330)), handing them your encounter card (["You handle this one!"](/card/04028)), moving resources between you (["I'll Pay You Back!"](/card/10072)), or attacking an enemy engaged with one of them ([Blackjack](/card/02016)). Hurting them ([Dynamite Blast](/card/01524)) is `c-pvp`, which teammates make worse.
 ### c-heal-damage
 
 Removes damage: from you, another investigator, an ally/asset, or this card ([Vincent Lee](/card/09004)).

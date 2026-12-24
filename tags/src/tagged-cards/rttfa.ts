@@ -69,7 +69,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-when-defeated" },
       { type: "uses-x-charge", value: 0 },
-      { type: "uses-accumulate", tokenName: "charge" },
+      { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "timing-after-defeat-enemy" },
       { type: "cost-action-spend-charge" },
       { type: "deck-draw-you", value: "dynamic" },

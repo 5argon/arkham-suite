@@ -546,7 +546,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "exile-self" },
@@ -1218,7 +1218,6 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "control-your-card" },
       { type: "doom-remove", from: "own-card" },
     ],
   },
@@ -1274,7 +1273,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "play-area-into-play-from-discard", trait: "Ally", cardType: "asset" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "recursion-asset" },

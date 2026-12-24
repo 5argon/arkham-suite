@@ -101,7 +101,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "slot-additional-arcane" },
-      { type: "slot-convert", from: "arcane", to: "accessory" },
       { type: "timing-game-begins" },
       { type: "play-area-into-play-from-hand", self: true },
       { type: "ability-reaction" },

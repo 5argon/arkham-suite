@@ -44,7 +44,7 @@ const taggedCards: TaggedCard[] = [
     text: "Play with the top card of your deck revealed.\nOnce per round, you may play the top card of your deck as if it were in your hand, at -1 resource cost.\n<b>Forced</b> - After a weakness is revealed while on top of your deck: Draw it.\n[elder_sign] effect: +X. You may swap the top card of your deck with a card in your hand. X is the resource cost of the top card of your deck.",
     cardType: "investigator",
     tags: [
-      { type: "play-area-play-from-other-zone", zone: "top-deck" },
+      { type: "play-area-play-from-deck", top: true },
       { type: "cost-discount", value: 1 },
       { type: "deck-reveal-you", value: 1, reorder: false },
       { type: "as-if", alters: ["in-hand"] },
@@ -196,7 +196,7 @@ const taggedCards: TaggedCard[] = [
       { type: "play-area-play-from-other-zone", zone: "other-hand", trait: "Item", cardType: "asset" },
       { type: "trait-support-item", cardType: "asset" },
       { type: "gain-resource-move-investigator" },
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
     ],
   },
   {
@@ -445,7 +445,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-marker" },
+      { type: "marker" },
       { type: "timing-after-successfully-investigate" },
       { type: "cost-reaction-exhaust-self" },
       { type: "discard-from-play-self" },
@@ -567,7 +567,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-leyline", value: 4 },
-      { type: "uses-marker" },
+      { type: "marker" },
       { type: "target-enemy-non-elite" },
       { type: "location-move-investigator-any", alongside: true },
       { type: "remote-move" },
@@ -585,7 +585,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-leyline", value: 4 },
-      { type: "uses-marker" },
+      { type: "marker" },
       { type: "location-move-investigator-any", alongside: true },
       { type: "remote-move" },
       { type: "action-take-immediate", target: "investigator", action: "investigate" },
@@ -602,7 +602,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-leyline", value: 4 },
-      { type: "uses-marker" },
+      { type: "marker" },
       { type: "target-enemy-non-elite" },
       { type: "enemy-engage-disengage" },
       { type: "location-move-investigator-any", alongside: true },
@@ -621,7 +621,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "uses-x-leyline", value: 4 },
-      { type: "uses-marker" },
+      { type: "marker" },
       { type: "deck-draw-investigator", value: 1 },
       { type: "heal-damage-investigator", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
@@ -726,7 +726,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "trait-support-item", cardType: "asset" },
       { type: "target-investigator-your-location" },
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "play-area-play-from-other-zone", zone: "other-hand", trait: "Item", cardType: "asset" },
       { type: "deck-draw-you", value: 1 },
       { type: "gain-resource-you", value: "dynamic" },
@@ -753,7 +753,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "uses-x-charge", value: 0 },
       { type: "timing-phase-investigation-turn-begins", timing: "after" },
-      { type: "uses-accumulate", tokenName: "charge" },
+      { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "gain-resource-you", value: "dynamic" },
       { type: "stats-mod-boost-lasting-any", value: 3 },
       { type: "duration-next" },
@@ -789,7 +789,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-reveal-you", value: 5, reorder: false },
       { type: "deck-reveal-investigator", value: 5, reorder: false },
       { type: "play-area-play-from-other-zone", zone: "set-aside", later: true },
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "deck-shuffle-into-player" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -841,7 +841,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-charge", value: 0 },
       { type: "timing-phase-investigation-turn-begins", timing: "after" },
       { type: "gain-resource-you", value: "dynamic" },
-      { type: "uses-accumulate", tokenName: "charge" },
+      { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "stats-mod-boost-lasting-any", value: 4 },
       { type: "duration-next" },
       { type: "location-move-investigator-self", times: 3 },
@@ -1251,7 +1251,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-after-successfully-investigate" },
-      { type: "uses-accumulate", tokenName: "evidence" },
+      { type: "token-accumulate", tokenName: "evidence" },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-you-perform" },
       { type: "cost-reaction-exhaust-self" },

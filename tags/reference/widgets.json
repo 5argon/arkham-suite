@@ -72,6 +72,17 @@
    ]
   },
   {
+   "id": "assetAttachmentCards",
+   "title": "Asset Attachment Card Usage",
+   "why": "Cards that attach to an asset to make it better (Trusted, Jury-Rig, Enchant Weapon), or hold assets attached to themselves (Quickdraw Holster). Not a card that only lets others attach to it (Dayana Esperence).",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"attach-asset\"",
+     "cards": ["04019", "04020", "04021", "04193", "05152", "05230", "06324", "07261", "08074", "08089", "09023", "09042", "09065", "09067", "09076", "09092", "09120", "10028", "10054", "11071", "11099", "11118", "14011", "60162", "60163", "60172"]
+    }
+   ]
+  },
+  {
    "id": "tarotCards",
    "title": "The Circle Undone : Tarot Assets",
    "why": "Tarot cards, cards that work with them, and cards that use the tarot deck (Observed).",
@@ -443,6 +454,28 @@
    ]
   },
   {
+   "id": "enemyAttachmentCards",
+   "title": "Enemy Attachment Card Usage",
+   "why": "Cards that attach to an enemy, hindering it or paying off while they stay (Bind Monster, Handcuffs, On the Hunt (3)). Not one that only acts on an enemy and is gone.",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"attach-enemy\"",
+     "cards": ["02031", "03199", "04265", "08028", "08082", "09025", "09027", "09035", "09052", "09081", "09101", "10050", "10085", "10098", "10117", "11026", "11114", "60165"]
+    }
+   ]
+  },
+  {
+   "id": "locationAttachmentCards",
+   "title": "Location Attachment Card Usage",
+   "why": "Cards that attach to a location and change what happens there (Barricade, Ambush, Lure), traps and a weapon left there included (Rope Trap, Pitchfork).",
+   "lists": [
+    {
+     "rule": "lvl >= 0 & ct == \"attach-location\"",
+     "cards": ["01538", "02156", "03038", "03148", "03199", "03232", "04270", "05323", "06029", "07157", "07310", "09026", "09048", "09100", "10110", "11058", "11075", "14026", "50004", "60562", "60563", "60565", "60566", "60578", "60581"]
+    }
+   ]
+  },
+  {
    "id": "itemEvents",
    "title": "Item Event Usage",
    "lists": [
@@ -620,8 +653,8 @@
    "why": "Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's \"[[Weapon]] asset\"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct ?? [\"c-asset-handling\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\", \"slot-convert\"] | ct == \"recursion-asset{self:}\" | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-after-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\", \"trait-support-upgrade{cardType:asset}\"])",
-     "cards": ["01526", "01532", "01570", "01573", "01694", "01695", "02018", "02109", "02115", "02147", "02184", "02265", "02267", "02270", "03023", "03029", "03149", "03154", "03158", "03197", "03228", "03238", "03304", "04018", "04019", "04020", "04021", "04024", "04104", "04152", "04157", "04193", "04234", "05112", "05152", "05229", "05230", "05231", "05283", "06155", "06161", "06244", "06324", "06326", "06332", "07111", "07261", "07304", "07305", "08019", "08039", "08051", "08060", "08063", "08070", "08072", "08074", "08087", "08089", "08102", "08104", "08106", "08128", "09023", "09027", "09028", "09029", "09036", "09039", "09042", "09061", "09065", "09066", "09067", "09076", "09080", "09087", "09089", "09090", "09091", "09092", "09094", "09095", "09116", "09119", "09120", "10020", "10026", "10027", "10028", "10030", "10031", "10033", "10037", "10041", "10049", "10051", "10054", "10070", "10080", "10092", "10099", "10113", "10115", "10123", "10132", "11022", "11023", "11028", "11029", "11030", "11032", "11040", "11044", "11051", "11057", "11059", "11062", "11075", "11077", "11078", "11080", "11099", "11111", "11116", "11118", "12023", "12052", "12075", "14011", "14021", "14028", "14042", "14045", "51001", "51005", "52002", "52004", "53003", "54001", "54007", "54008", "54012", "60121", "60162", "60163", "60172", "60175", "60181", "60205", "60213", "60220", "60223", "60232", "60260", "60269", "60271", "60272", "60309", "60327", "60410", "60429", "60463", "60465", "60471", "60478", "60568"]
+     "rule": "lvl >= 0 & (ct ?? [\"c-asset-handling\", \"buff-asset-health\", \"buff-asset-sanity\", \"c-additional-slot\"] | ct == \"recursion-asset{self:}\" | ct == \"slot-ignore{restrictedToTrait:!}\" | ct ?? [\"play-area-play-from-hand{cardType:asset}\", \"play-area-play-from-deck{cardType:asset}\", \"play-area-play-from-discard{cardType:asset}\", \"play-area-into-play-from-hand{cardType:asset}\", \"play-area-into-play-from-deck{cardType:asset}\", \"play-area-into-play-from-discard{cardType:asset}\", \"play-area-play-from-other-zone{cardType:asset}\", \"play-area-play-ignoring-cost{cardType:asset}\", \"timing-after-play-card{cardType:asset}\", \"trait-support-tome{cardType:asset}\", \"trait-support-firearm{cardType:asset}\", \"trait-support-melee{cardType:asset}\", \"trait-support-ranged{cardType:asset}\", \"trait-support-spell{cardType:asset}\", \"trait-support-insight{cardType:asset}\", \"trait-support-tactic{cardType:asset}\", \"trait-support-relic{cardType:asset}\", \"trait-support-spirit{cardType:asset}\", \"trait-support-practiced{cardType:asset}\", \"trait-support-innate{cardType:asset}\", \"trait-support-illicit{cardType:asset}\", \"trait-support-supply{cardType:asset}\", \"trait-support-weapon{cardType:asset}\", \"trait-support-science{cardType:asset}\", \"trait-support-ally{cardType:asset}\", \"trait-support-trick{cardType:asset}\", \"trait-support-item{cardType:asset}\", \"trait-support-fortune{cardType:asset}\", \"trait-support-charm{cardType:asset}\", \"trait-support-armor{cardType:asset}\", \"trait-support-tool{cardType:asset}\", \"trait-support-talent{cardType:asset}\", \"trait-support-tarot{cardType:asset}\", \"trait-support-upgrade{cardType:asset}\"])",
+     "cards": ["01526", "01532", "01570", "01573", "01694", "01695", "02018", "02109", "02115", "02147", "02184", "02265", "02270", "03023", "03029", "03149", "03154", "03158", "03197", "03228", "03238", "03304", "04018", "04019", "04020", "04021", "04024", "04104", "04152", "04157", "04193", "04234", "05112", "05152", "05229", "05230", "05231", "05283", "06155", "06161", "06244", "06324", "06326", "06332", "07111", "07261", "07304", "07305", "08019", "08039", "08051", "08060", "08063", "08070", "08072", "08074", "08087", "08089", "08102", "08104", "08106", "08128", "09023", "09027", "09028", "09029", "09036", "09039", "09042", "09061", "09065", "09066", "09067", "09076", "09080", "09087", "09089", "09090", "09091", "09092", "09094", "09095", "09116", "09119", "09120", "10020", "10026", "10027", "10028", "10030", "10031", "10033", "10037", "10041", "10049", "10051", "10054", "10070", "10080", "10092", "10099", "10113", "10115", "10123", "10132", "11022", "11023", "11028", "11029", "11030", "11032", "11040", "11044", "11051", "11057", "11059", "11062", "11075", "11077", "11078", "11080", "11099", "11111", "11116", "11118", "12023", "12052", "12075", "14011", "14021", "14028", "14042", "14045", "51001", "51005", "52002", "52004", "53003", "54001", "54007", "54008", "54012", "60121", "60162", "60163", "60172", "60175", "60181", "60205", "60213", "60220", "60223", "60232", "60260", "60269", "60272", "60309", "60327", "60410", "60429", "60463", "60465", "60471", "60478", "60568"]
     }
    ]
   },
@@ -631,7 +664,7 @@
    "why": "Cards that work with other events: bringing one back (Hunter's Instinct), playing one from elsewhere (Eidetic Memory), reacting to one being played (Ritual Dagger), or fetching or caring about a kind of event the text names (\"[[Insight]] event\").",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct == \"remote-play-event\" | ct == \"recursion-event{self:}\" | ct ?? [\"play-area-play-from-hand{cardType:event}\", \"play-area-into-play-from-hand{cardType:event}\", \"play-area-into-play-from-deck{cardType:event}\", \"play-area-into-play-from-discard{cardType:event}\", \"play-area-play-from-other-zone{cardType:event}\", \"play-area-play-ignoring-cost{cardType:event}\", \"timing-after-play-card{cardType:event}\", \"trait-support-tome{cardType:event}\", \"trait-support-firearm{cardType:event}\", \"trait-support-melee{cardType:event}\", \"trait-support-ranged{cardType:event}\", \"trait-support-spell{cardType:event}\", \"trait-support-insight{cardType:event}\", \"trait-support-tactic{cardType:event}\", \"trait-support-relic{cardType:event}\", \"trait-support-spirit{cardType:event}\", \"trait-support-practiced{cardType:event}\", \"trait-support-innate{cardType:event}\", \"trait-support-illicit{cardType:event}\", \"trait-support-supply{cardType:event}\", \"trait-support-weapon{cardType:event}\", \"trait-support-science{cardType:event}\", \"trait-support-ally{cardType:event}\", \"trait-support-trick{cardType:event}\", \"trait-support-item{cardType:event}\", \"trait-support-fortune{cardType:event}\", \"trait-support-charm{cardType:event}\", \"trait-support-armor{cardType:event}\", \"trait-support-tool{cardType:event}\", \"trait-support-talent{cardType:event}\", \"trait-support-tarot{cardType:event}\", \"trait-support-upgrade{cardType:event}\"])",
+     "rule": "lvl >= 0 & (ct == \"remote-play-event\" | ct == \"recursion-event{self:}\" | ct ?? [\"play-area-play-from-hand{cardType:event}\", \"play-area-play-from-deck{cardType:event}\", \"play-area-play-from-discard{cardType:event}\", \"play-area-into-play-from-hand{cardType:event}\", \"play-area-into-play-from-deck{cardType:event}\", \"play-area-into-play-from-discard{cardType:event}\", \"play-area-play-from-other-zone{cardType:event}\", \"play-area-play-ignoring-cost{cardType:event}\", \"timing-after-play-card{cardType:event}\", \"trait-support-tome{cardType:event}\", \"trait-support-firearm{cardType:event}\", \"trait-support-melee{cardType:event}\", \"trait-support-ranged{cardType:event}\", \"trait-support-spell{cardType:event}\", \"trait-support-insight{cardType:event}\", \"trait-support-tactic{cardType:event}\", \"trait-support-relic{cardType:event}\", \"trait-support-spirit{cardType:event}\", \"trait-support-practiced{cardType:event}\", \"trait-support-innate{cardType:event}\", \"trait-support-illicit{cardType:event}\", \"trait-support-supply{cardType:event}\", \"trait-support-weapon{cardType:event}\", \"trait-support-science{cardType:event}\", \"trait-support-ally{cardType:event}\", \"trait-support-trick{cardType:event}\", \"trait-support-item{cardType:event}\", \"trait-support-fortune{cardType:event}\", \"trait-support-charm{cardType:event}\", \"trait-support-armor{cardType:event}\", \"trait-support-tool{cardType:event}\", \"trait-support-talent{cardType:event}\", \"trait-support-tarot{cardType:event}\", \"trait-support-upgrade{cardType:event}\"])",
      "cards": ["03264", "03306", "04236", "05235", "05279", "05320", "06024", "07191", "09072", "09095", "10091", "10103", "10128", "11020", "11023", "11103", "11117", "12074", "53010", "60105", "60127", "60231", "60268", "60332", "60475", "60568", "60574", "73059"]
     }
    ]
@@ -642,7 +675,7 @@
    "why": "Cards that work with other skills: committing them from elsewhere (Copycat, Written in the Stars, Daredevil) or to another investigator's test (Bestow Resolve), caring how many are committed, bringing one back (Try and Try Again), adding icons to a committed card (Moon Pendant), or caring about a kind of skill the text names (Practice Makes Perfect). A skill card's rules about itself are left out: Leadership committed to another investigator's test, Persistence committed from the discard pile.",
    "lists": [
     {
-     "rule": "lvl >= 0 & (ct == \"commit-found-card\" | (ct ?? [\"commit-other-investigator\", \"commit-from-non-hand\", \"commit-count-condition\", \"recursion-skill\", \"skill-icon-gain\"] & t !== \"skill\") | ct ?? [\"play-area-play-from-hand{cardType:skill}\", \"play-area-into-play-from-hand{cardType:skill}\", \"play-area-into-play-from-deck{cardType:skill}\", \"play-area-into-play-from-discard{cardType:skill}\", \"play-area-play-from-other-zone{cardType:skill}\", \"play-area-play-ignoring-cost{cardType:skill}\", \"timing-after-play-card{cardType:skill}\", \"trait-support-tome{cardType:skill}\", \"trait-support-firearm{cardType:skill}\", \"trait-support-melee{cardType:skill}\", \"trait-support-ranged{cardType:skill}\", \"trait-support-spell{cardType:skill}\", \"trait-support-insight{cardType:skill}\", \"trait-support-tactic{cardType:skill}\", \"trait-support-relic{cardType:skill}\", \"trait-support-spirit{cardType:skill}\", \"trait-support-practiced{cardType:skill}\", \"trait-support-innate{cardType:skill}\", \"trait-support-illicit{cardType:skill}\", \"trait-support-supply{cardType:skill}\", \"trait-support-weapon{cardType:skill}\", \"trait-support-science{cardType:skill}\", \"trait-support-ally{cardType:skill}\", \"trait-support-trick{cardType:skill}\", \"trait-support-item{cardType:skill}\", \"trait-support-fortune{cardType:skill}\", \"trait-support-charm{cardType:skill}\", \"trait-support-armor{cardType:skill}\", \"trait-support-tool{cardType:skill}\", \"trait-support-talent{cardType:skill}\", \"trait-support-tarot{cardType:skill}\", \"trait-support-upgrade{cardType:skill}\"])",
+     "rule": "lvl >= 0 & (ct == \"commit-found-card\" | (ct ?? [\"commit-other-investigator\", \"commit-from-non-hand\", \"commit-count-condition\", \"recursion-skill\", \"skill-icon-gain\"] & t !== \"skill\") | ct ?? [\"play-area-play-from-hand{cardType:skill}\", \"play-area-play-from-deck{cardType:skill}\", \"play-area-play-from-discard{cardType:skill}\", \"play-area-into-play-from-hand{cardType:skill}\", \"play-area-into-play-from-deck{cardType:skill}\", \"play-area-into-play-from-discard{cardType:skill}\", \"play-area-play-from-other-zone{cardType:skill}\", \"play-area-play-ignoring-cost{cardType:skill}\", \"timing-after-play-card{cardType:skill}\", \"trait-support-tome{cardType:skill}\", \"trait-support-firearm{cardType:skill}\", \"trait-support-melee{cardType:skill}\", \"trait-support-ranged{cardType:skill}\", \"trait-support-spell{cardType:skill}\", \"trait-support-insight{cardType:skill}\", \"trait-support-tactic{cardType:skill}\", \"trait-support-relic{cardType:skill}\", \"trait-support-spirit{cardType:skill}\", \"trait-support-practiced{cardType:skill}\", \"trait-support-innate{cardType:skill}\", \"trait-support-illicit{cardType:skill}\", \"trait-support-supply{cardType:skill}\", \"trait-support-weapon{cardType:skill}\", \"trait-support-science{cardType:skill}\", \"trait-support-ally{cardType:skill}\", \"trait-support-trick{cardType:skill}\", \"trait-support-item{cardType:skill}\", \"trait-support-fortune{cardType:skill}\", \"trait-support-charm{cardType:skill}\", \"trait-support-armor{cardType:skill}\", \"trait-support-tool{cardType:skill}\", \"trait-support-talent{cardType:skill}\", \"trait-support-tarot{cardType:skill}\", \"trait-support-upgrade{cardType:skill}\"])",
      "cards": ["02309", "03273", "04159", "05119", "05194", "05195", "06024", "06197", "06236", "06237", "06238", "06240", "07160", "07223", "08034", "08067", "09032", "09060", "11094", "54012", "60255", "60318", "60330"]
     }
    ]
@@ -2240,17 +2273,17 @@
   {
    "id": "statFreeSupport",
    "title": "Support Card Usage",
-   "why": "Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests, move them, give them actions or take hits for them. Not handing them resources or assets (Teamwork), a free play (Motivational Speech), nor uses placed on their assets (Extra Ammunition, Venturer).",
+   "why": "Helping the others is what they can do best: support cards, which draw, heal, give resources or assets (Teamwork, Enchant Weapon, a Pitchfork left for anyone to take), commit to their tests, move them, give them actions or take hits for them. Not handing them your own resources, a free play (Motivational Speech), nor uses placed on their assets (Extra Ammunition, Venturer).",
    "lists": [
     {
      "investigator": "05003",
      "rule": "ia = \"05003\" & lvl >= 0 & ct == \"c-support\"",
-     "cards": ["01581", "02235", "04201", "04274", "05196", "05319", "07028", "07160", "07162", "08054", "08055", "08073", "08117", "08129", "09060", "09109", "09110", "09115", "09119", "10116", "11088", "11096", "12053", "12057", "12090", "12091", "12092", "12093", "14034", "60309", "60370", "60373", "60506", "60565", "60571"]
+     "cards": ["01581", "02235", "04201", "04274", "05196", "05319", "07028", "07160", "07162", "08051", "08054", "08055", "08073", "08074", "08116", "08117", "08129", "09060", "09109", "09110", "09115", "09119", "10110", "10116", "10117", "11088", "11096", "12053", "12057", "12090", "12091", "12092", "12093", "14034", "60309", "60370", "60373", "60506", "60565", "60571"]
     },
     {
      "investigator": "09001",
      "rule": "ia = \"09001\" & lvl >= 0 & ct == \"c-support\"",
-     "cards": ["01519", "01523", "01527", "01581", "01683", "02022", "02105", "02106", "02148", "02153", "02225", "02260", "03021", "03022", "03026", "03106", "03191", "03228", "03231", "03265", "04201", "04274", "04304", "05109", "05110", "05196", "05274", "05313", "06020", "06027", "06110", "06155", "06157", "06234", "06235", "07017", "07020", "07023", "07110", "07160", "07162", "07221", "08021", "08026", "08083", "08129", "09021", "09024", "09030", "09032", "09036", "09037", "09038", "09046", "09053", "09081", "09109", "09110", "09119", "10024", "10027", "10048", "10096", "10116", "11028", "11029", "11041", "11088", "11096", "11101", "11112", "12016", "12026", "12027", "12090", "12091", "12092", "12093", "14002", "14021", "54002", "60118", "60157", "60161", "60167", "60177", "60264", "60268", "60462", "60464", "60468", "60565", "60571"]
+     "cards": ["01519", "01523", "01527", "01581", "01683", "02018", "02022", "02105", "02106", "02148", "02153", "02225", "02260", "03021", "03022", "03026", "03106", "03191", "03228", "03231", "03265", "04193", "04201", "04274", "04304", "05109", "05110", "05196", "05274", "05313", "06020", "06027", "06110", "06155", "06157", "06234", "06235", "07017", "07020", "07023", "07110", "07160", "07162", "07189", "07221", "07261", "08021", "08026", "08074", "08083", "08129", "09021", "09024", "09030", "09032", "09036", "09037", "09038", "09046", "09053", "09081", "09109", "09110", "09119", "10024", "10027", "10048", "10096", "10116", "11028", "11029", "11041", "11071", "11088", "11096", "11101", "11112", "12016", "12026", "12027", "12090", "12091", "12092", "12093", "14002", "14011", "14021", "54002", "60118", "60157", "60161", "60167", "60177", "60264", "60268", "60462", "60464", "60468", "60565", "60571"]
     }
    ]
   },
@@ -2915,7 +2948,7 @@
    "lists": [
     {
      "investigator": "05002",
-     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\" & tr == \"insight\"",
+     "rule": "ia = \"05002\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-discard{only:true}\" & ct !== \"doom-remove{from:own-card}\" & tr == \"insight\"",
      "cards": ["01536", "01538", "01543", "02022", "02105", "03026", "03232", "03265", "03307", "05021", "05318", "07023", "07263", "08034", "08036", "09046", "09047", "09053", "10048", "11041", "12023", "12043", "14021", "14071", "50004", "60215", "60221", "60224", "60226", "60264", "60278"]
     }
    ]
@@ -2927,7 +2960,7 @@
    "lists": [
     {
      "investigator": "08004",
-     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"08004\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-discard{only:true}\" & ct !== \"doom-remove{from:own-card}\"",
      "cards": ["01536", "01538", "01588", "01693", "02022", "02111", "03026", "03033", "03034", "03196", "03239", "03265", "04199", "06029", "06202", "06205", "07023", "07030", "07037", "07308", "08034", "08061", "08066", "09046", "09047", "09086", "09095", "09121", "10048", "10093", "10103", "10129", "11071", "11076", "11096", "14021", "14071", "60215", "60264", "60415", "60416", "60463", "60464", "60465"]
     }
    ]
@@ -3023,7 +3056,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"play-area-into-play-from-discard\" | ct == \"commit-from-non-hand{source:discard,self:!true}\" | ct == \"play-area-play-from-other-zone{zone:discard,self:!true}\")",
+     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"play-area-into-play-from-discard\" | ct == \"commit-from-non-hand{source:discard,self:!true}\" | ct == \"play-area-play-from-discard{self:!true}\")",
      "cards": ["02270", "03238", "05196", "05235", "06030", "06332", "09116", "10128", "11094"]
     }
    ]
@@ -3035,7 +3068,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"play-area-play-from-other-zone{zone:discard,self:true}\" | ct == \"commit-from-non-hand{source:discard,self:true}\")",
+     "rule": "ia = \"06005\" & lvl >= 0 & (ct == \"play-area-play-from-discard{self:true}\" | ct == \"commit-from-non-hand{source:discard,self:true}\")",
      "cards": ["04033", "04272", "04312", "06203", "06245", "09103", "10118", "11085", "11090", "11092", "14060"]
     }
    ]
@@ -3095,7 +3128,7 @@
    "lists": [
     {
      "investigator": "06005",
-     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-other-zone{only:true}\"",
+     "rule": "ia = \"06005\" & lvl >= 0 & t == \"event\" & (co != null | ct == \"keyword-dreaming\") & ct !?? [\"timing-play-when\", \"c-enemy-handling\", \"c-clue-handling\", \"c-asset-handling\"] & ct !== \"discard-treachery-in-play{choice:}\" & ct !== \"play-area-play-from-discard{only:true}\" & ct !== \"doom-remove{from:own-card}\"",
      "cards": ["01585", "01588", "01693", "02111", "02270", "03033", "03034", "03038", "03155", "03196", "03239", "03273", "04199", "05281", "06029", "06165", "06202", "06205", "06284", "07030", "07034", "07037", "07230", "07310", "08061", "08066", "09086", "09116", "09121", "10093", "10113", "10124", "10129", "11071", "11076", "11096", "14061", "14071", "54010", "60415", "60416", "60463", "60464", "60465", "60512", "60565"]
     }
    ]

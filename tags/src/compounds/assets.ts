@@ -16,7 +16,6 @@ export const assets = defineCompounds({
       { type: "uses-support-supply", unless: { choice: true } },
       "ready-asset",
       { type: "action-trigger-ignoring-cost", unless: { zone: "discard" } },
-      "control-your-card",
       { type: "play-area-to-hand", unless: { self: true } },
       { type: "cost-discard-card", where: { from: "play" }, unless: { optional: true } },
       { type: "tank-move-damage-horror", where: { scope: "offload" } },
@@ -51,7 +50,6 @@ export const assets = defineCompounds({
       "slot-additional-tarot",
       "slot-ignore",
       "slot-share",
-      "slot-convert",
     ],
   },
   /**
@@ -65,7 +63,7 @@ export const assets = defineCompounds({
   "c-evidence": {
     tags: [
       "uses-x-evidence",
-      { type: "uses-accumulate", where: { tokenName: "evidence" } },
+      { type: "token-accumulate", where: { tokenName: "evidence" } },
     ],
   },
   /**

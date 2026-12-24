@@ -129,7 +129,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "deck-search-investigator", range: { type: "top", cards: 9 } },
-      { type: "play-area-play-from-other-zone", zone: "deck", cardType: "asset", level: 0 },
+      { type: "play-area-play-from-deck", cardType: "asset", level: 0 },
       { type: "dream-play" },
       { type: "deck-shuffle-player" },
       { type: "as-if", alters: ["card"] },
@@ -394,7 +394,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "recursion-play-from-discard" },
       { type: "recursion-event", self: true },
-      { type: "play-area-play-from-other-zone", zone: "discard", self: true },
+      { type: "play-area-play-from-discard", self: true },
       { type: "dream-flip-asset", value: 2 },
       { type: "discard-pile-to-deck", bottom: true },
       { type: "stats-mod-boost-in-test-intellect", value: 2, action: "investigate" },
@@ -458,7 +458,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
-      { type: "play-area-play-from-other-zone", zone: "deck", trait: "Dreamlands" },
+      { type: "play-area-play-from-deck", trait: "Dreamlands" },
       { type: "cost-discount", value: 1 },
       { type: "dream-play" },
       { type: "deck-shuffle-player" },

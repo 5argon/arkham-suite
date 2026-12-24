@@ -462,7 +462,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-charge", value: 0 },
       { type: "timing-phase-investigation-turn-begins", timing: "after" },
       { type: "gain-resource-you", value: "dynamic" },
-      { type: "uses-accumulate", tokenName: "charge" },
+      { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "stats-mod-boost-lasting-any", value: 4 },
       { type: "duration-next" },
       { type: "location-move-investigator-self", times: 3 },

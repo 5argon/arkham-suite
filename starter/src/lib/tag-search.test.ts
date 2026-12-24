@@ -146,6 +146,8 @@ describe('tag search', () => {
 		// with 2. Then a card placing ammo on it; one replenishing only during an event (Swift Reload).
 		const plays = [
 			'play-area-play-from-hand',
+			'play-area-play-from-deck',
+			'play-area-play-from-discard',
 			'play-area-into-play-from-hand',
 			'play-area-into-play-from-deck',
 			'play-area-into-play-from-discard',

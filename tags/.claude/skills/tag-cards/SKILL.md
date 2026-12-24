@@ -110,7 +110,8 @@ hinges on one):
 - `cost`: the icon picks the family, then the kind of use: ammo, charge, supply, secret, resource and clue
   are different tags.
 - `uses`: `uses-x-*` printed, `uses-replenish` refilled up to a limit, `uses-support-*` on OTHER
-  cards, `uses-self-place` on itself, `uses-accumulate` from none.
+  cards, `uses-self-place` on itself (a printed "Uses (0 charges)" built up too). Tokens a card builds up
+  without a Uses keyword ("place 1 resource on it, as evidence") are not uses: `token-accumulate`.
 - `target-*-connecting-location`: something AT a connecting location, never a move there.
 - `trait-support-*`: the card helps that trait. Having the trait is not enough.
 

@@ -172,10 +172,6 @@ The damage before the change.
 
 What the doom is removed from.
 
-### slot-convert
-
-The slot that you give up.
-
 ### stats-mod-add-stat
 
 The skill that is added.
@@ -416,10 +412,6 @@ The token that takes its place.
 
 The damage after the change.
 
-### slot-convert
-
-The slot that you get.
-
 ## token
 
 The token that it names.
@@ -443,6 +435,10 @@ The kind of token that piles up on it.
 ## toOthers
 
 It helps a test that isn't yours.
+
+## top
+
+The top card of your deck, not one searched out of it.
 
 ## trait
 

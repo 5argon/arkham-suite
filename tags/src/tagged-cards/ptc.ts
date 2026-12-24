@@ -150,7 +150,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "skill-test-condition-successful" },
       { type: "timing-after-defeat-enemy" },
-      { type: "play-area-play-from-other-zone", zone: "discard", cardType: "asset" },
+      { type: "play-area-play-from-discard", cardType: "asset" },
       { type: "recursion-play-from-discard" },
       { type: "recursion-asset" },
       { type: "discard-pile-to-hand" },
@@ -490,7 +490,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "uses-accumulate" },
+      { type: "token-accumulate" },
       { type: "cost-discard-card", from: "hand" },
       { type: "discard-from-play-self" },
       { type: "gain-resource-you", value: 5 },
@@ -685,8 +685,8 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
-      { type: "play-area-from-investigator" },
-      { type: "play-area-play-from-other-zone", zone: "discard", trait: "Insight", cardType: "event" },
+      { type: "play-area-play-from-investigator" },
+      { type: "play-area-play-from-discard", trait: "Insight", cardType: "event" },
       { type: "recursion-event" },
       { type: "recursion-play-from-discard" },
       { type: "trait-support-insight", cardType: "event" },
@@ -1449,7 +1449,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "play-area-from-investigator" },
+      { type: "play-area-play-from-investigator" },
       { type: "play-area-into-play-from-discard", trait: "Ally", cardType: "asset" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "recursion-asset" },
@@ -1491,7 +1491,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "play-area-to-hand" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
-      { type: "play-area-play-from-other-zone", zone: "deck", trait: "Ally", cardType: "asset" },
+      { type: "play-area-play-from-deck", trait: "Ally", cardType: "asset" },
       { type: "cost-discount", value: "dynamic" },
       { type: "trait-support-ally", cardType: "asset" },
       { type: "deck-shuffle-player" },

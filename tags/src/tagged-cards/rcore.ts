@@ -63,7 +63,7 @@ const taggedCards: TaggedCard[] = [
     text: "Wendy Adams deck only.\nYou may play the topmost event in your discard pile as if it were in your hand.\n<b>Forced</b> - After you play an event or discard an event from play: Place it on the bottom of your deck instead of in your discard pile.",
     cardType: "asset",
     tags: [
-      { type: "play-area-play-from-other-zone", zone: "discard", cardType: "event" },
+      { type: "play-area-play-from-discard", cardType: "event" },
       { type: "recursion-event" },
       { type: "investigator-restriction" },
       { type: "timing-after-play-card", cardType: "event" },

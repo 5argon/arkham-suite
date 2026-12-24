@@ -422,7 +422,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'statFreeSupport',
 				slug: 'support-card-usage',
 				label: m.widget_support_cards,
-				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests, move them, give them actions or take hits for them. Not handing them resources or assets (Teamwork), a free play (Motivational Speech), nor uses placed on their assets (Extra Ammunition, Venturer).',
+				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources or assets (Teamwork, Enchant Weapon, a Pitchfork left for anyone to take), commit to their tests, move them, give them actions or take hits for them. Not handing them your own resources, a free play (Motivational Speech), nor uses placed on their assets (Extra Ammunition, Venturer).',
 				fullWidth: true
 			}
 		]

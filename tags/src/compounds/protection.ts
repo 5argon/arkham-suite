@@ -1,38 +1,58 @@
 import { defineCompounds } from "../define.ts";
 
+/** Every way of helping another investigator: all of c-support, and the start of c-multiplayer. */
+const helpsOthers = [
+  "deck-draw-investigator",
+  { type: "deck-search-investigator", unless: { yours: true } },
+  "deck-look-investigator",
+  "deck-reveal-investigator",
+  "heal-damage-investigator",
+  "heal-horror-investigator",
+  { type: "heal-damage-ally", unless: { yours: true } },
+  { type: "heal-horror-ally", unless: { yours: true } },
+  // the performing investigator may be another player (Survival Instinct, Eureka!, Take Heart)
+  "location-move-investigator-performer",
+  "commit-benefits-performer",
+  // moving an investigator you choose (Shortcut), and giving one an action (Guidance, Lifeline)
+  "location-move-investigator-any",
+  { type: "action-additional", where: { target: "investigator" } },
+  { type: "action-take-immediate", where: { target: "investigator" } },
+  // taking hits for others, and of the moves only those between investigators
+  "tank-redirect-attack",
+  "tank-redirect-encounter",
+  "tank-redirect-damage-horror",
+  { type: "tank-move-damage-horror", where: { scope: "cross-investigator" } },
+  // giving a teammate resources or an asset (Teamwork, Untimely Transaction), or leaving one for
+  // anyone to take (Pitchfork: a weapon their deckbuilding may not allow), or committing to their test
+  "gain-resource-investigator",
+  "control-transfer-asset",
+  "commit-other-investigator",
+  // your skill added to another investigator's test (Double Team)
+  { type: "stats-mod-add-stat", where: { toOthers: true } },
+  // canceling an attack on another investigator at your location (Dodge, Bulwark)
+  { type: "cancel-attack", where: { others: true } },
+  // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))
+  "target-investigator-any-location",
+] as const;
+
 export const protection = defineCompounds({
   /** On arkham.life: Carson Sinclair and Preston Fairmont, who help the others best. */
   "c-support": {
+    tags: helpsOthers,
+  },
+  "c-multiplayer": {
     tags: [
-      "deck-draw-investigator",
-      { type: "deck-search-investigator", unless: { yours: true } },
-      "deck-look-investigator",
-      "deck-reveal-investigator",
-      "heal-damage-investigator",
-      "heal-horror-investigator",
-      { type: "heal-damage-ally", unless: { yours: true } },
-      { type: "heal-horror-ally", unless: { yours: true } },
-      // the performing investigator may be another player (Survival Instinct, Eureka!, Take Heart)
-      "location-move-investigator-performer",
-      "commit-benefits-performer",
-      // moving an investigator you choose (Shortcut), and giving one an action (Guidance, Lifeline)
-      "location-move-investigator-any",
-      { type: "action-additional", where: { target: "investigator" } },
-      { type: "action-take-immediate", where: { target: "investigator" } },
-      // taking hits for others, and of the moves only those between investigators
-      "tank-redirect-attack",
-      "tank-redirect-encounter",
-      "tank-redirect-damage-horror",
-      { type: "tank-move-damage-horror", where: { scope: "cross-investigator" } },
-      // giving a teammate resources, or committing to a teammate's test
-      "gain-resource-investigator",
-      "commit-other-investigator",
-      // your skill added to another investigator's test (Double Team)
-      { type: "stats-mod-add-stat", where: { toOthers: true } },
-      // canceling an attack on another investigator at your location (Dodge, Bulwark)
-      { type: "cancel-attack", where: { others: true } },
-      // helping an investigator wherever they are (Ward of Protection (2), Money Talks (2))
-      "target-investigator-any-location",
+      ...helpsOthers,
+      // drawing on a teammate's cards for your own use (A Chance Encounter, Copycat, Flare)
+      "play-area-play-from-investigator",
+      { type: "deck-search-investigator", where: { yours: true } },
+      { type: "commit-found-card", where: { source: "investigator-discard" } },
+      // passing your encounter card to them ("You handle this one!")
+      "encounter-offload",
+      // resources moving between you, your own handed over or theirs taken (Charles Ross, Esq., I'll Pay You Back!)
+      "gain-resource-move-investigator",
+      // an enemy engaged with them (Blackjack, Oops!)
+      "target-enemy-engaged-with-another",
     ],
   },
   /**

@@ -468,15 +468,16 @@ const playedFromHand = anyOf(
 	hasTag('keyword-dreaming')
 );
 
-/** An event to play whenever it turns up: no window to wait for, and no enemy, clue, treachery or asset
- *  of yours in play to act on (Emergency Cache, Will to Survive, Keep Faith). Not one played only from
- *  another zone (A Glimmer of Hope). */
+/** An event to play whenever it turns up: no window to wait for, and no enemy, clue, treachery, asset
+ *  of yours in play or doom on your card to act on (Emergency Cache, Will to Survive, Keep Faith). Not
+ *  one played only from another zone (A Glimmer of Hope), nor Moonlight Ritual. */
 export const isUnconditionalEvent = allOf(
 	ofCardType(CardType.Event),
 	playedFromHand,
 	lacksTag('timing-play-when', 'c-enemy-handling', 'c-clue-handling', 'c-asset-handling'),
 	lacksTagWhere('discard-treachery-in-play', { choice: '' }),
-	lacksTagWhere('play-area-play-from-other-zone', { only: true })
+	lacksTagWhere('play-area-play-from-discard', { only: true }),
+	lacksTagWhere('doom-remove', { from: 'own-card' })
 );
 
 /** Costs discarding cards from your hand (Cornered, Idol of Xanatos), or from your hand or play
@@ -492,13 +493,13 @@ export const discardsFromHand = hasTagWhere(
 export const playsOtherFromDiscard = anyOf(
 	hasTag('play-area-into-play-from-discard'),
 	hasTagWhere('commit-from-non-hand', { source: 'discard', self: { not: true } }),
-	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard', self: { not: true } })
+	hasTagWhere('play-area-play-from-discard', { self: { not: true } })
 );
 
 /** Plays itself from the discard pile, or commits itself from it (Improvised Weapon, Winging It,
  *  Persistence): no other card. */
 export const playsItselfFromDiscard = anyOf(
-	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard', self: true }),
+	hasTagWhere('play-area-play-from-discard', { self: true }),
 	hasTagWhere('commit-from-non-hand', { source: 'discard', self: true })
 );
 
@@ -897,6 +898,8 @@ export const upgradesRevisedCoreCard: CardFilter = (c) => {
  *  play, reacting to one being played, or caring about a trait of that type ("[[Spell]] event"). */
 const CARD_TYPE_TAGS = [
 	'play-area-play-from-hand',
+	'play-area-play-from-deck',
+	'play-area-play-from-discard',
 	'play-area-into-play-from-hand',
 	'play-area-into-play-from-deck',
 	'play-area-into-play-from-discard',
@@ -942,13 +945,7 @@ const namesCardType = (cardType: 'asset' | 'event' | 'skill'): CardFilter =>
  *  Worst). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog,
  *  Sacrificial Doll), or coming back itself (Improvised Shield). */
 export const supportsAssets = anyOf(
-	hasTag(
-		'c-asset-handling',
-		'buff-asset-health',
-		'buff-asset-sanity',
-		'c-additional-slot',
-		'slot-convert'
-	),
+	hasTag('c-asset-handling', 'buff-asset-health', 'buff-asset-sanity', 'c-additional-slot'),
 	hasTagWhere('recursion-asset', { self: '' }),
 	hasTagWhere('slot-ignore', { restrictedToTrait: { not: '' } }),
 	namesCardType('asset')

@@ -124,7 +124,7 @@
   },
   "control": {
    "category": "assets",
-   "description": "Who controls a card: targeting your own cards, or giving an asset to another investigator."
+   "description": "Who controls a card: giving an asset to another investigator."
   },
   "cost": {
    "category": "costs",
@@ -222,6 +222,10 @@
    "category": "costs",
    "description": "Losing resources from your pool."
   },
+  "marker": {
+   "category": "assets",
+   "description": "Something put on a location, enemy or investigator for later effects there."
+  },
   "phase": {
    "category": "timing",
    "description": "Skipping or repeating a phase."
@@ -286,6 +290,10 @@
    "category": "timing",
    "description": "When an ability triggers: game and phase steps, skill test steps, and \"when\" / \"after\" windows."
   },
+  "token": {
+   "category": "assets",
+   "description": "Tokens a card builds up on itself without a Uses keyword."
+  },
   "trait": {
    "category": "traits",
    "description": "Cards that support a trait: finding, discounting, powering up, or rewarding Tomes, Spells, Firearms, Allies, and more."
@@ -296,7 +304,7 @@
   },
   "uses": {
    "category": "assets",
-   "description": "Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing tokens elsewhere, or building them up."
+   "description": "Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing them elsewhere, or building them up from none."
   },
   "victory": {
    "category": "campaign",
@@ -462,7 +470,7 @@
   "play-area-play": {
    "prefix": "play-area",
    "category": "assets",
-   "description": "Plays a card as part of the effect."
+   "description": "Plays a card as part of the effect, or uses an investigator's card (play-area-play-from-investigator)."
   },
   "uses-support": {
    "prefix": "uses",
@@ -1804,10 +1812,6 @@
   "control-transfer-asset": {
    "prefix": "control",
    "description": "Move control of an asset between investigators: give it, take it, or play it under someone else's control (e.g. Teamwork)."
-  },
-  "control-your-card": {
-   "prefix": "control",
-   "description": "The effect targets a card you control, such as one of your assets, rather than something chosen by location (e.g. Moonlight Ritual)."
   },
   "cost-action-discard-self": {
    "prefix": "cost",
@@ -3761,6 +3765,10 @@
     }
    }
   },
+  "marker": {
+   "prefix": "marker",
+   "description": "Puts something on locations, enemies or investigators that its later effects use (e.g. Archive of Conduits)."
+  },
   "phase-repeat": {
    "prefix": "phase",
    "description": "Repeats an entire phase, such as taking a whole extra investigation phase (e.g. Ultimate Sacrifice)."
@@ -3768,10 +3776,6 @@
   "phase-skip": {
    "prefix": "phase",
    "description": "Skips a phase or a step of one, such as drawing encounter cards in the mythos phase (e.g. The Gold Pocket Watch)."
-  },
-  "play-area-from-investigator": {
-   "prefix": "play-area",
-   "description": "Plays or puts into play a card from another investigator's deck, discard pile or hand (e.g. A Chance Encounter)."
   },
   "play-area-into-play-from-deck": {
    "prefix": "play-area",
@@ -3916,6 +3920,124 @@
     }
    }
   },
+  "play-area-play-from-deck": {
+   "prefix": "play-area",
+   "innerPrefix": "play-area-play",
+   "description": "Plays a card from your deck, paying its cost or less, usually after searching for it (e.g. Calling in Favors).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Ally",
+      "Charm",
+      "Dreamlands",
+      "Illicit",
+      "Item",
+      "Relic",
+      "Spell",
+      "Weapon"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": [
+      0
+     ]
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": []
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": [
+      true
+     ]
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    },
+    "top": {
+     "description": "The top card of your deck, not one searched out of it.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
+  "play-area-play-from-discard": {
+   "prefix": "play-area",
+   "innerPrefix": "play-area-play",
+   "description": "Plays a card from a discard pile, paying its cost or less (e.g. Wendy's Amulet).",
+   "parameters": {
+    "trait": {
+     "description": "The trait that the other card has.",
+     "values": [
+      "Insight",
+      "Item",
+      "Ritual",
+      "Spell",
+      "Weapon"
+     ]
+    },
+    "cls": {
+     "description": "The class that the played card has to be.",
+     "values": []
+    },
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    },
+    "level": {
+     "description": "The level that the played card has to be.",
+     "values": []
+    },
+    "keyword": {
+     "description": "A keyword that the played card has to have.",
+     "values": []
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
+     ]
+    },
+    "named": {
+     "description": "It only plays the cards that it names or recorded.",
+     "values": [
+      true
+     ]
+    },
+    "later": {
+     "description": "The card is played later, not while this one resolves.",
+     "values": []
+    },
+    "only": {
+     "description": "It can only be played from there, never from your hand.",
+     "values": [
+      true
+     ]
+    }
+   }
+  },
   "play-area-play-from-hand": {
    "prefix": "play-area",
    "innerPrefix": "play-area-play",
@@ -3975,26 +4097,23 @@
     }
    }
   },
+  "play-area-play-from-investigator": {
+   "prefix": "play-area",
+   "innerPrefix": "play-area-play",
+   "description": "Plays, puts into play or commits a card from an investigator's deck, discard pile or hand, which can be yours (e.g. A Chance Encounter)."
+  },
   "play-area-play-from-other-zone": {
    "prefix": "play-area",
    "innerPrefix": "play-area-play",
-   "description": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet).",
+   "description": "Plays a card, paying its cost, from another investigator's hand, from under or on a card, or from cards set aside (e.g. Bob Jenkins).",
    "parameters": {
     "trait": {
      "description": "The trait that the other card has.",
      "values": [
-      "Ally",
-      "Charm",
-      "Dreamlands",
-      "Illicit",
-      "Insight",
       "Item",
-      "Relic",
-      "Ritual",
       "Spell",
       "Supply",
-      "Tactic",
-      "Weapon"
+      "Tactic"
      ]
     },
     "cls": {
@@ -4011,9 +4130,7 @@
     },
     "level": {
      "description": "The level that the played card has to be.",
-     "values": [
-      0
-     ]
+     "values": []
     },
     "keyword": {
      "description": "A keyword that the played card has to have.",
@@ -4021,15 +4138,11 @@
     },
     "self": {
      "description": "It is only about this card itself.",
-     "values": [
-      true
-     ]
+     "values": []
     },
     "named": {
      "description": "It only plays the cards that it names or recorded.",
-     "values": [
-      true
-     ]
+     "values": []
     },
     "later": {
      "description": "The card is played later, not while this one resolves.",
@@ -4041,17 +4154,8 @@
      "description": "Where the card is.",
      "values": [
       "attached",
-      "deck",
-      "discard",
       "other-hand",
-      "set-aside",
-      "top-deck"
-     ]
-    },
-    "only": {
-     "description": "It can only be played from there, never from your hand.",
-     "values": [
-      true
+      "set-aside"
      ]
     }
    }
@@ -4421,25 +4525,6 @@
     "restrictedToTrait": {
      "description": "Only for cards with this trait. Left out when it is for any card.",
      "values": []
-    }
-   }
-  },
-  "slot-convert": {
-   "prefix": "slot",
-   "description": "Lets slots of one type hold cards that normally take up another type (e.g. The Hierophant • V).",
-   "parameters": {
-    "from": {
-     "description": "The slot that you give up.",
-     "values": [
-      "arcane"
-     ]
-    },
-    "to": {
-     "description": "The slot that you get.",
-     "values": [
-      "accessory",
-      "hand"
-     ]
     }
    }
   },
@@ -5694,6 +5779,21 @@
    "innerPrefix": "timing-when",
    "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is timing-after-fail-skill-test."
   },
+  "token-accumulate": {
+   "prefix": "token",
+   "description": "Builds up tokens on itself as you play, then spends them for a payoff (e.g. Michael Leigh).",
+   "parameters": {
+    "tokenName": {
+     "description": "The kind of token that piles up on it.",
+     "values": [
+      "charge",
+      "evidence",
+      "generic",
+      "offering"
+     ]
+    }
+   }
+  },
   "trait-gain-relic": {
    "prefix": "trait",
    "description": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe)."
@@ -6056,26 +6156,6 @@
     }
    }
   },
-  "uses-accumulate": {
-   "prefix": "uses",
-   "description": "Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. Decorated Skull).",
-   "parameters": {
-    "tokenName": {
-     "description": "The kind of token that piles up on it.",
-     "values": [
-      "charge",
-      "evidence",
-      "generic",
-      "lead",
-      "offering"
-     ]
-    }
-   }
-  },
-  "uses-marker": {
-   "prefix": "uses",
-   "description": "Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. Archive of Conduits)."
-  },
   "uses-replenish": {
    "prefix": "uses",
    "description": "Refills its own uses up to a limit, each round or when a condition is met (e.g. Physical Training).",
@@ -6103,13 +6183,15 @@
   },
   "uses-self-place": {
    "prefix": "uses",
-   "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer).",
+   "description": "Places uses on itself, putting back one it spent or building them up from none (e.g. .18 Derringer, Mortar and Pestle).",
    "parameters": {
     "usesType": {
      "description": "The kind of uses it is about, like ammo or charge.",
      "values": [
       "ammo",
       "charge",
+      "evidence",
+      "resource",
       "secret",
       "supply"
      ]
@@ -7422,9 +7504,6 @@
      }
     },
     {
-     "tag": "control-your-card"
-    },
-    {
      "tag": "play-area-to-hand",
      "unless": {
       "self": true
@@ -8691,7 +8770,7 @@
      "tag": "uses-x-evidence"
     },
     {
-     "tag": "uses-accumulate",
+     "tag": "token-accumulate",
      "where": {
       "tokenName": "evidence"
      }
@@ -9448,6 +9527,129 @@
     }
    ]
   },
+  "c-multiplayer": {
+   "category": "protection",
+   "description": "Does more with other investigators in the game, whether it helps them or draws on them.",
+   "members": [
+    {
+     "tag": "deck-draw-investigator"
+    },
+    {
+     "tag": "deck-search-investigator",
+     "unless": {
+      "yours": true
+     }
+    },
+    {
+     "tag": "deck-look-investigator"
+    },
+    {
+     "tag": "deck-reveal-investigator"
+    },
+    {
+     "tag": "heal-damage-investigator"
+    },
+    {
+     "tag": "heal-horror-investigator"
+    },
+    {
+     "tag": "heal-damage-ally",
+     "unless": {
+      "yours": true
+     }
+    },
+    {
+     "tag": "heal-horror-ally",
+     "unless": {
+      "yours": true
+     }
+    },
+    {
+     "tag": "location-move-investigator-performer"
+    },
+    {
+     "tag": "commit-benefits-performer"
+    },
+    {
+     "tag": "location-move-investigator-any"
+    },
+    {
+     "tag": "action-additional",
+     "where": {
+      "target": "investigator"
+     }
+    },
+    {
+     "tag": "action-take-immediate",
+     "where": {
+      "target": "investigator"
+     }
+    },
+    {
+     "tag": "tank-redirect-attack"
+    },
+    {
+     "tag": "tank-redirect-encounter"
+    },
+    {
+     "tag": "tank-redirect-damage-horror"
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "cross-investigator"
+     }
+    },
+    {
+     "tag": "gain-resource-investigator"
+    },
+    {
+     "tag": "control-transfer-asset"
+    },
+    {
+     "tag": "commit-other-investigator"
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "toOthers": true
+     }
+    },
+    {
+     "tag": "cancel-attack",
+     "where": {
+      "others": true
+     }
+    },
+    {
+     "tag": "target-investigator-any-location"
+    },
+    {
+     "tag": "play-area-play-from-investigator"
+    },
+    {
+     "tag": "deck-search-investigator",
+     "where": {
+      "yours": true
+     }
+    },
+    {
+     "tag": "commit-found-card",
+     "where": {
+      "source": "investigator-discard"
+     }
+    },
+    {
+     "tag": "encounter-offload"
+    },
+    {
+     "tag": "gain-resource-move-investigator"
+    },
+    {
+     "tag": "target-enemy-engaged-with-another"
+    }
+   ]
+  },
   "c-off-stat-evade": {
    "category": "enemies",
    "description": "Evade with a stat other than agility: use it instead, or add it on top (e.g. Slip Away).",
@@ -9703,9 +9905,6 @@
     },
     {
      "tag": "slot-share"
-    },
-    {
-     "tag": "slot-convert"
     }
    ]
   },
@@ -9817,6 +10016,9 @@
     },
     {
      "tag": "gain-resource-investigator"
+    },
+    {
+     "tag": "control-transfer-asset"
     },
     {
      "tag": "commit-other-investigator"

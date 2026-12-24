@@ -114,7 +114,13 @@ const WHY: Record<string, string> = {
 	asIfCards:
 		'Cards that say "as if": something resolves as if the game state were different, such as being at another location, engaged with an enemy, or a card being in your hand (Guerrilla Tactics, Backpack).',
 	enemyLocationControlCards:
-		'Cards that decide where an enemy is: move it to a connecting location, anywhere, to you or by swapping places with it (Bait and Switch, Banish), send every moving enemy toward a location (Lure), or keep it from moving (Barricade).'
+		'Cards that decide where an enemy is: move it to a connecting location, anywhere, to you or by swapping places with it (Bait and Switch, Banish), send every moving enemy toward a location (Lure), or keep it from moving (Barricade).',
+	enemyAttachmentCards:
+		'Cards that attach to an enemy, hindering it or paying off while they stay (Bind Monster, Handcuffs, On the Hunt (3)). Not one that only acts on an enemy and is gone.',
+	locationAttachmentCards:
+		'Cards that attach to a location and change what happens there (Barricade, Ambush, Lure), traps and a weapon left there included (Rope Trap, Pitchfork).',
+	assetAttachmentCards:
+		'Cards that attach to an asset to make it better (Trusted, Jury-Rig, Enchant Weapon), or hold assets attached to themselves (Quickdraw Holster). Not a card that only lets others attach to it (Dayana Esperence).'
 };
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
@@ -566,6 +572,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		)
 	),
 	def(
+		'assetAttachmentCards',
+		'asset-attachment-card-usage',
+		m.widget_asset_attachment_cards,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
 		'covenantCards',
 		'the-innsmouth-conspiracy-covenants',
 		m.widget_covenant_cards,
@@ -947,6 +962,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'enemyLocationControlCards',
 		'enemy-location-control-card-usage',
 		m.widget_enemy_location_control_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'enemyAttachmentCards',
+		'enemy-attachment-card-usage',
+		m.widget_enemy_attachment_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'locationAttachmentCards',
+		'location-attachment-card-usage',
+		m.widget_location_attachment_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

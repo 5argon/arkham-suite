@@ -18,7 +18,7 @@
       "Self-damage and self-horror (cost-*-self-damage/horror) are only for VOLUNTARY player-ability cards (asset/event). Harm a card forces on you is not such a cost.",
       "A card playing itself from hand on a special trigger (Cryptic Writings) is play-from-hand, NOT recursion — recursion tags need a non-hand zone.",
       "Discovery vs investigation payoff: timing-after-discover-clue fires on clue DISCOVERY including testless; timing-after-successfully-investigate requires a successful investigate TEST by someone.",
-      "PLAY ≠ INTO PLAY: a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-other-zone / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play without playing it ('put it into play', 'enters play'). A search that then plays the card is play-area-play-from-other-zone{zone:'deck'}. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) is played too: play-area-play-from-hand with self: true.",
+      "PLAY ≠ INTO PLAY: a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-deck / play-area-play-from-discard / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play without playing it ('put it into play', 'enters play'). A search that then plays the card is play-area-play-from-deck. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) is played too: play-area-play-from-hand with self: true.",
       "Test-free clue discovery is clue-discover-* alone. Whether a test comes first is Testless's job (c-testless).",
       "Signature investigators and their signature player cards are tagged for EVERY product, parallel investigators (Advanced and Replacement signatures, Directives, Leading Ladies) and novella promos included.",
       "WEAKNESSES ARE NEVER TAGGED (owner): signature, bonded and basic weaknesses, every card whose pack file has `subtype: \"weakness\" | \"basicweakness\"`, keep `tags: []`. Nobody picks a weakness for what it does, so it has no peers to lead to. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, target-enemy-non-weakness, …) are tagged as usual.",
@@ -70,9 +70,10 @@
       }
     ]
   },
-  "uses-accumulate": {
+  "token-accumulate": {
     "rulings": [
-      "Grow a counter on the card from empty. Card-local tokens are NOT your resource pool — this tag was dropped from the Big Money compound for exactly that confusion."
+      "Grow a counter on the card from empty. Card-local tokens are NOT your resource pool — this tag was dropped from the Big Money compound for exactly that confusion.",
+      "Only tokens kept to be spent on a payoff. Tokens that pile up as a drawback are not this (owner 2026-12-24): Fake Credentials' suspicion raises its own test's difficulty (test-difficulty-increase), Purifying Corruption's corruption removes it from the game at 3 (remove-from-game-self). Nor tokens placed all at once with nothing removing them (Breach the Door's leads, one for each point succeeded by: location-shroud-reduction)."
     ]
   },
   "stats-mod-pump-*": {
@@ -281,7 +282,7 @@
   },
   "slot-share": {
     "rulings": [
-      "Copies sharing ONE slot (Empower Self trio, copies:3). Not slot-additional (extra slot) and not slot-convert (type change)."
+      "Copies sharing ONE slot (Empower Self trio, copies:3). Not slot-additional (an extra slot)."
     ]
   },
   "ignore-use-instead-of": {
@@ -414,9 +415,9 @@
       "Marks the customizable cards of The Scarlet Keys (upgrade-sheet system), 2026-07-17. Meta-designation like Myriad, kept for a browsable upgradeable class. Upgrades are tagged since 2026-12-04, see _general."
     ]
   },
-  "uses-marker": {
+  "marker": {
     "rulings": [
-      "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: use-tokens moved onto locations, enemies or investigators as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
+      "Something put on locations, enemies or investigators for later effects there: Archive of Conduits' leylines (its uses, or resources placed as leylines on the unresearched side), Darrell's Kodak's evidence. Named marker, with neither uses nor token (owner 2026-12-24), since some are uses and some are not. Occult Reliquary is a slot card, never a member."
     ]
   },
   "cost-pay-for": {
@@ -524,7 +525,7 @@
     "rulings": [
       "value is how many resources one use spends (ruled 2026-12-04, for Jenny Barnes' Big Spending widget, which counts 3 or more): the printed number; \"up to 3\" and \"1-5\" are the top number with comparison:\"max\" (Skids O'Toole 90008, Green Man Medallion, Dalkura); an X you choose is value dynamic with comparison max (Lola Santiago, Delilah O'Rourke), an X the game sets has none (Alton O'Connell: the shroud). \"Increase its cost by 2\" (Intel Report, Small Favor) is 2. Placing resources on a card from your pool (Luke Robinson's 2 dreams) counts as spending them. A card whose abilities spend different amounts takes its printed ability's (Empirical Hypothesis: 1).",
       "Default = pool resources. When the resources are USES printed on the card (Gregory Gry's Uses (9 resources)), set source:'card'; pool-or-card costs (Physical Training family, on the cost-free twin) may use source:'either'.",
-      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-accumulate / uses-x-evidence."
+      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through token-accumulate / uses-x-evidence."
     ]
   },
   "timing-after-draw-card": {
@@ -598,6 +599,16 @@
       "Damage you take from your own card counts, whatever the reason: a cost, a chaos token, or a penalty the card deals you (Blur's \"if you succeed by 0, take 1 damage\", deal-damage-investigator with self) (owner 2026-12-24). Calvin Wright and Marie Lambeau want all of it."
     ]
   },
+  "c-support": {
+    "rulings": [
+      "control-transfer-asset counts, every kind of it (owner 2026-12-24): an asset given or played under another investigator's control (Teamwork, Untimely Transaction, Solemn Vow), attached to one they control (Enchant Weapon, Oathsworn), or left at a location for anyone there to take (Pitchfork, Hatchet), which gives them a weapon their deckbuilding may not allow."
+    ]
+  },
+  "c-multiplayer": {
+    "rulings": [
+      "Created 2026-12-24 (owner): every c-support member, and what needs teammates without helping them, for your own gain or theirs taken (A Chance Encounter, Copycat, Flare, Bob Jenkins, I'll Pay You Back!, \"You handle this one!\", Blackjack), or your own resources handed over (Charles Ross, Esq.), which the Support widget leaves out. Not friendly fire (c-pvp), and not a trigger on any investigator's test at your location (Jewel of Aureolus), whose only tag also holds cards that work on yourself."
+    ]
+  },
   "c-pvp": {
     "rulings": [
       "Created 2026-12-21 (owner, named for hurting the others on purpose): deal-damage-investigator and deal-horror-investigator that can reach other investigators. Not damage-instead-fail-range, the Shotgun family's failed attack. self marks the ones that only hurt you (Blur, Blood Curse (0), Calvin Wright's elder sign)."
@@ -618,11 +629,6 @@
       "'Limit 1 [[Mask]] per investigator' gets limit{trait:'Mask',count:1,per:'investigator'} on every Mask (2026-09-05 — Fox Mask had it, the other five FHV Masks did not).",
       "'Limit 1 [[Footwear]] per investigator' is limit{trait:'Footwear',count:1,per:'investigator'} exactly like the Masks (Track Shoes, Hiking Boots added 2026-09-05). 'Limit 1 [[Covenant]] per deck' is a deckbuilding limit and stays untagged.",
       "Named after the card's word, Limit, since it counts cards in play, per investigator or per location (per). It was limit-in-play until 2026-12-22, when per gained investigator."
-    ]
-  },
-  "control-your-card": {
-    "rulings": [
-      "Targets an asset/investigator YOU CONTROL as scope (Moonlight Ritual)."
     ]
   },
   "phase-skip": {
@@ -695,10 +701,14 @@
       "Added 2026-09-05: ammo spent inside a [reaction]/[fast] ability (Service Revolver 60158, the follow-up shots on Thompson Submachine Gun 60182 / Isabelle's Twin .45s 12014). cost-action-spend-ammo is ONLY for the [action] icon — the 2026-07-03 ammo/charge split applies per icon family. Luger P08 11050's [fast] ammo spend is left untagged (no cost-free-spend-ammo yet)."
     ]
   },
-  "play-area-play-from-other-zone": {
+  "play-area-play-from-deck": {
     "rulings": [
-      "zone 'deck' (added 2026-09-05) = search your deck (any depth) and PLAY the found card paying/discounting its cost: 'For my next trick…' 12011, Prepared for the Worst 09036, Dirty Deeds 10080, Eldritch Brand 11080, Calling in Favors 03158, parallel Monterey Jack 90062. 'top-deck' stays for Norman Withers / Joe Diamond (the literal top card).",
-      "only: true when the card can only be played from that zone, \"can only be played from your discard pile\" (ruled 2026-12-05): A Glimmer of Hope, Improvised Shield, Profane Idol. It is never played from hand, so a widget of events to just play from hand leaves it out."
+      "Search your deck (any depth) and play the found card, paying or discounting its cost: For my next trick..., Prepared for the Worst, Dirty Deeds, Eldritch Brand, Calling in Favors, parallel Monterey Jack. top is the literal top card (Norman Withers, Joe Diamond). Split from play-area-play-from-other-zone (owner 2026-12-24), as play-area-into-play-from-deck is for putting into play."
+    ]
+  },
+  "play-area-play-from-discard": {
+    "rulings": [
+      "only: true when the card can only be played from your discard pile (ruled 2026-12-05): A Glimmer of Hope, Improvised Shield, Profane Idol. It is never played from hand, so a widget of events to just play from hand leaves it out. Split from play-area-play-from-other-zone (owner 2026-12-24)."
     ]
   },
   "doom-add": {
@@ -1017,7 +1027,7 @@
   },
   "commit-from-non-hand": {
     "rulings": [
-      "self: true when the card commits only itself from there (ruled 2026-12-05): Persistence from your discard pile, the way play-area-play-from-other-zone{zone:discard, self} marks Improvised Weapon and Winging It. Committing another card from a discard pile (Silas Marsh, Isabelle Barnes, Written in the Stars) has no self."
+      "self: true when the card commits only itself from there (ruled 2026-12-05): Persistence from your discard pile, the way play-area-play-from-discard{self} marks Improvised Weapon and Winging It. Committing another card from a discard pile (Silas Marsh, Isabelle Barnes, Written in the Stars) has no self."
     ]
   },
   "location-enemy-exist": {
@@ -1163,7 +1173,8 @@
   },
   "play-area-play-*": {
     "rulings": [
-      "What a play may be, in the card's words (ruled 2026-12-05, for Old Shotgun, which enters play with 2 ammo while playing an event): trait (one tag per trait named: Favor of Baalshandor's Spell or Ritual is two), cls (Unearth the Ancients' [seeker]), cardType (asset/event/skill when named), level (Oneiric Insight's level 0), keyword (\"a card with dreaming X\"), self (plays only itself or a copy: Short Rest, the Tarot cards' \"Put it into play\", Improvised Weapon), named (only the cards it names or records: Hope/Zeal/Augur, Eldritch Brand), later (played after this card resolves: Custom Grip's ability once attached, Black Market's set-aside cards). \"Play it\" on drawing (Winds of Power, Cryptic Writings, Quick Shot) is play-area-play-from-hand with self, a play, not put into play."
+      "What a play may be, in the card's words (ruled 2026-12-05, for Old Shotgun, which enters play with 2 ammo while playing an event): trait (one tag per trait named: Favor of Baalshandor's Spell or Ritual is two), cls (Unearth the Ancients' [seeker]), cardType (asset/event/skill when named), level (Oneiric Insight's level 0), keyword (\"a card with dreaming X\"), self (plays only itself or a copy: Short Rest, the Tarot cards' \"Put it into play\", Improvised Weapon), named (only the cards it names or records: Hope/Zeal/Augur, Eldritch Brand), later (played after this card resolves: Custom Grip's ability once attached, Black Market's set-aside cards). \"Play it\" on drawing (Winds of Power, Cryptic Writings, Quick Shot) is play-area-play-from-hand with self, a play, not put into play.",
+      "play-area-play-from-investigator takes none of these: the play-area-play-from-* or into-play tag beside it says what. It is named so (owner 2026-12-24), not \"another investigator\", because A Chance Encounter and Flare can take your own card, and it also covers putting into play and committing (Copycat)."
     ]
   },
   "attach-location": {

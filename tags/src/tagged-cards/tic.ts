@@ -1576,7 +1576,6 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-self-damage" },
       { type: "cost-reaction-self-horror" },
       { type: "cancel-revelation" },
-      { type: "uses-accumulate", tokenName: "generic" },
       { type: "remove-from-game-self" },
       { type: "deck-draw-encounter", value: 1 },
       { type: "heal-damage-you", value: 1 },

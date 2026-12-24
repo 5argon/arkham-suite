@@ -78,19 +78,27 @@ export const assets = defineCategory({
       "self?": "yes",
     },
     "play-area-play-from-hand": playAreaPlay,
+    "play-area-play-from-deck": {
+      ...playAreaPlay,
+      /** The top card of your deck, not one searched out of it (Norman Withers, Joe Diamond). */
+      "top?": "yes",
+    },
+    "play-area-play-from-discard": {
+      ...playAreaPlay,
+      /**
+       * It can only be played from your discard pile, "can only be played from your discard pile" (A
+       * Glimmer of Hope, Improvised Shield): never from your hand.
+       */
+      "only?": "yes",
+    },
     "play-area-into-play-from-hand": playAreaPlay,
     "play-area-into-play-from-deck": playAreaPlay,
     "play-area-into-play-from-discard": playAreaPlay,
     "play-area-play-from-other-zone": {
       ...playAreaPlay,
-      zone: ["discard", "top-deck", "deck", "other-hand", "attached", "set-aside"],
-      /**
-       * It can only be played from that zone, "can only be played from your discard pile" (A Glimmer of
-       * Hope, Improvised Shield): never from your hand.
-       */
-      "only?": "yes",
+      zone: ["other-hand", "attached", "set-aside"],
     },
-    "play-area-from-investigator": {},
+    "play-area-play-from-investigator": {},
     "play-area-play-ignoring-cost": playAreaPlay,
   },
   attach: {
@@ -113,7 +121,6 @@ export const assets = defineCategory({
     },
   },
   control: {
-    "control-your-card": {},
     "control-transfer-asset": {},
   },
   slot: {
@@ -122,7 +129,6 @@ export const assets = defineCategory({
     "slot-additional-arcane": slotAdditional,
     "slot-additional-hand": slotAdditional,
     "slot-additional-tarot": slotAdditional,
-    "slot-convert": { from: "text", to: "text" },
     "slot-ignore": {
       /** Such as "hand". */
       "slot?": "text",
@@ -132,13 +138,11 @@ export const assets = defineCategory({
     "slot-share": { "copies?": "number" },
   },
   uses: {
-    "uses-accumulate": { "tokenName?": ["evidence", "lead", "offering", "charge", "generic"] },
-    "uses-marker": {},
     "uses-replenish": { "usesType?": "text", "conditional?": "boolean" },
     "uses-self-place": {
-      /** "ammo", "supply" or "charge". */
+      /** The kind of use: "ammo", "charge", "supply", "resource" (Mortar and Pestle), "evidence" (Oculus Mortuum). */
       "usesType?": "text",
-      /** On a trigger ("on a failed attack, place 1 ammo"), not by an action. */
+      /** On a trigger ("on a failed attack, place 1 ammo", "after you discover clues"), not by an action. */
       "conditional?": "boolean",
     },
     "uses-x-ammo": usesX,
@@ -166,6 +170,21 @@ export const assets = defineCategory({
     "uses-support-supply": usesSupport,
     "uses-support-secret": usesSupport,
     "uses-support-evidence": usesSupport,
+  },
+  marker: {
+    /**
+     * Puts something on a location, enemy or investigator for later effects there, its uses (Archive of
+     * Conduits' leylines) or resources placed under a name (Darrell's Kodak's evidence).
+     */
+    marker: {},
+  },
+  token: {
+    /**
+     * Tokens it builds up on itself to spend later, without a Uses keyword: resources placed on it "as
+     * evidence" (Michael Leigh), "as an offering" (The Hungering Blade). A printed "Uses (0 charges)" built
+     * up is uses-self-place.
+     */
+    "token-accumulate": { "tokenName?": ["evidence", "offering", "charge", "generic"] },
   },
   discard: {
     "discard-from-play-self": {},
