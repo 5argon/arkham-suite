@@ -142,6 +142,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "timing-during-your-turn" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "attach-location" },
@@ -310,7 +311,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Sigil", count: 1, per: "investigator" },
+      { type: "limit-trait", trait: "Sigil", per: "investigator" },
       { type: "timing-phase-investigation-turn-ends", timing: "when" },
       { type: "dream-condition" },
       { type: "dream-play" },
@@ -457,6 +458,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "trait-support-dreamlands" },
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
       { type: "play-area-play-from-deck", trait: "Dreamlands" },
       { type: "cost-discount", value: 1 },

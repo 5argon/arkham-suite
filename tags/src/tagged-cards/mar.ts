@@ -197,6 +197,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-self-damage" },
       { type: "trait-support-spell", cardType: "asset" },
+      { type: "trait-support-ritual", cardType: "asset" },
       { type: "cost-discount", value: 3 },
       { type: "aoo-no-provoke" },
       { type: "play-area-play-from-hand", trait: "Spell", cardType: "asset" },
@@ -295,6 +296,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-discount", value: 1 },
       { type: "trait-support-spell" },
+      { type: "trait-support-ritual" },
     ],
   },
   {
@@ -397,6 +399,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "trait-support-spell" },
+      { type: "trait-support-ritual" },
       { type: "ability-free" },
       { type: "keyword-starting" },
     ],
@@ -421,6 +424,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "slot-additional-arcane" },
       { type: "keyword-permanent" },
     ],

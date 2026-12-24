@@ -8,6 +8,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "keyword-permanent" },
       { type: "keyword-reward" },
     ],

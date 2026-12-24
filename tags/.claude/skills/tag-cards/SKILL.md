@@ -110,10 +110,11 @@ hinges on one):
 - `cost`: the icon picks the family, then the kind of use: ammo, charge, supply, secret, resource and clue
   are different tags.
 - `uses`: `uses-x-*` printed, `uses-replenish` refilled up to a limit, `uses-support-*` on OTHER
-  cards, `uses-self-place` on itself (a printed "Uses (0 charges)" built up too). Tokens a card builds up
-  without a Uses keyword ("place 1 resource on it, as evidence") are not uses: `token-accumulate`.
+  cards, `uses-self-place` on itself: putting one back, building up a printed "Uses (0 charges)", or
+  resources placed on it "as evidence", which are uses of that type with or without a Uses keyword.
 - `target-*-connecting-location`: something AT a connecting location, never a move there.
-- `trait-support-*`: the card helps that trait. Having the trait is not enough.
+- `trait-support-*`: the card helps that trait. Having the trait is not enough. A card naming several traits
+  ("a [[Spell]] or [[Ritual]] asset") has a tag for each one.
 
 **Parameters**
 - Write every parameter the definition requires: one ending in `?` can be left out. A variable amount is `"dynamic"`.
@@ -238,14 +239,14 @@ call. Look before proposing, change with the tools, then judge what moved as abo
   listed in `src/tags/inner-prefixes.ts`, never found from the names, so a new tag joins one only by its name
   starting so. The Tag Explorer shows a prefix's tags in the order `src/tags/<category>.ts` declares them:
   declare a new one beside the tags it is learned with (`chaos-bag-return-bless` after `chaos-bag-remove-bless`,
-  `recursion-skill` after `recursion-event`). A tag alone under a prefix is named the prefix itself (`limit`, `delayed-effect`).
+  `recursion-skill` after `recursion-event`). A tag alone under a prefix is named the prefix itself (`marker`, `delayed-effect`).
 - `-self` at the end is this card itself (`ready-self`, `cost-effect-discard-self`). Damage and horror you take
   are the verbs `self-damage` and `self-horror`.
 - A compound is named after what its members share. One that gathers a cost across its timings leaves the
   timing out and may start with `cost`: `c-cost-discard-self`.
 - A parameter's name says what it holds, read alone beside its tag: `usesType`, `toOthers`, `resourcesPerPoint`
   beside `valuePerPump`. A bare `per` or `other` reads broken. A short word stays where it reads like the card:
-  `limit` with `per: location` ("Limit 1 Trap per location").
+  `limit-trait` with `per: location` ("Limit 1 Trap per location").
 - A value is a parameter only when each value has few cards and nobody wants one on its own: the chaos token
   symbols are `token` on `chaos-reveal-token`. Skills, popular traits and uses types are tags of their own
   (`trait-support-*`, `uses-x-*`), even where one has a single card: a guessable cell of a family is

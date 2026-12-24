@@ -22,6 +22,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
@@ -53,6 +54,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
@@ -85,6 +87,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-from-resource", resourcesPerPoint: 4 },
       { type: "cost-free-spend-resource", value: 2 },
@@ -116,6 +119,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-additional-arcane", restrictedToTrait: "Spell" },
       { type: "slot-additional-arcane", restrictedToTrait: "Ritual" },
       { type: "trait-support-spell", cardType: "asset" },
+      { type: "trait-support-ritual", cardType: "asset" },
       { type: "cost-reaction-exhaust-self" },
       { type: "action-trigger-ignoring-cost" },
       { type: "ability-reaction" },
@@ -189,7 +193,8 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
-      { type: "trait-support-tarot" },
+      { type: "limit-self", per: "investigator" },
+      { type: "tarot-reading" },
       { type: "keyword-permanent" },
     ],
   },

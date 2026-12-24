@@ -120,10 +120,6 @@ It can also attach to a connecting location.
 
 How many copies share the slot.
 
-## count
-
-How many can be in play.
-
 ## difficulty
 
 The difficulty of the test. `dynamic` is one that isn't a fixed number, such as an enemy's fight value.
@@ -278,7 +274,7 @@ What happens is bad for you.
 
 ## per
 
-Which limit the card prints: all of them `in-play`, those of each `investigator`, or those at one `location`.
+Whose limit the card prints: each `investigator`'s, each `location`'s, the `deck`'s, and for `limit-self` also each `asset` or `enemy` it goes on.
 
 ## perInvestigator
 
@@ -428,10 +424,6 @@ The tokens that it names. A card that names several has all of them here.
 
 The tokens that it can seal. `plus-1` is the +1 token, and `any` is a token of your choice.
 
-## tokenName
-
-The kind of token that piles up on it. `other` is a kind not listed, such as damage, clicks or resources.
-
 ## toOthers
 
 It helps a test that isn't yours.
@@ -448,7 +440,7 @@ The trait that the other card has.
 
 The trait that the enemy has to have.
 
-### limit
+### limit-trait
 
 The trait that is limited.
 

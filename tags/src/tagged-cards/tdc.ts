@@ -326,6 +326,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "enemy" },
       { type: "attach-enemy" },
       { type: "stats-mod-boost-constant-combat", value: 1, action: "fight" },
       { type: "cost-reaction-discard-self" },
@@ -359,6 +360,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "chaos-seal-token", token: ["elder-sign", "plus-1"] },
       { type: "timing-when-enemy-attacks" },
       { type: "target-investigator-your-location" },
@@ -391,6 +393,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "trait-support-firearm", cardType: "asset" },
       { type: "uses-support-ammo", supportType: "place" },
       { type: "keyword-permanent" },
@@ -443,7 +446,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "timing-skill-st7-apply-results", timing: "after" },
       { type: "skill-value-succeed-by-exactly", value: 3 },
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "cost-free-exhaust-self" },
       { type: "cost-free-spend-resource", source: "card", value: "dynamic" },
       { type: "clue-discover-your-location", value: 1, noTest: true },
@@ -459,6 +462,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "uses-x-inspiration", value: 1 },
       { type: "cost-free-exhaust-self" },
       { type: "cost-discard-card", from: "hand" },
@@ -478,6 +482,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-charge", value: 0 },
       { type: "timing-after-evade-enemy" },
       { type: "target-enemy-your-location" },
@@ -615,6 +620,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "chaos-seal-token", token: ["0", "plus-1"] },
       { type: "timing-after-discover-clue" },
       { type: "timing-when-enemy-attacks" },
@@ -634,6 +640,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "slot-additional-hand", restrictedToTrait: "Science" },
       { type: "slot-additional-hand", restrictedToTrait: "Tool" },
       { type: "trait-support-science", cardType: "asset" },
@@ -659,6 +666,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-charge", value: 4 },
       { type: "timing-after-fail-skill-test" },
       { type: "target-investigator-your-location" },
@@ -677,6 +685,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-charge", value: 4 },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
       { type: "cancel-chaos" },
@@ -697,6 +706,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "location-enemy-exist" },
       { type: "uses-x-charge", value: 4 },
       { type: "cost-free-exhaust-self" },
@@ -866,6 +876,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "timing-during-your-turn" },
       { type: "attach-location" },
       { type: "timing-when-enemy-enters-location" },
@@ -903,6 +914,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "chaos-seal-token", token: ["0"] },
       { type: "timing-after-engage-enemy" },
       { type: "cost-reaction-exhaust-self" },
@@ -989,7 +1001,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "token-accumulate", tokenName: "offering" },
+      { type: "uses-self-place", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "cost-free-exhaust-self" },
       { type: "target-investigator-your-location" },
@@ -1003,7 +1015,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card’s [reaction] ability reads \"[reaction] When doom is placed on a card you control: Place 1 resource (from the token pool) on Blood of Thoth, as an offering.\"\nThis card’s [fast] ability reads \"[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.\"",
       text: "[reaction] When doom is placed on a card you control: Place 1 resource <i>(from the token pool)</i> on Blood of Thoth, as an offering.\n[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.",
       tags: [
-        { type: "token-accumulate", tokenName: "offering" },
+        { type: "uses-self-place", usesType: "offering", conditional: true },
         { type: "cost-free-spend-offering" },
         { type: "cost-free-exhaust-self" },
         { type: "target-investigator-your-location" },
@@ -1060,6 +1072,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "campaign-experience" },
       { type: "keyword-permanent" },
     ],
@@ -1186,8 +1199,10 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "attach-location" },
       { type: "trait-support-spell", cardType: "asset" },
+      { type: "trait-support-ritual", cardType: "asset" },
       { type: "action-trigger-ignoring-cost" },
       { type: "play-area-to-hand", self: true },
       { type: "ability-reaction" },
@@ -1197,9 +1212,11 @@ const taggedCards: TaggedCard[] = [
       change: "This card gains \"Fast. Play only during your turn.\"\nThis card's [reaction] ability now reads \"...Return Spiritual Echo to your hand at the end of your turn.\" and gains \"(Limit once per round.)\"",
       text: "Fast. Play only during your turn. Attach to your location. Limit 1 per location.\n[reaction] After you activate an [action] or [fast] ability on a [[Spell]] or [[Ritual]] asset: Perform that ability again at attached location as if you were there, ignoring that asset's [action] cost, if any. <i>(You may trigger this ability from any location.)</i> Return Spiritual Echo to your hand at the end of your turn. (Limit once per round.)",
       tags: [
+        { type: "limit-self", per: "location" },
         { type: "timing-during-your-turn" },
         { type: "attach-location" },
         { type: "trait-support-spell", cardType: "asset" },
+        { type: "trait-support-ritual", cardType: "asset" },
         { type: "action-trigger-ignoring-cost" },
         { type: "play-area-to-hand", self: true },
         { type: "ability-reaction" },
@@ -1245,6 +1262,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "trait-support-spell", cardType: "asset" },
+      { type: "trait-support-ritual", cardType: "asset" },
       { type: "location-clue-zero" },
       { type: "uses-support-charge", supportType: "pool" },
       { type: "ability-reaction" },
@@ -1419,6 +1437,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-discard-from-hand" },
       { type: "uses-x-supply", value: 2 },
       { type: "cost-reaction-exhaust-self" },
@@ -1516,6 +1535,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "campaign-experience" },
       { type: "keyword-permanent" },
     ],
@@ -1558,6 +1578,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "trauma-remove", value: 1 },
       { type: "keyword-permanent" },
     ],
@@ -1569,6 +1590,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "investigator-trait-restriction", traits: ["Miskatonic", "Scholar"] },
       { type: "timing-during-your-turn" },
       { type: "cost-free-spend-resource", value: 1 },
@@ -1617,6 +1639,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "investigator-trait-restriction", traits: ["Drifter", "Hunter", "Wayfarer"] },
       { type: "timing-during-your-turn" },
       { type: "cost-discard-card", from: "hand" },
@@ -1709,6 +1732,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "investigator-trait-restriction", traits: ["Dreamer", "Performer", "Sorcerer"] },
       { type: "timing-phase-investigation-take-action", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
@@ -1775,6 +1799,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "investigator-trait-restriction", traits: ["Assistant", "Medic", "Warden"] },
       { type: "tank-redirect-damage-horror" },
       { type: "target-investigator-your-location" },
@@ -1870,6 +1895,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "investigator-trait-restriction", traits: ["Miskatonic", "Scholar"] },
       { type: "timing-during-your-turn" },
       { type: "cost-free-exhaust-self" },
@@ -1909,6 +1935,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "uses-x-lead", value: 5 },
       { type: "location-enemy-exist" },
       { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Police", "Reporter"] },
@@ -1922,6 +1949,7 @@ const taggedCards: TaggedCard[] = [
       change: "The first line of this card gains: \"If On Their Heels has no leads, discard it.\"",
       text: "[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\nLimit 1 per investigator. Uses (5 leads). If On Their Heels has no leads, discard it.\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.",
       tags: [
+        { type: "limit-self", per: "investigator" },
         { type: "location-enemy-exist" },
         { type: "investigator-trait-restriction", traits: ["Detective", "Hunter", "Police", "Reporter"] },
         { type: "cost-reaction-exhaust-self" },

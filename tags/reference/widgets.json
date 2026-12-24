@@ -88,7 +88,7 @@
    "why": "Tarot cards, cards that work with them, and cards that use the tarot deck (Observed).",
    "lists": [
     {
-     "rule": "lvl >= 0 & (tr == \"tarot\" | ct == \"trait-support-tarot\")",
+     "rule": "lvl >= 0 & (tr == \"tarot\" | ct ?? [\"trait-support-tarot\", \"tarot-reading\"])",
      "cards": ["05023", "05027", "05031", "05035", "05039", "05040", "05283", "54001", "54003", "54005", "54007", "54009", "54011", "54012", "54013"]
     }
    ]

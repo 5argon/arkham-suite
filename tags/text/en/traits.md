@@ -20,11 +20,11 @@ The Weapon trait and its kinds Firearm, Melee and Ranged ([Extra Ammunition](/ca
 
 Cards that support a trait: finding, discounting, powering up, or rewarding Tomes, Spells, Firearms, Allies, and more.
 
-### trait-gain-relic
+### trait-gain
 
-Can gain the Relic trait itself, through an upgrade (e.g. [Runic Axe](/card/09022)).
+A card gains a trait, itself or one it attaches to (e.g. [Enchant Weapon](/card/07261)).
 
-The card itself gains the Relic trait, by an upgrade ([Runic Axe](/card/09022), [Hunter's Armor](/card/09021)). Another card gaining it is the giver's effect.
+In the card's words, "gains the [[Relic]] trait": `trait` names it. Another card gains it ([Enchant Weapon](/card/07261)'s Relic, ["I'll take that!"](/card/09067)'s Illicit, [The Beyond](/card/90052)'s Geist), or with `self` the card itself, through an upgrade ([Runic Axe](/card/09022), [Hunter's Armor](/card/09021)). Helping cards that already have a trait is `trait-support-*`.
 
 ### trait-support-*
 
@@ -50,6 +50,12 @@ Boosts attacks made with Ranged assets (e.g. [Marksmanship](/card/04104)).
 
 Finds, discounts, recharges or rewards playing Spell cards (e.g. [Book of Shadows](/card/03154)).
 
+### trait-support-ritual
+
+Plays, discounts or powers up Ritual cards, usually beside Spells ("a [[Spell]] or [[Ritual]] asset") (e.g. [Favor of Baalshandor](/card/60463)).
+
+A card that names Spell and Ritual helps both, so it has both tags ([Uncage the Soul](/card/09095), [Sign Magick](/card/05112)).
+
 ### trait-support-insight
 
 Finds, replays or rewards Insight events (e.g. [Eidetic Memory](/card/03306)).
@@ -61,6 +67,10 @@ Finds, discounts or speeds up Tactic events (e.g. [Chuck Fergus](/card/09072)).
 ### trait-support-relic
 
 Finds, recharges or rewards controlling Relic assets (e.g. [Dr. Elli Horowitz](/card/04021)).
+
+### trait-support-favor
+
+Pays for or rewards Favor cards (e.g. [Antiquary](/card/08124)).
 
 ### trait-support-spirit
 
@@ -98,6 +108,10 @@ Retrieves, plays, trades or protects Ally assets (e.g. [A Chance Encounter](/car
 
 Finds, discounts or speeds up Trick cards (e.g. [Chuck Fergus](/card/09072)).
 
+### trait-support-trap
+
+Brings back or rewards Trap cards (e.g. [Miguel de la Cruz](/card/60551)).
+
 ### trait-support-item
 
 Retrieves, discounts, plays or trades Item assets (e.g. [Scavenging](/card/01073)).
@@ -112,7 +126,11 @@ Finds, plays or pays for Charm assets (e.g. [Mirror Form](/card/60465)).
 
 ### trait-support-armor
 
-Pays for Armor cards (e.g. [Bruiser](/card/08122)).
+Pays for or works with Armor cards (e.g. [Bruiser](/card/08122), [Hidden Pocket](/card/09065)).
+
+### trait-support-clothing
+
+Works with Clothing assets, attaching to one or caring about it (e.g. [Hidden Pocket](/card/09065)).
 
 ### trait-support-tool
 
@@ -134,6 +152,10 @@ Finds, plays or brings back Upgrade cards, the events that attach to an asset (e
 
 Payoffs that scale with how many different classes you control.
 
+### trait-support-dreamlands
+
+Finds or plays Dreamlands cards (e.g. [Call of the Dreamlands](/card/14071)).
+
 ### classes-in-control
 
 Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. [Gang Up](/card/08022)).
@@ -142,10 +164,16 @@ Scales with the number of classes among cards you control. `reward` is what scal
 
 ## limit
 
-Printed limits on how many cards with a trait can be in play.
+Printed limits on how many copies there can be, of cards with a trait or of the card itself.
 
-### limit
+### limit-trait
 
-A printed limit on how many cards with a trait can be in play (e.g. [Moxie](/card/03111): Limit 1 Composure in play).
+A printed limit on cards with a trait (e.g. [Moxie](/card/03111): Limit 1 Composure in play).
 
-`per` is the limit the card prints: in play ([Moxie](/card/03111)), per investigator ([Fox Mask](/card/10067), [Track Shoes](/card/05036)) or per location ([Decoy Trap](/card/60562), and a Trap limited where it is attached, [Rope Trap](/card/60578)). A limit per deck is a deckbuilding rule and isn't tagged.
+`per` says whose limit: each investigator's ([Fox Mask](/card/10067), [Track Shoes](/card/05036), and [Moxie](/card/03111)'s "in play", which counts per investigator too), each location's ([Decoy Trap](/card/60562), and a Trap limited where it is attached, [Rope Trap](/card/60578)), or the deck's ([Sacred Covenant](/card/07110)). A limit on the card itself is `limit-self`.
+
+### limit-self
+
+A printed limit on copies of the card itself, "Limit 1 per deck" (e.g. [Occult Lexicon](/card/05316)).
+
+`per` says whose limit: the deck's ([Occult Lexicon](/card/05316)), each investigator's ([Hunter's Instinct](/card/12074)), each location's ([Map the Area](/card/09048)), each asset it attaches to ([Enchant Weapon](/card/07261)) or each enemy ([Hunter's Mark](/card/11026)). "Limit 1 attached asset" (Quickdraw Holster) is how many cards it holds, not a limit on it.

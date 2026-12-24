@@ -382,6 +382,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-from-resource", resourcesPerPoint: 5 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -492,7 +493,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-initiate-agility", difficulty: 3 },
       { type: "skill-test-condition-successful" },
       { type: "location-move-investigator-self" },
-      { type: "limit", trait: "Footwear", count: 1, per: "investigator" },
+      { type: "limit-trait", trait: "Footwear", per: "investigator" },
       { type: "ability-reaction" },
     ],
   },
@@ -620,6 +621,7 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-additional-arcane", restrictedToTrait: "Spell" },
       { type: "slot-additional-arcane", restrictedToTrait: "Ritual" },
       { type: "trait-support-spell", cardType: "asset" },
+      { type: "trait-support-ritual", cardType: "asset" },
       { type: "keyword-fast" },
     ],
   },
@@ -795,6 +797,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "asset" },
       { type: "timing-during-your-turn" },
       { type: "attach-asset" },
       { type: "trait-support-item", cardType: "asset" },
@@ -841,7 +844,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "timing-after-discover-clue" },
@@ -1546,6 +1549,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
@@ -1591,6 +1595,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },

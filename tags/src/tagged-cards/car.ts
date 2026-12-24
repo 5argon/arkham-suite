@@ -93,6 +93,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-heal-horror" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },

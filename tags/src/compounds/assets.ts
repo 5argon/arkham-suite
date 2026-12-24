@@ -63,7 +63,7 @@ export const assets = defineCompounds({
   "c-evidence": {
     tags: [
       "uses-x-evidence",
-      { type: "token-accumulate", where: { tokenName: "evidence" } },
+      { type: "uses-self-place", where: { usesType: "evidence" } },
     ],
   },
   /**

@@ -581,6 +581,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-trait", trait: "Covenant", per: "deck" },
       { type: "chaos-bag-return-bless" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
@@ -625,6 +626,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-trait", trait: "Covenant", per: "deck" },
       { type: "chaos-bag-return-curse" },
       { type: "target-investigator-your-location" },
       { type: "chaos-reveal-token", token: ["curse"] },
@@ -669,6 +671,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-trait", trait: "Covenant", per: "deck" },
       { type: "target-investigator-your-location" },
       { type: "chaos-reveal-token", token: ["curse"] },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
@@ -751,6 +754,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-trait", trait: "Covenant", per: "deck" },
       { type: "target-investigator-your-location" },
       { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "chaos-reveal-token", token: ["bless", "curse"] },
@@ -787,6 +791,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-trait", trait: "Covenant", per: "deck" },
       { type: "target-investigator-your-location" },
       { type: "chaos-reveal-token", token: ["bless"] },
       { type: "cost-reaction-exhaust-self" },
@@ -799,6 +804,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's [reaction] ability now reads: \"When you resolve a [bless] token during a skill test...\"",
       text: "Permanent. Limit 1 [[Covenant]] per deck.\n[reaction] When you resolve a [bless] token during a skill test, exhaust Ancient Covenant: Do not reveal another token as part of this [bless] token's effect.",
       tags: [
+        { type: "limit-trait", trait: "Covenant", per: "deck" },
         { type: "chaos-reveal-token", token: ["bless"] },
         { type: "cost-reaction-exhaust-self" },
         { type: "chaos-do-not-reveal" },
@@ -891,6 +897,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "attach-location" },
       { type: "timing-when-enemy-enters-location" },
       { type: "target-enemy-non-elite" },
@@ -1341,6 +1348,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "asset" },
       { type: "attach-asset" },
       { type: "control-transfer-asset" },
       { type: "trait-support-weapon", cardType: "asset" },
@@ -1348,7 +1356,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-add-stat", from: "willpower", action: "fight" },
       { type: "damage-plus", value: 1, attack: "any" },
-      { type: "trait-support-relic" },
+      { type: "trait-gain", trait: "Relic" },
       { type: "ability-reaction" },
     ],
   },
@@ -1474,6 +1482,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card loses the exceptional keyword and gains \"Limit 1 per deck.\"",
       text: "Seal (up to X [curse]). Limit 1 per deck.\n[action] Exhaust Flute of the Outer Gods and release 1 [curse] token sealed on it: Choose a non-[[Elite]] enemy at your location. Either move the chosen enemy to a connecting location, or deal its damage to any enemy at its location. This action does not provoke attacks of opportunity.",
       tags: [
+        { type: "limit-self", per: "deck" },
         { type: "chaos-seal-token", token: ["curse"] },
         { type: "cost-action-exhaust-self" },
         { type: "target-enemy-non-elite" },

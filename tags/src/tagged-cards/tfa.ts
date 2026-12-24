@@ -388,6 +388,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "asset" },
       { type: "target-investigator-your-location" },
       { type: "timing-during-your-turn" },
       { type: "uses-support-ammo", supportType: "place" },
@@ -486,6 +487,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "campaign-upgrade-discount" },
       { type: "keyword-permanent" },
     ],
@@ -924,7 +926,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
-      { type: "token-accumulate", tokenName: "other" },
+      { type: "uses-self-place", usesType: "click" },
       { type: "aoo-no-provoke" },
       { type: "action-additional" },
       { type: "ability-action" },
@@ -1429,6 +1431,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-play-card", cardType: "event" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 2 },

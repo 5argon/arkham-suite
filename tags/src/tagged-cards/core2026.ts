@@ -656,6 +656,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-successfully-evade-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
@@ -744,6 +745,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-successfully-evade-enemy" },
       { type: "cost-reaction-exhaust-self" },
       { type: "gain-resource-you", value: 1 },
@@ -888,6 +890,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "trait-support-spell" },
+      { type: "trait-support-ritual" },
       { type: "ability-free" },
     ],
   },
@@ -1052,6 +1055,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "uses-x-supply", value: 3 },
       { type: "discard-from-play-self-no-uses" },
       { type: "timing-after-engage-enemy" },

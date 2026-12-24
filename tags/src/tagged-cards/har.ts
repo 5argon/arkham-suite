@@ -434,6 +434,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "slot-additional-ally", restrictedToTrait: "Miskatonic" },
       { type: "timing-when-take-damage", penalty: true },
       { type: "timing-when-take-horror", penalty: true },
@@ -448,6 +449,7 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "target-enemy-engaged-with-you" },
       { type: "damage-to-engaged-enemy", value: 3 },
       { type: "uses-x-secret", value: 6 },

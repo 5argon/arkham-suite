@@ -1055,8 +1055,8 @@ export const addsTwoCurses = hasTagWhere(
 /** A talent that turns your resources into skill value. */
 export const isResourceTalent = allOf(hasTrait('talent'), pumpsOwnResources);
 
-/** A Tarot card, or one that works with them. */
-export const isTarot = anyOf(hasTrait('tarot'), hasTag('trait-support-tarot'));
+/** A Tarot card, one that works with them, or one that uses the tarot reading deck (Observed). */
+export const isTarot = anyOf(hasTrait('tarot'), hasTag('trait-support-tarot', 'tarot-reading'));
 
 let _circleUndoneMultiClass: Set<string> | null = null;
 /** The multi-class assets of The Circle Undone, and their upgrades, which are of one class each. */

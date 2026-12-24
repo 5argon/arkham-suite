@@ -214,7 +214,7 @@ Several copies take up one slot ("Up to 3 [Empower Self](/card/06241) cards take
 
 ## uses
 
-Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing them elsewhere, or building them up from none.
+Uses: charges, ammo, supplies, evidence and the like on a card, printed or placed on it "as" a type, refilling them, placing them elsewhere, or building them up from none.
 
 ### uses-replenish
 
@@ -224,9 +224,9 @@ Refills a pool of uses, each round or on a trigger (`conditional`). `usesType` i
 
 ### uses-self-place
 
-Places uses on itself, putting back one it spent or building them up from none (e.g. [.18 Derringer](/card/60505), [Mortar and Pestle](/card/11037)).
+Places uses on itself, putting back one it spent or building them up from none (e.g. [.18 Derringer](/card/60505), [Michael Leigh](/card/08086)).
 
-Puts a spent use back ([.18 Derringer](/card/60505) after a failed attack, [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"), or builds them up from a printed "Uses (0 charges)" ([Mortar and Pestle](/card/11037), [Decorated Skull](/card/04026)). Its `uses-x-*` with value 0 says it starts empty. On other cards is uses-support, a refill up to a limit `uses-replenish`.
+Puts a spent use back ([.18 Derringer](/card/60505) after a failed attack, [Chainsaw](/card/60529), [Ornate Bow](/card/04204)'s "nock another arrow"), or builds them up from none: a printed "Uses (0 charges)" ([Decorated Skull](/card/04026), [Mortar and Pestle](/card/11037)), or resources placed on it "as evidence" or "as an offering", which are uses of that type ([Michael Leigh](/card/08086), [The Hungering Blade](/card/06018)). Tokens that pile up only as a drawback are not this ([Fake Credentials](/card/10066)'s suspicion). On other cards is uses-support, a refill up to a limit `uses-replenish`.
 
 ### uses-x-*
 
@@ -372,16 +372,6 @@ Something put on a location, enemy or investigator for later effects there.
 Puts something on locations, enemies or investigators that its later effects use (e.g. [Archive of Conduits](/card/08033)).
 
 Its uses moved there ([Archive of Conduits](/card/08041)'s leylines) or resources placed there under a name ([Darrell's Kodak](/card/09016)'s evidence on enemies and treacheries). On another player card is `uses-support-*`.
-
-## token
-
-Tokens a card builds up on itself without a Uses keyword.
-
-### token-accumulate
-
-Builds up tokens on itself as you play, then spends them for a payoff (e.g. [Michael Leigh](/card/08086)).
-
-Resources placed on the card under another name, `tokenName`: "as evidence" ([Michael Leigh](/card/08086), [Microscope](/card/10042)), "as an offering" ([The Hungering Blade](/card/06018)), or a name of its own ([Borrowed Time](/card/04308)'s clicks). They are not uses: a printed "Uses (0 charges)" built up is `uses-self-place` ([Decorated Skull](/card/04026)). Tokens that pile up only as a drawback are not this either ([Fake Credentials](/card/10066)'s suspicion).
 
 ## discard
 

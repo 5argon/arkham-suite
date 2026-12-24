@@ -140,7 +140,10 @@ export const assets = defineCategory({
   uses: {
     "uses-replenish": { "usesType?": "text", "conditional?": "boolean" },
     "uses-self-place": {
-      /** The kind of use: "ammo", "charge", "supply", "resource" (Mortar and Pestle), "evidence" (Oculus Mortuum). */
+      /**
+       * The kind of use: "ammo", "charge", "supply", "secret", "resource" (Mortar and Pestle), or a type the
+       * resources are placed as ("evidence", "offering", "click": Michael Leigh, Blood of Thoth, Borrowed Time).
+       */
       "usesType?": "text",
       /** On a trigger ("on a failed attack, place 1 ammo", "after you discover clues"), not by an action. */
       "conditional?": "boolean",
@@ -177,20 +180,6 @@ export const assets = defineCategory({
      * Conduits' leylines) or resources placed under a name (Darrell's Kodak's evidence).
      */
     marker: {},
-  },
-  token: {
-    /**
-     * Tokens it builds up on itself to spend later, without a Uses keyword: resources placed on it "as
-     * evidence" (Michael Leigh), "as an offering" (The Hungering Blade). A printed "Uses (0 charges)" built
-     * up is uses-self-place.
-     */
-    "token-accumulate": {
-      /**
-       * What the tokens are placed as. other is any name not listed, its own kind of token: Relentless's
-       * damage, Borrowed Time's clicks, Embezzled Treasure's resources, Archaic Glyphs' secrets.
-       */
-      tokenName: ["evidence", "offering", "charge", "other"],
-    },
   },
   discard: {
     "discard-from-play-self": {},

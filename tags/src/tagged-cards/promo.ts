@@ -10,7 +10,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "cost-free-spend-resource", value: 3, comparison: "max" },
       { type: "cost-free-exhaust-self" },
-      { type: "token-accumulate", tokenName: "offering" },
+      { type: "uses-self-place", usesType: "offering" },
       { type: "timing-game-ends" },
       { type: "campaign-purchase-discount" },
       { type: "ability-free" },

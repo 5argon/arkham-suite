@@ -212,7 +212,7 @@
   },
   "limit": {
    "category": "traits",
-   "description": "Printed limits on how many cards with a trait can be in play."
+   "description": "Printed limits on how many copies there can be, of cards with a trait or of the card itself."
   },
   "location": {
    "category": "clues",
@@ -278,6 +278,10 @@
    "category": "targeting",
    "description": "What an effect can target: an enemy, an investigator or an Ally, where they are, and which ones it can't."
   },
+  "tarot-reading": {
+   "category": "campaign",
+   "description": "The Circle Undone's tarot reading deck."
+  },
   "test": {
    "category": "tests",
    "description": "Skill tests a card makes you take, repeating a failed test, and effects limited to tests you perform."
@@ -290,10 +294,6 @@
    "category": "timing",
    "description": "When an ability triggers: game and phase steps, skill test steps, and \"when\" / \"after\" windows."
   },
-  "token": {
-   "category": "assets",
-   "description": "Tokens a card builds up on itself without a Uses keyword."
-  },
   "trait": {
    "category": "traits",
    "description": "Cards that support a trait: finding, discounting, powering up, or rewarding Tomes, Spells, Firearms, Allies, and more."
@@ -304,7 +304,7 @@
   },
   "uses": {
    "category": "assets",
-   "description": "Uses, the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing them elsewhere, or building them up from none."
+   "description": "Uses: charges, ammo, supplies, evidence and the like on a card, printed or placed on it \"as\" a type, refilling them, placing them elsewhere, or building them up from none."
   },
   "victory": {
    "category": "campaign",
@@ -3582,30 +3582,41 @@
    "prefix": "keyword",
    "description": "One starting card may begin the game in your opening hand (e.g. Endurance, level 3)."
   },
-  "limit": {
+  "limit-self": {
    "prefix": "limit",
-   "description": "A printed limit on how many cards with a trait can be in play (e.g. Moxie: Limit 1 Composure in play).",
+   "description": "A printed limit on copies of the card itself, \"Limit 1 per deck\" (e.g. Occult Lexicon).",
+   "parameters": {
+    "per": {
+     "description": "Whose limit the card prints: each investigator's, each location's, the deck's, and for limit-self also each asset or enemy it goes on.",
+     "values": [
+      "asset",
+      "deck",
+      "enemy",
+      "investigator",
+      "location"
+     ]
+    }
+   }
+  },
+  "limit-trait": {
+   "prefix": "limit",
+   "description": "A printed limit on cards with a trait (e.g. Moxie: Limit 1 Composure in play).",
    "parameters": {
     "trait": {
      "description": "The trait that is limited.",
      "values": [
       "Composure",
+      "Covenant",
       "Footwear",
       "Mask",
       "Sigil",
       "Trap"
      ]
     },
-    "count": {
-     "description": "How many can be in play.",
-     "values": [
-      1
-     ]
-    },
     "per": {
-     "description": "Which limit the card prints: all of them in-play, those of each investigator, or those at one location.",
+     "description": "Whose limit the card prints: each investigator's, each location's, the deck's, and for limit-self also each asset or enemy it goes on.",
      "values": [
-      "in-play",
+      "deck",
       "investigator",
       "location"
      ]
@@ -5110,6 +5121,10 @@
    "innerPrefix": "target-investigator",
    "description": "The effect targets or helps an investigator at your location (e.g. First Aid). One at any location is target-investigator-any-location."
   },
+  "tarot-reading": {
+   "prefix": "tarot-reading",
+   "description": "Draws from the tarot reading deck before each game, for an upright effect of yours (e.g. Observed)."
+  },
   "test-difficulty-condition": {
    "prefix": "test-difficulty",
    "description": "Only works when the test's difficulty meets a condition, such as being higher than your base skill value (e.g. Rise to the Occasion).",
@@ -5779,24 +5794,25 @@
    "innerPrefix": "timing-when",
    "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is timing-after-fail-skill-test."
   },
-  "token-accumulate": {
-   "prefix": "token",
-   "description": "Builds up tokens on itself as you play, then spends them for a payoff (e.g. Michael Leigh).",
+  "trait-gain": {
+   "prefix": "trait",
+   "description": "A card gains a trait, itself or one it attaches to (e.g. Enchant Weapon).",
    "parameters": {
-    "tokenName": {
-     "description": "The kind of token that piles up on it. other is a kind not listed, such as damage, clicks or resources.",
+    "trait": {
+     "description": "The trait that the other card has.",
      "values": [
-      "charge",
-      "evidence",
-      "offering",
-      "other"
+      "Geist",
+      "Illicit",
+      "Relic"
+     ]
+    },
+    "self": {
+     "description": "It is only about this card itself.",
+     "values": [
+      true
      ]
     }
    }
-  },
-  "trait-gain-relic": {
-   "prefix": "trait",
-   "description": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe)."
   },
   "trait-support-ally": {
    "prefix": "trait",
@@ -5814,11 +5830,13 @@
   "trait-support-armor": {
    "prefix": "trait",
    "innerPrefix": "trait-support",
-   "description": "Pays for Armor cards (e.g. Bruiser).",
+   "description": "Pays for or works with Armor cards (e.g. Bruiser, Hidden Pocket).",
    "parameters": {
     "cardType": {
      "description": "The type that the other card has to be. Left out when the text names no type.",
-     "values": []
+     "values": [
+      "asset"
+     ]
     }
    }
   },
@@ -5832,6 +5850,41 @@
      "values": [
       "asset"
      ]
+    }
+   }
+  },
+  "trait-support-clothing": {
+   "prefix": "trait",
+   "innerPrefix": "trait-support",
+   "description": "Works with Clothing assets, attaching to one or caring about it (e.g. Hidden Pocket).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset"
+     ]
+    }
+   }
+  },
+  "trait-support-dreamlands": {
+   "prefix": "trait",
+   "innerPrefix": "trait-support",
+   "description": "Finds or plays Dreamlands cards (e.g. Call of the Dreamlands).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": []
+    }
+   }
+  },
+  "trait-support-favor": {
+   "prefix": "trait",
+   "innerPrefix": "trait-support",
+   "description": "Pays for or rewards Favor cards (e.g. Antiquary).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": []
     }
    }
   },
@@ -5963,6 +6016,20 @@
     }
    }
   },
+  "trait-support-ritual": {
+   "prefix": "trait",
+   "innerPrefix": "trait-support",
+   "description": "Plays, discounts or powers up Ritual cards, usually beside Spells (\"a [[Spell]] or [[Ritual]] asset\") (e.g. Favor of Baalshandor).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": [
+      "asset",
+      "event"
+     ]
+    }
+   }
+  },
   "trait-support-science": {
    "prefix": "trait",
    "innerPrefix": "trait-support",
@@ -6081,6 +6148,17 @@
     }
    }
   },
+  "trait-support-trap": {
+   "prefix": "trait",
+   "innerPrefix": "trait-support",
+   "description": "Brings back or rewards Trap cards (e.g. Miguel de la Cruz).",
+   "parameters": {
+    "cardType": {
+     "description": "The type that the other card has to be. Left out when the text names no type.",
+     "values": []
+    }
+   }
+  },
   "trait-support-trick": {
    "prefix": "trait",
    "innerPrefix": "trait-support",
@@ -6183,14 +6261,16 @@
   },
   "uses-self-place": {
    "prefix": "uses",
-   "description": "Places uses on itself, putting back one it spent or building them up from none (e.g. .18 Derringer, Mortar and Pestle).",
+   "description": "Places uses on itself, putting back one it spent or building them up from none (e.g. .18 Derringer, Michael Leigh).",
    "parameters": {
     "usesType": {
      "description": "The kind of uses it is about, like ammo or charge.",
      "values": [
       "ammo",
       "charge",
+      "click",
       "evidence",
+      "offering",
       "resource",
       "secret",
       "supply"
@@ -8770,9 +8850,9 @@
      "tag": "uses-x-evidence"
     },
     {
-     "tag": "token-accumulate",
+     "tag": "uses-self-place",
      "where": {
-      "tokenName": "evidence"
+      "usesType": "evidence"
      }
     }
    ]

@@ -11,10 +11,18 @@ const traitSupport = defineParameters({
 
 export const traits = defineCategory({
   trait: {
-    "trait-gain-relic": {},
+    "trait-gain": {
+      /** The trait gained, in the card's words ("gains the [[Relic]] trait"). */
+      trait: "text",
+      /** The card itself gains it (Runic Axe's Heirloom). Without it, another card does (Enchant Weapon). */
+      "self?": "yes",
+    },
     "trait-support-ally": traitSupport,
     "trait-support-armor": traitSupport,
     "trait-support-charm": traitSupport,
+    "trait-support-clothing": traitSupport,
+    "trait-support-dreamlands": traitSupport,
+    "trait-support-favor": traitSupport,
     "trait-support-firearm": traitSupport,
     "trait-support-fortune": traitSupport,
     "trait-support-illicit": traitSupport,
@@ -25,6 +33,7 @@ export const traits = defineCategory({
     "trait-support-practiced": traitSupport,
     "trait-support-ranged": traitSupport,
     "trait-support-relic": traitSupport,
+    "trait-support-ritual": traitSupport,
     "trait-support-science": traitSupport,
     "trait-support-spell": traitSupport,
     "trait-support-spirit": traitSupport,
@@ -34,6 +43,7 @@ export const traits = defineCategory({
     "trait-support-tarot": traitSupport,
     "trait-support-tome": traitSupport,
     "trait-support-tool": traitSupport,
+    "trait-support-trap": traitSupport,
     "trait-support-trick": traitSupport,
     "trait-support-upgrade": traitSupport,
     "trait-support-weapon": traitSupport,
@@ -44,12 +54,19 @@ export const traits = defineCategory({
     },
   },
   limit: {
-    "limit": {
+    "limit-trait": {
       /** Such as "Composure" or "Trap". */
       trait: "text",
-      count: "number",
-      /** "Limit 1 Composure in play", "per investigator", or "per location" (or attached to one, a Trap). */
-      per: ["in-play", "investigator", "location"],
+      /**
+       * Each investigator's ("Limit 1 Mask per investigator", and "Limit 1 Composure in play", which counts
+       * per investigator too), each location's ("Limit 1 Trap per location", or attached to one), or the deck's
+       * ("Limit 1 Covenant per deck").
+       */
+      per: ["investigator", "location", "deck"],
+    },
+    "limit-self": {
+      /** "Limit 1 per deck" (Occult Lexicon), "per investigator", "per location", "per asset" it attaches to, "per enemy". */
+      per: ["deck", "investigator", "location", "asset", "enemy"],
     },
   },
 });

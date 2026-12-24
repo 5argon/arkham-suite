@@ -14,6 +14,13 @@ export const campaign = defineCategory({
   exile: {
     "exile-self": {},
   },
+  "tarot-reading": {
+    /**
+     * Draws from the tarot reading deck of The Circle Undone, before each game: Observed. Not Tarot assets,
+     * which are trait-support-tarot.
+     */
+    "tarot-reading": {},
+  },
   trauma: {
     "trauma-suffer": {
       value: "amount",

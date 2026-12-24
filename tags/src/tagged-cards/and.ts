@@ -69,6 +69,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "uses-x-renown", value: 3 },
       { type: "condition-actions", span: "round" },
       { type: "cost-free-exhaust-self" },
@@ -416,6 +417,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "cost-free-exhaust-self" },
       { type: "stats-mod-from-resource", resourcesPerPoint: 4 },
       { type: "cost-free-spend-resource", value: 2 },

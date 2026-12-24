@@ -229,6 +229,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "trait-support-item", cardType: "asset" },
       { type: "cost-discount", value: 1 },
@@ -347,7 +348,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
@@ -416,6 +417,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "deck-draw-you", value: 2 },
       { type: "deck-discard-card-choose" },
       { type: "timing-phase-upkeep-draw-resource", timing: "when" },
@@ -445,6 +447,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "marker" },
       { type: "timing-after-successfully-investigate" },
       { type: "cost-reaction-exhaust-self" },
@@ -479,7 +482,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-after-discover-clue" },
       { type: "cost-reaction-exhaust-self" },
       { type: "location-move-investigator-self" },
-      { type: "limit", trait: "Footwear", count: 1, per: "investigator" },
+      { type: "limit-trait", trait: "Footwear", per: "investigator" },
       { type: "location-clue-zero" },
       { type: "ability-reaction" },
     ],
@@ -548,7 +551,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "cost-free-spend-resource", value: 1 },
@@ -566,6 +569,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
       { type: "target-enemy-non-elite" },
@@ -584,6 +588,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
       { type: "location-move-investigator-any", alongside: true },
@@ -601,6 +606,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
       { type: "target-enemy-non-elite" },
@@ -620,6 +626,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-leyline", value: 4 },
       { type: "marker" },
       { type: "deck-draw-investigator", value: 1 },
@@ -659,6 +666,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "keyword-permanent" },
     ],
   },
@@ -805,7 +813,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
@@ -857,6 +865,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "campaign-upgrade-discount" },
       { type: "keyword-permanent" },
     ],
@@ -995,7 +1004,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-boost-constant-any", value: 1 },
       { type: "trait-support-spell" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
@@ -1026,6 +1035,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "deck-discard-deck" },
       { type: "ability-forced" },
@@ -1174,7 +1184,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
@@ -1251,7 +1261,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-constant-intellect", value: 1 },
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "timing-after-successfully-investigate" },
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-you-perform" },
       { type: "cost-reaction-exhaust-self" },
@@ -1721,6 +1731,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-after-enters-play" },
       { type: "gain-resource-you", value: 10 },
       { type: "timing-game-ends" },
@@ -1931,6 +1942,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-resource", value: 2 },
       { type: "uses-replenish", usesType: "resource", conditional: false },
       { type: "trait-support-relic" },
+      { type: "trait-support-favor" },
+      { type: "trait-support-ritual" },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -1944,6 +1957,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "campaign-experience" },
       { type: "trauma-suffer", value: 2 },
       { type: "keyword-permanent" },

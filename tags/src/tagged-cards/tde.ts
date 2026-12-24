@@ -207,11 +207,12 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic", action: "fight" },
       { type: "damage-plus", value: 1 },
-      { type: "token-accumulate", tokenName: "offering" },
+      { type: "uses-self-place", usesType: "offering", conditional: true },
       { type: "ability-action" },
       { type: "action-bold-fight", trigger: "action" },
     ],
@@ -389,6 +390,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "deck-shuffle-into-player" },
@@ -1089,6 +1091,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "action-take-immediate" },
       { type: "timing-phase-investigation-take-action", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
@@ -1205,6 +1208,7 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "uses-x-charge", value: 0 },
       { type: "timing-after-defeat-enemy" },
       { type: "uses-self-place", usesType: "charge", conditional: true },
@@ -1475,6 +1479,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "deck" },
       { type: "timing-after-enters-play" },
       { type: "bonded-search" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },

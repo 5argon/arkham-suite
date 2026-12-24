@@ -64,6 +64,16 @@ This card is exiled when used: removed from your deck until you spend experience
 
 Leaves your deck when used, and has to be bought again with experience. Coming back from the discard pile is discard-from-play, gone for this scenario only is `remove-from-game-self`.
 
+## tarot-reading
+
+The Circle Undone's tarot reading deck.
+
+### tarot-reading
+
+Draws from the tarot reading deck before each game, for an upright effect of yours (e.g. [Observed](/card/54013)).
+
+The effects are printed on the reading cards, so they are not tagged here. Tarot assets in your deck are `trait-support-tarot`.
+
 ## trauma
 
 Trauma, which lasts for the rest of the campaign: suffering it or removing it.

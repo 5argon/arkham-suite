@@ -361,6 +361,7 @@ const taggedCards: TaggedCard[] = [
     text: "Jim Culver deck only. Permanent.\nEach attached spirit loses all printed traits and gains the [[Geist]] trait. When damage/horror would be placed on an attached spirit, it must be placed on Jim Culver, instead.\n<b>Forced</b> – When your turn begins: Attach the top card of the spirit deck to The Beyond, as a spirit. If 4 or more spirits are attached, flip this card and resolve its text.",
     cardType: "asset",
     tags: [
+      { type: "trait-gain", trait: "Geist" },
       { type: "investigator-restriction" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "ability-forced" },

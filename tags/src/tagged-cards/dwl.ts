@@ -829,6 +829,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "timing-phase-investigation-turn-begins", timing: "when" },
       { type: "gain-resource-you", value: 1 },
       { type: "ability-reaction" },
@@ -1078,6 +1079,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "condition-resource", comparison: "max", value: 0 },
       { type: "stats-mod-boost-constant-willpower", value: 1 },
       { type: "stats-mod-boost-constant-intellect", value: 1 },

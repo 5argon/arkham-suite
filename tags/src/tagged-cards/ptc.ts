@@ -340,7 +340,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
@@ -490,7 +490,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "token-accumulate", tokenName: "other" },
+      { type: "uses-self-place", usesType: "secret" },
       { type: "cost-discard-card", from: "hand" },
       { type: "discard-from-play-self" },
       { type: "gain-resource-you", value: 5 },
@@ -605,7 +605,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
@@ -861,7 +861,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
@@ -1043,6 +1043,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-discount", value: 3 },
       { type: "trait-support-spell" },
+      { type: "trait-support-ritual" },
       { type: "play-area-play-from-hand", trait: "Spell" },
       { type: "play-area-play-from-hand", trait: "Ritual" },
     ],
@@ -1128,7 +1129,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
@@ -1371,7 +1372,7 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     tags: [
-      { type: "limit", trait: "Composure", count: 1, per: "in-play" },
+      { type: "limit-trait", trait: "Composure", per: "investigator" },
       { type: "stats-mod-pump-resource", valuePerPump: 1 },
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
@@ -1431,6 +1432,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "discard-from-play-self" },
       { type: "attach-location" },
       { type: "timing-when-enemy-enters-location" },

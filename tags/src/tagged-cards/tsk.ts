@@ -205,7 +205,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "marker" },
       { type: "timing-after-discover-clue" },
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "ability-reaction" },
     ],
   },
@@ -268,7 +268,7 @@ const taggedCards: TaggedCard[] = [
     ],
     tags: [
       { type: "customizable" },
-      { type: "trait-gain-relic", upgrade: "Enchanted" },
+      { type: "trait-gain", trait: "Relic", self: true, upgrade: "Enchanted" },
       { type: "tank-redirect-damage-horror", upgrade: "Protective Runes" },
       { type: "target-investigator-your-location", upgrade: "Protective Runes" },
       { type: "cost-discount-self", value: 1, upgrade: "Lightweight" },
@@ -305,7 +305,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-discount-self", value: 1, upgrade: "Heirloom" },
-      { type: "trait-gain-relic", upgrade: "Heirloom" },
+      { type: "trait-gain", trait: "Relic", self: true, upgrade: "Heirloom" },
       { type: "deck-draw-you", value: 1, upgrade: "Inscription of Glory" },
       { type: "heal-damage-you", value: 1, upgrade: "Inscription of Glory" },
       { type: "heal-horror-you", value: 1, upgrade: "Inscription of Glory" },
@@ -339,6 +339,7 @@ const taggedCards: TaggedCard[] = [
       { name: "Quicksilver Bullets", option: 5, boxes: 4, text: "If you succeed by 3 or more while attacking with attached asset, this attack deals +1 damage." },
     ],
     tags: [
+      { type: "limit-self", per: "asset" },
       { type: "customizable" },
       { type: "attach-asset" },
       { type: "trait-support-firearm", cardType: "asset" },
@@ -647,10 +648,11 @@ const taggedCards: TaggedCard[] = [
       { name: "Alternative Hypothesis", option: 7, boxes: 4, text: "After you exhaust Empirical Hypothesis, you may resolve its forced effect, choosing a criteria you have not chosen this round. Then, ready it." },
     ],
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "customizable" },
       { type: "skill-value-fail-by-or-more", value: 2 },
       { type: "skill-value-succeed-by-or-more", value: 3 },
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "deck-draw-you", value: 1 },
       { type: "cost-free-spend-resource", source: "card", value: 1 },
       { type: "timing-after-fail-skill-test" },
@@ -718,7 +720,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-after-defeat-enemy" },
       { type: "target-enemy-your-location" },
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "stats-mod-boost-constant-agility", value: 1 },
       { type: "stats-mod-boost-constant-combat", value: 1 },
       { type: "buff-investigator-sanity", value: 1 },
@@ -748,7 +750,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "token-accumulate", tokenName: "evidence" },
+      { type: "uses-self-place", usesType: "evidence", conditional: true },
       { type: "test-initiate-intellect", difficulty: 0 },
       { type: "skill-value-succeed-by-dynamic" },
       { type: "cost-effect-spend-resource", source: "card", value: "dynamic", comparison: "max" },
@@ -761,7 +763,7 @@ const taggedCards: TaggedCard[] = [
       change: "This card's second ability gains: \"(max 3 evidence spent per round).\"",
       text: "[reaction] After a player card ability places 1 or more of your clues on your location: Place that many resources on Research Notes, as evidence.\n[action]: Test [intellect] (0). For each point you succeed by, you may spend 1 evidence to discover 1 clue at your location. (Max 3 evidence spent per round.)",
       tags: [
-        { type: "token-accumulate", tokenName: "evidence" },
+        { type: "uses-self-place", usesType: "evidence", conditional: true },
         { type: "test-initiate-intellect", difficulty: 0 },
         { type: "skill-value-succeed-by-dynamic" },
         { type: "cost-effect-spend-resource", source: "card", value: 3, comparison: "max" },
@@ -805,6 +807,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "limit-self", per: "location" },
       { type: "stats-mod-add-stat", from: "willpower", action: "investigate" },
       { type: "stats-mod-add-stat", from: "agility", action: "investigate" },
       { type: "skill-test-condition-successful" },
@@ -1096,7 +1099,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "cost-free-exhaust-self" },
       { type: "timing-game-ends" },
-      { type: "token-accumulate", tokenName: "other" },
       { type: "ability-free" },
       { type: "ability-forced" },
     ],
@@ -1128,6 +1130,8 @@ const taggedCards: TaggedCard[] = [
       { type: "slot-additional-hand", restrictedToTrait: "Illicit" },
       { type: "slot-additional-accessory", restrictedToTrait: "Illicit" },
       { type: "trait-support-illicit", cardType: "asset" },
+      { type: "trait-support-clothing", cardType: "asset" },
+      { type: "trait-support-armor", cardType: "asset" },
       { type: "attach-asset" },
       { type: "keyword-fast" },
     ],
@@ -1154,6 +1158,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
+      { type: "trait-gain", trait: "Illicit" },
       { type: "timing-after-successfully-evade-enemy" },
       { type: "timing-after-successfully-investigate" },
       { type: "cost-discount", value: "dynamic" },
@@ -1266,6 +1271,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "stats-mod-boost-constant-any", value: 2, action: "fight" },
       { type: "stats-mod-boost-constant-any", value: 2, action: "parley" },
       { type: "stats-mod-boost-constant-any", value: 2, action: "evade" },
@@ -1743,6 +1749,7 @@ const taggedCards: TaggedCard[] = [
       { type: "recursion-play-from-discard" },
       { type: "cost-discount", value: 3 },
       { type: "trait-support-spell" },
+      { type: "trait-support-ritual" },
     ],
   },
   {
@@ -1824,6 +1831,7 @@ const taggedCards: TaggedCard[] = [
       { name: "Spring-Loaded", option: 6, boxes: 4, text: "Pocket Multi Tool's ability is now a [reaction] ability with the trigger: \"When you would fail a skill test you are performing, exhaust Pocket Multi Tool...\"" },
     ],
     tags: [
+      { type: "limit-self", per: "investigator" },
       { type: "customizable" },
       { type: "cost-free-exhaust-self" },
       { type: "test-you-perform" },
@@ -2264,7 +2272,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "timing-after-heal-damage" },
-      { type: "token-accumulate", tokenName: "offering" },
+      { type: "uses-self-place", usesType: "offering", conditional: true },
       { type: "cost-free-spend-offering" },
       { type: "stats-mod-boost-in-test-any", value: "dynamic" },
       { type: "timing-after-heal-horror" },

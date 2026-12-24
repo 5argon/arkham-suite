@@ -26,7 +26,7 @@
       "Often missed, so check each: success riders of the card's own Fight or Evade use the during-an-attack / -evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' have scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; the Footwear limit; target-enemy-elite-weaker vs target-enemy-non-elite; chaos-reveal-payoff on every symbol bonus; a self-exhaust that comes later; ammo pump; 'After this test ends' → st8{after}.",
       "The question for every tag: does it lead a player from this card to its peers, the ones doing the same job?",
       "arkham.life is built on the tags: reference/widgets.json has the card list of each of its widgets, reviewed. `yarn changes` shows every card a change moves in one. When a card leaves a widget, the tag is wrong until the move is shown to be right.",
-      "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (owner): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: \"test-difficulty-reduce\", value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain-relic, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. Only a value that doesn't hang on how often you do it: Ancient Power's \"up to three times\" has no tag (owner, 2026-12-21). ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
+      "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (owner): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: \"test-difficulty-reduce\", value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain {trait: Relic, self}, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. Only a value that doesn't hang on how often you do it: Ancient Power's \"up to three times\" has no tag (owner, 2026-12-21). ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
     ]
   },
   "uses-replenish": {
@@ -48,7 +48,9 @@
   },
   "uses-self-place": {
     "rulings": [
-      "The card places a use-token on ITSELF (.18 Derringer, Chainsaw, Ornate Bow). Distinct from uses-support (places on OTHER cards) and uses-replenish (capped auto/triggered refill). An 'on fail' condition is carried by the card's skill-test-condition-fail, not by this tag."
+      "The card places a use-token on ITSELF (.18 Derringer, Chainsaw, Ornate Bow). Distinct from uses-support (places on OTHER cards) and uses-replenish (capped auto/triggered refill). An 'on fail' condition is carried by the card's skill-test-condition-fail, not by this tag.",
+      "Resources placed on it \"as\" a type are uses of that type (community ruling, owner 2026-12-24: the Uses keyword only sets what a card starts with), so building them up is this tag too, usesType the type: Michael Leigh's evidence, Blood of Thoth's offerings, Borrowed Time's clicks, Archaic Glyphs' secrets. A printed Uses (0) built up is the same (Decorated Skull). Card-local uses are not your resource pool, which is why none of this is Big Money.",
+      "Not tokens that pile up only as a drawback (owner 2026-12-24): Fake Credentials' suspicion raises its own test's difficulty (test-difficulty-increase), Purifying Corruption's corruption removes it from the game at 3 (remove-from-game-self). Nor tokens placed all at once with nothing adding more (Breach the Door's leads: location-shroud-reduction). Nor what is not a use: Relentless's damage, Embezzled Treasure's resources moved from your pool."
     ]
   },
   "uses-support-*": {
@@ -68,12 +70,6 @@
         "card": "Akachi Onyele (03004)",
         "reason": "investigator; no printed Uses pool"
       }
-    ]
-  },
-  "token-accumulate": {
-    "rulings": [
-      "Grow a counter on the card from empty. Card-local tokens are NOT your resource pool — this tag was dropped from the Big Money compound for exactly that confusion.",
-      "Only tokens kept to be spent on a payoff. Tokens that pile up as a drawback are not this (owner 2026-12-24): Fake Credentials' suspicion raises its own test's difficulty (test-difficulty-increase), Purifying Corruption's corruption removes it from the game at 3 (remove-from-game-self). Nor tokens placed all at once with nothing removing them (Breach the Door's leads, one for each point succeeded by: location-shroud-reduction)."
     ]
   },
   "stats-mod-pump-*": {
@@ -162,7 +158,9 @@
   },
   "trait-support-*": {
     "rulings": [
+      "trait-support-tarot is for Tarot assets (Anna Kaslow, Moon Pendant). Observed draws from the tarot reading deck, which is not them, so it has none; its reading is tarot-reading; the 22 upright effects it may give, one chosen from 3 random each game, are printed on the reading cards, not on Observed, and are not tagged (owner 2026-12-24).",
       "Only when the card MECHANICALLY supports trait X: boosts/refills/cares about OTHER cards of that trait. Merely HAVING the trait is not support.",
+      "A card that names several traits supports each one, and has a tag for every one it names (owner 2026-12-24): \"a [[Spell]] or [[Ritual]] asset\" is trait-support-spell and trait-support-ritual (Favor of Baalshandor), Antiquary's \"[[Favor]], [[Relic]] or [[Ritual]] cards\" all three, Hidden Pocket's \"[[Clothing]] or [[Armor]] asset\" both. A trait gets its tag with its first card.",
       "A slot only for cards of trait X helps X, so it takes trait-support-X beside its slot-additional-* (Bandolier, Arcane Enlightenment, Daisy's Tote Bag, Sign Magick): whoever looks for Tome support finds the Tome slots there (owner 2026-12-20).",
       "cardType (2026-12-14) = the card type the text names right after the trait (\"[[Weapon]] asset\", \"[[Spell]] event\", \"[[Tactic]] and/or [[Supply]] events\"); left out when it says \"card\" or names no type. arkham.life's asset, event and skill support widgets read it."
     ]
@@ -525,7 +523,7 @@
     "rulings": [
       "value is how many resources one use spends (ruled 2026-12-04, for Jenny Barnes' Big Spending widget, which counts 3 or more): the printed number; \"up to 3\" and \"1-5\" are the top number with comparison:\"max\" (Skids O'Toole 90008, Green Man Medallion, Dalkura); an X you choose is value dynamic with comparison max (Lola Santiago, Delilah O'Rourke), an X the game sets has none (Alton O'Connell: the shroud). \"Increase its cost by 2\" (Intel Report, Small Favor) is 2. Placing resources on a card from your pool (Luke Robinson's 2 dreams) counts as spending them. A card whose abilities spend different amounts takes its printed ability's (Empirical Hypothesis: 1).",
       "Default = pool resources. When the resources are USES printed on the card (Gregory Gry's Uses (9 resources)), set source:'card'; pool-or-card costs (Physical Training family, on the cost-free twin) may use source:'either'.",
-      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through token-accumulate / uses-x-evidence."
+      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-self-place{usesType: evidence} / uses-x-evidence."
     ]
   },
   "timing-after-draw-card": {
@@ -624,11 +622,15 @@
       "The card defeats YOUR OWN investigator as an effect/cost ('I'll see you in hell!', Ghastly Revelation)."
     ]
   },
-  "limit": {
+  "limit-trait": {
     "rulings": [
-      "'Limit 1 [[Mask]] per investigator' gets limit{trait:'Mask',count:1,per:'investigator'} on every Mask (2026-09-05 — Fox Mask had it, the other five FHV Masks did not).",
-      "'Limit 1 [[Footwear]] per investigator' is limit{trait:'Footwear',count:1,per:'investigator'} exactly like the Masks (Track Shoes, Hiking Boots added 2026-09-05). 'Limit 1 [[Covenant]] per deck' is a deckbuilding limit and stays untagged.",
-      "Named after the card's word, Limit, since it counts cards in play, per investigator or per location (per). It was limit-in-play until 2026-12-22, when per gained investigator."
+      "A limit on cards with a trait, in the card's words \"Limit 1 [[Mask]] per investigator\", on every card that prints it (2026-09-05: Fox Mask had it, the other FHV Masks did not; Track Shoes, Hiking Boots).",
+      "per: \"in play\" counts per investigator too, so Composure is per: investigator (owner 2026-12-24). A per-deck limit is tagged as well (owner 2026-12-24): the Covenants, per: deck. No count: every trait limit on a player card is 1."
+    ]
+  },
+  "limit-self": {
+    "rulings": [
+      "Created 2026-12-24 (owner): \"Limit 1 per deck\" and the like, a limit on copies of the card itself, beside limit-trait for a trait's. per: deck (Occult Lexicon), investigator (Hunter's Instinct), location (Map the Area), asset (Enchant Weapon, one on each asset), enemy (Hunter's Mark). \"Limit 1 attached asset\" (Quickdraw Holster, Elle Rubash) is a capacity, not a limit on the card."
     ]
   },
   "phase-skip": {
