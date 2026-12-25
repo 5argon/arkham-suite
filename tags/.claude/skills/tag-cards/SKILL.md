@@ -123,7 +123,9 @@ hinges on one):
   for each value.
 - Never work out a total that depends on how many times the player does something. "+2 for each token added" is
   `"dynamic"`, even when the card caps the tokens at 3: nothing on it says 6. An upgrade that only allows more
-  of the same gets no tag for that (Runic Axe's Ancient Power).
+  of the same gets no tag for that (Runic Axe's Ancient Power). The one exception is `totalDamage`, on
+  `action-additional-attack` and on a `damage-to-*` tag of damage beside the card's own attack: the most damage
+  one enemy can take from all the card's hits, so it is found beside single big attacks.
 - "+N skill value" on the card's own test is a boost of each skill that test can use: "Evade. You may use [willpower]
   instead of [agility] and get +1 skill value" is `stats-mod-boost-in-test-agility` and `-willpower`, never `-any`.
   "Either use your [willpower] or get +1 [agility]", then "+1 skill value": willpower 1, agility 1 and agility 2.

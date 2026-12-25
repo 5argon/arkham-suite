@@ -579,7 +579,19 @@
   },
   "action-additional-attack": {
    "prefix": "action",
-   "description": "Attack again as part of the same card or ability, without spending another action (e.g. One-Two Punch)."
+   "description": "Attack again as part of the same card or ability, without spending another action (e.g. One-Two Punch).",
+   "parameters": {
+    "totalDamage": {
+     "description": "All of the card's attacks together.",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      "dynamic"
+     ]
+    }
+   }
   },
   "action-bold-engage": {
    "prefix": "action",
@@ -2339,6 +2351,10 @@
     "ownFight": {
      "description": "It is part of this card's own Fight.",
      "values": []
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
+     "values": []
     }
    }
   },
@@ -2361,6 +2377,10 @@
      "values": [
       true
      ]
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
+     "values": []
     }
    }
   },
@@ -2381,6 +2401,12 @@
      "description": "It is part of this card's own Fight.",
      "values": [
       true
+     ]
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
+     "values": [
+      2
      ]
     }
    }
@@ -2406,6 +2432,14 @@
      "values": [
       true
      ]
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
+     "values": [
+      2,
+      3,
+      "dynamic"
+     ]
     }
    }
   },
@@ -2426,6 +2460,12 @@
     "ownFight": {
      "description": "It is part of this card's own Fight.",
      "values": []
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
+     "values": [
+      2
+     ]
     }
    }
   },
@@ -2444,6 +2484,10 @@
     },
     "ownFight": {
      "description": "It is part of this card's own Fight.",
+     "values": []
+    },
+    "totalDamage": {
+     "description": "The card's attack and this damage together, when both can hit the same enemy (Cosmic Flame: 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.",
      "values": []
     }
    }

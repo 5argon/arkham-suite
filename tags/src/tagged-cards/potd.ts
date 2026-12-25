@@ -243,7 +243,7 @@ const taggedCards: TaggedCard[] = [
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "trait-support-ally", cardType: "asset" },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: 6 },
       { type: "action-bold-fight" },
     ],
   },

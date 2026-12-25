@@ -224,7 +224,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "action-bold-fight" },
@@ -439,7 +439,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "auto-success", action: "fight" },
       { type: "damage-plus", value: 1 },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: 5 },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },
       { type: "action-bold-fight" },

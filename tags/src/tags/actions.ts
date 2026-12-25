@@ -27,7 +27,14 @@ export const actions = defineCategory({
        */
       "target?": ["self", "investigator"],
     },
-    "action-additional-attack": {},
+    "action-additional-attack": {
+      /**
+       * The most damage one enemy can take from all of the card's attacks, each attack's 1 and its bonuses, when
+       * every test succeeds and every optional cost is paid: One-Two Punch 3. "dynamic" when it depends on
+       * another card or on how many times you repeat (Flurry of Blows).
+       */
+      totalDamage: "amount",
+    },
     "action-take-immediate": {
       /** Who takes the immediate action: "self" (default) or a chosen "investigator" (The Stars Are Right). */
       "target?": ["self", "investigator"],

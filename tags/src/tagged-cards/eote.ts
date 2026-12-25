@@ -316,7 +316,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: 3 },
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "damage-plus", value: 1 },
       { type: "cost-effect-exhaust-self" },
@@ -401,7 +401,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: 3 },
       { type: "stats-mod-add-stat", from: "agility", action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "cost-effect-exhaust-self" },

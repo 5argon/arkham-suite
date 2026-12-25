@@ -448,6 +448,18 @@ It helps a test that isn't yours.
 
 The top card of your deck, not one searched out of it.
 
+## totalDamage
+
+The most damage one enemy can take from all of the card's hits: each attack's 1 and its bonuses, and the damage it deals beside them, when every test succeeds and every optional cost is paid. [One-Two Punch](/card/60117) is 3, 1 and then 2. It is dynamic when it depends on another card, on tokens or on how many times you repeat ([Flurry of Blows](/card/10037)). The one total the tags work out, so a search can find a card that hits one enemy for as much as a single big attack.
+
+### action-additional-attack
+
+All of the card's attacks together.
+
+### damage-to-*
+
+The card's attack and this damage together, when both can hit the same enemy ([Cosmic Flame](/card/12071): 2, then 1 more for a charge). Left out when the damage goes to other enemies only or replaces the attack's own.
+
 ## trait
 
 The trait that the other card has.

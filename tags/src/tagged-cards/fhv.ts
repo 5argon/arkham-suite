@@ -540,7 +540,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-play-spend-action" },
       { type: "trait-support-melee", cardType: "asset" },
       { type: "action-trigger-ignoring-cost" },
-      { type: "action-additional-attack" },
+      { type: "action-additional-attack", totalDamage: "dynamic" },
       { type: "action-end-turn" },
       { type: "action-bold-fight" },
       { type: "timing-play-when" },

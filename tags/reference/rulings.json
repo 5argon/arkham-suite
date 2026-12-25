@@ -543,6 +543,7 @@
   },
   "damage-to-*": {
     "rulings": [
+      "totalDamage (owner 2026-12-25), as on action-additional-attack: the attack and the damage beside it together, when the card can hit the same enemy with both. Cosmic Flame (5) and Armageddon (0) 3; Guerrilla Tactics (2), Dial of Ancients (4) and Sword Cane (2), whose entering play pings before its fight, 2; Armageddon (4) and Storm Ruler (4) dynamic, by tokens. Not Bend Blood (5), whose damage goes to the other enemies, nor Storm of Spirits or Mk 1 Grenades, whose damage replaces the attack's own, nor Chainsaw (4), whose 1 is on a failed attack.",
       "attacking-enemy vs engaged-enemy: when the card responds to an ATTACK and damages that attacker, it is damage-to-attacking-enemy even if the card also engages the enemy first (Heroic Rescue 03106 — 'resolve its attack against you instead. Then, deal it 1 damage'; also Hypnotic Gaze). engaged-enemy is for damaging an enemy engaged with you OUTSIDE an attack context (Taunt(3) 60130).",
       "Plain words, test or not (ruled 2026-12-05: the testless-* family became damage-to-*, and testless-clue, testless-evade and testless-move-enemy went, since their cards carry clue-discover-*, auto-evade or location-move-enemy-*). Whether a test comes first is the Testless compound's job (c-testless), from the card's other tags."
     ]
@@ -1307,6 +1308,11 @@
   "timing-phase-*": {
     "rulings": [
       "A card that changes the upkeep draw, \"During each upkeep phase, instead of drawing 1 card\" or \"draw 1 additional card\" (Forced Learning, Patrice Hathaway, Subject 5U-21), carries timing-phase-upkeep-draw-resource {timing: when} (owner 2026-12-06)."
+    ]
+  },
+  "action-additional-attack": {
+    "rulings": [
+      "totalDamage added 2026-12-25 (owner): the most damage one enemy can take from all the card's attacks, each attack's 1 and its bonuses, when every test succeeds and every optional cost is paid. One-Two Punch (0) 3, One-Two Punch (5) 5, Butterfly Swords 3, Isabelle's Twin .45s and Thompson Submachine Gun 4, Boarding Party 6; Flurry of Blows dynamic, as its attacks are your Melee asset's. A total on purpose, the one exception to working out no totals, so the cards that hit one enemy twice are found beside a single big attack. Every attack may target the same enemy, even where only One-Two Punch (0) names it."
     ]
   },
   "heal-damage-*": {

@@ -4,6 +4,11 @@ const damageToEnemy = defineParameters({
   value: "amount",
   /** Dealt as part of the card's OWN Fight ability (Storm of Spirits, Chainsaw), not beside it. */
   "ownFight?": "yes",
+  /**
+   * The most damage one enemy can take from the card's attack and this damage together, when the card can hit the
+   * same enemy with both: Cosmic Flame (5) 3. As on action-additional-attack.
+   */
+  "totalDamage?": "amount",
 });
 
 export const enemies = defineCategory({
