@@ -134,6 +134,8 @@ Triggers when or after cards are committed to a skill test.
 
 Triggers around revealing chaos tokens in a skill test, including "if a skull, cultist, tablet or elder thing is revealed" riders.
 
+`timing` is the word of the trigger: "before" for "would reveal" ([Olive McBride](/card/04197)), "when" for "when you reveal" ([Counterspell](/card/04110)), "after" for "after ... is revealed" ([Ritual Candles](/card/02029)), and "at/if" for "if ... is revealed" ([Shrivelling](/card/01060)).
+
 ### timing-skill-st4-apply-chaos-effect
 
 Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. [Defiance](/card/04198)).

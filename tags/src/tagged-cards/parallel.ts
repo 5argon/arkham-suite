@@ -320,7 +320,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "chaos-reveal-token", token: ["skull", "elder-sign", "curse"] },
       { type: "test-you-perform" },
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "uses-support-charge", supportType: "place", conditional: true, replenish: true },
       { type: "chaos-treat-token-as", to: "skull" },
       { type: "chaos-treat-token-as", to: "curse" },

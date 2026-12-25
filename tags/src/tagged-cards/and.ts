@@ -449,7 +449,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "skill",
     tags: [
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
       { type: "cost-effect-spend-resource", value: 3 },

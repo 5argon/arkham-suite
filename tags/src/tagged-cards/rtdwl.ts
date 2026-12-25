@@ -102,7 +102,7 @@ const taggedCards: TaggedCard[] = [
       { type: "action-lose" },
       { type: "action-end-turn" },
       { type: "cost-action-spend-charge" },
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "at/if" },
       { type: "ability-triggered-action" },
       { type: "action-bold-investigate", trigger: "action" },
     ],

@@ -154,7 +154,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "before" },
       { type: "timing-during-your-turn" },
       { type: "chaos-do-not-reveal" },
       { type: "duration-next", window: "turn" },

@@ -825,7 +825,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "skill",
     tags: [
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "cancel-chaos" },
       { type: "chaos-reveal-another-instead" },
       { type: "clue-place-your-location", value: 1 },
@@ -2101,7 +2101,7 @@ const taggedCards: TaggedCard[] = [
       { type: "damage-plus", value: 2 },
       { type: "chaos-reveal-token", token: ["skull", "auto-fail"] },
       { type: "chaos-reveal-payoff" },
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "at/if" },
       { type: "play-area-to-hand", self: true },
       { type: "discard-from-play-self" },
       { type: "chaos-downside-discard" },

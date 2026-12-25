@@ -338,7 +338,7 @@
 "03006":["timing-game-draw-opening-hands"],
 "03007":["c-automatic-damage","c-internal-on-a-test","c-internal-on-a-test-result","damage-move-to-enemy","investigator-restriction","skill-test-condition-successful-during-an-attack"],
 "03008":[],
-"03009":["ability-forced","ability-triggered-free","c-critical","c-internal-paid-by-no-action","c-self-damage","c-skill-value-boost","condition-damage-on-you","cost-free-self-damage","investigator-restriction","stats-mod-boost-in-test-any","timing-take-damage"],
+"03009":["ability-forced","ability-triggered-free","c-critical","c-internal-paid-by-no-action","c-self-damage","c-skill-value-boost","condition-damage-on-you","cost-free-self-damage","investigator-restriction","stats-mod-boost-in-test-any"],
 "03010":["ability-triggered-reaction","c-commit","c-cost-exhaust-self","c-draw","c-internal-on-a-test","c-internal-on-a-test-result","c-internal-paid-by-no-action","c-multiplayer","c-support","commit-count-condition","commit-other-investigator","cost-reaction-exhaust-self","deck-draw-you","investigator-restriction","timing-skill-st2-commit-cards"],
 "03011":[],
 "03012":["c-from-discard-pile","investigator-restriction","recursion-event","remove-from-game-self"],

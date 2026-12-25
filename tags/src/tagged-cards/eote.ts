@@ -1725,7 +1725,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "chaos-reveal-more" },
       { type: "chaos-change-modifier" },
       { type: "chaos-reveal-token", token: ["skull"] },
@@ -1985,7 +1985,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "timing-skill-st3-reveal-chaos-token", timing: "when" },
+      { type: "timing-skill-st3-reveal-chaos-token", timing: "after" },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },
       { type: "chaos-reveal-token-symbol", except: "auto-fail" },
       { type: "test-you-perform" },

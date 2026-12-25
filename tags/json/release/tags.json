@@ -6050,7 +6050,6 @@
      "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
-      "at/if",
       "before",
       "when"
      ]
