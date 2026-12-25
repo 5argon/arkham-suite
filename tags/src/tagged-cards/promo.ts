@@ -13,8 +13,8 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-self-place", usesType: "offering" },
       { type: "timing-game-ends" },
       { type: "campaign-purchase-discount" },
-      { type: "ability-free" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-free" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -58,8 +58,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "deck-discard-deck" },
       { type: "deck-discard-encounter" },
-      { type: "ability-action" },
-      { type: "ability-free" },
+      { type: "ability-triggered-action" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -135,7 +135,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-exhaust-self" },
       { type: "deck-shuffle-player" },
       { type: "deck-draw-you", value: 1 },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -156,7 +156,7 @@ const taggedCards: TaggedCard[] = [
       { type: "test-difficulty-reduce", value: 2 },
       { type: "timing-skill-st1-determine-skill-type", timing: "when" },
       { type: "test-on-treachery" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {

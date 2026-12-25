@@ -64,7 +64,7 @@
  "prefixes": {
   "ability": {
    "category": "actions",
-   "description": "Which kinds of ability the card has: action, free or reaction triggered, or forced."
+   "description": "Which kinds of ability the card has, as the rules name them: triggered, forced or revelation. A constant ability, text with no icon or bold word, has no tag, and keywords are keyword-*."
   },
   "action": {
    "category": "actions",
@@ -312,6 +312,11 @@
   }
  },
  "innerPrefixes": {
+  "ability-triggered": {
+   "prefix": "ability",
+   "category": "actions",
+   "description": "An ability that starts with an icon, used when the player chooses: [action], [free] or [reaction]."
+  },
   "action-bold": {
    "prefix": "action",
    "category": "actions",
@@ -519,20 +524,27 @@
   }
  },
  "tags": {
-  "ability-action": {
-   "prefix": "ability",
-   "description": "Has an ability that costs an action."
-  },
   "ability-forced": {
    "prefix": "ability",
    "description": "Has a forced ability, which always happens."
   },
-  "ability-free": {
+  "ability-revelation": {
    "prefix": "ability",
+   "description": "Has a revelation ability, which resolves when the card is drawn (e.g. Predator or Prey)."
+  },
+  "ability-triggered-action": {
+   "prefix": "ability",
+   "innerPrefix": "ability-triggered",
+   "description": "Has an ability that costs an action."
+  },
+  "ability-triggered-free": {
+   "prefix": "ability",
+   "innerPrefix": "ability-triggered",
    "description": "Has a free triggered ability, used without an action."
   },
-  "ability-reaction": {
+  "ability-triggered-reaction": {
    "prefix": "ability",
+   "innerPrefix": "ability-triggered",
    "description": "Has a reaction ability."
   },
   "action-additional": {
@@ -9592,10 +9604,10 @@
      "tag": "keyword-fast"
     },
     {
-     "tag": "ability-free"
+     "tag": "ability-triggered-free"
     },
     {
-     "tag": "ability-reaction"
+     "tag": "ability-triggered-reaction"
     },
     {
      "tag": "ability-forced"

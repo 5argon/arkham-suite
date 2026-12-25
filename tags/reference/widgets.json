@@ -2753,7 +2753,7 @@
    "lists": [
     {
      "investigator": "06003",
-     "rule": "ia = \"06003\" & lvl >= 0 & t == \"asset\" & (ct == \"action-bold-fight{trigger:action}\" | (ct == \"action-bold-fight{trigger:}\" & ct == \"ability-action\"))",
+     "rule": "ia = \"06003\" & lvl >= 0 & t == \"asset\" & (ct == \"action-bold-fight{trigger:action}\" | (ct == \"action-bold-fight{trigger:}\" & ct == \"ability-triggered-action\"))",
      "cards": ["01544", "01547", "01586", "01688", "02036", "02152", "02304", "03110", "03309", "04204", "04268", "04276", "05115", "05117", "05187", "05190", "06327", "07025", "07305", "08088", "08127", "09119", "10065", "10077", "11064", "11119", "12045", "12086", "14040", "53006", "60306", "60321", "60331", "60363"]
     }
    ]
@@ -2777,7 +2777,7 @@
    "lists": [
     {
      "investigator": "06003",
-     "rule": "ia = \"06003\" & lvl >= 0 & ct == \"action-bold-engage\" & ((t == \"asset\" & ct == \"ability-action\") | (t == \"event\" & ct !== \"keyword-fast\"))",
+     "rule": "ia = \"06003\" & lvl >= 0 & ct == \"action-bold-engage\" & ((t == \"asset\" & ct == \"ability-triggered-action\") | (t == \"event\" & ct !== \"keyword-fast\"))",
      "cards": ["07109", "60114"]
     }
    ]
@@ -2828,7 +2828,7 @@
    "lists": [
     {
      "investigator": "06004",
-     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & ct == \"clue-discover-your-location\" & ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"]",
+     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & ct == \"clue-discover-your-location\" & ct !?? [\"ability-triggered-action\", \"ability-triggered-free\", \"ability-triggered-reaction\", \"ability-forced\", \"ability-revelation\"]",
      "cards": ["01537", "01564", "05275", "06198", "07112", "08129", "09088", "10046", "11106", "12066", "60216"]
     }
    ]
@@ -2840,7 +2840,7 @@
    "lists": [
     {
      "investigator": "06004",
-     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\")",
+     "rule": "ia = \"06004\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-triggered-action\", \"ability-triggered-free\", \"ability-triggered-reaction\", \"ability-forced\", \"ability-revelation\"] | ct == \"attach-location\")",
      "cards": ["02022", "03232", "07154", "08084", "08129", "12037", "12041", "60466"]
     }
    ]
@@ -3544,7 +3544,7 @@
    "lists": [
     {
      "investigator": "10001",
-     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\" & tr ?? [\"tool\", \"weapon\"]",
+     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-triggered-action\" & tr ?? [\"tool\", \"weapon\"]",
      "cards": ["01516", "01520", "01529", "01586", "01587", "01687", "02016", "02036", "02114", "02226", "03020", "03036", "03037", "03147", "03190", "04017", "04204", "04229", "04276", "05024", "05115", "05118", "05186", "05192", "05273", "06018", "06195", "07018", "07021", "07121", "08025", "08080", "08088", "08094", "08096", "08097", "09022", "09056", "09057", "09064", "09075", "09117", "09119", "10021", "10034", "10040", "10042", "10058", "10110", "10117", "10122", "11021", "11022", "11032", "11036", "11081", "11082", "11084", "12019", "12020", "12028", "12083", "12086", "12088", "14003", "14013", "14057", "51002", "52001", "52009", "52010", "53002", "60171", "60305", "60507", "60529", "60558", "60559"]
     }
    ]
@@ -3556,7 +3556,7 @@
    "lists": [
     {
      "investigator": "10001",
-     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\" & tr ?? [\"tool\", \"weapon\"] & t == \"asset\" & sl !?? [\"hand\", \"hand x2\"]",
+     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-triggered-action\" & tr ?? [\"tool\", \"weapon\"] & t == \"asset\" & sl !?? [\"hand\", \"hand x2\"]",
      "cards": ["05273", "09056", "10040"]
     }
    ]
@@ -3568,7 +3568,7 @@
    "lists": [
     {
      "investigator": "10001",
-     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\" & tr ?? [\"tool\", \"weapon\"] & ct !== \"c-uses\"",
+     "rule": "ia = \"10001\" & lvl >= 0 & t == \"asset\" & ct == \"ability-triggered-action\" & tr ?? [\"tool\", \"weapon\"] & ct !== \"c-uses\"",
      "cards": ["01520", "01586", "02016", "02036", "02114", "03036", "03037", "03147", "04017", "04276", "06018", "07018", "07121", "08025", "08080", "08094", "08096", "08097", "10021", "10034", "10040", "10042", "10058", "10110", "10117", "10122", "11021", "11081", "11082", "11084", "12020", "12028", "12083", "12086", "12088", "14003", "14057", "51002", "52009", "52010", "53002", "60305", "60558", "60559"]
     }
    ]
@@ -3860,7 +3860,7 @@
    "lists": [
     {
      "investigator": "60551",
-     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & ct == \"clue-discover-your-location\" & ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"]",
+     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & ct == \"clue-discover-your-location\" & ct !?? [\"ability-triggered-action\", \"ability-triggered-free\", \"ability-triggered-reaction\", \"ability-forced\", \"ability-revelation\"]",
      "cards": ["01579", "05160", "08076", "08129", "60524", "60567"]
     }
    ]
@@ -3872,7 +3872,7 @@
    "lists": [
     {
      "investigator": "60551",
-     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-action\", \"ability-free\", \"ability-reaction\", \"ability-forced\"] | ct == \"attach-location\") & (ct !== \"action-bold-evade\" | ct == \"action-bold-fight\")",
+     "rule": "ia = \"60551\" & lvl >= 0 & t == \"event\" & tr !== \"dilemma\" & (ct ?? [\"target-enemy-connecting-location\", \"target-investigator-connecting-location\", \"clue-discover-connecting-location\", \"damage-to-enemy-connecting-location\", \"location-move-investigator-self\", \"location-move-investigator-any\", \"action-bold-move\"] | ct == \"attach-location{connecting:true}\") & ct !?? [\"remote-move\", \"remote-investigate\", \"remote-play-event\"] & (ct !?? [\"ability-triggered-action\", \"ability-triggered-free\", \"ability-triggered-reaction\", \"ability-forced\", \"ability-revelation\"] | ct == \"attach-location\") & (ct !== \"action-bold-evade\" | ct == \"action-bold-fight\")",
      "cards": ["05323", "08129", "10112", "60524", "60564", "60567", "60576"]
     }
    ]
@@ -4105,7 +4105,7 @@
    "lists": [
     {
      "investigator": "09011",
-     "rule": "ia = \"09011\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\"",
+     "rule": "ia = \"09011\" & lvl >= 0 & t == \"asset\" & ct == \"ability-triggered-action\"",
      "cards": ["01560", "01561", "01570", "01586", "01587", "01689", "02028", "02030", "02036", "02112", "02154", "02233", "02306", "03032", "03035", "03154", "04029", "04204", "04271", "04274", "04276", "04310", "05116", "05118", "05157", "05158", "05189", "05193", "05196", "05235", "05321", "05322", "06112", "06116", "06163", "07029", "07117", "07118", "07119", "07159", "07226", "07227", "07228", "07268", "08060", "08068", "08090", "08092", "08093", "08101", "08103", "08109", "08111", "08117", "08118", "08119", "08127", "09082", "09083", "09084", "09085", "09094", "09096", "09097", "09098", "09119", "10068", "10091", "10092", "11066", "11067", "11074", "12059", "12062", "12071", "12086", "12088", "14043", "14054", "14055", "51008", "52007", "53007", "60407", "60408", "60409", "60425", "60426", "60427", "60430", "60431", "60432", "60461", "60474", "60475", "60481", "60482"],
      "taboo": ["01560", "01561", "01570", "01586", "01587", "01689", "02028", "02030", "02036", "02112", "02154", "02233", "02306", "03032", "03035", "03154", "04029", "04204", "04271", "04274", "04276", "04310", "05118", "05157", "05158", "05193", "05196", "05235", "05321", "05322", "06112", "06116", "06163", "07029", "07117", "07118", "07119", "07159", "07226", "07227", "07228", "07268", "08060", "08068", "08090", "08092", "08093", "08101", "08103", "08109", "08111", "08117", "08118", "08119", "08127", "09082", "09083", "09084", "09085", "09094", "09096", "09097", "09098", "09119", "10068", "10091", "10092", "11066", "11067", "11074", "12059", "12062", "12071", "12086", "12088", "14043", "14054", "14055", "51008", "52007", "53007", "60407", "60408", "60409", "60425", "60426", "60427", "60430", "60431", "60432", "60461", "60474", "60475", "60481", "60482"]
     }
@@ -4118,7 +4118,7 @@
    "lists": [
     {
      "investigator": "09011",
-     "rule": "ia = \"09011\" & lvl >= 0 & t == \"asset\" & ct == \"ability-action\" & ct ?? [\"cost-action-exhaust-self\", \"cost-action-discard-self\", \"cost-action-spend-resource\"]",
+     "rule": "ia = \"09011\" & lvl >= 0 & t == \"asset\" & ct == \"ability-triggered-action\" & ct ?? [\"cost-action-exhaust-self\", \"cost-action-discard-self\", \"cost-action-spend-resource\"]",
      "cards": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05116", "05189", "05235", "07029", "07159", "07268", "08118", "08127", "10068", "11074", "14043", "52007"],
      "taboo": ["01561", "01570", "01586", "03032", "03035", "03154", "04274", "04276", "05235", "07029", "07159", "07268", "08118", "08127", "10068", "11074", "14043", "52007"]
     }
@@ -4377,7 +4377,7 @@
    "lists": [
     {
      "investigator": "05006",
-     "rule": "ia = \"05006\" & lvl >= 0 & t == \"event\" & tr == \"spell\" & (ct == \"ability-action\" | (ct !== \"keyword-fast\" & perm = false))",
+     "rule": "ia = \"05006\" & lvl >= 0 & t == \"event\" & tr == \"spell\" & (ct == \"ability-triggered-action\" | (ct !== \"keyword-fast\" & perm = false))",
      "cards": ["01566", "01569", "02031", "02267", "03034", "03153", "03197", "04266", "05113", "06117", "06164", "06201", "06202", "06205", "07153", "07155", "07162", "07193", "07261", "07301", "07308", "08029", "08108", "08110", "09081", "09087", "09088", "10024", "10094", "10100", "10101", "10102", "11041", "11072", "11114", "12070", "52008", "53001", "53009", "60217", "60282", "60416", "60429", "60462", "60464", "60466", "60483"]
     }
    ]
@@ -4389,7 +4389,7 @@
    "lists": [
     {
      "investigator": "05006",
-     "rule": "ia = \"05006\" & lvl >= 0 & t == \"asset\" & tr == \"spell\" & (ct == \"ability-action\" | (ct !== \"keyword-fast\" & perm = false))",
+     "rule": "ia = \"05006\" & lvl >= 0 & t == \"asset\" & tr == \"spell\" & (ct == \"ability-triggered-action\" | (ct !== \"keyword-fast\" & perm = false))",
      "cards": ["01560", "01561", "01689", "01690", "02028", "02030", "02112", "02154", "02233", "02306", "03032", "03192", "03193", "03266", "03268", "04029", "04267", "04271", "04310", "04311", "05157", "05158", "05321", "05322", "06163", "07117", "07118", "07119", "07158", "07221", "07226", "07227", "07228", "08068", "08090", "08092", "08101", "08103", "08109", "08111", "08117", "08118", "08119", "09051", "10035", "11066", "11067", "12059", "12062", "12071", "14054", "14055", "51008", "52004", "52006", "52007", "53007", "60209", "60407", "60408", "60409", "60425", "60426", "60427", "60430", "60431", "60432", "60461", "60474", "60481", "60482"]
     }
    ]

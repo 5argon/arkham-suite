@@ -10,10 +10,11 @@ const actionBold = defineParameters({
 
 export const actions = defineCategory({
   ability: {
-    "ability-action": {},
-    "ability-free": {},
-    "ability-reaction": {},
+    "ability-triggered-action": {},
+    "ability-triggered-free": {},
+    "ability-triggered-reaction": {},
     "ability-forced": {},
+    "ability-revelation": {},
   },
   action: {
     "action-additional": {

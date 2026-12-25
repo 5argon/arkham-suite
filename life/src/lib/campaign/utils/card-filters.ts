@@ -176,9 +176,9 @@ export const isNotFast: CardFilter = queried(
  *  ability exists: for the icon a bold action is on, ask its `trigger` (Luger P08's Fight is on a free one). In a
  *  query that asks the tags anyway it says the tag. */
 export const hasActionAbility: CardFilter = queried(
-	hasTag('ability-action'),
+	hasTag('ability-triggered-action'),
 	'text == "[action]" & text !?? ["an [action]", "its [action]"]',
-	hasTag('ability-action').query
+	hasTag('ability-triggered-action').query
 );
 
 export const isFastEvent = ofType(CardType.Event, isFast);
@@ -332,12 +332,14 @@ export const isActionsPerformedPayoff = hasTagWhere('condition-actions', {
 
 /** No ability of its own, nor of a card it brings into play: an event that does what it does when
  *  played, not later through an ability once attached (Power Word's commands, Transmogrify's
- *  reaction) or through its bonded card (Seal of the Elders' Servant of Brass). */
+ *  reaction) or through its bonded card (Seal of the Elders' Servant of Brass), nor when drawn (a
+ *  Dilemma's revelation). */
 const actsWhenPlayed = lacksTag(
-	'ability-action',
-	'ability-free',
-	'ability-reaction',
-	'ability-forced'
+	'ability-triggered-action',
+	'ability-triggered-free',
+	'ability-triggered-reaction',
+	'ability-forced',
+	'ability-revelation'
 );
 
 /** An event that attaches to your location (Barricade, Shortcut (2), Doppelgänger). */

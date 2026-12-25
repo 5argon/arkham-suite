@@ -19,11 +19,12 @@ type BoldActionTag = Extract<BaseTagType, `action-bold-${string}`>;
 const ability = (icon: string) => new RegExp(`(?:^|\\n|["“])\\s*(?:-\\s*)?\\[(?:${icon})\\]`);
 
 const ABILITIES: [RegExp, AbilityTag][] = [
-  [ability("action"), "ability-action"],
+  [ability("action"), "ability-triggered-action"],
   // Both are the icon of the free triggered ability. The card data calls it "fast", the game doesn't.
-  [ability("fast|free"), "ability-free"],
-  [ability("reaction"), "ability-reaction"],
+  [ability("fast|free"), "ability-triggered-free"],
+  [ability("reaction"), "ability-triggered-reaction"],
   [/<b>Forced<\/b>/, "ability-forced"],
+  [/<b>Revelation<\/b>/, "ability-revelation"],
 ];
 
 /** A keyword is a sentence of its own in the line of keywords ("Dreaming 4. Fast. Uses (4 ammo)."). */
@@ -56,7 +57,7 @@ function drawsItself(name: string, text: string): boolean {
  *  "is now a [reaction] ability". */
 const UPGRADE_ABILITIES: [RegExp, AbilityTag][] = [
   ...ABILITIES,
-  [/is now a \[reaction\] ability/, "ability-reaction"],
+  [/is now a \[reaction\] ability/, "ability-triggered-reaction"],
 ];
 const UPGRADE_KEYWORDS: [RegExp, KeywordTag][] = [
   [/["“]Fast\.|gains fast\b/, "keyword-fast"],

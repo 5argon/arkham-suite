@@ -410,7 +410,7 @@
   },
   "customizable": {
     "rulings": [
-      "Marks the customizable cards of The Scarlet Keys (upgrade-sheet system), 2026-07-17. Meta-designation like Myriad, kept for a browsable upgradeable class. Upgrades are tagged since 2026-12-04, see _general."
+      "Every card about customizable cards (owner 2026-12-24): self when the card has an upgrade sheet (Runic Axe), without it when it works with customizable cards (Refine marks a box on one's sheet)."
     ]
   },
   "marker": {
@@ -803,11 +803,6 @@
   "skill-value-succeed-by-dynamic": {
     "rulings": [
       "\"For each point you succeed by\" on the Shotgun family is this tag (test-succeed-by merged in 2026-09-26). Their friendly-fire \"for each point you fail by\" is recorded by damage-instead-fail-range only — it is a drawback, never skill-value-fail-by-*."
-    ]
-  },
-  "customizable": {
-    "rulings": [
-      "Every card about customizable cards (owner 2026-12-24): self when the card has an upgrade sheet (Runic Axe), without it when it works with customizable cards (Refine marks a box on one's sheet)."
     ]
   },
   "exile": {

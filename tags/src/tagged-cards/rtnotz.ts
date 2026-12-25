@@ -12,7 +12,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -39,7 +39,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -67,7 +67,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -91,7 +91,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-intellect", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -121,7 +121,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-agility", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -138,7 +138,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-shuffle-player" },
       { type: "skill-value-fail-by-dynamic" },
       { type: "timing-skill-st7-apply-results", timing: "after" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
 ];

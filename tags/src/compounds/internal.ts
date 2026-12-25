@@ -58,6 +58,6 @@ export const internal = defineCompounds({
   },
   /** A Fast card, a free, reaction or forced ability, or the window one answers (Roland Banks). */
   "c-internal-paid-by-no-action": {
-    tags: ["keyword-fast", "ability-free", "ability-reaction", "ability-forced", ...EVENT_TIMINGS],
+    tags: ["keyword-fast", "ability-triggered-free", "ability-triggered-reaction", "ability-forced", ...EVENT_TIMINGS],
   },
 });

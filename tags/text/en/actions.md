@@ -54,17 +54,21 @@ A parley ability (`action-bold-parley`) or a card that helps one (`action-suppor
 
 ## ability
 
-Which kinds of ability the card has: action, free or reaction triggered, or forced.
+Which kinds of ability the card has, as the rules name them: triggered, forced or revelation. A constant ability, text with no icon or bold word, has no tag, and keywords are `keyword-*`.
 
-### ability-action
+### ability-triggered-*
+
+An ability that starts with an icon, used when the player chooses: [action], [free] or [reaction].
+
+### ability-triggered-action
 
 Has an ability that costs an action.
 
-### ability-free
+### ability-triggered-free
 
 Has a free triggered ability, used without an action.
 
-### ability-reaction
+### ability-triggered-reaction
 
 Has a reaction ability.
 
@@ -72,7 +76,11 @@ Has a reaction ability.
 
 Has a forced ability, which always happens.
 
-A Forced ability.
+### ability-revelation
+
+Has a revelation ability, which resolves when the card is drawn (e.g. [Predator or Prey](/card/09107)).
+
+Weaknesses have them too, but are never tagged.
 
 ## action
 

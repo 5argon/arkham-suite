@@ -30,7 +30,7 @@ const taggedCards: TaggedCard[] = [
       { type: "trait-support-weapon", cardType: "asset" },
       { type: "deck-shuffle-player" },
       { type: "recursion-asset" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -62,7 +62,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: { type: "top", cards: 6 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-spirit", cardType: "event" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -79,7 +79,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-spend-charge" },
       { type: "cancel-damage" },
       { type: "cancel-horror" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -93,7 +93,7 @@ const taggedCards: TaggedCard[] = [
       { type: "timing-defeat-enemy", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -107,7 +107,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {
@@ -120,8 +120,8 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-free-discard-self" },
       { type: "gain-resource-you", value: "dynamic" },
-      { type: "ability-free" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-free" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -134,7 +134,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "location-move-investigator-self" },
       { type: "target-investigator-your-location" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -365,7 +365,7 @@ const taggedCards: TaggedCard[] = [
       { type: "deck-search-you", range: { type: "top", cards: 9 } },
       { type: "deck-shuffle-player" },
       { type: "trait-support-spirit", cardType: "event" },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -381,7 +381,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-reaction-exhaust-self" },
       { type: "clue-discover-your-location", value: 1 },
       { type: "clue-discover-connecting-location", value: 1 },
-      { type: "ability-reaction" },
+      { type: "ability-triggered-reaction" },
     ],
   },
   {
@@ -427,7 +427,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-free-spend-resource", source: "either", value: 1 },
       { type: "stats-mod-boost-in-test-willpower", value: "dynamic" },
       { type: "stats-mod-boost-in-test-combat", value: "dynamic" },
-      { type: "ability-free" },
+      { type: "ability-triggered-free" },
     ],
   },
   {

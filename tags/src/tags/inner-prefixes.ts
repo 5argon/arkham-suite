@@ -7,6 +7,7 @@ import type { TagPrefix } from "./index.ts";
  * never holds another, and none starts with another of the same prefix.
  */
 export const innerPrefixes = {
+  ability: ["ability-triggered"],
   action: ["action-bold"],
   cost: ["cost-action", "cost-effect", "cost-free", "cost-play", "cost-reaction"],
   location: ["location-move"],
