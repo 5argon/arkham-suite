@@ -13,7 +13,7 @@
  * tokens like [action]/[reaction] are kept as tokens), each with its full text and tags,
  * (3) the rulings on those tags.
  */
-import { cosine, loadCorpus, loadRulings, tfidfIndex, type CorpusCard as Card } from "./lib.ts";
+import { cosine, loadCorpus, loadRulings, noteOf, tfidfIndex, type CorpusCard as Card } from "./lib.ts";
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
@@ -72,7 +72,13 @@ const scored = pool
 const printCard = (c: Card, prefix = "") => {
   console.log(`${prefix}${c.name} (${c.code}) [${c.pack}]`);
   console.log(`  text: ${c.text.replace(/\n/g, "\n        ")}`);
-  if (c.tags.length) for (const t of c.tags) console.log(`  tag:  ${JSON.stringify(t)}`);
+  if (c.note) console.log(`  note: ${c.note}`);
+  if (c.tags.length)
+    for (const t of c.tags) {
+      console.log(`  tag:  ${JSON.stringify(t)}`);
+      const note = noteOf(c, t);
+      if (note) console.log(`        note: ${note}`);
+    }
   else console.log("  tag:  (none)");
   console.log();
 };

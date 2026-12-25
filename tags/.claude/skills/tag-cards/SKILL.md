@@ -40,9 +40,10 @@ Commands run in `tags/`.
    definition and the rulings, and add the right ones to `agreed.json`. Where both readings were sure and
    the definition doesn't settle it, ask the user.
 5. **Apply.** `yarn apply-ops agreed.json --check`, then without `--check`.
-6. **Check.** `yarn lint-tags`: fix every ERROR and WARN. Allow one in `reference/lint-allow.json` only
-   when it is right as it is, with a `note` saying why. `yarn wording --pack <pack>` lists cards worded
-   like others but tagged apart: read each pair.
+6. **Check.** `yarn lint-tags`: fix every ERROR and WARN. A WARN that is right as it is takes a `note` on
+   the tag it is about, saying why (`{ type: "action-bold-evade", note: "…" }`), or on the card when it is
+   about the whole card. `yarn wording --pack <pack>` lists cards worded like others but tagged apart: read
+   each pair.
 7. **Judge what moved.** `yarn changes`, then "Judging what moved" below.
 8. **Report** the cards with their tags, what only one reading gave and how it was settled, and the noFit
    list. `yarn release` once the user agrees.
@@ -89,8 +90,7 @@ card states. It is not a word that appears, nor something you infer.
 off the text, `ability-*`, `action-bold-*`, `keyword-*`, `timing-play-when`, `timing-draw-self`.
 `yarn import-cards` writes them for a new card and lint `text-tags` keeps them matching the text. Add an
 `action-bold-*` yourself only for an ability that performs the action without the bold word (Doppelgänger),
-and allow it in `reference/lint-allow.json`. A card that has you TAKE an
-action is `action-take-immediate`.
+with a `note` on it saying so. A card that has you TAKE an action is `action-take-immediate`.
 
 **Weaknesses are never tagged**, signature, bonded or basic. Cards that deal with weaknesses are.
 **Investigators** get few tags, for what a player would look for.
@@ -189,6 +189,10 @@ the tag's id at once: the rule and its reason in a sentence or two, with cards a
 how it came up. A card that looks like a member but isn't goes in `notMembers`. Everyone who looks the tag
 up sees it.
 
+A reason about one card's tag, not the whole tag, is a `note` on that tag in the pack file instead: `yarn
+precedent` prints it under the tag of every look-alike card, and `yarn roster` lists each member's note. A
+note never ships with the release.
+
 ## New tags and compounds
 
 Only when the user agrees. A tag's name is `<prefix>-<meaning>`, in the card's words. It is the only name it
@@ -225,7 +229,7 @@ call. Look before proposing, change with the tools, then judge what moved as abo
 - `yarn rename <old> <new>` renames a tag or a compound; `--parameter <old> <new> [<tag>...]` a parameter, of the
   tags named or of every tag that takes it; `--prefix <old> <new>` a prefix. Without `--write` it shows what it
   would change. It edits the definitions, the pack files with their taboo boxes, the compounds, the names in
-  `text/en`, the rulings, the lint allowlist, the widgets' rules and the sites' code. Only names change: the
+  `text/en`, the rulings, the widgets' rules and the sites' code. Only names change: the
   owner's words stay as they are.
 - Read its "For a person" list and settle each one: a wildcard entry (`### cost-*`, a ruling on `x-*`,
   `baseTagsStarting`) that covers one name and not the other, a mention in prose outside `text/en`, a ruling

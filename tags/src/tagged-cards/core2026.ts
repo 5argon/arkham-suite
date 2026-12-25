@@ -364,7 +364,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "damage-plus", value: 1 },
+      { type: "damage-plus", value: 1, note: "Two abilities: 1 action for +1 damage, 2 actions for +3 and, exhausting it, +2 damage." },
       { type: "cost-action-multiple" },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "skill-test-condition-successful-during-an-attack" },
@@ -1178,7 +1178,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-reveal-token-symbol", penalty: true },
-      { type: "timing-fail-test", timing: "when" },
+      { type: "timing-fail-test", timing: "before" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "chaos-downside-horror", value: 1 },
       { type: "chaos-reveal-token", token: ["skull", "cultist", "tablet", "elder-thing", "auto-fail", "elder-sign"] },

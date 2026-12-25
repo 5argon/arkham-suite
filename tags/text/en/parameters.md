@@ -410,7 +410,7 @@ How many times it moves, when more than once: "Move up to 3 times" ([Scout Ahead
 
 ## timing
 
-When it happens: `before`, `when`, `at/if` or `after`.
+When it happens: `before`, `when`, `at/if` or `after`. "before" is a "would" window ("When X would occur"), which the rules resolve ahead of "when".
 
 ## to
 

@@ -12,7 +12,7 @@
  * A compound also shows how many cards each member tag pulls in, and which of them pulled in each card.
  */
 import { compoundTags, compoundTagsContaining, isCompoundTagType, isBaseTagType, memberMatches, placeOfBaseTag, plainText, type BaseTag } from "../src/index.ts";
-import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, type CorpusTag } from "./lib.ts";
+import { parametersLine, flagValue, loadCorpus, loadRulings, loadTexts, noteOf, type CorpusTag } from "./lib.ts";
 
 const argv = process.argv.slice(2);
 const brief = argv.includes("--brief");
@@ -103,6 +103,11 @@ function print(id: string): void {
     const inCompounds = compoundTagsContaining(id).map((c) => c.type);
     console.log(`  compounds: ${inCompounds.join(", ") || "(none)"}`);
     printRulings(id);
+    // Every member's note, even past --head: each says why that card has the tag the way it does.
+    for (const { c, t } of rows) {
+      const note = noteOf(c, t);
+      if (note) console.log(`  NOTE on ${c.name} (${c.code})${args(t)}: ${note}`);
+    }
     if (by) printSplit(rows, by);
     console.log();
     const { shown, more } = firstOf(rows, (r) => r.c.name);

@@ -39,7 +39,7 @@ export const encounter = defineCompounds({
       // skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance)
       "phase-skip",
       // acting when you would draw your encounter card, instead of it (On the Hunt, First Watch)
-      { type: "timing-phase-mythos-draw-encounter", where: { timing: "when" } },
+      { type: "timing-phase-mythos-draw-encounter", where: { timing: "before" } },
       // discarding an encounter card before anyone draws it (Scroll of the Pharaohs, Scroll of Secrets)
       "deck-discard-encounter",
       // handing your encounter card to another investigator ("You handle this one!")

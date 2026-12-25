@@ -208,7 +208,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "timing-enemy-spawns-your-location", timing: "when" },
+      { type: "timing-enemy-spawns-your-location", timing: "before" },
       { type: "location-move-investigator-self" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },

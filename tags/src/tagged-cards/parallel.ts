@@ -24,7 +24,7 @@ const taggedCards: TaggedCard[] = [
       { type: "investigator-restriction" },
       { type: "slot-additional-hand", restrictedToTrait: "Tome" },
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-play-card", timing: "after", trait: "Tome", cardType: "asset" },
+      { type: "timing-play-card", timing: "when", trait: "Tome", cardType: "asset" },
       { type: "action-gain-fast" },
       { type: "trait-support-tome", cardType: "asset" },
       { type: "timing-during-your-turn" },
@@ -145,8 +145,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "investigator-restriction" },
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-play-card", timing: "after", trait: "Insight", cardType: "event" },
-      { type: "timing-play-card", timing: "after", trait: "Tactic", cardType: "event" },
+      { type: "timing-play-card", timing: "when", trait: "Insight", cardType: "event" },
+      { type: "timing-play-card", timing: "when", trait: "Tactic", cardType: "event" },
       { type: "action-gain-fast" },
       { type: "trait-support-insight", cardType: "event" },
       { type: "trait-support-tactic", cardType: "event" },
@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "timing-game-begins" },
       { type: "play-area-to-hand" },
-      { type: "timing-leaves-play", timing: "when" },
+      { type: "timing-leaves-play", timing: "before" },
     ],
   },
   {

@@ -16,7 +16,7 @@ When an ability triggers: game and phase steps, skill test steps, and "when" / "
 
 An ordinary "[free]: +N skill value for this test" is used after the commits, not here: it has only `stats-mod-boost-in-test-*`.
 
-Timing windows, regardless of whether the ability is action, free or reaction triggered, or Forced ([Tetsuo Mori](/card/06155) reacts where [Brother Xavier](/card/02106)'s twins are Forced). Every timing tag takes `timing`: "when" something happens, before it takes effect, or "after" it has, and for the steps of a phase or test also "before" and "at/if". An event has one tag for both ([Dodge](/card/01023) and [Daniela Reyes](/card/08001) are `timing-enemy-attacks`).
+Timing windows, regardless of whether the ability is action, free or reaction triggered, or Forced ([Tetsuo Mori](/card/06155) reacts where [Brother Xavier](/card/02106)'s twins are Forced). Every timing tag takes `timing`: "before", when it would happen, "when" it happens, before it takes effect, or "after" it has, and for the steps of a phase or test and "At the start of" or "If" also "at/if". The rules resolve a "would" window ahead of the same event without it, so [Lucky!](/card/01080) ("would fail") is "before" where [Dial of Ancients](/card/11046) ("fails") is "when". An event has one tag for both ([Dodge](/card/01023) and [Daniela Reyes](/card/08001) are `timing-enemy-attacks`).
 
 ### timing-round-*
 
@@ -158,7 +158,7 @@ Triggers when or after a skill test ends, once all its results have resolved.
 
 Triggers when an enemy attacks you or an investigator at your location.
 
-`timing` "when" is before the attack resolves, such as to cancel it ([Dodge](/card/01023)); "after" is once it has, even if it was canceled ([Daniela Reyes](/card/08001)).
+`timing` "before" is when it would attack, ahead of the rest, such as to take the attack yourself (["Get behind me!"](/card/08021)); "when" is before the attack resolves, such as to cancel it ([Dodge](/card/01023)); "after" is once it has, even if it was canceled ([Daniela Reyes](/card/08001)).
 
 ### timing-enemy-spawns-your-location
 
@@ -204,7 +204,7 @@ The horror twin of `timing-take-damage`, with the same `source` narrowing.
 
 Triggers when you fail a skill test.
 
-`timing` "when" is while it would fail, so a last-second boost can still save it ([Lucky!](/card/01080)); "after" is once it has failed, turning it into a benefit ([Rabbit's Foot](/card/01075)). A card's own "if you fail" clause is `skill-test-condition-fail`.
+`timing` "before" is while it would fail, so a last-second boost can still save it ([Lucky!](/card/01080)); "when" is as it fails ([Dial of Ancients](/card/11046)) and "after" once it has failed, both turning it into a benefit ([Rabbit's Foot](/card/01075)). A card's own "if you fail" clause is `skill-test-condition-fail`.
 
 ### timing-search-deck
 
@@ -214,7 +214,7 @@ When an investigator would search a deck, the encounter deck included ([Mandy Th
 
 ### timing-enters-play
 
-Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw.
+Triggers when or after the card itself enters play, for a one-time effect on arrival such as a search or draw.
 
 ### timing-successfully-investigate
 
@@ -228,19 +228,19 @@ Triggers when or after you become engaged with an enemy (e.g. [Zoey's Cross](/ca
 
 ### timing-evade-enemy
 
-Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. [Pickpocketing](/card/01046)). "After you successfully evade" is `timing-successfully-evade-enemy`.
+Triggers when or after you evade an enemy, or an enemy at your location is evaded, an automatic evasion included (e.g. [Pickpocketing](/card/01046)). "After you successfully evade" is `timing-successfully-evade-enemy`.
 
 Reaction/play window after an enemy is evaded (you evade, or an enemy at your location is evaded), the evade counterpart to `timing-engage-enemy`. Any evasion counts: an automatic one with no test ([Stray Cat](/card/01076)) or as another test's ST.7 result ([Cheap Shot](/card/03194)), as for [Rita Young](/card/05005) and [Covert Ops](/card/12008).
 
 ### timing-successfully-evade-enemy
 
-Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. [Sticky Fingers](/card/12048)).
+Triggers when or after you successfully evade an enemy, which an automatic evasion is not (e.g. [Sticky Fingers](/card/12048)).
 
 "After you successfully evade" ([Sticky Fingers](/card/12048), [Lucius Galloway](/card/11004)): only a successful evasion attempt. An enemy evaded automatically is evaded but not successfully evaded, so it triggers only `timing-evade-enemy`. "Successfully evaded or defeated" ([Microscope](/card/10042)) takes this one.
 
 ### timing-defeat-enemy
 
-Triggers after you (or someone at your location) defeat an enemy; a weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
+Triggers when or after you (or someone at your location) defeat an enemy; a weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
 
 "After you defeat an enemy" ([Roland Banks](/card/01001)), or one at your location is defeated ([Bounty](/card/60161)), or an attached enemy ([On the Hunt](/card/08028)). A weapon's own "if this attack defeats" bonus doesn't count. Your own card being defeated is `timing-defeated`.
 
@@ -264,7 +264,7 @@ Triggers when or after you heal damage, rewarding the healing rather than doing 
 
 ### timing-discover-clue
 
-Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered.
+Triggers when or after you discover clues by any means, with or without a test, or the last clue at your location is discovered.
 
 "After you discover a clue", with a test or without ([Alice Luxley](/card/05151), [Hawk-Eye Folding Camera](/card/05154)). After a successful investigation is `timing-successfully-investigate`.
 
@@ -294,7 +294,7 @@ The card reacts to being drawn itself: "[reaction] After you draw [Cryptic Writi
 
 ### timing-seal-cancel-ignore-token
 
-Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. [Oculus Mortuum](/card/11038)).
+Triggers when or after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. [Oculus Mortuum](/card/11038)).
 
 Reaction window after you seal, cancel, or ignore a chaos token, the payoff for token control in The Drowned City ([Agatha Crane](/card/11007)'s turn-end trigger, [Oculus Mortuum](/card/11038) accumulating evidence). Distinct from the control effects themselves (`chaos-seal-*`, `cancel-chaos`, `chaos-ignore-*`), which these cards reward rather than perform.
 

@@ -140,7 +140,6 @@
     "rulings": [
       "Margin-only riders ('succeed by N or more', 'fail by N or less') get skill-value-* ONLY — never skill-test-condition-successful/fail alongside. The margin already implies the result.",
       "A margin tag marks a margin the card REWARDS. A PENALTY keyed to a margin is untagged: Chemistry Set's \"fail by exactly 2, discard\" and the \"if you succeed by 0, lose / take …\" riders on Brand of Cthugha, Divination, Blur and Earthly Serenity (removed 2026-09-26). Cards that SHIFT the margin (Steady-Handed, Inquisitive, Granny Orne 60508, Lab Coat) are skill-value-margin-adjust.",
-      "Esoteric Method's \"1 curse for each point succeeded or failed by\" is a reward a curse deck wants, so both skill-value-*-dynamic tags stay (owner 2026-12-06).",
       "A penalty for NOT succeeding by an amount rewards succeeding by it (Lockpicks, Suggestion, Fake Credentials). \"Exactly\" and \"by\" have to be about the test's margin, not a count of something else (Time Warp, Garrote Wire, The Red Clock, Black Market, Esoteric Atlas)."
     ]
   },
@@ -450,7 +449,7 @@
   },
   "cost-free-spend-offering": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17): systematic extension of the closed spend-cost family for offering tokens (Jacob Morrison)."
+      "Spending offerings on a free triggered ability (the Masks, Offering Bowl), the offering member of the cost-free-spend-* family (2026-07-17)."
     ]
   },
   "chaos-reveal-manual": {
@@ -818,7 +817,7 @@
   },
   "timing-*": {
     "rulings": [
-      "Every timing tag says its window in timing (owner 2026-12-24): an event is one tag with timing when or after (timing-enemy-attacks, timing-fail-test), as the phase, skill test and round steps already were, not a timing-when- and a timing-after- tag. \"When ... would\" is when (Lucky!'s would fail), and a trigger worded \"after\" is after even for damage and horror (Jim Culver, Bandages)."
+      "Every timing tag says its window in timing (owner 2026-12-24): an event is one tag with timing before, when or after (timing-enemy-attacks, timing-fail-test), as the phase, skill test and round steps already were, not a timing-when- and a timing-after- tag. \"When ... would\" is before (owner 2026-12-25), as the rules resolve it ahead of the same event without \"would\": Lucky!'s \"would fail\" is before, Dial of Ancients' \"fails\" when, Rabbit's Foot's \"After you fail\" after. A trigger worded \"after\" is after even for damage and horror (Jim Culver, Bandages), and \"At the start of\" or \"If\" is at/if."
     ]
   },
   "timing-round-ends": {
@@ -1104,8 +1103,7 @@
   },
   "action-bold-evade": {
     "rulings": [
-      "Doppelgänger's evasion attempt is action-bold-evade, a bold Evade in all but one way (community answer 2026-12-05): the test is not \"on\" Doppelgänger, so a payoff for tests on a [[Spell]] card (Grounded's [free]) doesn't take it, and no other card's Evade action can stand in for it. A filter for tests on Spell cards can't read [[Spell]] + action-bold-* as one.",
-      "The same goes for an ability that performs another action inside its own (community answer 2026-12-05): Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-trigger-ignoring-cost."
+      "An ability that performs another action inside its own has that action's tag (community answer 2026-12-05): Doppelgänger's \"perform an evasion attempt\" is action-bold-evade, Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Each card's note says so. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-trigger-ignoring-cost."
     ]
   },
   "timing-place-clue": {

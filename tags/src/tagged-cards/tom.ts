@@ -214,7 +214,7 @@ const taggedCards: TaggedCard[] = [
       { type: "auto-evade" },
       { type: "attach-enemy" },
       { type: "enemy-does-not-ready" },
-      { type: "timing-round-ends", timing: "at/if" },
+      { type: "timing-round-ends", timing: "when" },
       { type: "discard-from-play-self" },
       { type: "ability-forced" },
       { type: "keyword-fast" },

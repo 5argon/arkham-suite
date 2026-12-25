@@ -222,7 +222,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "event",
     tags: [
-      { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
+      { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight", note: "Two fights: +1 on the first, +2 on the second." },
       { type: "skill-test-condition-successful-during-an-attack" },
       { type: "action-additional-attack", totalDamage: 3 },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
@@ -438,7 +438,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "auto-success", action: "fight" },
-      { type: "damage-plus", value: 1 },
+      { type: "damage-plus", value: 1, note: "Two fights: +1 damage on the first, +2 on the second." },
       { type: "action-additional-attack", totalDamage: 5 },
       { type: "stats-mod-boost-in-test-combat", value: 3, action: "fight" },
       { type: "damage-plus", value: 2 },

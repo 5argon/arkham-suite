@@ -70,6 +70,8 @@ export const tests = defineCompounds({
   /** On arkham.life: Stella Clark, who wants to fail. */
   "c-fail-benefit": {
     tags: [
+      // failing, as it happens or once it has; "before", while it would fail, can still save the test (Lucky!)
+      { type: "timing-fail-test", where: { timing: "when" }, unless: { penalty: true } },
       { type: "timing-fail-test", where: { timing: "after" }, unless: { penalty: true } },
       { type: "skill-test-condition-fail", unless: { penalty: true } },
       "test-repeat-failed",
@@ -91,7 +93,7 @@ export const tests = defineCompounds({
     tags: [
       "stats-mod-boost-in-test-willpower",
       "stats-mod-boost-constant-willpower",
-      "stats-mod-boost-lasting-willpower",
+      { type: "stats-mod-boost-lasting-willpower", note: "Kept like the other three skills' lasting boosts. No card gives a lasting willpower-only boost yet." },
     ],
   },
   "c-intellect-boost": {

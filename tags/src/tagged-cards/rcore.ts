@@ -965,7 +965,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "stats-mod-boost-in-test-any", value: 2 },
-      { type: "timing-fail-test", timing: "when" },
+      { type: "timing-fail-test", timing: "before" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -1024,7 +1024,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "stats-mod-boost-in-test-any", value: 2 },
       { type: "deck-draw-you", value: 1 },
-      { type: "timing-fail-test", timing: "when" },
+      { type: "timing-fail-test", timing: "before" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -1052,7 +1052,7 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
+      { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight", note: "Two abilities: fight at +1, or discard it to fight at +2." },
       { type: "cost-action-discard-self" },
       { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
       { type: "damage-plus", value: 1 },

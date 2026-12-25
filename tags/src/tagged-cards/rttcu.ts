@@ -156,7 +156,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "timing-during-your-turn" },
-      { type: "stats-mod-set-base", value: 5 },
+      { type: "stats-mod-set-base", value: 5, note: "Every skill to 5, or one skill to 7." },
       { type: "stats-mod-set-base", value: 7 },
       { type: "duration-until-end-turn" },
       { type: "keyword-fast" },

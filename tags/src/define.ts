@@ -43,8 +43,12 @@ type Held<S> = S extends readonly (infer Word)[]
       ? ParameterKinds[S]
       : never;
 
-/** A tag as a card carries it. `upgrade` names the upgrade of a customizable card that gives it. */
-export type BaseTagOf<Id, Spec> = { type: Id; upgrade?: string } & {
+/**
+ * A tag as a card carries it. `upgrade` names the upgrade of a customizable card that gives it. `note` says why the
+ * tag is there when it looks wrong at first sight: lint takes it as the reason for a warning about the tag, the
+ * scripts print it beside the tag, and the release leaves it out.
+ */
+export type BaseTagOf<Id, Spec> = { type: Id; upgrade?: string; note?: string } & {
   [K in keyof Spec as K extends `${string}?` ? never : K]: Held<Spec[K]>;
 } & {
   [K in keyof Spec as K extends `${infer Name}?` ? Name : never]?: Held<Spec[K]>;
@@ -78,6 +82,8 @@ export interface CompoundMember {
    * `c-internal-paid-by-no-action` (Loner), not one an action pays for.
    */
   onlyWith?: readonly ConditionTag[];
+  /** Why the member is kept when it matches no card yet. */
+  note?: string;
 }
 
 /** Never written on a card. A card is in it when one of its tags is a member. */

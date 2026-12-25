@@ -5404,12 +5404,13 @@
   },
   "timing-defeat-enemy": {
    "prefix": "timing",
-   "description": "Triggers after you (or someone at your location) defeat an enemy; a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is timing-defeated.",
+   "description": "Triggers when or after you (or someone at your location) defeat an enemy; a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is timing-defeated.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -5419,8 +5420,9 @@
    "description": "Triggers when a card is defeated, usually the card itself, or one it watches (e.g. Tommy Muldoon's assets).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
+      "after",
       "when"
      ]
     }
@@ -5431,7 +5433,7 @@
    "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5446,12 +5448,13 @@
   },
   "timing-discover-clue": {
    "prefix": "timing",
-   "description": "Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered.",
+   "description": "Triggers when or after you discover clues by any means, with or without a test, or the last clue at your location is discovered.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "before"
      ]
     }
    }
@@ -5461,9 +5464,10 @@
    "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -5473,7 +5477,7 @@
    "description": "Reacts to being drawn itself, usually to be played on the spot (e.g. Cryptic Writings, Winds of Power).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5489,9 +5493,10 @@
    "description": "Triggers when an enemy attacks you or an investigator at your location.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
+      "before",
       "when"
      ]
     }
@@ -5502,8 +5507,9 @@
    "description": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
+      "after",
       "when"
      ]
     }
@@ -5514,8 +5520,10 @@
    "description": "Triggers when an enemy spawns at your location (e.g. Disc of Itzamna).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
+      "after",
+      "before",
       "when"
      ]
     }
@@ -5526,33 +5534,36 @@
    "description": "Triggers when or after you become engaged with an enemy (e.g. Zoey's Cross).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
   },
   "timing-enters-play": {
    "prefix": "timing",
-   "description": "Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw.",
+   "description": "Triggers when or after the card itself enters play, for a one-time effect on arrival such as a search or draw.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
   },
   "timing-evade-enemy": {
    "prefix": "timing",
-   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is timing-successfully-evade-enemy.",
+   "description": "Triggers when or after you evade an enemy, or an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is timing-successfully-evade-enemy.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -5562,9 +5573,10 @@
    "description": "Triggers when you fail a skill test.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
+      "before",
       "when"
      ]
     },
@@ -5596,9 +5608,10 @@
    "description": "Triggers when or after you heal damage, rewarding the healing rather than doing it (e.g. Vincent Lee, Surgical Kit).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -5608,7 +5621,7 @@
    "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5620,8 +5633,11 @@
    "description": "Triggers when a card leaves play or is discarded, usually the card itself (e.g. Key of Ys). Being defeated is timing-defeated.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
+      "after",
+      "at/if",
+      "before",
       "when"
      ]
     }
@@ -5633,7 +5649,7 @@
    "description": "Triggers when the enemy phase begins (e.g. Infighting).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5646,7 +5662,7 @@
    "description": "Triggers at the end of the enemy phase (e.g. Hiding Spot).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "at/if"
      ]
@@ -5659,7 +5675,7 @@
    "description": "Triggers at the start of the investigation phase (e.g. Joe Diamond).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "at/if",
@@ -5674,7 +5690,7 @@
    "description": "Triggers when the investigation phase ends (e.g. Ultimate Sacrifice).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "when"
      ]
@@ -5687,7 +5703,7 @@
    "description": "Triggers after an action is performed, such as repeating or undoing it (e.g. Haste).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5700,9 +5716,10 @@
    "description": "Triggers when or after your turn begins.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
+      "at/if",
       "when"
      ]
     }
@@ -5714,7 +5731,7 @@
    "description": "Triggers when or after your turn ends (e.g. Peter Sylvestre).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "at/if",
@@ -5730,7 +5747,7 @@
    "description": "Triggers when the doom threshold is checked, such as when the agenda would advance (e.g. Mystifying Song).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "before"
      ]
@@ -5743,9 +5760,9 @@
    "description": "Triggers at the mythos phase's \"draw encounter cards\" step, usually replacing your encounter draw (e.g. On the Hunt).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "when"
+      "before"
      ]
     }
    }
@@ -5756,7 +5773,7 @@
    "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "at/if",
       "when"
@@ -5770,7 +5787,7 @@
    "description": "Triggers at the upkeep phase step when each investigator draws 1 card and gains 1 resource.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "when"
      ]
@@ -5783,7 +5800,7 @@
    "description": "Triggers at the end of the upkeep phase, in those words (e.g. Hired Muscle). The end of the round comes after it and is timing-round-ends.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "at/if"
      ]
@@ -5795,7 +5812,7 @@
    "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5807,9 +5824,11 @@
    "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "before",
+      "when"
      ]
     },
     "trait": {
@@ -5845,7 +5864,7 @@
    "description": "Something happens at the start of each round.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "at/if"
      ]
@@ -5858,7 +5877,7 @@
    "description": "Something happens at the end of the round.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "at/if",
       "when"
@@ -5868,12 +5887,13 @@
   },
   "timing-seal-cancel-ignore-token": {
    "prefix": "timing",
-   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
+   "description": "Triggers when or after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "at/if"
      ]
     },
     "seal": {
@@ -5889,9 +5909,9 @@
    "description": "Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. Mandy Thompson).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "when"
+      "before"
      ]
     }
    }
@@ -5902,7 +5922,7 @@
    "description": "Triggers as a skill test begins, before cards are committed, such as changing which skill is tested.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "at/if",
@@ -5918,7 +5938,7 @@
    "description": "Triggers when or after cards are committed to a skill test.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "when"
@@ -5932,7 +5952,7 @@
    "description": "Triggers around revealing chaos tokens in a skill test, including \"if a skull, cultist, tablet or elder thing is revealed\" riders.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "at/if",
@@ -5948,7 +5968,7 @@
    "description": "Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. Defiance).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "when"
@@ -5962,7 +5982,7 @@
    "description": "Triggers when a skill test would succeed or fail, while the result can still change.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "when"
      ]
@@ -5975,7 +5995,7 @@
    "description": "Triggers after you succeed at or fail a skill test, as its results are applied.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after"
      ]
@@ -5988,7 +6008,7 @@
    "description": "Triggers when or after a skill test ends, once all its results have resolved.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
       "when"
@@ -5998,12 +6018,13 @@
   },
   "timing-successfully-evade-enemy": {
    "prefix": "timing",
-   "description": "Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers).",
+   "description": "Triggers when or after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -6013,9 +6034,10 @@
    "description": "Triggers each time you successfully investigate; a card's own \"Investigate. If you succeed...\" bonus doesn't count.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "after"
+      "after",
+      "when"
      ]
     }
    }
@@ -6025,9 +6047,11 @@
    "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
+      "at/if",
+      "before",
       "when"
      ]
     },
@@ -6056,9 +6080,10 @@
    "description": "Triggers when horror is dealt to or placed on you or one of your cards; some count only horror from an enemy attack.",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
       "after",
+      "before",
       "when"
      ]
     },
@@ -6087,9 +6112,9 @@
    "description": "Triggers when you would be defeated, to keep you in the game (e.g. Perseverance).",
    "parameters": {
     "timing": {
-     "description": "When it happens: before, when, at/if or after.",
+     "description": "When it happens: before, when, at/if or after. \"before\" is a \"would\" window (\"When X would occur\"), which the rules resolve ahead of \"when\".",
      "values": [
-      "when"
+      "before"
      ]
     },
     "asset": {
@@ -9182,6 +9207,15 @@
     {
      "tag": "timing-fail-test",
      "where": {
+      "timing": "when"
+     },
+     "unless": {
+      "penalty": true
+     }
+    },
+    {
+     "tag": "timing-fail-test",
+     "where": {
       "timing": "after"
      },
      "unless": {
@@ -10643,7 +10677,7 @@
     {
      "tag": "timing-phase-mythos-draw-encounter",
      "where": {
-      "timing": "when"
+      "timing": "before"
      }
     },
     {

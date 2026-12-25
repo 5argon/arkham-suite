@@ -55,7 +55,7 @@ const taggedCards: TaggedCard[] = [
       { type: "uses-x-secret", value: "dynamic" },
       { type: "cost-reaction-spend-secret" },
       { type: "location-move-investigator-self", times: "dynamic" },
-      { type: "timing-draw-card", timing: "after" },
+      { type: "timing-draw-card", timing: "when" },
       { type: "ability-triggered-reaction" },
       { type: "keyword-researched" },
     ],
@@ -67,7 +67,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-defeated", timing: "when" },
+      { type: "timing-defeated", timing: "after" },
       { type: "uses-x-charge", value: 0 },
       { type: "uses-self-place", usesType: "charge", conditional: true },
       { type: "timing-defeat-enemy", timing: "after" },
@@ -153,7 +153,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-play-card", timing: "after", cardType: "event" },
+      { type: "timing-play-card", timing: "when", cardType: "event" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 2 },
       { type: "ability-triggered-reaction" },

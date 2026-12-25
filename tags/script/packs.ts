@@ -46,9 +46,33 @@ function tabooBox(taboo: NonNullable<TaggedCard["taboo"]>): string {
   ].join("\n");
 }
 
+/** A tag without its note, keys in order at every depth, to find it again. */
+function keyOf(tag: object): string {
+  const sorted = (v: unknown): unknown =>
+    Array.isArray(v) ? v.map(sorted) : v !== null && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted((v as Record<string, unknown>)[k])])) : v;
+  const { note: _, ...rest } = tag as { note?: string };
+  return JSON.stringify(sorted(rest));
+}
+
+/**
+ * The cards with the notes the pack file has now put back, on each tag that is still there and on the card, so a
+ * script that edits cards read without their notes keeps them.
+ */
+async function keepNotes(pack: string, cards: readonly TaggedCard[]): Promise<TaggedCard[]> {
+  const now = new Map((await loadPack(pack)).map((c) => [c.code, c]));
+  return cards.map((card) => {
+    const was = now.get(card.code);
+    if (!was) return card;
+    const notes = new Map(was.tags.flatMap((t) => (t.note === undefined ? [] : [[keyOf(t), t.note] as const])));
+    const tags = card.tags.map((t) => (t.note !== undefined || !notes.has(keyOf(t)) ? t : { ...t, note: notes.get(keyOf(t)) }));
+    return { ...card, ...(card.note === undefined && was.note !== undefined ? { note: was.note } : {}), tags };
+  });
+}
+
 /** Writes a pack file. Level, type and upgrades come from the card database, whatever the cards say. */
-export async function savePack(pack: string, cards: readonly TaggedCard[]): Promise<void> {
+export async function savePack(pack: string, written: readonly TaggedCard[]): Promise<void> {
   const metadata = await loadCardMetadata();
+  const cards = await keepNotes(pack, written);
   const body = cards.map((c) =>
     [
       "  {",
@@ -56,6 +80,7 @@ export async function savePack(pack: string, cards: readonly TaggedCard[]): Prom
       `    name: ${JSON.stringify(c.name)},`,
       `    text: ${JSON.stringify(c.text)},`,
       ...metadataLines(metadata.get(c.code)),
+      ...(c.note !== undefined ? [`    note: ${JSON.stringify(c.note)},`] : []),
       `    tags: ${tagList(c.tags, "    ")},`,
       ...(c.taboo ? [`    taboo: ${tabooBox(c.taboo)},`] : []),
       "  },",

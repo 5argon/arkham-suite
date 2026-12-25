@@ -1,9 +1,13 @@
-import { defineCompounds } from "../define.ts";
+import { defineCompounds, type CompoundMember } from "../define.ts";
 import { baseTagsStarting, type BaseTagType } from "../tags/index.ts";
 
 /** Tags that put a card's effect on a skill test's steps or result. */
-const onATestResult: BaseTagType[] = [
-  ...baseTagsStarting("timing-skill-"),
+const onATestResult: (BaseTagType | CompoundMember)[] = [
+  ...baseTagsStarting("timing-skill-").map((type) =>
+    type === "timing-skill-st5-determine-skill-value"
+      ? { type, note: "Every step of a skill test is here, so a card that acts when the skill value is determined joins once one is tagged. None is yet." }
+      : type,
+  ),
   ...baseTagsStarting("skill-test-condition-"),
   ...baseTagsStarting("skill-value-succeed-by-"),
   ...baseTagsStarting("skill-value-fail-by-"),

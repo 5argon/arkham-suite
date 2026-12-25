@@ -1,3 +1,4 @@
+import type { BaseTag } from "../tags/index.ts";
 import type { TaggedCard } from "../type.ts";
 import rcore from "./rcore.ts";
 import dwl from "./dwl.ts";
@@ -32,8 +33,8 @@ import parallel from "./parallel.ts";
 import potd from "./potd.ts";
 import reward from "./reward.ts";
 
-/** Every tagged card, pack by pack. `yarn import-cards` adds a new pack here. */
-export const allTaggedCards: TaggedCard[] = [
+/** Every pack's cards as written. `yarn import-cards` adds a new pack here. */
+const packs: TaggedCard[] = [
   ...rcore,
   ...dwl,
   ...ptc,
@@ -67,3 +68,15 @@ export const allTaggedCards: TaggedCard[] = [
   ...potd,
   ...reward,
 ];
+
+const withoutNote = (tag: BaseTag): BaseTag => {
+  const { note: _, ...rest } = tag;
+  return rest as BaseTag;
+};
+
+/** Every tagged card, pack by pack, without the notes, which are for the scripts and for whoever reads the pack files. */
+export const allTaggedCards: TaggedCard[] = packs.map(({ note: _, ...card }) => ({
+  ...card,
+  tags: card.tags.map(withoutNote),
+  ...(card.taboo && "tags" in card.taboo ? { taboo: { ...card.taboo, tags: card.taboo.tags.map(withoutNote) } } : {}),
+}));

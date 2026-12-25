@@ -56,7 +56,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-spend-charge" },
       { type: "skill-test-condition-successful" },
       { type: "play-area-into-play-from-hand", cardType: "asset" },
-      { type: "skill-value-succeed-by-dynamic" },
+      { type: "skill-value-succeed-by-dynamic", note: "Success puts an asset into play, and the margin is the highest cost it can have." },
       { type: "ability-triggered-action" },
       { type: "action-bold-investigate", trigger: "action" },
       { type: "keyword-researched" },

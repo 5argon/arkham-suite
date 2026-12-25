@@ -32,6 +32,7 @@ The tags are in `src/tagged-cards`, one file per pack. The editor completes tag 
 | --- | --- |
 | Add new cards | `yarn import-cards` lists those without tags, and `yarn import-cards <pack> <codes>` adds them |
 | Retag a card | Edit its pack file |
+| Say why a tag is right when it looks wrong | Write a `note` on the tag in the pack file (`{ type: "action-bold-evade", note: "…" }`), or on the card when no single tag carries the reason. Lint takes it as the answer to a warning about that tag, `yarn precedent` and `yarn roster` print it, and the release leaves it out |
 | Change a compound | Edit it in `src/compounds/<category>.ts` |
 | Add a tag | Add it under its prefix in `src/tags/<category>.ts`, and describe it in `text/en/<category>.md` |
 | Group tags under an inner prefix | List it under its prefix in `src/tags/inner-prefixes.ts`, and describe it as `### <inner prefix>-*` in `text/en/<category>.md`. Lint wants two or more tags in one, and words for it |

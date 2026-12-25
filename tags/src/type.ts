@@ -51,6 +51,11 @@ export interface TaggedCard {
   /** A customizable card's upgrades. A tag one of them gives names it (`TagBase.upgrade`). */
   upgrades?: CardUpgrade[];
   tags: BaseTag[];
+  /**
+   * Why the card has no tag for something its text says, when no single tag can carry the reason (Versatile: deck
+   * size and deckbuilding, which no tag says). Lint takes it as the reason for a warning about the whole card.
+   */
+  note?: string;
   /** The card under the latest taboo list's text change, when it has one. */
   taboo?: CardTaboo;
 }

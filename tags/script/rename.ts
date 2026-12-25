@@ -1,7 +1,7 @@
 /**
  * Rename a tag, a compound, a prefix or a parameter everywhere it is written, so that only the name changes:
- * the definitions, the pack files with their taboo boxes, the compounds, the words in `text/en`, the rulings,
- * the lint allowlist, the widgets' rules, and the code of arkham.life, arkham-starter.com and ui. Without
+ * the definitions, the pack files with their taboo boxes and notes, the compounds, the words in `text/en`, the
+ * rulings, the widgets' rules, and the code of arkham.life, arkham-starter.com and ui. Without
  * --write it shows what it would change and writes nothing.
  *
  *   node ./script/rename.ts <old> <new> [--write]                        a tag or a compound
@@ -74,7 +74,6 @@ const siteFiles = async (keep: (path: string) => boolean) =>
 const isCode = (p: string): boolean => [".ts", ".js", ".svelte"].includes(extname(p));
 const isProse = (p: string): boolean => [".md", ".svx"].includes(extname(p));
 const rulingsPath = join(referenceDir, "rulings.json");
-const allowPath = join(referenceDir, "lint-allow.json");
 const widgetsPath = join(referenceDir, "widgets.json");
 
 /** A JSON file that this package writes, its keys and strings edited; a key that becomes one that is there joins it. */
@@ -139,7 +138,6 @@ async function renameTag(): Promise<void> {
   for (const path of await packFiles()) await change(path, (text) => text.replaceAll(`type: "${from}"`, `type: "${to}"`));
   for (const path of await textFiles()) await change(path, swap);
   await changeJson(rulingsPath, swap);
-  await changeJson(allowPath, swap);
   await change(widgetsPath, swap);
   for (const path of await siteFiles(isCode)) await change(path, swap);
   await proseMentions(from);

@@ -13,7 +13,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cancel-chaos" },
       { type: "chaos-reveal-token", token: ["auto-fail"] },
       { type: "deck-draw-you", value: 1 },
-      { type: "timing-seal-cancel-ignore-token", timing: "after" },
+      { type: "timing-seal-cancel-ignore-token", timing: "at/if" },
     ],
   },
   {
@@ -182,7 +182,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "cost-reaction-exhaust-self" },
-      { type: "timing-play-card", timing: "after", trait: "Spell" },
+      { type: "timing-play-card", timing: "when", trait: "Spell" },
       { type: "cost-discount", value: 1 },
       { type: "trait-support-spell" },
       { type: "ability-triggered-reaction" },
@@ -370,7 +370,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "asset",
     tags: [
-      { type: "timing-play-card", timing: "after", trait: "Spell" },
+      { type: "timing-play-card", timing: "when", trait: "Spell" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cost-discount", value: 1 },
       { type: "aoo-no-provoke" },

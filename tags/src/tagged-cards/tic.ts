@@ -8,7 +8,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "timing-game-begins" },
-      { type: "chaos-bag-add-bless", value: 2 },
+      { type: "chaos-bag-add-bless", value: 2, note: "Two abilities: 2 during setup, 1 when each round ends." },
       { type: "timing-round-ends", timing: "when" },
       { type: "chaos-bag-add-bless", value: 1 },
       { type: "skill-test-condition-successful" },
@@ -900,7 +900,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "limit-self", per: "location" },
       { type: "attach-location" },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "target-enemy-non-elite" },
       { type: "discard-from-play-self" },
       { type: "auto-evade" },
@@ -1044,7 +1044,7 @@ const taggedCards: TaggedCard[] = [
       { type: "chaos-reveal-token", token: ["curse"] },
       { type: "timing-skill-st4-apply-chaos-effect", timing: "after" },
       { type: "uses-self-place", usesType: "secret", conditional: true },
-      { type: "timing-play-card", timing: "after", trait: "Insight" },
+      { type: "timing-play-card", timing: "when", trait: "Insight" },
       { type: "timing-during-your-turn" },
       { type: "cost-reaction-spend-secret" },
       { type: "trait-support-insight", cardType: "event" },
@@ -1460,7 +1460,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-investigator-your-location" },
       { type: "cost-reaction-exhaust-self" },
       { type: "cancel-weakness-draw" },
-      { type: "timing-leaves-play", timing: "when" },
+      { type: "timing-leaves-play", timing: "at/if" },
       { type: "ability-triggered-reaction" },
     ],
   },
@@ -1509,7 +1509,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "chaos-bag-remove-bless", value: 5 },
-      { type: "timing-phase-mythos-draw-encounter", timing: "when" },
+      { type: "timing-phase-mythos-draw-encounter", timing: "before" },
       { type: "phase-skip" },
       { type: "chaos-spend-sealed", implied: true },
       { type: "keyword-fast" },
@@ -1520,7 +1520,7 @@ const taggedCards: TaggedCard[] = [
       text: "As an additional cost to play A Watchful Peace, search the chaos bag and/or cards in play for a total of 5 [bless] tokens and return them to the token pool.\nFast. Play when the \"draw encounter cards\" step of the mythos phase would begin.\nSkip this step of the mythos phase. Remove A Watchful Peace from the game.",
       tags: [
         { type: "chaos-bag-remove-bless", value: 5 },
-        { type: "timing-phase-mythos-draw-encounter", timing: "when" },
+        { type: "timing-phase-mythos-draw-encounter", timing: "before" },
         { type: "phase-skip" },
         { type: "chaos-spend-sealed", implied: true },
         { type: "remove-from-game-self" },
@@ -1628,8 +1628,8 @@ const taggedCards: TaggedCard[] = [
     level: 5,
     cardType: "asset",
     tags: [
-      { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight" },
-      { type: "damage-plus", value: 1 },
+      { type: "stats-mod-boost-in-test-combat", value: 2, action: "fight", note: "Two abilities: +2 and +1 damage, or seal 2 bless for +4 and +2 damage." },
+      { type: "damage-plus", value: 1, note: "Two abilities: +2 and +1 damage, or seal 2 bless for +4 and +2 damage." },
       { type: "chaos-seal-token", token: ["bless"] },
       { type: "stats-mod-boost-in-test-combat", value: 4, action: "fight" },
       { type: "damage-plus", value: 2 },
@@ -1747,7 +1747,7 @@ const taggedCards: TaggedCard[] = [
     level: 3,
     cardType: "asset",
     tags: [
-      { type: "timing-fail-test", timing: "when" },
+      { type: "timing-fail-test", timing: "before" },
       { type: "timing-skill-st6-determine-result", timing: "when" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-boost-in-test-any", value: 2 },

@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     text: "[reaction] When an investigator at your location would search their deck or the encounter deck: They may either search 3 additional cards or resolve 1 additional target of the search. (Limit once per round.)\n[elder_sign] effect: +0. Search the top 3 cards of your deck for a card and either draw it or commit it to this test, if able. Shuffle your deck.",
     cardType: "investigator",
     tags: [
-      { type: "timing-search-deck", timing: "when" },
+      { type: "timing-search-deck", timing: "before" },
       { type: "target-investigator-your-location" },
       { type: "deck-search-you", range: { type: "top", cards: 3 } },
       { type: "deck-draw-you", value: 1 },
@@ -516,7 +516,7 @@ const taggedCards: TaggedCard[] = [
       { type: "target-investigator-any-location" },
       { type: "tank-redirect-encounter" },
       { type: "encounter-offload" },
-      { type: "timing-phase-mythos-draw-encounter", timing: "when" },
+      { type: "timing-phase-mythos-draw-encounter", timing: "before" },
       { type: "deck-look-encounter", value: "dynamic", reorder: false },
       { type: "keyword-fast" },
       { type: "timing-play-when" },
@@ -555,6 +555,7 @@ const taggedCards: TaggedCard[] = [
     name: "Essence of the Dream",
     text: "Bonded (Dream Diary).\nWhen Essence of the Dream would enter your discard pile or be shuffled into your deck, instead set Essence of the Dream aside, out of play (with your bonded cards).",
     cardType: "skill",
+    note: "Bonded is read off the text, and setting itself aside is never tagged.",
     tags: [
       { type: "keyword-bonded" },
     ],
@@ -812,6 +813,7 @@ const taggedCards: TaggedCard[] = [
     text: "Permanent.\nYou get +5 Deck Size.\nYour investigator's Deckbuilding Options gain: \"one other level 0 card from any class ([guardian], [seeker], [rogue], [mystic], or [survivor]).\"",
     level: 2,
     cardType: "asset",
+    note: "Deck size and deckbuilding, which no tag says.",
     tags: [
       { type: "keyword-permanent" },
     ],
@@ -933,7 +935,7 @@ const taggedCards: TaggedCard[] = [
       { type: "cost-action-exhaust-self" },
       { type: "skill-test-condition-successful" },
       { type: "gain-resource-you", value: "dynamic" },
-      { type: "skill-value-succeed-by-dynamic" },
+      { type: "skill-value-succeed-by-dynamic", note: "Success gives 2 resources, and the margin adds up to 3 more." },
       { type: "ability-triggered-action" },
       { type: "action-bold-investigate", trigger: "action" },
     ],
@@ -1016,7 +1018,7 @@ const taggedCards: TaggedCard[] = [
     level: 2,
     cardType: "event",
     tags: [
-      { type: "timing-enemy-attacks", timing: "when" },
+      { type: "timing-enemy-attacks", timing: "before" },
       { type: "target-enemy-non-elite" },
       { type: "target-investigator-your-location" },
       { type: "target-investigator-connecting-location" },
@@ -1466,7 +1468,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "play-area-play-ignoring-cost", trait: "Spell" },
-      { type: "timing-play-card", timing: "after", trait: "Spell" },
+      { type: "timing-play-card", timing: "before", trait: "Spell" },
       { type: "cost-reaction-exhaust-self" },
       { type: "test-initiate-willpower", difficulty: "dynamic" },
       { type: "skill-test-condition-successful" },

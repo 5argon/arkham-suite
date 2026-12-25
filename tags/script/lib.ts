@@ -32,18 +32,34 @@ export interface CorpusTag {
 }
 
 export interface CorpusCard extends Omit<TaggedCard, "tags"> {
+  /** Without their notes, so comparing tags never sees one. */
   tags: CorpusTag[];
+  /** The notes of its tags, each with the tag as it is in `tags`. */
+  notes: { tag: CorpusTag; note: string }[];
   /** The `src/tagged-cards/<pack>.ts` file the card comes from. */
   pack: string;
 }
 
 /**
- * Every tagged card, stamped with its pack, with the tags its pack file writes.
+ * Every tagged card, stamped with its pack, with the tags its pack file writes, their notes set apart.
  */
 export async function loadCorpus(): Promise<CorpusCard[]> {
   const packs = await Promise.all((await listPacks()).map(async (pack) => ({ pack, cards: await loadPack(pack) })));
-  return packs.flatMap(({ pack, cards }) => cards.map((c) => ({ ...c, tags: c.tags as CorpusTag[], pack })));
+  return packs.flatMap(({ pack, cards }) =>
+    cards.map((c) => {
+      const notes: CorpusCard["notes"] = [];
+      const tags = (c.tags as CorpusTag[]).map(({ note, ...tag }) => {
+        if (typeof note === "string") notes.push({ tag, note });
+        return tag;
+      });
+      const taboo = c.taboo && "tags" in c.taboo ? { ...c.taboo, tags: c.taboo.tags.map(({ note: _, ...t }) => t) as typeof c.taboo.tags } : c.taboo;
+      return { ...c, tags, notes, pack, taboo };
+    }),
+  );
 }
+
+/** The note on this tag of the card, if it has one. */
+export const noteOf = (card: CorpusCard, tag: CorpusTag): string | undefined => card.notes.find((n) => n.tag === tag)?.note;
 
 /** The value following `--name` on the command line, or undefined. */
 export function flagValue(argv: string[], name: string): string | undefined {

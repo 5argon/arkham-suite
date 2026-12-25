@@ -9,17 +9,19 @@
  *                   twin-divergence still consider all packs, but only report groups that
  *                   touch the pack)
  *
- * Severities: ERROR = violates a hard convention; WARN = needs adjudication (allowlist it in
- * reference/lint-allow.json once ruled legit); INFO = FYI, never fails the run.
- * Exit code 1 when any ERROR or non-allowlisted WARN remains.
+ * Severities: ERROR = violates a hard convention; WARN = needs adjudication (note why when it is right, as
+ * below); INFO = FYI, never fails the run.
+ * Exit code 1 when any ERROR or WARN remains.
  *
- * Allowlist entry: { "rule": "<check-id>", "key": "<card-code | card-name>", "note": "why" }
+ * A WARN that is right as it is takes a `note` saying why: on the tag it is about (`{ type: "action-bold-evade",
+ * note: "…" }`), on the card when it is about the whole card, or on a compound's member. The scripts print the
+ * note wherever the card shows, so whoever tags a card like it reads the reason.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compoundTags, innerPrefixes, isBaseTagType, isCompoundTagType, memberMatches, namePatternFits, parameterText, placeOfBaseTag, plainText, tagCategories, baseTagTypes, type BaseTag as TypedTag } from "../src/index.ts";
 import { deriveTags, isReadOffText } from "../src/derived.ts";
-import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, referenceDir, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
+import { changedText, flagValue, loadCardNames, loadCardText, loadCorpus, loadParameterTexts, loadRulings, loadTexts, noteOf, root, type CorpusCard as Card, type CorpusTag as Tag } from "./lib.ts";
 import { entries } from "./release-data.ts";
 
 // ---------- args ----------
@@ -28,25 +30,15 @@ const onlyPack = flagValue(argv, "--pack");
 
 const corpus = await loadCorpus();
 
-// ---------- allowlist ----------
-type Allow = { rule: string; key: string; note?: string };
-let allow: Allow[] = [];
-try {
-  allow = JSON.parse(await readFile(join(referenceDir, "lint-allow.json"), "utf8"));
-} catch {
-  /* no allowlist yet */
-}
-const isAllowed = (rule: string, ...keys: string[]) =>
-  allow.some((a) => a.rule === rule && keys.includes(a.key));
-
 // ---------- findings ----------
 type Level = "ERROR" | "WARN" | "INFO";
 const findings: { level: Level; rule: string; card?: Card; msg: string }[] = [];
-let suppressed = 0;
-function report(level: Level, rule: string, card: Card | undefined, msg: string) {
+let noted = 0;
+/** `about`: the tags a WARN is about, one of which can carry the note that answers it; without it, the card's note does. */
+function report(level: Level, rule: string, card: Card | undefined, msg: string, about?: Tag[]) {
   if (card && onlyPack && card.pack !== onlyPack) return;
-  if (card && isAllowed(rule, card.code, card.name)) {
-    suppressed++;
+  if (level === "WARN" && card && (about ? about.some((t) => noteOf(card, t) !== undefined) : card.note !== undefined)) {
+    noted++;
     return;
   }
   findings.push({ level, rule, card, msg });
@@ -72,10 +64,10 @@ for (const c of corpus) {
   // untagged: a card whose text says more than its keywords has a tag beyond those the text decides
   const beyondKeywords = text.replace(/(^|\n|\. ?)(Fast|Permanent|Exceptional|Myriad|Researched|Starting|Reward|Advanced|Bonded \([^)]*\))\.(?= |\n|$)/g, "$1").trim();
   if (beyondKeywords && !c.tags.some((t) => !isReadOffText(t.type)))
-    report("WARN", "untagged", c, "has text and no tags: tag it, or allow it when no tag says what it does");
+    report("WARN", "untagged", c, "has text and no tags: tag it, or note on the card why no tag says what it does");
 
   // text-tags: the tags the text decides (src/derived.ts) are written, as printed and under the taboo
-  // list; text-tags-extra: one of those kinds the text doesn't give, allowed for an ability that performs
+  // list; text-tags-extra: one of those kinds the text doesn't give, noted for an ability that performs
   // an action without the bold word (Doppelgänger)
   const forms = [{ text, tags: c.tags, upgrades: c.upgrades, under: "" }];
   if (c.taboo && !("same" in c.taboo)) forms.push({ text: c.taboo.text, tags: c.taboo.tags as Tag[], upgrades: c.taboo.upgrades ?? c.upgrades, under: " under the taboo list" });
@@ -92,7 +84,7 @@ for (const c of corpus) {
     }
     for (const t of form.tags)
       if (isReadOffText(t.type) && !read.some((d) => same(t, d)))
-        report("WARN", "text-tags-extra", c, `${plain(t)}${form.under} isn't in the text: drop it${t.type.startsWith("action-bold-") ? ", or allow it for an ability that performs the action without the bold word" : ""}`);
+        report("WARN", "text-tags-extra", c, `${plain(t)}${form.under} isn't in the text: drop it${t.type.startsWith("action-bold-") ? ", or note on it why the ability performs the action without the bold word" : ""}`, [t]);
   }
 
   // text-drift: the card database words the card differently now (an erratum, a reprint's fix, a
@@ -131,24 +123,30 @@ for (const c of corpus) {
   const saysReplenish = /replenish/i.test(text);
   const hasLimit = /limit\b/i.test(text);
   if (has(c, typeEq("uses-replenish")) && !saysReplenish && !hasLimit)
-    report("WARN", "replenish-cap", c, "uses-replenish but no 'replenish'/'Limit' in text (uncapped self-refund → uses-self-place)");
-  if (saysReplenish && !has(c, typeEq("uses-replenish")))
-    report("WARN", "replenish-cap", c, "'replenish' in text but no uses-replenish tag");
+    report("WARN", "replenish-cap", c, "uses-replenish but no 'replenish'/'Limit' in text (uncapped self-refund → uses-self-place)", c.tags.filter(typeEq("uses-replenish")));
+  // replenishing another card's uses is uses-support-* with replenish (Wicked Athame, Luke Robinson)
+  if (saysReplenish && !has(c, typeEq("uses-replenish")) && !has(c, (t) => t.type.startsWith("uses-support-") && t.replenish === true))
+    report("WARN", "replenish-cap", c, "'replenish' in text but no uses-replenish tag, nor uses-support-* with replenish");
 
 
   // margin-rider: 'succeed by N' riders get skill-value-* ONLY. The printed text and every upgrade are
   // clauses of their own, so only tags of the same one count.
+  // A success that gives one thing, and more instead when it succeeds by a margin (Deduction: "2 instead if you
+  // succeed by 2 or more"), has both rightly.
   for (const upgrade of new Set(c.tags.map((t) => t.upgrade))) {
     const clause = (pred: (t: Tag) => boolean) => has(c, (t) => t.upgrade === upgrade && pred(t));
-    if (clause(typeIs("skill-value-succeed-by")) && clause(typeIs("skill-test-condition-successful")))
-      report("WARN", "margin-rider", c, "skill-value-succeed-by-* alongside skill-test-condition-successful* (margin-only riders get skill-value only)");
+    const clauseText = upgrade ? (c.upgrades?.find((u) => u.name === upgrade)?.text ?? "") : text;
+    const insteadByMargin = /\binstead\b[^.]*\bsucceed[a-z]* by \d+ or more|\bsucceed[a-z]* by \d+ or more[^.]*\binstead\b/i.test(clauseText);
+    const margins = (prefix: string) => c.tags.filter((t) => t.upgrade === upgrade && t.type.startsWith(prefix));
+    if (clause(typeIs("skill-value-succeed-by")) && clause(typeIs("skill-test-condition-successful")) && !insteadByMargin)
+      report("WARN", "margin-rider", c, "skill-value-succeed-by-* alongside skill-test-condition-successful* (margin-only riders get skill-value only)", margins("skill-value-succeed-by"));
     if (clause(typeIs("skill-value-fail-by")) && clause(typeEq("skill-test-condition-fail")))
-      report("WARN", "margin-rider", c, "skill-value-fail-by-* alongside skill-test-condition-fail");
+      report("WARN", "margin-rider", c, "skill-value-fail-by-* alongside skill-test-condition-fail", margins("skill-value-fail-by"));
   }
 
   // success-variant: one success clause gets ONE of skill-test-condition-successful /
   // -during-an-attack / -during-an-evade — both together is usually the same clause tagged twice
-  // (allowlist cards with genuinely separate clauses)
+  // (note on one of them for cards with genuinely separate clauses)
   if (
     has(c, typeEq("skill-test-condition-successful")) &&
     has(c, (t) => /^skill-test-condition-successful-during-an-(attack|evade)$/.test(t.type))
@@ -179,24 +177,26 @@ for (const c of corpus) {
     report("WARN", "deck-only", c, `'deck only.' in text but no ${restriction} tag`);
 
   // chaos-downside: reveal-window cards with a symbol penalty need a chaos-downside-* tag
+  const st3 = c.tags.filter(typeEq("timing-skill-st3-reveal-chaos-token"));
   if (
-    has(c, typeEq("timing-skill-st3-reveal-chaos-token")) &&
+    st3.length &&
     /\[(skull|cultist|tablet|elder_thing|auto_?fail)\]/i.test(text) &&
     /(lose|discard|take \d+ (damage|horror)|deal \d+ (damage|horror) to your|automatically fail)/i.test(text) &&
     !has(c, typeIs("chaos-downside-")) &&
     !has(c, typeIs("chaos-reveal-payoff"))
   )
-    report("WARN", "chaos-downside", c, "reveal window + symbol penalty text but no chaos-downside-* tag");
+    report("WARN", "chaos-downside", c, "reveal window + symbol penalty text but no chaos-downside-* tag", st3);
 
   // manual-reveal-st3: st3 is a SKILL-TEST step (ST.3); a pure manual-reveal gamble happens
   // outside any test
   if (has(c, typeEq("chaos-reveal-manual")) && has(c, typeEq("timing-skill-st3-reveal-chaos-token")))
-    report("WARN", "manual-reveal-st3", c, "chaos-reveal-manual + timing-skill-st3 — manual gambles are not skill tests; keep st3 only if the card ALSO interacts with in-test reveals");
+    report("WARN", "manual-reveal-st3", c, "chaos-reveal-manual + timing-skill-st3 — manual gambles are not skill tests; keep st3 only if the card ALSO interacts with in-test reveals", st3);
 
-  // both-values: same tag type+action with two different numeric values — legit for
-  // 'N or M instead' replacements (allowlist those), a bug for equal-increment additives
-  // (collapse to ceiling — Enchanted Blade class). What an upgrade raises a value to stands beside the
-  // printed value.
+  // both-values: same tag type+action with two different numeric values — right for 'N or M instead'
+  // replacements, which the text says, a bug for equal-increment additives (collapse to ceiling — Enchanted
+  // Blade class). What an upgrade raises a value to stands beside the printed value. Two values the text gives
+  // another way (two separate abilities, a choice of modes) take a note on one of the tags.
+  const saysInstead = /\d[^.]*?\binstead\b|\binstead\b[^.]*?\d/i.test(text);
   const byTypeAction = new Map<string, Set<number>>();
   for (const t of c.tags) {
     // A margin threshold is a condition, not an amount: Cheap Shot's "succeed by 1 / by 3" are two.
@@ -205,12 +205,13 @@ for (const c of corpus) {
     (byTypeAction.get(k) ?? byTypeAction.set(k, new Set()).get(k)!).add(t.value);
   }
   for (const [k, vals] of byTypeAction) {
-    if (vals.size > 1)
+    if (vals.size > 1 && !saysInstead)
       report(
         "WARN",
         "both-values",
         c,
         `${k.split("|")[0]} has values {${[...vals].sort().join(",")}} — legit if 'N or M instead' replacement; a bug if additive (→ single ceiling)`,
+        c.tags.filter((t) => !t.upgrade && `${t.type}|${t.action ?? ""}` === k),
       );
   }
 
@@ -222,10 +223,6 @@ for (const c of corpus) (byName.get(c.name) ?? byName.set(c.name, []).get(c.name
 for (const [name, group] of byName) {
   if (group.length < 2) continue;
   if (onlyPack && !group.some((c) => c.pack === onlyPack)) continue;
-  if (isAllowed("twins", name)) {
-    suppressed++;
-    continue;
-  }
   // identical text ⇒ tags must match exactly (ERROR, per same-text subgroup); different
   // text (level variants) ⇒ report drift as INFO (may be a legit level difference).
   const tagSet = (c: Card) => new Set(c.tags.map((t) => JSON.stringify(t, Object.keys(t).sort())));
@@ -266,8 +263,8 @@ for (const ct of compoundTags) {
   for (const m of ct.tags) {
     const key = `${ct.type}:${typeof m === "string" ? m : JSON.stringify(m)}`;
     if (corpus.some((c) => c.tags.some((t) => memberMatches(m, t as TypedTag, c.tags as TypedTag[])))) continue;
-    if (isAllowed("compound-dead-member", key)) suppressed++;
-    else if (!onlyPack) findings.push({ level: "WARN", rule: "compound-dead-member", msg: `${key} matches no card — drop the member or fix the filter` });
+    if (typeof m !== "string" && m.note !== undefined) noted++;
+    else if (!onlyPack) findings.push({ level: "WARN", rule: "compound-dead-member", msg: `${key} matches no card — drop the member or fix the filter, or note on it why it waits` });
   }
 }
 
@@ -397,6 +394,6 @@ for (const level of order) {
 const errors = findings.filter((f) => f.level === "ERROR").length;
 const warns = findings.filter((f) => f.level === "WARN").length;
 console.log(
-  `\n${errors} error(s), ${warns} warning(s), ${findings.filter((f) => f.level === "INFO").length} info, ${suppressed} allowlisted${onlyPack ? ` (pack: ${onlyPack})` : ""} across ${corpus.length} cards`,
+  `\n${errors} error(s), ${warns} warning(s), ${findings.filter((f) => f.level === "INFO").length} info, ${noted} noted${onlyPack ? ` (pack: ${onlyPack})` : ""} across ${corpus.length} cards`,
 );
 if (errors || warns) process.exitCode = 1;

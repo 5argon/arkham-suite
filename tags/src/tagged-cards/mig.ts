@@ -20,7 +20,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     tags: [
       { type: "investigator-restriction" },
-      { type: "timing-play-card", timing: "after", cardType: "event" },
+      { type: "timing-play-card", timing: "when", cardType: "event" },
       { type: "cost-reaction-exhaust-self" },
       { type: "remote-play-event" },
       { type: "deck-draw-you", value: 1 },
@@ -152,7 +152,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "attach-location" },
       { type: "limit-trait", trait: "Trap", per: "location" },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "intellect", insteadOf: "agility", action: "evade" },
       { type: "stats-mod-boost-in-test-agility", value: 1, action: "evade" },
@@ -174,7 +174,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "intellect", action: "investigate" },
       { type: "stats-mod-boost-in-test-intellect", value: 1, action: "investigate" },
@@ -219,7 +219,7 @@ const taggedCards: TaggedCard[] = [
       { type: "gain-resource-investigator", value: 1 },
       { type: "heal-damage-investigator", value: 1 },
       { type: "heal-horror-investigator", value: 1 },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "discard-from-play-self" },
       { type: "ability-triggered-reaction" },
       { type: "ability-forced" },
@@ -234,7 +234,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: "attach-location" },
       { type: "limit-trait", trait: "Trap", per: "location" },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "cost-reaction-exhaust-self" },
       { type: "stats-mod-use-instead-of", use: "agility", insteadOf: "combat", action: "fight" },
       { type: "stats-mod-boost-in-test-combat", value: 1, action: "fight" },
@@ -476,7 +476,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     tags: [
       { type: "attach-location" },
-      { type: "timing-enemy-enters-location", timing: "when" },
+      { type: "timing-enemy-enters-location", timing: "after" },
       { type: "cost-reaction-discard-self" },
       { type: "damage-to-each-enemy", value: 3 },
       { type: "deal-damage-investigator", value: 3 },
