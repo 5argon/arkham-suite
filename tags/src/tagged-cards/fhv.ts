@@ -116,6 +116,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     tags: [
       { type: "action-additional", canOnlyBeUsedTo: "parley", value: 1 },
+      { type: "action-support-parley" },
       { type: "skill-test-condition-successful" },
       { type: "target-enemy-non-elite" },
       { type: "target-enemy-your-location" },

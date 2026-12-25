@@ -248,12 +248,7 @@ export const costsBetween = (min: number, max: number): CardFilter =>
 
 export const healsDamage = hasTag('c-heal-damage');
 
-export const healsHorror = hasTag(
-	'heal-horror-you',
-	'heal-horror-investigator',
-	'heal-horror-ally',
-	'heal-horror-self'
-);
+export const healsHorror = hasTag('c-heal-horror');
 
 /** Heals damage or horror. */
 export const healsAny = anyOf(healsDamage, healsHorror);

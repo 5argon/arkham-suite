@@ -44,6 +44,7 @@ const taggedCards: TaggedCard[] = [
       { type: "commit-during-investigation" },
       { type: "commit-during-parley" },
       { type: "skill-icon-gain" },
+      { type: "action-support-parley" },
     ],
   },
   {

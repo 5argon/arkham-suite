@@ -29,6 +29,11 @@ export const protection = defineCategory({
       "yours?": "yes",
     },
     "heal-horror-self": { value: "amount" },
+    "heal-plus": {
+      value: "amount",
+      /** What the other effect heals more of. */
+      kind: { several: ["damage", "horror"] },
+    },
   },
   deal: {
     "deal-damage-investigator": {

@@ -2,7 +2,7 @@
  "categories": {
   "actions": {
    "name": "Actions and abilities",
-   "description": "What kinds of ability a card has, its keywords, and what it does with actions."
+   "description": "Action and related abilities that mentions the action used on a card, and keywords."
   },
   "costs": {
    "name": "Costs and resources",
@@ -2468,7 +2468,9 @@
     },
     "self": {
      "description": "Only your own investigator, never another one.",
-     "values": []
+     "values": [
+      true
+     ]
     }
    }
   },
@@ -3488,6 +3490,26 @@
       2,
       3,
       "dynamic"
+     ]
+    }
+   }
+  },
+  "heal-plus": {
+   "prefix": "heal",
+   "description": "Makes another effect heal more damage or horror than it would (e.g. Surgical Kit).",
+   "parameters": {
+    "value": {
+     "description": "How much it heals. dynamic is an amount that isn't a fixed number, like X or one for each clue you have.",
+     "values": [
+      1,
+      "dynamic"
+     ]
+    },
+    "kind": {
+     "description": "What the other effect heals more of: \"damage\", \"horror\" or both.",
+     "values": [
+      "damage",
+      "horror"
      ]
     }
    }
@@ -7083,7 +7105,7 @@
  "compounds": {
   "c-action-compression": {
    "category": "actions",
-   "description": "More out of one action than a basic fight, investigation, evasion or move, which give 1 damage, 1 clue, 1 evade or 1 move.",
+   "description": "Action compression is a community term for something that is more efficient than a basic thing a bare investigator could do with one action.",
    "members": [
     {
      "tag": "action-trigger-ignoring-cost"
@@ -7377,7 +7399,7 @@
   },
   "c-action-compression-evade": {
    "category": "actions",
-   "description": "More out of one evasion than 1 enemy.",
+   "description": "Action compression is a community term for something that is more efficient than a basic thing a bare investigator could do with one action.",
    "members": [
     {
      "tag": "enemy-evade-multiple"
@@ -7399,7 +7421,7 @@
   },
   "c-action-compression-fight": {
    "category": "actions",
-   "description": "More out of one fight than 1 damage to 1 enemy.",
+   "description": "Action compression is a community term for something that is more efficient than a basic thing a bare investigator could do with one action.",
    "members": [
     {
      "tag": "damage-plus"
@@ -7520,7 +7542,7 @@
   },
   "c-action-compression-investigate": {
    "category": "actions",
-   "description": "More out of one investigation than 1 clue.",
+   "description": "Action compression is a community term for something that is more efficient than a basic thing a bare investigator could do with one action.",
    "members": [
     {
      "tag": "clue-discover-additional-this-location"
@@ -7610,7 +7632,7 @@
   },
   "c-action-compression-move": {
    "category": "actions",
-   "description": "More out of one move than 1 connecting location.",
+   "description": "Action compression is a community term for something that is more efficient than a basic thing a bare investigator could do with one action.",
    "members": [
     {
      "tag": "remote-move"
@@ -9087,7 +9109,7 @@
   },
   "c-extra-actions": {
    "category": "actions",
-   "description": "Grants additional actions for the turn: more actions, not more per action (distinct from action compression).",
+   "description": "Gets you an extra action. This is a compound tag since there are two kinds : you really get an action, or you are told to immediately take an action.",
    "members": [
     {
      "tag": "action-additional"
@@ -9300,7 +9322,7 @@
   },
   "c-heal-damage": {
    "category": "protection",
-   "description": "Removes damage: from you, another investigator, an ally/asset, or this card (Vincent Lee).",
+   "description": "Removes damage, from you, another investigator, an ally/asset or this card, or makes another effect heal more of it.",
    "members": [
     {
      "tag": "heal-damage-you"
@@ -9313,12 +9335,18 @@
     },
     {
      "tag": "heal-damage-self"
+    },
+    {
+     "tag": "heal-plus",
+     "where": {
+      "kind": "damage"
+     }
     }
    ]
   },
   "c-heal-horror": {
    "category": "protection",
-   "description": "Removes horror: from you, another investigator, an ally/asset, or this card.",
+   "description": "Removes horror, from you, another investigator, an ally/asset or this card, or makes another effect heal more of it.",
    "members": [
     {
      "tag": "heal-horror-you"
@@ -9331,6 +9359,12 @@
     },
     {
      "tag": "heal-horror-self"
+    },
+    {
+     "tag": "heal-plus",
+     "where": {
+      "kind": "horror"
+     }
     }
    ]
   },
@@ -10020,7 +10054,7 @@
   },
   "c-parley": {
    "category": "actions",
-   "description": "Parleys, and what works with parleying.",
+   "description": "Cards with bold **Parley**, and also cards that have mention of parley / parleying in the text box.",
    "members": [
     {
      "tag": "action-bold-parley"
@@ -10404,7 +10438,7 @@
   },
   "c-test-action": {
    "category": "actions",
-   "description": "A Fight, Investigate or Evade, a skill test unless it evades automatically. Not Parley or Engage.",
+   "description": "Cards that could perform the 3 main action type that initiates test : fight, investigate, and evade. A compound tag of cards with bold **Fight**, **Investigate**, or **Evade** basically, but some could do those without bold text as well.",
    "members": [
     {
      "tag": "action-bold-fight"

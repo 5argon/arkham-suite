@@ -220,6 +220,10 @@ A keyword that the played card has to have.
 
 Physical or mental trauma. Left out when you choose which.
 
+### heal-plus
+
+What the other effect heals more of: "damage", "horror" or both.
+
 ## later
 
 The card is played later, not while this one resolves.

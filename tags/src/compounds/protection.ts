@@ -73,6 +73,7 @@ export const protection = defineCompounds({
       "heal-damage-investigator",
       "heal-damage-ally",
       "heal-damage-self",
+      { type: "heal-plus", where: { kind: "damage" } },
     ],
   },
   /**
@@ -85,6 +86,7 @@ export const protection = defineCompounds({
       "heal-horror-investigator",
       "heal-horror-ally",
       "heal-horror-self",
+      { type: "heal-plus", where: { kind: "horror" } },
     ],
   },
   "c-heal-ally": {

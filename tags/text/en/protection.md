@@ -24,13 +24,17 @@ Does more with other investigators in the game, whether it helps them or draws o
 Every `c-support` card, and the ones that need teammates without helping them: playing or committing their cards ([A Chance Encounter](/card/02270), [Copycat](/card/60330)), handing them your encounter card (["You handle this one!"](/card/04028)), moving resources between you (["I'll Pay You Back!"](/card/10072)), or attacking an enemy engaged with one of them ([Blackjack](/card/02016)). Hurting them ([Dynamite Blast](/card/01524)) is `c-pvp`, which teammates make worse.
 ### c-heal-damage
 
-Removes damage: from you, another investigator, an ally/asset, or this card ([Vincent Lee](/card/09004)).
+Removes damage, from you, another investigator, an ally/asset or this card, or makes another effect heal more of it.
+
+It's the exact set that qualifies for [Vincent Lee](/card/09004)'s deckbuilding option. It is also an existing tag in the arkhamdb.com JSON data, which is already in use by the deckbuilding tool. This is just a recreation of it using the Compound Tag + Base Tag system.
 
 ### c-heal-horror
 
-Removes horror: from you, another investigator, an ally/asset, or this card.
+Removes horror, from you, another investigator, an ally/asset or this card, or makes another effect heal more of it.
 
-From you, another investigator, an asset or this card. Paying off a heal ([Private Practice](/card/60257)) is `timing-heal-horror`.
+It's the exact set that qualifies for [Carolyn Fern](/card/05001)'s deckbuilding option. It is also an existing tag in the arkhamdb.com JSON data, which is already in use by the deckbuilding tool. This is just a recreation of it using the Compound Tag + Base Tag system.
+
+Paying off a heal ([Private Practice](/card/60257)) is `timing-heal-horror`.
 
 ### c-heal-ally
 
@@ -109,6 +113,12 @@ Heals horror from an Ally or other asset, keeping it in play longer.
 This card heals horror from itself, restoring its own soak over time (e.g. [Peter Sylvestre](/card/02033)).
 
 Heals horror from itself ([Peter Sylvestre](/card/02033)), so it is not in `c-support`. From you is `heal-horror-you`, from any ally asset `heal-horror-ally`.
+
+### heal-plus
+
+Makes another effect heal more damage or horror than it would (e.g. [Surgical Kit](/card/09056)).
+
+A card whose own heal grows ("heals 1 additional horror" on [Liquid Courage](/card/02024)) has its heal tag with the total instead. The healing twin of `damage-plus`.
 
 ## deal
 

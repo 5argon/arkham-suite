@@ -225,11 +225,6 @@
     "note": "Breach the Door — success attaches, margin sets lead count (All In shape)"
   },
   {
-    "rule": "both-values",
-    "key": "09056",
-    "note": "Surgical Kit — reaction heals +1 vs [action][action] heals 3: separate abilities"
-  },
-  {
     "rule": "margin-rider",
     "key": "09075",
     "note": "Thieves' Kit — success gains 1 (2 by 2+): Deduction shape"

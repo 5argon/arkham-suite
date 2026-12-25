@@ -24,7 +24,9 @@ Ignoring a token in those words (`chaos-ignore-effect`, `chaos-ignore-modifier`)
 
 Seals chaos tokens, spends or reveals sealed ones, or pays off sealing.
 
-Cards with "seal", as ArkhamDB tags them: seal any kind of chaos token on a card, spend or release sealed tokens wherever they are ([Hallow](/card/07301)), resolve a sealed token instead of a revealed one, or pay off sealing ([The Codex of Ages](/card/04013), the TDC "Seal (X)" cycle, [Premonition](/card/04199), [Oculus Mortuum](/card/11038)).
+It's the exact set that qualifies for the parallel [Father Mateo](/card/90081)'s deckbuilding option. It is also an existing tag in the arkhamdb.com JSON data, which is already in use by the deckbuilding tool. This is just a recreation of it using the Compound Tag + Base Tag system.
+
+Cards with "seal": seal any kind of chaos token on a card, spend or release sealed tokens wherever they are ([Hallow](/card/07301)), resolve a sealed token instead of a revealed one, or pay off sealing ([The Codex of Ages](/card/04013), the TDC "Seal (X)" cycle, [Premonition](/card/04199), [Oculus Mortuum](/card/11038)).
 
 ### c-bless
 

@@ -1314,12 +1314,27 @@
       "A card that changes the upkeep draw, \"During each upkeep phase, instead of drawing 1 card\" or \"draw 1 additional card\" (Forced Learning, Patrice Hathaway, Subject 5U-21), carries timing-phase-upkeep-draw-resource {timing: when} (owner 2026-12-06)."
     ]
   },
-  "heal-*": {
+  "heal-damage-*": {
     "notMembers": [
       {
         "card": "Gray's Anatomy (09058)",
-        "reason": "only adds to a heal another card makes, so it heals nothing itself (owner)"
+        "reason": "only adds to a heal another card makes, so it heals nothing itself (owner)",
+        "instead": "heal-plus"
       }
+    ]
+  },
+  "heal-horror-*": {
+    "notMembers": [
+      {
+        "card": "Gray's Anatomy (09058)",
+        "reason": "only adds to a heal another card makes, so it heals nothing itself (owner)",
+        "instead": "heal-plus"
+      }
+    ]
+  },
+  "heal-plus": {
+    "rulings": [
+      "Added 2026-12-25 (owner): adds to a heal that another effect makes (Surgical Kit's \"that effect heals 1 additional damage\", Gray's Anatomy's \"heal +1 damage/horror\"), so it is in c-heal-damage or c-heal-horror by its kind, as ArkhamDB's heal tags count it. A card whose own heal grows (Liquid Courage's \"heals 1 additional horror\") has its heal tag with the total instead."
     ]
   },
   "delayed-effect": {

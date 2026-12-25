@@ -38,6 +38,8 @@ Finds, plays or rewards Tome assets, such as searching for one or a bonus while 
 
 Supports Firearm assets with extra ammo, attack bonuses, searches or discounts.
 
+With the cards that have the Firearm trait, it's the exact set that qualifies for [Michael McGlen](/card/11011)'s deckbuilding option. It is also an existing tag in the arkhamdb.com JSON data, which is already in use by the deckbuilding tool. This is just a recreation of it using the Compound Tag + Base Tag system.
+
 ### trait-support-melee
 
 Rewards attacking with Melee assets, or helps pay for them (e.g. [Flurry of Blows](/card/10037)).
