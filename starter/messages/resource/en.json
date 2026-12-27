@@ -49,6 +49,8 @@
 	"resource_errata_patch_cards_description": "Apply changes from official errata in a per-card basis by sliding a new card under it.",
 	"resource_utility_mini_card_title": "Utility Mini-Card",
 	"resource_utility_mini_card_description": "Printable double sided reminders for various situations in mini card format.",
+	"resource_alt_mini_title": "Alternate-Art Investigator Mini-Cards",
+	"resource_alt_mini_description": "Did you lose your mini-card or just want a different graphic for a change?",
 	"resource_proxy_template_title": "Proxy Template",
 	"resource_proxy_template_description": "Photocopier-friendly frame graphics that you can fill in the blank to make a proxy card.",
 	"resource_inexorable_fate_title": "Inexorable Fate",

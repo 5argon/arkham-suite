@@ -1,0 +1,3100 @@
+[
+	{
+		"investigator": "Agatha Crane",
+		"slug": "agatha-crane",
+		"cards": [
+			{
+				"variant": "Contents",
+				"filename": "Agatha Crane - Contents-A.png",
+				"image": "/image/custom/alt-mini/agatha-crane/contents.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agatha-crane/contents-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Agatha Crane - Normal-A.png",
+				"image": "/image/custom/alt-mini/agatha-crane/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agatha-crane/normal-back.webp"
+			},
+			{
+				"variant": "Ocula",
+				"filename": "Agatha Crane - Ocula-A.png",
+				"image": "/image/custom/alt-mini/agatha-crane/ocula.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agatha-crane/ocula-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Agnes Baker",
+		"slug": "agnes-baker",
+		"cards": [
+			{
+				"variant": "Dark 1",
+				"filename": "Agnes Baker - Dark 1-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/dark-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/dark-1-back.webp"
+			},
+			{
+				"variant": "Dark 2",
+				"filename": "Agnes Baker - Dark 2-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/dark-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/dark-2-back.webp"
+			},
+			{
+				"variant": "Darkness",
+				"filename": "Agnes Baker - Darkness-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/darkness.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/darkness-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Agnes Baker - Normal-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/normal-back.webp"
+			},
+			{
+				"variant": "Rcore",
+				"filename": "Agnes Baker - Rcore-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/rcore.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/rcore-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Agnes Baker - Remastered-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/remastered-back.webp"
+			},
+			{
+				"variant": "Scavenging",
+				"filename": "Agnes Baker - Scavenging-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/scavenging.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/scavenging-back.webp"
+			},
+			{
+				"variant": "Sound",
+				"filename": "Agnes Baker - Sound-A.png",
+				"image": "/image/custom/alt-mini/agnes-baker/sound.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/agnes-baker/sound-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Akachi Onyele",
+		"slug": "akachi-onyele",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Akachi Onyele - Normal-A.png",
+				"image": "/image/custom/alt-mini/akachi-onyele/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/akachi-onyele/normal-back.webp"
+			},
+			{
+				"variant": "Razor",
+				"filename": "Akachi Onyele - Razor-A.png",
+				"image": "/image/custom/alt-mini/akachi-onyele/razor.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/akachi-onyele/razor-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Akachi Onyele - Remastered-A.png",
+				"image": "/image/custom/alt-mini/akachi-onyele/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/akachi-onyele/remastered-back.webp"
+			},
+			{
+				"variant": "Winds",
+				"filename": "Akachi Onyele - Winds-A.png",
+				"image": "/image/custom/alt-mini/akachi-onyele/winds.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/akachi-onyele/winds-back.webp"
+			},
+			{
+				"variant": "Y",
+				"filename": "Akachi Onyele - Y-A.png",
+				"image": "/image/custom/alt-mini/akachi-onyele/y.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/akachi-onyele/y-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Alessandra Zorzi",
+		"slug": "alessandra-zorzi",
+		"cards": [
+			{
+				"variant": "Beguile",
+				"filename": "Alessandra Zorzi - Beguile-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/beguile.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/beguile-back.webp"
+			},
+			{
+				"variant": "Eldritch",
+				"filename": "Alessandra Zorzi - Eldritch-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/eldritch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/eldritch-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Alessandra Zorzi - Normal-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/normal-back.webp"
+			},
+			{
+				"variant": "Party",
+				"filename": "Alessandra Zorzi - Party-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/party.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/party-back.webp"
+			},
+			{
+				"variant": "Pnath",
+				"filename": "Alessandra Zorzi - Pnath-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/pnath.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/pnath-back.webp"
+			},
+			{
+				"variant": "Song",
+				"filename": "Alessandra Zorzi - Song-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/song.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/song-back.webp"
+			},
+			{
+				"variant": "White 1",
+				"filename": "Alessandra Zorzi - White 1-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/white-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/white-1-back.webp"
+			},
+			{
+				"variant": "White 2",
+				"filename": "Alessandra Zorzi - White 2-A.png",
+				"image": "/image/custom/alt-mini/alessandra-zorzi/white-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/alessandra-zorzi/white-2-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Amanda Sharpe",
+		"slug": "amanda-sharpe",
+		"cards": [
+			{
+				"variant": "Encyclopedia",
+				"filename": "Amanda Sharpe - Encyclopedia-A.png",
+				"image": "/image/custom/alt-mini/amanda-sharpe/encyclopedia.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amanda-sharpe/encyclopedia-back.webp"
+			},
+			{
+				"variant": "Gaze",
+				"filename": "Amanda Sharpe - Gaze-A.png",
+				"image": "/image/custom/alt-mini/amanda-sharpe/gaze.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amanda-sharpe/gaze-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Amanda Sharpe - Normal-A.png",
+				"image": "/image/custom/alt-mini/amanda-sharpe/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amanda-sharpe/normal-back.webp"
+			},
+			{
+				"variant": "Whisper",
+				"filename": "Amanda Sharpe - Whisper-A.png",
+				"image": "/image/custom/alt-mini/amanda-sharpe/whisper.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amanda-sharpe/whisper-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Amina Zidane",
+		"slug": "amina-zidane",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Amina Zidane - Normal-A.png",
+				"image": "/image/custom/alt-mini/amina-zidane/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amina-zidane/normal-back.webp"
+			},
+			{
+				"variant": "Sketch",
+				"filename": "Amina Zidane - Sketch-A.png",
+				"image": "/image/custom/alt-mini/amina-zidane/sketch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amina-zidane/sketch-back.webp"
+			},
+			{
+				"variant": "Weal",
+				"filename": "Amina Zidane - Weal-A.png",
+				"image": "/image/custom/alt-mini/amina-zidane/weal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amina-zidane/weal-back.webp"
+			},
+			{
+				"variant": "Woe",
+				"filename": "Amina Zidane - Woe-A.png",
+				"image": "/image/custom/alt-mini/amina-zidane/woe.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/amina-zidane/woe-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Andre Patel",
+		"slug": "andre-patel",
+		"cards": [
+			{
+				"variant": "Film 1",
+				"filename": "Andre Patel - Film 1-A.png",
+				"image": "/image/custom/alt-mini/andre-patel/film-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/andre-patel/film-1-back.webp"
+			},
+			{
+				"variant": "Film 2",
+				"filename": "Andre Patel - Film 2-A.png",
+				"image": "/image/custom/alt-mini/andre-patel/film-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/andre-patel/film-2-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Andre Patel - Normal-A.png",
+				"image": "/image/custom/alt-mini/andre-patel/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/andre-patel/normal-back.webp"
+			},
+			{
+				"variant": "Weight",
+				"filename": "Andre Patel - Weight-A.png",
+				"image": "/image/custom/alt-mini/andre-patel/weight.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/andre-patel/weight-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "“Ashcan” Pete",
+		"slug": "ashcan-pete",
+		"cards": [
+			{
+				"variant": "Alt",
+				"filename": "“Ashcan” Pete - Alt-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/alt.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/alt-back.webp"
+			},
+			{
+				"variant": "Duke 1",
+				"filename": "“Ashcan” Pete - Duke 1-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/duke-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/duke-1-back.webp"
+			},
+			{
+				"variant": "Duke 2",
+				"filename": "“Ashcan” Pete - Duke 2-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/duke-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/duke-2-back.webp"
+			},
+			{
+				"variant": "Duke Rpg",
+				"filename": "“Ashcan” Pete - Duke Rpg-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/duke-rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/duke-rpg-back.webp"
+			},
+			{
+				"variant": "Hat",
+				"filename": "“Ashcan” Pete - Hat-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/hat.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/hat-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "“Ashcan” Pete - Normal-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/normal-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "“Ashcan” Pete - Rpg-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/rpg-back.webp"
+			},
+			{
+				"variant": "Survival",
+				"filename": "“Ashcan” Pete - Survival-A.png",
+				"image": "/image/custom/alt-mini/ashcan-pete/survival.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ashcan-pete/survival-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Bob Jenkins",
+		"slug": "bob-jenkins",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Bob Jenkins - Normal-A.png",
+				"image": "/image/custom/alt-mini/bob-jenkins/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/bob-jenkins/normal-back.webp"
+			},
+			{
+				"variant": "Pay",
+				"filename": "Bob Jenkins - Pay-A.png",
+				"image": "/image/custom/alt-mini/bob-jenkins/pay.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/bob-jenkins/pay-back.webp"
+			},
+			{
+				"variant": "Smart",
+				"filename": "Bob Jenkins - Smart-A.png",
+				"image": "/image/custom/alt-mini/bob-jenkins/smart.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/bob-jenkins/smart-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Calvin Wright",
+		"slug": "calvin-wright",
+		"cards": [
+			{
+				"variant": "Accursed",
+				"filename": "Calvin Wright - Accursed-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/accursed.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/accursed-back.webp"
+			},
+			{
+				"variant": "Fend Off",
+				"filename": "Calvin Wright - Fend Off-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/fend-off.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/fend-off-back.webp"
+			},
+			{
+				"variant": "Humanity",
+				"filename": "Calvin Wright - Humanity-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/humanity.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/humanity-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Calvin Wright - Normal-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/normal-back.webp"
+			},
+			{
+				"variant": "Spiritual",
+				"filename": "Calvin Wright - Spiritual-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/spiritual.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/spiritual-back.webp"
+			},
+			{
+				"variant": "Voice",
+				"filename": "Calvin Wright - Voice-A.png",
+				"image": "/image/custom/alt-mini/calvin-wright/voice.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/calvin-wright/voice-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Carolyn Fern",
+		"slug": "carolyn-fern",
+		"cards": [
+			{
+				"variant": "Chapter 2",
+				"filename": "Carolyn Fern - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/chapter-2-back.webp"
+			},
+			{
+				"variant": "Hypnotic",
+				"filename": "Carolyn Fern - Hypnotic-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/hypnotic.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/hypnotic-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Carolyn Fern - Normal-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/normal-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Carolyn Fern - Rpg-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/rpg-back.webp"
+			},
+			{
+				"variant": "Sound",
+				"filename": "Carolyn Fern - Sound-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/sound.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/sound-back.webp"
+			},
+			{
+				"variant": "To Fight",
+				"filename": "Carolyn Fern - To Fight-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/to-fight.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/to-fight-back.webp"
+			},
+			{
+				"variant": "Unbroken",
+				"filename": "Carolyn Fern - Unbroken-A.png",
+				"image": "/image/custom/alt-mini/carolyn-fern/unbroken.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carolyn-fern/unbroken-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Carson Sinclair",
+		"slug": "carson-sinclair",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Carson Sinclair - Normal-A.png",
+				"image": "/image/custom/alt-mini/carson-sinclair/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carson-sinclair/normal-back.webp"
+			},
+			{
+				"variant": "Selfless",
+				"filename": "Carson Sinclair - Selfless-A.png",
+				"image": "/image/custom/alt-mini/carson-sinclair/selfless.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/carson-sinclair/selfless-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Charlie Kane",
+		"slug": "charlie-kane",
+		"cards": [
+			{
+				"variant": "Burden",
+				"filename": "Charlie Kane - Burden-A.png",
+				"image": "/image/custom/alt-mini/charlie-kane/burden.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/charlie-kane/burden-back.webp"
+			},
+			{
+				"variant": "Charisma",
+				"filename": "Charlie Kane - Charisma-A.png",
+				"image": "/image/custom/alt-mini/charlie-kane/charisma.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/charlie-kane/charisma-back.webp"
+			},
+			{
+				"variant": "Cob",
+				"filename": "Charlie Kane - Cob-A.png",
+				"image": "/image/custom/alt-mini/charlie-kane/cob.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/charlie-kane/cob-back.webp"
+			},
+			{
+				"variant": "Motivational",
+				"filename": "Charlie Kane - Motivational-A.png",
+				"image": "/image/custom/alt-mini/charlie-kane/motivational.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/charlie-kane/motivational-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Charlie Kane - Normal-A.png",
+				"image": "/image/custom/alt-mini/charlie-kane/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/charlie-kane/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Daisy Walker",
+		"slug": "daisy-walker",
+		"cards": [
+			{
+				"variant": "Book",
+				"filename": "Daisy Walker - Book-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/book.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/book-back.webp"
+			},
+			{
+				"variant": "Deduction",
+				"filename": "Daisy Walker - Deduction-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/deduction.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/deduction-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Daisy Walker - Normal-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/normal-back.webp"
+			},
+			{
+				"variant": "Old",
+				"filename": "Daisy Walker - Old-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/old.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/old-back.webp"
+			},
+			{
+				"variant": "Rcore White",
+				"filename": "Daisy Walker - Rcore White-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/rcore-white.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/rcore-white-back.webp"
+			},
+			{
+				"variant": "Rcore",
+				"filename": "Daisy Walker - Rcore-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/rcore.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/rcore-back.webp"
+			},
+			{
+				"variant": "Sketch",
+				"filename": "Daisy Walker - Sketch-A.png",
+				"image": "/image/custom/alt-mini/daisy-walker/sketch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daisy-walker/sketch-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Daniela Reyes",
+		"slug": "daniela-reyes",
+		"cards": [
+			{
+				"variant": "Behind",
+				"filename": "Daniela Reyes - Behind-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/behind.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/behind-back.webp"
+			},
+			{
+				"variant": "Chapter 2",
+				"filename": "Daniela Reyes - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/chapter-2-back.webp"
+			},
+			{
+				"variant": "Flesh",
+				"filename": "Daniela Reyes - Flesh-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/flesh.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/flesh-back.webp"
+			},
+			{
+				"variant": "Harm",
+				"filename": "Daniela Reyes - Harm-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/harm.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/harm-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Daniela Reyes - Normal-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/normal-back.webp"
+			},
+			{
+				"variant": "Stair",
+				"filename": "Daniela Reyes - Stair-A.png",
+				"image": "/image/custom/alt-mini/daniela-reyes/stair.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/daniela-reyes/stair-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Darrell Simmons",
+		"slug": "darrell-simmons",
+		"cards": [
+			{
+				"variant": "Kodak",
+				"filename": "Darrell Simmons - Kodak-A.png",
+				"image": "/image/custom/alt-mini/darrell-simmons/kodak.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/darrell-simmons/kodak-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Darrell Simmons - Normal-A.png",
+				"image": "/image/custom/alt-mini/darrell-simmons/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/darrell-simmons/normal-back.webp"
+			},
+			{
+				"variant": "Shot",
+				"filename": "Darrell Simmons - Shot-A.png",
+				"image": "/image/custom/alt-mini/darrell-simmons/shot.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/darrell-simmons/shot-back.webp"
+			},
+			{
+				"variant": "True",
+				"filename": "Darrell Simmons - True-A.png",
+				"image": "/image/custom/alt-mini/darrell-simmons/true.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/darrell-simmons/true-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Dexter Drake",
+		"slug": "dexter-drake",
+		"cards": [
+			{
+				"variant": "Blood",
+				"filename": "Dexter Drake - Blood-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/blood.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/blood-back.webp"
+			},
+			{
+				"variant": "Chapter 2",
+				"filename": "Dexter Drake - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/chapter-2-back.webp"
+			},
+			{
+				"variant": "Haste",
+				"filename": "Dexter Drake - Haste-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/haste.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/haste-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Dexter Drake - Normal-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/normal-back.webp"
+			},
+			{
+				"variant": "Show",
+				"filename": "Dexter Drake - Show-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/show.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/show-back.webp"
+			},
+			{
+				"variant": "Slip",
+				"filename": "Dexter Drake - Slip-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/slip.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/slip-back.webp"
+			},
+			{
+				"variant": "True Magic",
+				"filename": "Dexter Drake - True Magic-A.png",
+				"image": "/image/custom/alt-mini/dexter-drake/true-magic.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/dexter-drake/true-magic-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Diana Stanley",
+		"slug": "diana-stanley",
+		"cards": [
+			{
+				"variant": "Dark",
+				"filename": "Diana Stanley - Dark-A.png",
+				"image": "/image/custom/alt-mini/diana-stanley/dark.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/diana-stanley/dark-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Diana Stanley - Normal-A.png",
+				"image": "/image/custom/alt-mini/diana-stanley/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/diana-stanley/normal-back.webp"
+			},
+			{
+				"variant": "Sword",
+				"filename": "Diana Stanley - Sword-A.png",
+				"image": "/image/custom/alt-mini/diana-stanley/sword.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/diana-stanley/sword-back.webp"
+			},
+			{
+				"variant": "Terrible",
+				"filename": "Diana Stanley - Terrible-A.png",
+				"image": "/image/custom/alt-mini/diana-stanley/terrible.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/diana-stanley/terrible-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Father Mateo",
+		"slug": "father-mateo",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Father Mateo - Normal-A.png",
+				"image": "/image/custom/alt-mini/father-mateo/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/father-mateo/normal-back.webp"
+			},
+			{
+				"variant": "Signum",
+				"filename": "Father Mateo - Signum-A.png",
+				"image": "/image/custom/alt-mini/father-mateo/signum.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/father-mateo/signum-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Finn Edwards",
+		"slug": "finn-edwards",
+		"cards": [
+			{
+				"variant": "Bank",
+				"filename": "Finn Edwards - Bank-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/bank.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/bank-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Finn Edwards - Normal-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/normal-back.webp"
+			},
+			{
+				"variant": "Redhanded",
+				"filename": "Finn Edwards - Redhanded-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/redhanded.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/redhanded-back.webp"
+			},
+			{
+				"variant": "Sleep 1",
+				"filename": "Finn Edwards - Sleep 1-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/sleep-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/sleep-1-back.webp"
+			},
+			{
+				"variant": "Sleep 2",
+				"filename": "Finn Edwards - Sleep 2-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/sleep-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/sleep-2-back.webp"
+			},
+			{
+				"variant": "Smuggled",
+				"filename": "Finn Edwards - Smuggled-A.png",
+				"image": "/image/custom/alt-mini/finn-edwards/smuggled.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/finn-edwards/smuggled-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "George Barnaby",
+		"slug": "george-barnaby",
+		"cards": [
+			{
+				"variant": "Adrift",
+				"filename": "George Barnaby - Adrift-A.png",
+				"image": "/image/custom/alt-mini/george-barnaby/adrift.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/george-barnaby/adrift-back.webp"
+			},
+			{
+				"variant": "Drink",
+				"filename": "George Barnaby - Drink-A.png",
+				"image": "/image/custom/alt-mini/george-barnaby/drink.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/george-barnaby/drink-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "George Barnaby - Normal-A.png",
+				"image": "/image/custom/alt-mini/george-barnaby/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/george-barnaby/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Gloria Goldberg",
+		"slug": "gloria-goldberg",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Gloria Goldberg - Normal-A.png",
+				"image": "/image/custom/alt-mini/gloria-goldberg/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/gloria-goldberg/normal-back.webp"
+			},
+			{
+				"variant": "Old",
+				"filename": "Gloria Goldberg - Old-A.png",
+				"image": "/image/custom/alt-mini/gloria-goldberg/old.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/gloria-goldberg/old-back.webp"
+			},
+			{
+				"variant": "Promo",
+				"filename": "Gloria Goldberg - Promo-A.png",
+				"image": "/image/custom/alt-mini/gloria-goldberg/promo.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/gloria-goldberg/promo-back.webp"
+			},
+			{
+				"variant": "Psychic",
+				"filename": "Gloria Goldberg - Psychic-A.png",
+				"image": "/image/custom/alt-mini/gloria-goldberg/psychic.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/gloria-goldberg/psychic-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Hank Samson",
+		"slug": "hank-samson",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Hank Samson - Normal-A.png",
+				"image": "/image/custom/alt-mini/hank-samson/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/hank-samson/normal-back.webp"
+			},
+			{
+				"variant": "Pa",
+				"filename": "Hank Samson - Pa-A.png",
+				"image": "/image/custom/alt-mini/hank-samson/pa.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/hank-samson/pa-back.webp"
+			},
+			{
+				"variant": "Persistence",
+				"filename": "Hank Samson - Persistence-A.png",
+				"image": "/image/custom/alt-mini/hank-samson/persistence.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/hank-samson/persistence-back.webp"
+			},
+			{
+				"variant": "Resolute",
+				"filename": "Hank Samson - Resolute-A.png",
+				"image": "/image/custom/alt-mini/hank-samson/resolute.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/hank-samson/resolute-back.webp"
+			},
+			{
+				"variant": "Stout",
+				"filename": "Hank Samson - Stout-A.png",
+				"image": "/image/custom/alt-mini/hank-samson/stout.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/hank-samson/stout-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Harvey Walters",
+		"slug": "harvey-walters",
+		"cards": [
+			{
+				"variant": "Damn",
+				"filename": "Harvey Walters - Damn-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/damn.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/damn-back.webp"
+			},
+			{
+				"variant": "Gamble",
+				"filename": "Harvey Walters - Gamble-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/gamble.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/gamble-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Harvey Walters - Normal-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/normal-back.webp"
+			},
+			{
+				"variant": "Occult",
+				"filename": "Harvey Walters - Occult-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/occult.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/occult-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Harvey Walters - Remastered-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/remastered-back.webp"
+			},
+			{
+				"variant": "Right",
+				"filename": "Harvey Walters - Right-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/right.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/right-back.webp"
+			},
+			{
+				"variant": "Train",
+				"filename": "Harvey Walters - Train-A.png",
+				"image": "/image/custom/alt-mini/harvey-walters/train.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/harvey-walters/train-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Isabelle Barnes",
+		"slug": "isabelle-barnes",
+		"cards": [
+			{
+				"variant": "Bullets",
+				"filename": "Isabelle Barnes - Bullets-A.png",
+				"image": "/image/custom/alt-mini/isabelle-barnes/bullets.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/isabelle-barnes/bullets-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Isabelle Barnes - Normal-A.png",
+				"image": "/image/custom/alt-mini/isabelle-barnes/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/isabelle-barnes/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Jacqueline Fine",
+		"slug": "jacqueline-fine",
+		"cards": [
+			{
+				"variant": "Book",
+				"filename": "Jacqueline Fine - Book-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/book.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/book-back.webp"
+			},
+			{
+				"variant": "Metamorphosis",
+				"filename": "Jacqueline Fine - Metamorphosis-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/metamorphosis.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/metamorphosis-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Jacqueline Fine - Normal-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/normal-back.webp"
+			},
+			{
+				"variant": "Prescient",
+				"filename": "Jacqueline Fine - Prescient-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/prescient.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/prescient-back.webp"
+			},
+			{
+				"variant": "Ra",
+				"filename": "Jacqueline Fine - Ra-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/ra.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/ra-back.webp"
+			},
+			{
+				"variant": "Recall",
+				"filename": "Jacqueline Fine - Recall-A.png",
+				"image": "/image/custom/alt-mini/jacqueline-fine/recall.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jacqueline-fine/recall-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Jenny Barnes",
+		"slug": "jenny-barnes",
+		"cards": [
+			{
+				"variant": "Bike",
+				"filename": "Jenny Barnes - Bike-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/bike.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/bike-back.webp"
+			},
+			{
+				"variant": "Dark",
+				"filename": "Jenny Barnes - Dark-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/dark.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/dark-back.webp"
+			},
+			{
+				"variant": "Izzie",
+				"filename": "Jenny Barnes - Izzie-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/izzie.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/izzie-back.webp"
+			},
+			{
+				"variant": "Mom",
+				"filename": "Jenny Barnes - Mom-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/mom.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/mom-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Jenny Barnes - Normal-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/normal-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Jenny Barnes - Remastered-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/remastered-back.webp"
+			},
+			{
+				"variant": "Shoot",
+				"filename": "Jenny Barnes - Shoot-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/shoot.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/shoot-back.webp"
+			},
+			{
+				"variant": "Terror",
+				"filename": "Jenny Barnes - Terror-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/terror.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/terror-back.webp"
+			},
+			{
+				"variant": "Thrill",
+				"filename": "Jenny Barnes - Thrill-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/thrill.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/thrill-back.webp"
+			},
+			{
+				"variant": "Well",
+				"filename": "Jenny Barnes - Well-A.png",
+				"image": "/image/custom/alt-mini/jenny-barnes/well.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jenny-barnes/well-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Jim Culver",
+		"slug": "jim-culver",
+		"cards": [
+			{
+				"variant": "Ally",
+				"filename": "Jim Culver - Ally-A.png",
+				"image": "/image/custom/alt-mini/jim-culver/ally.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jim-culver/ally-back.webp"
+			},
+			{
+				"variant": "Mom",
+				"filename": "Jim Culver - Mom-A.png",
+				"image": "/image/custom/alt-mini/jim-culver/mom.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jim-culver/mom-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Jim Culver - Normal-A.png",
+				"image": "/image/custom/alt-mini/jim-culver/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jim-culver/normal-back.webp"
+			},
+			{
+				"variant": "Rest",
+				"filename": "Jim Culver - Rest-A.png",
+				"image": "/image/custom/alt-mini/jim-culver/rest.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jim-culver/rest-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Jim Culver - Rpg-A.png",
+				"image": "/image/custom/alt-mini/jim-culver/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/jim-culver/rpg-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Joe Diamond",
+		"slug": "joe-diamond",
+		"cards": [
+			{
+				"variant": "Book",
+				"filename": "Joe Diamond - Book-A.png",
+				"image": "/image/custom/alt-mini/joe-diamond/book.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/joe-diamond/book-back.webp"
+			},
+			{
+				"variant": "Chapter 2",
+				"filename": "Joe Diamond - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/joe-diamond/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/joe-diamond/chapter-2-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Joe Diamond - Normal-A.png",
+				"image": "/image/custom/alt-mini/joe-diamond/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/joe-diamond/normal-back.webp"
+			},
+			{
+				"variant": "Terror",
+				"filename": "Joe Diamond - Terror-A.png",
+				"image": "/image/custom/alt-mini/joe-diamond/terror.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/joe-diamond/terror-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Kate Winthrop",
+		"slug": "kate-winthrop",
+		"cards": [
+			{
+				"variant": "Analysis",
+				"filename": "Kate Winthrop - Analysis-A.png",
+				"image": "/image/custom/alt-mini/kate-winthrop/analysis.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kate-winthrop/analysis-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Kate Winthrop - Normal-A.png",
+				"image": "/image/custom/alt-mini/kate-winthrop/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kate-winthrop/normal-back.webp"
+			},
+			{
+				"variant": "Practice",
+				"filename": "Kate Winthrop - Practice-A.png",
+				"image": "/image/custom/alt-mini/kate-winthrop/practice.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kate-winthrop/practice-back.webp"
+			},
+			{
+				"variant": "Strange",
+				"filename": "Kate Winthrop - Strange-A.png",
+				"image": "/image/custom/alt-mini/kate-winthrop/strange.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kate-winthrop/strange-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Kōhaku Narukami",
+		"slug": "kohaku-narukami",
+		"cards": [
+			{
+				"variant": "Ethereal",
+				"filename": "Kōhaku Narukami - Ethereal-A.png",
+				"image": "/image/custom/alt-mini/kohaku-narukami/ethereal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kohaku-narukami/ethereal-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Kōhaku Narukami - Normal-A.png",
+				"image": "/image/custom/alt-mini/kohaku-narukami/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kohaku-narukami/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Kymani Jones",
+		"slug": "kymani-jones",
+		"cards": [
+			{
+				"variant": "Hornet",
+				"filename": "Kymani Jones - Hornet-A.png",
+				"image": "/image/custom/alt-mini/kymani-jones/hornet.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kymani-jones/hornet-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Kymani Jones - Normal-A.png",
+				"image": "/image/custom/alt-mini/kymani-jones/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kymani-jones/normal-back.webp"
+			},
+			{
+				"variant": "Sketch",
+				"filename": "Kymani Jones - Sketch-A.png",
+				"image": "/image/custom/alt-mini/kymani-jones/sketch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/kymani-jones/sketch-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Leo Anderson",
+		"slug": "leo-anderson",
+		"cards": [
+			{
+				"variant": "Bought",
+				"filename": "Leo Anderson - Bought-A.png",
+				"image": "/image/custom/alt-mini/leo-anderson/bought.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/leo-anderson/bought-back.webp"
+			},
+			{
+				"variant": "Inspiring",
+				"filename": "Leo Anderson - Inspiring-A.png",
+				"image": "/image/custom/alt-mini/leo-anderson/inspiring.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/leo-anderson/inspiring-back.webp"
+			},
+			{
+				"variant": "Lesson",
+				"filename": "Leo Anderson - Lesson-A.png",
+				"image": "/image/custom/alt-mini/leo-anderson/lesson.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/leo-anderson/lesson-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Leo Anderson - Normal-A.png",
+				"image": "/image/custom/alt-mini/leo-anderson/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/leo-anderson/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Lily Chen",
+		"slug": "lily-chen",
+		"cards": [
+			{
+				"variant": "Bide",
+				"filename": "Lily Chen - Bide-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/bide.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/bide-back.webp"
+			},
+			{
+				"variant": "Burden",
+				"filename": "Lily Chen - Burden-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/burden.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/burden-back.webp"
+			},
+			{
+				"variant": "Defensive",
+				"filename": "Lily Chen - Defensive-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/defensive.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/defensive-back.webp"
+			},
+			{
+				"variant": "Flurry",
+				"filename": "Lily Chen - Flurry-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/flurry.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/flurry-back.webp"
+			},
+			{
+				"variant": "Kick",
+				"filename": "Lily Chen - Kick-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/kick.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/kick-back.webp"
+			},
+			{
+				"variant": "Meditative",
+				"filename": "Lily Chen - Meditative-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/meditative.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/meditative-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Lily Chen - Normal-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/normal-back.webp"
+			},
+			{
+				"variant": "True",
+				"filename": "Lily Chen - True-A.png",
+				"image": "/image/custom/alt-mini/lily-chen/true.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lily-chen/true-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Lola Hayes",
+		"slug": "lola-hayes",
+		"cards": [
+			{
+				"variant": "Crisis",
+				"filename": "Lola Hayes - Crisis-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/crisis.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/crisis-back.webp"
+			},
+			{
+				"variant": "Improvisation",
+				"filename": "Lola Hayes - Improvisation-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/improvisation.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/improvisation-back.webp"
+			},
+			{
+				"variant": "Leading 1",
+				"filename": "Lola Hayes - Leading 1-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/leading-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/leading-1-back.webp"
+			},
+			{
+				"variant": "Leading 2",
+				"filename": "Lola Hayes - Leading 2-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/leading-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/leading-2-back.webp"
+			},
+			{
+				"variant": "Leading 3",
+				"filename": "Lola Hayes - Leading 3-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/leading-3.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/leading-3-back.webp"
+			},
+			{
+				"variant": "Leading 4",
+				"filename": "Lola Hayes - Leading 4-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/leading-4.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/leading-4-back.webp"
+			},
+			{
+				"variant": "Leading 5",
+				"filename": "Lola Hayes - Leading 5-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/leading-5.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/leading-5-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Lola Hayes - Normal-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/normal-back.webp"
+			},
+			{
+				"variant": "Performance",
+				"filename": "Lola Hayes - Performance-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/performance.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/performance-back.webp"
+			},
+			{
+				"variant": "Yellow",
+				"filename": "Lola Hayes - Yellow-A.png",
+				"image": "/image/custom/alt-mini/lola-hayes/yellow.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lola-hayes/yellow-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Lucius Galloway",
+		"slug": "lucius-galloway",
+		"cards": [
+			{
+				"variant": "Misdirection",
+				"filename": "Lucius Galloway - Misdirection-A.png",
+				"image": "/image/custom/alt-mini/lucius-galloway/misdirection.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lucius-galloway/misdirection-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Lucius Galloway - Normal-A.png",
+				"image": "/image/custom/alt-mini/lucius-galloway/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lucius-galloway/normal-back.webp"
+			},
+			{
+				"variant": "Shoot",
+				"filename": "Lucius Galloway - Shoot-A.png",
+				"image": "/image/custom/alt-mini/lucius-galloway/shoot.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lucius-galloway/shoot-back.webp"
+			},
+			{
+				"variant": "Water",
+				"filename": "Lucius Galloway - Water-A.png",
+				"image": "/image/custom/alt-mini/lucius-galloway/water.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/lucius-galloway/water-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Luke Robinson",
+		"slug": "luke-robinson",
+		"cards": [
+			{
+				"variant": "Detached",
+				"filename": "Luke Robinson - Detached-A.png",
+				"image": "/image/custom/alt-mini/luke-robinson/detached.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/luke-robinson/detached-back.webp"
+			},
+			{
+				"variant": "Look",
+				"filename": "Luke Robinson - Look-A.png",
+				"image": "/image/custom/alt-mini/luke-robinson/look.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/luke-robinson/look-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Luke Robinson - Normal-A.png",
+				"image": "/image/custom/alt-mini/luke-robinson/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/luke-robinson/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Mandy Thompson",
+		"slug": "mandy-thompson",
+		"cards": [
+			{
+				"variant": "Extensive",
+				"filename": "Mandy Thompson - Extensive-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/extensive.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/extensive-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Mandy Thompson - Normal-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/normal-back.webp"
+			},
+			{
+				"variant": "Occult",
+				"filename": "Mandy Thompson - Occult-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/occult.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/occult-back.webp"
+			},
+			{
+				"variant": "Old",
+				"filename": "Mandy Thompson - Old-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/old.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/old-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Mandy Thompson - Rpg-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/rpg-back.webp"
+			},
+			{
+				"variant": "Shocking",
+				"filename": "Mandy Thompson - Shocking-A.png",
+				"image": "/image/custom/alt-mini/mandy-thompson/shocking.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mandy-thompson/shocking-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Marie Lambeau",
+		"slug": "marie-lambeau",
+		"cards": [
+			{
+				"variant": "Call",
+				"filename": "Marie Lambeau - Call-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/call.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/call-back.webp"
+			},
+			{
+				"variant": "Chapter 2",
+				"filename": "Marie Lambeau - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/chapter-2-back.webp"
+			},
+			{
+				"variant": "Ghastly",
+				"filename": "Marie Lambeau - Ghastly-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/ghastly.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/ghastly-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Marie Lambeau - Normal-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/normal-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Marie Lambeau - Remastered-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/remastered-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Marie Lambeau - Rpg-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/rpg-back.webp"
+			},
+			{
+				"variant": "Singer",
+				"filename": "Marie Lambeau - Singer-A.png",
+				"image": "/image/custom/alt-mini/marie-lambeau/singer.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marie-lambeau/singer-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Marion Tavares",
+		"slug": "marion-tavares",
+		"cards": [
+			{
+				"variant": "Determined",
+				"filename": "Marion Tavares - Determined-A.png",
+				"image": "/image/custom/alt-mini/marion-tavares/determined.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marion-tavares/determined-back.webp"
+			},
+			{
+				"variant": "Myself",
+				"filename": "Marion Tavares - Myself-A.png",
+				"image": "/image/custom/alt-mini/marion-tavares/myself.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marion-tavares/myself-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Marion Tavares - Normal-A.png",
+				"image": "/image/custom/alt-mini/marion-tavares/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marion-tavares/normal-back.webp"
+			},
+			{
+				"variant": "Ready",
+				"filename": "Marion Tavares - Ready-A.png",
+				"image": "/image/custom/alt-mini/marion-tavares/ready.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/marion-tavares/ready-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Mark Harrigan",
+		"slug": "mark-harrigan",
+		"cards": [
+			{
+				"variant": "Home Front",
+				"filename": "Mark Harrigan - Home Front-A.png",
+				"image": "/image/custom/alt-mini/mark-harrigan/home-front.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mark-harrigan/home-front-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Mark Harrigan - Normal-A.png",
+				"image": "/image/custom/alt-mini/mark-harrigan/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mark-harrigan/normal-back.webp"
+			},
+			{
+				"variant": "Overpower",
+				"filename": "Mark Harrigan - Overpower-A.png",
+				"image": "/image/custom/alt-mini/mark-harrigan/overpower.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mark-harrigan/overpower-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Mark Harrigan - Remastered-A.png",
+				"image": "/image/custom/alt-mini/mark-harrigan/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/mark-harrigan/remastered-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Michael McGlen",
+		"slug": "michael-mcglen",
+		"cards": [
+			{
+				"variant": "Chubby",
+				"filename": "Michael McGlen - Chubby-A.png",
+				"image": "/image/custom/alt-mini/michael-mcglen/chubby.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/michael-mcglen/chubby-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Michael McGlen - Normal-A.png",
+				"image": "/image/custom/alt-mini/michael-mcglen/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/michael-mcglen/normal-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Michael McGlen - Remastered-A.png",
+				"image": "/image/custom/alt-mini/michael-mcglen/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/michael-mcglen/remastered-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Miguel de la Cruz",
+		"slug": "miguel-de-la-cruz",
+		"cards": [
+			{
+				"variant": "Longbow",
+				"filename": "Miguel de la Cruz - Longbow-A.png",
+				"image": "/image/custom/alt-mini/miguel-de-la-cruz/longbow.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/miguel-de-la-cruz/longbow-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Miguel de la Cruz - Normal-A.png",
+				"image": "/image/custom/alt-mini/miguel-de-la-cruz/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/miguel-de-la-cruz/normal-back.webp"
+			},
+			{
+				"variant": "Plaid",
+				"filename": "Miguel de la Cruz - Plaid-A.png",
+				"image": "/image/custom/alt-mini/miguel-de-la-cruz/plaid.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/miguel-de-la-cruz/plaid-back.webp"
+			},
+			{
+				"variant": "Stalk",
+				"filename": "Miguel de la Cruz - Stalk-A.png",
+				"image": "/image/custom/alt-mini/miguel-de-la-cruz/stalk.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/miguel-de-la-cruz/stalk-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Minh Thi Phan",
+		"slug": "minh-thi-phan",
+		"cards": [
+			{
+				"variant": "Analytical",
+				"filename": "Minh Thi Phan - Analytical-A.png",
+				"image": "/image/custom/alt-mini/minh-thi-phan/analytical.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/minh-thi-phan/analytical-back.webp"
+			},
+			{
+				"variant": "Extensive",
+				"filename": "Minh Thi Phan - Extensive-A.png",
+				"image": "/image/custom/alt-mini/minh-thi-phan/extensive.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/minh-thi-phan/extensive-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Minh Thi Phan - Normal-A.png",
+				"image": "/image/custom/alt-mini/minh-thi-phan/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/minh-thi-phan/normal-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Minh Thi Phan - Rpg-A.png",
+				"image": "/image/custom/alt-mini/minh-thi-phan/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/minh-thi-phan/rpg-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Monterey Jack",
+		"slug": "monterey-jack",
+		"cards": [
+			{
+				"variant": "Arrows",
+				"filename": "Monterey Jack - Arrows-A.png",
+				"image": "/image/custom/alt-mini/monterey-jack/arrows.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/monterey-jack/arrows-back.webp"
+			},
+			{
+				"variant": "Buried",
+				"filename": "Monterey Jack - Buried-A.png",
+				"image": "/image/custom/alt-mini/monterey-jack/buried.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/monterey-jack/buried-back.webp"
+			},
+			{
+				"variant": "Diabolical",
+				"filename": "Monterey Jack - Diabolical-A.png",
+				"image": "/image/custom/alt-mini/monterey-jack/diabolical.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/monterey-jack/diabolical-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Monterey Jack - Normal-A.png",
+				"image": "/image/custom/alt-mini/monterey-jack/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/monterey-jack/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Nathaniel Cho",
+		"slug": "nathaniel-cho",
+		"cards": [
+			{
+				"variant": "Glory",
+				"filename": "Nathaniel Cho - Glory-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/glory.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/glory-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Nathaniel Cho - Normal-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/normal-back.webp"
+			},
+			{
+				"variant": "One Two",
+				"filename": "Nathaniel Cho - One Two-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/one-two.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/one-two-back.webp"
+			},
+			{
+				"variant": "Punch",
+				"filename": "Nathaniel Cho - Punch-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/punch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/punch-back.webp"
+			},
+			{
+				"variant": "Sketch 1",
+				"filename": "Nathaniel Cho - Sketch 1-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/sketch-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/sketch-1-back.webp"
+			},
+			{
+				"variant": "Sketch 2",
+				"filename": "Nathaniel Cho - Sketch 2-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/sketch-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/sketch-2-back.webp"
+			},
+			{
+				"variant": "Sketch 3",
+				"filename": "Nathaniel Cho - Sketch 3-A.png",
+				"image": "/image/custom/alt-mini/nathaniel-cho/sketch-3.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/nathaniel-cho/sketch-3-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Norman Withers",
+		"slug": "norman-withers",
+		"cards": [
+			{
+				"variant": "Forced",
+				"filename": "Norman Withers - Forced-A.png",
+				"image": "/image/custom/alt-mini/norman-withers/forced.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/norman-withers/forced-back.webp"
+			},
+			{
+				"variant": "Ire",
+				"filename": "Norman Withers - Ire-A.png",
+				"image": "/image/custom/alt-mini/norman-withers/ire.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/norman-withers/ire-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Norman Withers - Normal-A.png",
+				"image": "/image/custom/alt-mini/norman-withers/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/norman-withers/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Patrice Hathaway",
+		"slug": "patrice-hathaway",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Patrice Hathaway - Normal-A.png",
+				"image": "/image/custom/alt-mini/patrice-hathaway/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/patrice-hathaway/normal-back.webp"
+			},
+			{
+				"variant": "Nothing",
+				"filename": "Patrice Hathaway - Nothing-A.png",
+				"image": "/image/custom/alt-mini/patrice-hathaway/nothing.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/patrice-hathaway/nothing-back.webp"
+			},
+			{
+				"variant": "Stall",
+				"filename": "Patrice Hathaway - Stall-A.png",
+				"image": "/image/custom/alt-mini/patrice-hathaway/stall.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/patrice-hathaway/stall-back.webp"
+			},
+			{
+				"variant": "Violin",
+				"filename": "Patrice Hathaway - Violin-A.png",
+				"image": "/image/custom/alt-mini/patrice-hathaway/violin.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/patrice-hathaway/violin-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Preston Fairmont",
+		"slug": "preston-fairmont",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Preston Fairmont - Normal-A.png",
+				"image": "/image/custom/alt-mini/preston-fairmont/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/preston-fairmont/normal-back.webp"
+			},
+			{
+				"variant": "Pay",
+				"filename": "Preston Fairmont - Pay-A.png",
+				"image": "/image/custom/alt-mini/preston-fairmont/pay.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/preston-fairmont/pay-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Rex Murphy",
+		"slug": "rex-murphy",
+		"cards": [
+			{
+				"variant": "Captivating",
+				"filename": "Rex Murphy - Captivating-A.png",
+				"image": "/image/custom/alt-mini/rex-murphy/captivating.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rex-murphy/captivating-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Rex Murphy - Normal-A.png",
+				"image": "/image/custom/alt-mini/rex-murphy/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rex-murphy/normal-back.webp"
+			},
+			{
+				"variant": "Token",
+				"filename": "Rex Murphy - Token-A.png",
+				"image": "/image/custom/alt-mini/rex-murphy/token.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rex-murphy/token-back.webp"
+			},
+			{
+				"variant": "Truth",
+				"filename": "Rex Murphy - Truth-A.png",
+				"image": "/image/custom/alt-mini/rex-murphy/truth.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rex-murphy/truth-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Rita Young",
+		"slug": "rita-young",
+		"cards": [
+			{
+				"variant": "Done",
+				"filename": "Rita Young - Done-A.png",
+				"image": "/image/custom/alt-mini/rita-young/done.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/done-back.webp"
+			},
+			{
+				"variant": "Impromptu",
+				"filename": "Rita Young - Impromptu-A.png",
+				"image": "/image/custom/alt-mini/rita-young/impromptu.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/impromptu-back.webp"
+			},
+			{
+				"variant": "Lightfooted",
+				"filename": "Rita Young - Lightfooted-A.png",
+				"image": "/image/custom/alt-mini/rita-young/lightfooted.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/lightfooted-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Rita Young - Normal-A.png",
+				"image": "/image/custom/alt-mini/rita-young/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/normal-back.webp"
+			},
+			{
+				"variant": "Not",
+				"filename": "Rita Young - Not-A.png",
+				"image": "/image/custom/alt-mini/rita-young/not.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/not-back.webp"
+			},
+			{
+				"variant": "Old",
+				"filename": "Rita Young - Old-A.png",
+				"image": "/image/custom/alt-mini/rita-young/old.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/old-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Rita Young - Remastered-A.png",
+				"image": "/image/custom/alt-mini/rita-young/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/remastered-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "Rita Young - Rpg-A.png",
+				"image": "/image/custom/alt-mini/rita-young/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/rita-young/rpg-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Roland Banks",
+		"slug": "roland-banks",
+		"cards": [
+			{
+				"variant": "Dirge",
+				"filename": "Roland Banks - Dirge-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/dirge.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/dirge-back.webp"
+			},
+			{
+				"variant": "Green",
+				"filename": "Roland Banks - Green-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/green.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/green-back.webp"
+			},
+			{
+				"variant": "Gun",
+				"filename": "Roland Banks - Gun-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/gun.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/gun-back.webp"
+			},
+			{
+				"variant": "Hunch",
+				"filename": "Roland Banks - Hunch-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/hunch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/hunch-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Roland Banks - Normal-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/normal-back.webp"
+			},
+			{
+				"variant": "Novella",
+				"filename": "Roland Banks - Novella-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/novella.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/novella-back.webp"
+			},
+			{
+				"variant": "Rcore",
+				"filename": "Roland Banks - Rcore-A.png",
+				"image": "/image/custom/alt-mini/roland-banks/rcore.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/roland-banks/rcore-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Sefina Rousseau",
+		"slug": "sefina-rousseau",
+		"cards": [
+			{
+				"variant": "Another",
+				"filename": "Sefina Rousseau - Another-A.png",
+				"image": "/image/custom/alt-mini/sefina-rousseau/another.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sefina-rousseau/another-back.webp"
+			},
+			{
+				"variant": "Blur",
+				"filename": "Sefina Rousseau - Blur-A.png",
+				"image": "/image/custom/alt-mini/sefina-rousseau/blur.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sefina-rousseau/blur-back.webp"
+			},
+			{
+				"variant": "Kingsport",
+				"filename": "Sefina Rousseau - Kingsport-A.png",
+				"image": "/image/custom/alt-mini/sefina-rousseau/kingsport.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sefina-rousseau/kingsport-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Sefina Rousseau - Normal-A.png",
+				"image": "/image/custom/alt-mini/sefina-rousseau/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sefina-rousseau/normal-back.webp"
+			},
+			{
+				"variant": "Painted",
+				"filename": "Sefina Rousseau - Painted-A.png",
+				"image": "/image/custom/alt-mini/sefina-rousseau/painted.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sefina-rousseau/painted-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Silas Marsh",
+		"slug": "silas-marsh",
+		"cards": [
+			{
+				"variant": "Deep",
+				"filename": "Silas Marsh - Deep-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/deep.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/deep-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Silas Marsh - Normal-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/normal-back.webp"
+			},
+			{
+				"variant": "Peace",
+				"filename": "Silas Marsh - Peace-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/peace.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/peace-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Silas Marsh - Remastered-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/remastered-back.webp"
+			},
+			{
+				"variant": "Ship",
+				"filename": "Silas Marsh - Ship-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/ship.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/ship-back.webp"
+			},
+			{
+				"variant": "Siren",
+				"filename": "Silas Marsh - Siren-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/siren.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/siren-back.webp"
+			},
+			{
+				"variant": "Tide",
+				"filename": "Silas Marsh - Tide-A.png",
+				"image": "/image/custom/alt-mini/silas-marsh/tide.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/silas-marsh/tide-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Sister Mary",
+		"slug": "sister-mary",
+		"cards": [
+			{
+				"variant": "Guardian",
+				"filename": "Sister Mary - Guardian-A.png",
+				"image": "/image/custom/alt-mini/sister-mary/guardian.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sister-mary/guardian-back.webp"
+			},
+			{
+				"variant": "Hallow",
+				"filename": "Sister Mary - Hallow-A.png",
+				"image": "/image/custom/alt-mini/sister-mary/hallow.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sister-mary/hallow-back.webp"
+			},
+			{
+				"variant": "Keep Faith",
+				"filename": "Sister Mary - Keep Faith-A.png",
+				"image": "/image/custom/alt-mini/sister-mary/keep-faith.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sister-mary/keep-faith-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Sister Mary - Normal-A.png",
+				"image": "/image/custom/alt-mini/sister-mary/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/sister-mary/normal-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Skids O'Toole",
+		"slug": "skids-otoole",
+		"cards": [
+			{
+				"variant": "Bank",
+				"filename": "Skids O'Toole - Bank-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/bank.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/bank-back.webp"
+			},
+			{
+				"variant": "Desk",
+				"filename": "Skids O'Toole - Desk-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/desk.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/desk-back.webp"
+			},
+			{
+				"variant": "Hospital",
+				"filename": "Skids O'Toole - Hospital-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/hospital.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/hospital-back.webp"
+			},
+			{
+				"variant": "Lam",
+				"filename": "Skids O'Toole - Lam-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/lam.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/lam-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Skids O'Toole - Normal-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/normal-back.webp"
+			},
+			{
+				"variant": "Rcore",
+				"filename": "Skids O'Toole - Rcore-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/rcore.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/rcore-back.webp"
+			},
+			{
+				"variant": "Take That",
+				"filename": "Skids O'Toole - Take That-A.png",
+				"image": "/image/custom/alt-mini/skids-otoole/take-that.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/skids-otoole/take-that-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Stella Clark",
+		"slug": "stella-clark",
+		"cards": [
+			{
+				"variant": "Grit",
+				"filename": "Stella Clark - Grit-A.png",
+				"image": "/image/custom/alt-mini/stella-clark/grit.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/stella-clark/grit-back.webp"
+			},
+			{
+				"variant": "Kingsport",
+				"filename": "Stella Clark - Kingsport-A.png",
+				"image": "/image/custom/alt-mini/stella-clark/kingsport.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/stella-clark/kingsport-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Stella Clark - Normal-A.png",
+				"image": "/image/custom/alt-mini/stella-clark/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/stella-clark/normal-back.webp"
+			},
+			{
+				"variant": "Nrns",
+				"filename": "Stella Clark - Nrns-A.png",
+				"image": "/image/custom/alt-mini/stella-clark/nrns.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/stella-clark/nrns-back.webp"
+			},
+			{
+				"variant": "Will",
+				"filename": "Stella Clark - Will-A.png",
+				"image": "/image/custom/alt-mini/stella-clark/will.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/stella-clark/will-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Tommy Muldoon",
+		"slug": "tommy-muldoon",
+		"cards": [
+			{
+				"variant": "Becky",
+				"filename": "Tommy Muldoon - Becky-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/becky.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/becky-back.webp"
+			},
+			{
+				"variant": "Bullets",
+				"filename": "Tommy Muldoon - Bullets-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/bullets.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/bullets-back.webp"
+			},
+			{
+				"variant": "Chapter 2",
+				"filename": "Tommy Muldoon - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/chapter-2-back.webp"
+			},
+			{
+				"variant": "Guts",
+				"filename": "Tommy Muldoon - Guts-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/guts.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/guts-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Tommy Muldoon - Normal-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/normal-back.webp"
+			},
+			{
+				"variant": "Overconfident",
+				"filename": "Tommy Muldoon - Overconfident-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/overconfident.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/overconfident-back.webp"
+			},
+			{
+				"variant": "Rest",
+				"filename": "Tommy Muldoon - Rest-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/rest.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/rest-back.webp"
+			},
+			{
+				"variant": "Rookie",
+				"filename": "Tommy Muldoon - Rookie-A.png",
+				"image": "/image/custom/alt-mini/tommy-muldoon/rookie.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tommy-muldoon/rookie-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Tony Morgan",
+		"slug": "tony-morgan",
+		"cards": [
+			{
+				"variant": "Long",
+				"filename": "Tony Morgan - Long-A.png",
+				"image": "/image/custom/alt-mini/tony-morgan/long.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tony-morgan/long-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Tony Morgan - Normal-A.png",
+				"image": "/image/custom/alt-mini/tony-morgan/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tony-morgan/normal-back.webp"
+			},
+			{
+				"variant": "Sketch 1",
+				"filename": "Tony Morgan - Sketch 1-A.png",
+				"image": "/image/custom/alt-mini/tony-morgan/sketch-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tony-morgan/sketch-1-back.webp"
+			},
+			{
+				"variant": "Sketch 2",
+				"filename": "Tony Morgan - Sketch 2-A.png",
+				"image": "/image/custom/alt-mini/tony-morgan/sketch-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/tony-morgan/sketch-2-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Trish Scarborough",
+		"slug": "trish-scarborough",
+		"cards": [
+			{
+				"variant": "Chapter 2",
+				"filename": "Trish Scarborough - Chapter 2-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/chapter-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/chapter-2-back.webp"
+			},
+			{
+				"variant": "Fake",
+				"filename": "Trish Scarborough - Fake-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/fake.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/fake-back.webp"
+			},
+			{
+				"variant": "Followed",
+				"filename": "Trish Scarborough - Followed-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/followed.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/followed-back.webp"
+			},
+			{
+				"variant": "Manual",
+				"filename": "Trish Scarborough - Manual-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/manual.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/manual-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Trish Scarborough - Normal-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/normal-back.webp"
+			},
+			{
+				"variant": "Plan",
+				"filename": "Trish Scarborough - Plan-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/plan.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/plan-back.webp"
+			},
+			{
+				"variant": "Shadows",
+				"filename": "Trish Scarborough - Shadows-A.png",
+				"image": "/image/custom/alt-mini/trish-scarborough/shadows.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/trish-scarborough/shadows-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Ursula Downs",
+		"slug": "ursula-downs",
+		"cards": [
+			{
+				"variant": "Field",
+				"filename": "Ursula Downs - Field-A.png",
+				"image": "/image/custom/alt-mini/ursula-downs/field.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ursula-downs/field-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Ursula Downs - Normal-A.png",
+				"image": "/image/custom/alt-mini/ursula-downs/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ursula-downs/normal-back.webp"
+			},
+			{
+				"variant": "Perception",
+				"filename": "Ursula Downs - Perception-A.png",
+				"image": "/image/custom/alt-mini/ursula-downs/perception.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ursula-downs/perception-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Ursula Downs - Remastered-A.png",
+				"image": "/image/custom/alt-mini/ursula-downs/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/ursula-downs/remastered-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Vincent Lee",
+		"slug": "vincent-lee",
+		"cards": [
+			{
+				"variant": "Normal",
+				"filename": "Vincent Lee - Normal-A.png",
+				"image": "/image/custom/alt-mini/vincent-lee/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/vincent-lee/normal-back.webp"
+			},
+			{
+				"variant": "Old",
+				"filename": "Vincent Lee - Old-A.png",
+				"image": "/image/custom/alt-mini/vincent-lee/old.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/vincent-lee/old-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Wendy Adams",
+		"slug": "wendy-adams",
+		"cards": [
+			{
+				"variant": "Abandon",
+				"filename": "Wendy Adams - Abandon-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/abandon.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/abandon-back.webp"
+			},
+			{
+				"variant": "Amulet 1",
+				"filename": "Wendy Adams - Amulet 1-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/amulet-1.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/amulet-1-back.webp"
+			},
+			{
+				"variant": "Amulet 2",
+				"filename": "Wendy Adams - Amulet 2-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/amulet-2.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/amulet-2-back.webp"
+			},
+			{
+				"variant": "Grimm",
+				"filename": "Wendy Adams - Grimm-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/grimm.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/grimm-back.webp"
+			},
+			{
+				"variant": "Hard Knocks",
+				"filename": "Wendy Adams - Hard Knocks-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/hard-knocks.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/hard-knocks-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Wendy Adams - Normal-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/normal-back.webp"
+			},
+			{
+				"variant": "Rcore",
+				"filename": "Wendy Adams - Rcore-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/rcore.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/rcore-back.webp"
+			},
+			{
+				"variant": "Walk",
+				"filename": "Wendy Adams - Walk-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/walk.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/walk-back.webp"
+			},
+			{
+				"variant": "Waylay",
+				"filename": "Wendy Adams - Waylay-A.png",
+				"image": "/image/custom/alt-mini/wendy-adams/waylay.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wendy-adams/waylay-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "William Yorick",
+		"slug": "william-yorick",
+		"cards": [
+			{
+				"variant": "Bury",
+				"filename": "William Yorick - Bury-A.png",
+				"image": "/image/custom/alt-mini/william-yorick/bury.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/william-yorick/bury-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "William Yorick - Normal-A.png",
+				"image": "/image/custom/alt-mini/william-yorick/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/william-yorick/normal-back.webp"
+			},
+			{
+				"variant": "Rpg",
+				"filename": "William Yorick - Rpg-A.png",
+				"image": "/image/custom/alt-mini/william-yorick/rpg.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/william-yorick/rpg-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Wilson Richards",
+		"slug": "wilson-richards",
+		"cards": [
+			{
+				"variant": "Adhoc",
+				"filename": "Wilson Richards - Adhoc-A.png",
+				"image": "/image/custom/alt-mini/wilson-richards/adhoc.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wilson-richards/adhoc-back.webp"
+			},
+			{
+				"variant": "Grind",
+				"filename": "Wilson Richards - Grind-A.png",
+				"image": "/image/custom/alt-mini/wilson-richards/grind.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wilson-richards/grind-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Wilson Richards - Normal-A.png",
+				"image": "/image/custom/alt-mini/wilson-richards/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wilson-richards/normal-back.webp"
+			},
+			{
+				"variant": "Salvage",
+				"filename": "Wilson Richards - Salvage-A.png",
+				"image": "/image/custom/alt-mini/wilson-richards/salvage.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/wilson-richards/salvage-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Winifred Habbamock",
+		"slug": "winifred-habbamock",
+		"cards": [
+			{
+				"variant": "Manual",
+				"filename": "Winifred Habbamock - Manual-A.png",
+				"image": "/image/custom/alt-mini/winifred-habbamock/manual.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/winifred-habbamock/manual-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Winifred Habbamock - Normal-A.png",
+				"image": "/image/custom/alt-mini/winifred-habbamock/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/winifred-habbamock/normal-back.webp"
+			},
+			{
+				"variant": "Sharp",
+				"filename": "Winifred Habbamock - Sharp-A.png",
+				"image": "/image/custom/alt-mini/winifred-habbamock/sharp.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/winifred-habbamock/sharp-back.webp"
+			},
+			{
+				"variant": "Sketch",
+				"filename": "Winifred Habbamock - Sketch-A.png",
+				"image": "/image/custom/alt-mini/winifred-habbamock/sketch.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/winifred-habbamock/sketch-back.webp"
+			},
+			{
+				"variant": "Sneak",
+				"filename": "Winifred Habbamock - Sneak-A.png",
+				"image": "/image/custom/alt-mini/winifred-habbamock/sneak.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/winifred-habbamock/sneak-back.webp"
+			}
+		]
+	},
+	{
+		"investigator": "Zoey Samaras",
+		"slug": "zoey-samaras",
+		"cards": [
+			{
+				"variant": "Chef",
+				"filename": "Zoey Samaras - Chef-A.png",
+				"image": "/image/custom/alt-mini/zoey-samaras/chef.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/zoey-samaras/chef-back.webp"
+			},
+			{
+				"variant": "Cross",
+				"filename": "Zoey Samaras - Cross-A.png",
+				"image": "/image/custom/alt-mini/zoey-samaras/cross.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/zoey-samaras/cross-back.webp"
+			},
+			{
+				"variant": "Normal",
+				"filename": "Zoey Samaras - Normal-A.png",
+				"image": "/image/custom/alt-mini/zoey-samaras/normal.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/zoey-samaras/normal-back.webp"
+			},
+			{
+				"variant": "Remastered",
+				"filename": "Zoey Samaras - Remastered-A.png",
+				"image": "/image/custom/alt-mini/zoey-samaras/remastered.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/zoey-samaras/remastered-back.webp"
+			},
+			{
+				"variant": "Smite",
+				"filename": "Zoey Samaras - Smite-A.png",
+				"image": "/image/custom/alt-mini/zoey-samaras/smite.webp",
+				"width": 240,
+				"height": 350,
+				"backImage": "/image/custom/alt-mini/zoey-samaras/smite-back.webp"
+			}
+		]
+	}
+]

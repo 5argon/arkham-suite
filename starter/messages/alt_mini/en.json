@@ -1,0 +1,17 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"alt_mini_intro": "These were originally made because the Parallel Investigators print-and-play didn't come with a mini-card file. I normally store the mini-card within the investigator card sleeve so I wanted to make one for each parallel. Then I realized I could actually use any other images of the investigator that appear in official media for those parallels. And then... how about all other investigators as well? And so this project got out of hand and I ended up making so many of them.",
+	"alt_mini_preview": "The mini-card is double-sided, with the color side suffixed {front} and the sepia side suffixed {reverse}. Do not save the thumbnails below for printing since they are compressed. Download the full-resolution PNGs from Google Drive for printing. Disclaimer: These are all existing official art or art from the artist's portfolio site. I just framed them to size. Also some are quite pixelated after printing, so use your own judgement on whether you can accept that or not.",
+	"alt_mini_download": "Download print files on Google Drive",
+	"alt_mini_printing": "Printing and trimming",
+	"alt_mini_print_size": "With 563 × 822 px at 300 PPI printing, the printed image should be about 4.77 × 6.96 cm including bleed. Center the cut and trim to Mini American size (4.1 × 6.3 cm). Remove about 3 mm from each side.",
+	"alt_mini_catalog": "Card catalog",
+	"alt_mini_investigator": "Investigator",
+	"alt_mini_all": "All investigators",
+	"alt_mini_search": "Search",
+	"alt_mini_search_placeholder": "Investigator, variant or filename",
+	"alt_mini_group": "Group by investigator",
+	"alt_mini_clear": "Clear filters",
+	"alt_mini_count": "Showing {visible} of {total} variants",
+	"alt_mini_empty": "No cards match your filters."
+}

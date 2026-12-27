@@ -156,6 +156,12 @@
 		title={m.resource_utility_mini_card_title()}
 	/>
 	<ThumbnailCardButton
+		description={m.resource_alt_mini_description()}
+		imageUrl="image/resource/alt-mini.webp"
+		onClick="/alt-mini"
+		title={m.resource_alt_mini_title()}
+	/>
+	<ThumbnailCardButton
 		description={m.resource_proxy_template_description()}
 		imageUrl="image/resource/proxy.webp"
 		onClick="/proxy"

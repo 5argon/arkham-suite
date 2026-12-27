@@ -13,6 +13,7 @@
 		"pathPattern": [
 			"./messages/common/{languageTag}.json",
 			"./messages/about/{languageTag}.json",
+			"./messages/alt_mini/{languageTag}.json",
 			"./messages/campaign/{languageTag}.json",
 			"./messages/card/{languageTag}.json",
 			"./messages/deck/{languageTag}.json",

@@ -46,6 +46,7 @@ const ownBackParent = ({ backParent }: BackLabelData) =>
 export const backRoutes = {
 	'/': { label: () => m.common_back_to_home(), parent: null },
 	'/about': { label: () => m.common_back_to_about(), parent: '/' },
+	'/alt-mini': { label: () => m.common_back_to_alt_mini(), parent: '/' },
 	'/campaign': { label: () => m.common_back_to_campaign(), parent: '/' },
 	'/campaign/[campaignCode]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
