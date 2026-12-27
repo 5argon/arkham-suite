@@ -14,6 +14,7 @@
 		TextInput,
 		TextParagraph
 	} from '@5argon/arkham-life-ui';
+	import InexorableFateNote from '$lib/components/InexorableFateNote.svelte';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import OpeningPictures from '$lib/components/OpeningPictures.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -97,6 +98,7 @@
 	<TextParagraph>
 		{m.alt_mini_preview({ front: '-A.png', reverse: '-B.png' })}
 	</TextParagraph>
+	<InexorableFateNote />
 	<ButtonGroup align="start">
 		<Button
 			icon={FaIconType.ExternalLink}

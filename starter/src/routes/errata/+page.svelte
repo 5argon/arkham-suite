@@ -9,6 +9,7 @@
 		SectionSeparator,
 		TextParagraph
 	} from '@5argon/arkham-life-ui';
+	import InexorableFateNote from '$lib/components/InexorableFateNote.svelte';
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import OpeningPictures from '$lib/components/OpeningPictures.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -49,14 +50,7 @@
 		{m.errata_orientation()}
 	</TextParagraph>
 
-	<TextParagraph>
-		<b>{m.errata_new()}</b>
-		{m.errata_mpc_before_link()}
-		<a href="https://mpc.north101.co.uk/projects/" target="_blank">Inexorable Fate</a>
-		{m.errata_mpc_between_links()}
-		<a href="http://makeplayingcards.com/" target="_blank">MPC (Make Playing Cards)</a>
-		{m.errata_mpc_after_link()}
-	</TextParagraph>
+	<InexorableFateNote />
 
 	<ButtonGroup align="start">
 		<Button
